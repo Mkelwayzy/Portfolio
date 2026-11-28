@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r4",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: عجلة الألوان والألوان المتكاملة",
+    "titleEn": "Reel: Color Wheel & Complementary Colors",
+    "date": "2026-11-28",
+    "slides": [
+      "assets/blog/r4/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgSQLlBuBKd/",
+    "captionAr": "عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia.\nموضوع الريل: عجلة الألوان والألوان المتكاملة.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #نظرية_الألوان #عجلة_الألوان #ريلز #graphicdesign #colortheory",
+    "captionEn": "عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia.\nموضوع الريل: عجلة الألوان والألوان المتكاملة.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #نظرية_الألوان #عجلة_الألوان #ريلز #graphicdesign #colortheory",
+    "video": "assets/blog/r4/video.mp4"
+  },
+  {
     "id": "r3",
     "type": "reel",
     "series": "reels",
