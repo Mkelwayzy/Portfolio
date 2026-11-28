@@ -66,6 +66,51 @@
     </div>
   </div>
 
+  <!-- Mobile floating menu: nav + contact + PDF in one button -->
+  <div id="mobileFab" class="mobile-fab" data-open="false">
+    <div id="mobileFabPanel" class="mobile-fab-panel" role="menu" aria-hidden="true">
+      <button type="button" data-page="home" class="nav-pill-btn mfab-item" role="menuitem">All Work</button>
+      <button type="button" data-page="resume" class="nav-pill-btn mfab-item" role="menuitem">Resume</button>
+      <button type="button" data-page="partners" class="nav-pill-btn mfab-item" role="menuitem">Partners</button>
+      <button type="button" data-page="blog" class="nav-pill-btn mfab-item" role="menuitem">Blog</button>
+      <button type="button" data-page="about" class="nav-pill-btn mfab-item" role="menuitem">About me</button>
+      <span class="mfab-sep"></span>
+      <button type="button" id="mfabContact" class="mfab-item mfab-action" role="menuitem"><span id="mfabContactLabel">Contact Now</span></button>
+      <button type="button" id="mfabPdf" class="mfab-item mfab-action" role="menuitem"><span id="mfabPdfLabel">Download PDF</span></button>
+    </div>
+    <button type="button" id="mobileFabToggle" class="mobile-fab-toggle" aria-label="Menu" aria-expanded="false">
+      <svg class="mfab-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="mfab-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <script>
+    (function () {
+      var fab = document.getElementById("mobileFab");
+      var tg = document.getElementById("mobileFabToggle");
+      var panel = document.getElementById("mobileFabPanel");
+      function set(o) {
+        fab.setAttribute("data-open", o ? "true" : "false");
+        tg.setAttribute("aria-expanded", o ? "true" : "false");
+        panel.setAttribute("aria-hidden", o ? "false" : "true");
+        if (o) {
+          var map = { home: "homePortfolioView", resume: "resumeView", partners: "partnersView", blog: "blogView", about: "aboutView" };
+          panel.querySelectorAll("[data-page]").forEach(function (b) {
+            var v = document.getElementById(map[b.getAttribute("data-page")]);
+            b.classList.toggle("mfab-current", !!v && !v.classList.contains("hidden"));
+          });
+          var c = document.getElementById("contactBtnLabel"), p = document.getElementById("pdfBtnLabel");
+          if (c) document.getElementById("mfabContactLabel").textContent = c.textContent;
+          if (p) document.getElementById("mfabPdfLabel").textContent = p.textContent;
+        }
+      }
+      tg.addEventListener("click", function (e) { e.stopPropagation(); set(fab.getAttribute("data-open") !== "true"); });
+      panel.addEventListener("click", function (e) { if (e.target.closest("button")) setTimeout(function () { set(false); }, 50); });
+      document.addEventListener("click", function (e) { if (!fab.contains(e.target)) set(false); });
+      document.getElementById("mfabContact").addEventListener("click", function () { var b = document.getElementById("contactNowBtn"); if (b) b.click(); });
+      document.getElementById("mfabPdf").addEventListener("click", function () { var b = document.getElementById("downloadPdfBtn"); if (b) b.click(); });
+    })();
+  </script>
+
   <!-- ==================== TOP NAVIGATION HEADER ==================== -->
   <header class="fixed top-0 inset-x-0 z-[9999] py-4 pointer-events-none">
     <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between relative">
