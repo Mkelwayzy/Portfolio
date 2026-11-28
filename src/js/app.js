@@ -4589,8 +4589,15 @@
       head.innerHTML = `<span>${isAr ? "أحدث الأعمال" : "Selected work"}</span><b>${String(portfolioProjects.length).padStart(2, "0")}</b>`;
       feed.appendChild(head);
       try { if (portfolioProjects[0]?.imageUrl) localStorage.setItem("mk-first-img", portfolioProjects[0].imageUrl); } catch {}
-      const catKey = (p) => (isAr ? p.categoryAr : p.categoryEn) || "";
-      const cats = [...new Set(portfolioProjects.map(catKey).filter(Boolean))];
+      const GROUPS = [
+        [/3D|Industrial|Packaging/i, "3D & Packaging", "ثلاثي الأبعاد والتغليف"],
+        [/National|Royal|Commemorative/i, "National & Royal", "مناسبات وطنية"],
+        [/Brand|Menu|Identity/i, "Branding", "الهوية البصرية"],
+        [/Social Media/i, "Social Media", "سوشيال ميديا"],
+        [/./, "Campaigns", "حملات تسويقية"]
+      ];
+      const catKey = (p) => { const g = GROUPS.find((x) => x[0].test(p.categoryEn || "")); return g ? (isAr ? g[2] : g[1]) : ""; };
+      const cats = GROUPS.map((g) => (isAr ? g[2] : g[1])).filter((l) => portfolioProjects.some((p) => catKey(p) === l));
       if (cats.length > 1) {
         const chips = document.createElement("div");
         chips.className = "mfeed-chips";
