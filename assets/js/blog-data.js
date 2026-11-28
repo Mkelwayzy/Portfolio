@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r3",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "ريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: قاعدة الأثلاث في التكوين",
+    "titleEn": "Reel: Rule of Thirds in Composition",
+    "date": "2026-11-28",
+    "slides": [
+      "assets/blog/r3/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgR6igouXfM/",
+    "captionAr": "قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia.\nموضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #تكوين #قاعدة_الأثلاث #ريلز #graphicdesign #ruleofthirds",
+    "captionEn": "قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia.\nموضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #تكوين #قاعدة_الأثلاث #ريلز #graphicdesign #ruleofthirds",
+    "video": "assets/blog/r3/video.mp4"
+  },
+  {
     "id": "c101",
     "series": "basics",
     "titleAr": "قاعدة الأثلاث",

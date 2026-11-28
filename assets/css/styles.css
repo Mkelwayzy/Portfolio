@@ -1932,3 +1932,7 @@
   body > header.fixed > div { position: relative; z-index: 1; }
   #homePortfolioView { padding-top: 118px !important; }
 }
+
+.blog-card-cover.is-reel { background: #0f1115; }
+.blog-card-cover.is-reel img { object-fit: contain; }
+.blog-viewer-caption{white-space:pre-line;}

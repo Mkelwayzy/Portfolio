@@ -45,7 +45,8 @@
       { key: "all", label: ar ? "الكل" : "All" },
       { key: "basics", label: ar ? "أساسيات الجرافيك" : "Design Basics" },
       { key: "african", label: ar ? "التصميم والحضارة الأفريقية" : "African Civilization" },
-      { key: "islamic", label: ar ? "التصميم والحضارة الإسلامية" : "Islamic Civilization" }
+      { key: "islamic", label: ar ? "التصميم والحضارة الإسلامية" : "Islamic Civilization" },
+      { key: "reels", label: ar ? "الريلز" : "Reels" }
     ];
     wrap.innerHTML = filters
       .map(
@@ -77,9 +78,9 @@
         const series = ar ? p.seriesAr : p.seriesEn;
         return `
         <article class="blog-card" data-blog-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(title)}">
-          <div class="blog-card-cover">
+          <div class="blog-card-cover${p.type === "reel" ? " is-reel" : ""}">
             <img src="${esc(p.slides[0])}" alt="${esc(title)}" loading="lazy" decoding="async" />
-            <span class="blog-card-slides">${p.slides.length} ${ar ? "سلايدات" : "slides"}</span>
+            <span class="blog-card-slides">${p.type === "reel" ? (ar ? "ريل" : "Reel") : p.slides.length + " " + (ar ? "سلايدات" : "slides")}</span>
             ${p.comingSoon ? `<span class="blog-card-soon">${ar ? "قريبًا" : "Soon"}</span>` : ""}
           </div>
           <div class="blog-card-body">
@@ -128,9 +129,32 @@
       img.src = viewerPost.slides[viewerIndex];
       img.alt = (ar ? viewerPost.titleAr : viewerPost.titleEn) + " - " + (viewerIndex + 1);
     }
+    let vid = document.getElementById("blogViewerVideo");
+    if (viewerPost.video) {
+      if (!vid) {
+        vid = document.createElement("video");
+        vid.id = "blogViewerVideo";
+        vid.className = "blog-viewer-image";
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        img.parentNode.insertBefore(vid, img);
+      }
+      if (vid.getAttribute("data-src") !== viewerPost.video) {
+        vid.setAttribute("data-src", viewerPost.video);
+        vid.src = viewerPost.video;
+        vid.poster = viewerPost.slides[0];
+      }
+      vid.style.display = "";
+      if (img) img.style.display = "none";
+    } else {
+      if (vid) { vid.pause(); vid.style.display = "none"; }
+      if (img) img.style.display = "";
+    }
     if (counter) counter.textContent = `${viewerIndex + 1} / ${viewerPost.slides.length}`;
     if (titleEl) titleEl.textContent = ar ? viewerPost.titleAr : viewerPost.titleEn;
     if (caption) caption.textContent = viewerPost.captionAr || "";
+    if (counter) counter.style.display = viewerPost.slides.length > 1 ? "" : "none";
     if (linkEl) {
       if (viewerPost.link) {
         linkEl.classList.remove("hidden");
@@ -176,6 +200,8 @@
   };
 
   function closeBlogViewer() {
+    const _v = document.getElementById("blogViewerVideo");
+    if (_v) _v.pause();
     const modal = document.getElementById("blogViewerModal");
     if (modal) {
       modal.classList.add("hidden");
