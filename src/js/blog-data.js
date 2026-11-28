@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r5",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: المساحة السلبية في التصميم",
+    "titleEn": "Reel: Negative Space",
+    "date": "2026-11-28",
+    "slides": [
+      "assets/blog/r5/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgSmCA-uxZd/",
+    "captionAr": "المساحة السلبية: الفراغ حوالين الموضوع هو اللي بيخلّي الأساسي يبان. المصدر: Wikipedia.\nموضوع الريل: المساحة السلبية (Negative space) في التصميم.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #المساحة_السلبية #ريلز #graphicdesign #negativespace",
+    "captionEn": "المساحة السلبية: الفراغ حوالين الموضوع هو اللي بيخلّي الأساسي يبان. المصدر: Wikipedia.\nموضوع الريل: المساحة السلبية (Negative space) في التصميم.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #المساحة_السلبية #ريلز #graphicdesign #negativespace",
+    "video": "assets/blog/r5/video.mp4"
+  },
+  {
     "id": "r4",
     "type": "reel",
     "series": "reels",
