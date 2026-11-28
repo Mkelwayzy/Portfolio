@@ -4534,6 +4534,44 @@
         stage.appendChild(card);
         cardElements.push(card);
       });
+      buildMobileFeed();
+    }
+
+    function buildMobileFeed() {
+      const feed = document.getElementById("mobileFeed");
+      if (!feed) return;
+      feed.innerHTML = "";
+      if (!cmsPortfolioContentReady) return;
+      const isAr = currentLang === "ar";
+      const head = document.createElement("div");
+      head.className = "mfeed-head";
+      head.innerHTML = `<span>${isAr ? "أحدث الأعمال" : "Selected work"}</span><b>${String(portfolioProjects.length).padStart(2, "0")}</b>`;
+      feed.appendChild(head);
+      portfolioProjects.forEach((proj, index) => {
+        const title = isAr ? proj.titleAr : proj.titleEn;
+        const cat = isAr ? proj.categoryAr : proj.categoryEn;
+        const src = getProjectImageSources(proj.imageUrl || "").src;
+        const el = document.createElement("article");
+        el.className = "mfeed-card";
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        const safe = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+        el.innerHTML = `
+          <div class="mfeed-media">
+            <img src="${safe(src)}" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+            <span class="mfeed-num">${String(index + 1).padStart(2, "0")}</span>
+          </div>
+          <div class="mfeed-body">
+            <span class="mfeed-cat">${safe(cat)}</span>
+            <h3 class="mfeed-title">${safe(title)}</h3>
+            <span class="mfeed-cta">${isAr ? "شوف المشروع" : "View project"} <i aria-hidden="true">${isAr ? "←" : "→"}</i></span>
+          </div>`;
+        el.addEventListener("click", () => openProjectPage(proj.id));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProjectPage(proj.id); }
+        });
+        feed.appendChild(el);
+      });
     }
 
     function detectCardAtPoint(clientX, clientY) {
