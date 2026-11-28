@@ -117,7 +117,7 @@
         return `
         <article class="blog-card" data-blog-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(title)}">
           <div class="blog-card-cover${p.type === "reel" ? " is-reel" : ""}">
-            <img src="${esc(p.slides[0])}" alt="${esc(title)}" loading="lazy" decoding="async" />
+            <img src="${esc(__O(p.slides[0], 480))}" alt="${esc(title)}" loading="lazy" decoding="async" />
             <span class="blog-card-slides">${p.type === "reel" ? (ar ? "ريل" : "Reel") : p.slides.length + " " + (ar ? "سلايدات" : "slides")}</span>
             ${p.comingSoon ? `<span class="blog-card-soon">${ar ? "قريبًا" : "Soon"}</span>` : ""}
           </div>
@@ -164,7 +164,7 @@
     const linkEl = document.getElementById("blogViewerLink");
     const dots = document.getElementById("blogViewerDots");
     if (img) {
-      img.src = viewerPost.slides[viewerIndex];
+      img.src = __O(viewerPost.slides[viewerIndex], 828);
       img.alt = (ar ? viewerPost.titleAr : viewerPost.titleEn) + " - " + (viewerIndex + 1);
     }
     let vid = document.getElementById("blogViewerVideo");

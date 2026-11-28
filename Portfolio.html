@@ -42,22 +42,37 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <meta name="theme-color" content="#D9DADB" />
   <script>
-    window.tailwind = window.tailwind || {};
-    window.tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
-            serif: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
-            mono: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', 'monospace']
-          }
-        }
-      }
-    };
+    (function () {
+      try {
+        var u = "https://anvadgrhanqewgxygisg.supabase.co/rest/v1/portfolio_content?select=content&id=eq.1";
+        window.__cmsPre = fetch(u, { headers: { apikey: "sb_publishable_uBWbMeybcJej_nKI2MeYeg_DaE6Zc5T", Accept: "application/vnd.pgrst.object+json" } });
+        window.__cmsPre.catch(function () {});
+      } catch (e) {}
+    })();
   </script>
-  <script src="https://cdn.tailwindcss.com" defer></script>
-  <link rel="stylesheet" href="./assets/css/styles.css?v=1795871500" />
-  <link rel="stylesheet" href="./assets/css/upgrade.css?v=1795871500" />
+  <script>
+    (function () {
+      var S = [320, 480, 640, 828, 1080, 1440], host = location.hostname;
+      var on = !/^(localhost|127\.|0\.0\.0\.0)/.test(host) && location.protocol === "https:";
+      var need = Math.min(1440, Math.ceil(Math.min(window.innerWidth || 390, 900) * Math.min(window.devicePixelRatio || 1, 2)));
+      window.__O = function (u, w) {
+        try {
+          if (!on || !u || typeof u !== "string") return u;
+          if (u.indexOf("data:") === 0 || u.indexOf("blob:") === 0 || u.indexOf("/_vercel/") === 0) return u;
+          var ok = /^https:\/\/anvadgrhanqewgxygisg\.supabase\.co\/storage\/v1\/object\/public\/portfolio-assets\//.test(u);
+          var loc = /^(\.\/)?\/?assets\/blog\/.+\.(jpg|jpeg|png)$/i.test(u);
+          if (!ok && !loc) return u;
+          if (loc) u = "/" + u.replace(/^(\.\/)?\/?/, "");
+          var t = w || need, i = 0;
+          while (i < S.length - 1 && S[i] < t) i++;
+          return "/_vercel/image?url=" + encodeURIComponent(u) + "&w=" + S[i] + "&q=70";
+        } catch (e) { return u; }
+      };
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/styles.css?v=1795872000" />
+  <link rel="stylesheet" href="./assets/css/upgrade.css?v=1795872000" />
+  <link rel="stylesheet" href="./assets/css/tailwind.css?v=1795872000" />
 </head>
 <body class="architectural-grid min-h-screen flex flex-col justify-between selection:bg-obsidian selection:text-white">
   <div id="siteLoader" class="site-loader" role="status" aria-live="polite" aria-label="Preparing your portfolio / جارٍ تجهيز معرض الأعمال">
@@ -1304,15 +1319,15 @@
     </div>
   </div>
 
-  <script src="./assets/js/supabase-config.js?v=1795871500"></script>
-  <script src="./assets/js/blog-data.js?v=1795871500"></script>
-  <script src="./assets/js/blog.js?v=1795871500"></script>
-  <script src="./assets/js/app.js?v=1795871500"></script>
-  <script src="./assets/js/admin-ar.js?v=1795871500"></script>
-  <script src="./assets/js/admin-i18n.js?v=1795871500"></script>
-  <script src="./assets/js/admin-ui.js?v=1795871500"></script>
-  <script src="./assets/js/admin-icons.js?v=1795871500"></script>
-  <script src="./assets/js/blog-admin.js?v=1795871500"></script>
-  <script src="./assets/js/upgrade.js?v=1795871500"></script>
+  <script defer src="./assets/js/supabase-config.js?v=1795872000"></script>
+  <script defer src="./assets/js/blog-data.js?v=1795872000"></script>
+  <script defer src="./assets/js/blog.js?v=1795872000"></script>
+  <script defer src="./assets/js/app.js?v=1795872000"></script>
+  <script defer src="./assets/js/admin-ar.js?v=1795872000"></script>
+  <script defer src="./assets/js/admin-i18n.js?v=1795872000"></script>
+  <script defer src="./assets/js/admin-ui.js?v=1795872000"></script>
+  <script defer src="./assets/js/admin-icons.js?v=1795872000"></script>
+  <script defer src="./assets/js/blog-admin.js?v=1795872000"></script>
+  <script defer src="./assets/js/upgrade.js?v=1795872000"></script>
 </body>
 </html>

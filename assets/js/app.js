@@ -475,20 +475,23 @@
 
     async function loadCmsState() {
       cmsRemoteStateLoaded = false;
-      if (!supabaseClient) {
-        console.error("Supabase is unavailable; portfolio content is limited to this browser's saved cache.");
-        cmsProjectsLoadState = cmsPortfolioContentReady ? "ready" : "error";
-        showCmsToast("Supabase is unavailable. Showing cached projects when available.");
-        return false;
-      }
-
       try {
-        const { data, error } = await supabaseClient
-          .from(CMS_CONTENT_TABLE)
-          .select("content")
-          .eq("id", 1)
-          .maybeSingle();
-        if (error) throw error;
+        let data;
+        if (supabaseClient) {
+          const res = await supabaseClient
+            .from(CMS_CONTENT_TABLE)
+            .select("content")
+            .eq("id", 1)
+            .maybeSingle();
+          if (res.error) throw res.error;
+          data = res.data;
+        } else {
+          const early = window.__cmsPre || fetch(`${supabaseConfig.url}/rest/v1/${CMS_CONTENT_TABLE}?select=content&id=eq.1`, { headers: { apikey: supabaseConfig.publishableKey, Accept: "application/vnd.pgrst.object+json" } });
+          const resp = await early;
+          if (resp.status === 406 || resp.status === 404) data = null;
+          else if (!resp.ok) throw new Error(`Content request failed (${resp.status})`);
+          else data = await resp.clone().json();
+        }
         cmsRemoteStateLoaded = true;
         cmsRemoteStateExists = Boolean(data);
         if (data?.content) {
@@ -867,7 +870,7 @@
                 </div>
               </div>
               ${block.url
-                ? `<div class="mt-3 overflow-hidden rounded-xl border border-black/10 bg-black/5 ${aspect}" data-legacy-preview><img src="${escapeCmsHtml(block.url)}" alt="${isAr ? "صورة المشروع" : "Project image"} ${index + 1}" loading="lazy" decoding="async" class="${imageClass}" /></div>`
+                ? `<div class="mt-3 overflow-hidden rounded-xl border border-black/10 bg-black/5 ${aspect}" data-legacy-preview><img src="${escapeCmsHtml(__O(block.url))}" alt="${isAr ? "صورة المشروع" : "Project image"} ${index + 1}" loading="lazy" decoding="async" class="${imageClass}" /></div>`
                 : `<div class="mt-3 flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-black/10 bg-black/5 p-6"><span data-image-read-progress-text class="text-xs font-semibold text-slateText">${isAr ? "جارٍ قراءة الصورة" : "Reading image"}… ${Math.round(block.readProgress || 0)}%</span><div class="h-2 w-full max-w-md overflow-hidden rounded-full bg-black/10" role="progressbar" aria-valuenow="${Math.round(block.readProgress || 0)}" aria-valuemin="0" aria-valuemax="100"><div data-image-read-progress-bar class="h-full rounded-full bg-obsidian transition-[width] duration-150" style="width:${Math.round(block.readProgress || 0)}%"></div></div></div>`}
               <label class="mt-3 block text-[10px] font-semibold text-obsidian">${isAr ? "نسبة عرض الصورة" : "Image aspect ratio"}
                 <select data-legacy-media-aspect="${index}" class="mt-1 w-full rounded-lg px-2.5 py-2 text-[11px]">${options}</select>
@@ -920,7 +923,7 @@
           : type === "pdf"
             ? `<div class="cms-layout-file-placeholder"><span>PDF</span><strong>${escapeCmsHtml(blk.name || (isAr ? "ملف PDF" : "PDF document"))}</strong><small>${isAr ? "ملف مستند" : "Document"}</small></div>`
             : (blk.url
-              ? `<img src="${escapeCmsHtml(blk.url)}" alt="${isAr ? "صورة المشروع" : "Project image"} ${idx + 1}" loading="lazy" decoding="async" style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})" />`
+              ? `<img src="${escapeCmsHtml(__O(blk.url))}" alt="${isAr ? "صورة المشروع" : "Project image"} ${idx + 1}" loading="lazy" decoding="async" style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})" />`
               : `<div class="cms-layout-reading"><span data-image-read-progress-text>${isAr ? "جارٍ قراءة الصورة" : "Reading image"}… ${Math.round(blk.readProgress || 0)}%</span><div class="cms-layout-progress" role="progressbar" aria-valuenow="${Math.round(blk.readProgress || 0)}" aria-valuemin="0" aria-valuemax="100"><span data-image-read-progress-bar style="width:${Math.round(blk.readProgress || 0)}%"></span></div></div>`);
         return `
         <article class="cms-layout-tile${cropping ? " is-cropping" : ""}" data-media-block data-block-uid="${escapeCmsHtml(blk.uid)}" tabindex="0" aria-label="${type === "pdf" ? "PDF" : type === "video" ? "Video" : (isAr ? "صورة" : "Image")} ${idx + 1}. ${isAr ? "اسحب للتحريك، Alt مع الأسهم لضبط القص، وShift مع الأسهم لتغيير الحجم." : "Drag to move; Alt with arrows to adjust crop, Shift with arrows to resize."}" style="left:${(layout.x / 12) * 100}%;top:${(layout.y / canvasRows) * 100}%;width:${(layout.width / 12) * 100}%;height:${(layout.height / canvasRows) * 100}%;z-index:${idx + 1}">
@@ -1498,7 +1501,7 @@
       document.getElementById("cmsProjImgUrl").value = imageUrl || "";
       const image = document.getElementById("cmsProjCoverPreviewImage");
       if (imageUrl) {
-        image.src = imageUrl;
+        image.src = __O(imageUrl);
       } else {
         image.removeAttribute("src");
       }
@@ -1845,7 +1848,7 @@
         listEl.innerHTML = portfolioProjects.map((proj, index) => `
           <div class="ios-subcard rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-grab active:cursor-grabbing" data-project-order-row="${proj.id}" draggable="true">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${proj.imageUrl}" alt="${proj.titleEn}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white" />
+              <img src="${__O(proj.imageUrl, 320)}" alt="${proj.titleEn}" loading="lazy" decoding="async" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white" />
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="px-2 py-0.5 rounded-full bg-obsidian text-white text-[10px] font-bold">Order ${index + 1}</span>
@@ -1934,7 +1937,7 @@
         const title = project.titleEn || project.titleAr || "Untitled project";
         return `
           <button type="button" class="cms-marketing-project${project.id === cmsMarketingProjectId ? " active" : ""}" data-marketing-project="${project.id}" role="listitem" aria-pressed="${project.id === cmsMarketingProjectId}">
-            <img src="${escapeCmsHtml(project.imageUrl || "")}" alt="" loading="lazy" decoding="async" />
+            <img src="${escapeCmsHtml(__O(project.imageUrl || "", 640))}" alt="" loading="lazy" decoding="async" />
             <span>${escapeCmsHtml(title)}</span>
           </button>
         `;
@@ -4465,7 +4468,11 @@
     function getProjectImageSources(source) {
       try {
         const url = new URL(source, window.location.href);
-        if (url.hostname !== "images.unsplash.com") return { src: source, srcset: "" };
+        if (url.hostname !== "images.unsplash.com") {
+          const o = __O(source, 480);
+          if (o === source) return { src: source, srcset: "" };
+          return { src: __O(source, 480), srcset: [320, 480, 640].map((w) => `${__O(source, w)} ${w}w`).join(", ") };
+        }
         const atWidth = (width) => {
           const sizedUrl = new URL(url);
           sizedUrl.searchParams.set("auto", "format");
@@ -4586,7 +4593,7 @@
         const safe = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
         el.innerHTML = `
           <div class="mfeed-media">
-            <img src="${safe(src)}" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+            <img src="${safe(__O(src))}" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
             <span class="mfeed-num">${String(index + 1).padStart(2, "0")}</span>
           </div>
           <div class="mfeed-body">
@@ -5042,7 +5049,7 @@
       image.onerror = () => {
         if (!lightbox.classList.contains("hidden")) error.classList.remove("hidden");
       };
-      image.src = imageUrl;
+      image.src = __O(imageUrl);
       lightbox.classList.remove("hidden");
       document.body.classList.add("project-image-lightbox-active");
       closeButton.focus();
@@ -5115,11 +5122,11 @@
           coverBackdrop.setAttribute("aria-hidden", "true");
           coverBox.insertBefore(coverBackdrop, coverBox.firstChild);
         }
-        coverBackdrop.src = proj.imageUrl;
+        coverBackdrop.src = __O(proj.imageUrl, 320);
         document.getElementById("modalProjectImage").classList.remove("object-cover");
         document.getElementById("modalProjectImage").classList.add("object-contain", "relative", "z-[1]");
       }
-      document.getElementById("modalProjectImage").src = proj.imageUrl;
+      document.getElementById("modalProjectImage").src = __O(proj.imageUrl);
       document.getElementById("modalProjectImage").alt = isAr ? proj.titleAr : proj.titleEn;
       document.getElementById("modalProjectImage").setAttribute("role", "button");
       document.getElementById("modalProjectImage").setAttribute("tabindex", "0");
@@ -5262,7 +5269,7 @@
             ? `<video src="${escapeCmsHtml(block.url)}" class="project-media-content" controls playsinline preload="metadata" aria-label="${escapeCmsHtml(block.name || (isAr ? "فيديو المشروع" : "Project video"))}"></video>`
             : type === "pdf"
               ? `<iframe src="${escapeCmsHtml(block.url)}#toolbar=0&navpanes=0&view=FitH" class="project-media-content project-media-pdf" title="${escapeCmsHtml(block.name || (isAr ? "ملف PDF للمشروع" : "Project PDF"))}" loading="lazy"></iframe>`
-              : `<img src="${escapeCmsHtml(block.url)}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async"${isSamsuBrandProject || aspect === "aspect-auto" ? "" : ` style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})"`} />`;
+              : `<img src="${escapeCmsHtml(__O(block.url))}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async"${isSamsuBrandProject || aspect === "aspect-auto" ? "" : ` style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})"`} />`;
           const naturalSizeClass = type === "image" && !isReemCookiesProject && (isSamsuBrandProject || aspect === "aspect-auto")
             ? " project-image-natural-size"
             : "";
@@ -5289,7 +5296,7 @@
             ? `<video src="${escapeCmsHtml(block.url)}" class="project-media-content" controls playsinline preload="metadata" aria-label="${escapeCmsHtml(block.name || (isAr ? "فيديو المشروع" : "Project video"))}"></video>`
             : type === "pdf"
               ? `<iframe src="${escapeCmsHtml(block.url)}#toolbar=0&navpanes=0&view=FitH" class="project-media-content project-media-pdf" title="${escapeCmsHtml(block.name || (isAr ? "ملف PDF للمشروع" : "Project PDF"))}" loading="lazy"></iframe>`
-              : `<img src="${escapeCmsHtml(block.url)}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})" />`;
+              : `<img src="${escapeCmsHtml(__O(block.url))}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" style="object-fit:${layout.fit};object-position:${layout.cropX}% ${layout.cropY}%;transform:scale(${layout.cropZoom})" />`;
           return `
             <figure class="project-media-item group${type === "image" ? " is-zoomable" : ""}" ${type === "image" ? `data-gallery-image-index="${index}" role="button" tabindex="0" aria-label="${isAr ? "عرض الصورة بالحجم الكبير" : "View image at full size"} ${index + 1}"` : ""} style="left:${(layout.x / 12) * 100}%;top:${(layout.y / galleryRows) * 100}%;width:${(layout.width / 12) * 100}%;height:${(layout.height / galleryRows) * 100}%;z-index:${index + 1}">
               ${mediaMarkup}
@@ -5307,7 +5314,7 @@
           return `
             <figure class="min-w-0 flex flex-col overflow-hidden rounded-2xl bg-white/55 border border-white/85 shadow-sm group cursor-pointer" data-gallery-image-index="${index}" role="button" tabindex="0" aria-label="${isAr ? "عرض الصورة بالحجم الكبير" : "View image at full size"} ${index + 1}">
               <div class="overflow-hidden bg-[#E5E6E8] ${aspect} w-full">
-                <img src="${escapeCmsHtml(block.url)}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" class="${imageClass} transition-transform duration-500 group-hover:scale-[1.03]" />
+                <img src="${escapeCmsHtml(__O(block.url))}" alt="${escapeCmsHtml(isAr ? proj.titleAr : proj.titleEn)} - ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" class="${imageClass} transition-transform duration-500 group-hover:scale-[1.03]" />
               </div>
               ${caption ? `<figcaption class="border-t border-white/80 bg-white/75 px-4 py-3 text-xs font-medium leading-relaxed text-[#2A2C30] backdrop-blur-md"><span class="me-1.5 inline-block font-bold text-[#111214]">0${index + 1}.</span>${escapeCmsHtml(caption)}</figcaption>` : ""}
             </figure>
@@ -5364,7 +5371,7 @@
             <article onclick="openProjectPage(${rel.id})" role="button" tabindex="0" class="ios-subcard rounded-2xl p-3.5 cursor-pointer group flex flex-col justify-between">
               <div>
                 <div class="rounded-xl overflow-hidden bg-[#E5E6E8] aspect-[16/10] mb-3.5 relative border border-white/75">
-                  <img src="${rel.imageUrl}" alt="${relTitle}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src="${__O(rel.imageUrl, 640)}" alt="${relTitle}" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span class="glass-pill absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold text-[#111214]">0${rel.id}</span>
                 </div>
                 <span class="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#5A5C60] mb-1">${relCat}</span>
@@ -6723,7 +6730,21 @@
       handleInitialRoute();
       window.addEventListener("hashchange", handleInitialRoute);
 
+      const hasStoredSession = (() => {
+        try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); } catch { return false; }
+      })();
       const loadRemotePortfolio = async () => {
+        if (!hasStoredSession && window.location.hash !== "#admin") {
+          // Visitors: read public content over plain REST; load the Supabase library only when needed.
+          const contentLoaded = await loadCmsState();
+          applyCmsThemeAndContact();
+          if (contentLoaded) applyLanguageUI();
+          else buildCarouselCards();
+          if (cmsPortfolioContentReady) handleInitialRoute();
+          else if (window.location.hash.startsWith("#project/")) history.replaceState(null, "", "#home");
+          hideSiteLoader();
+          return;
+        }
         await initializeSupabaseClient();
         await restoreAdminSession();
         const contentLoaded = await loadCmsState();
