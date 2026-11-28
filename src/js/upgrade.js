@@ -239,7 +239,7 @@
   function contactTargets() {
     const wa = (document.getElementById("contactWaLink")?.href || "").match(/wa\.me\/(\d+)/);
     const em = (document.getElementById("contactEmailLink")?.getAttribute("href") || "").replace(/^mailto:/i, "").split("?")[0];
-    return { wa: wa ? wa[1] : "201002779252", email: em || "Mkalwayzy@gmail.com" };
+    return { wa: wa ? wa[1] : "201002779252", email: em || "mkelwayzy@gmail.com" };
   }
 
   function sendViaWhatsApp(payload, lines) {

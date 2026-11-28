@@ -102,7 +102,7 @@
       partnersTitleAr: "علامات تجارية وثقت برؤيتنا الإبداعية",
       waNumber: "201002779252",
       waDisplay: "+20 100 277 9252",
-      email: "Mkalwayzy@gmail.com",
+      email: "mkelwayzy@gmail.com",
       behanceUrl: "https://www.behance.net/Mkelwayzy",
       socialHandle: "Behance & Socials (@MKELWAYZY)",
       primaryColor: "#111214",
@@ -148,6 +148,7 @@
       if (parsed.config && typeof parsed.config === "object" && !Array.isArray(parsed.config)) {
         const publicConfig = { ...parsed.config };
         delete publicConfig.passcode;
+        if (typeof publicConfig.email === "string" && /^mkalwayzy@gmail\.com$/i.test(publicConfig.email.trim())) publicConfig.email = "mkelwayzy@gmail.com";
         cmsConfig = { ...defaultCmsConfig, ...publicConfig };
       }
       if (Array.isArray(parsed.projects) && parsed.projects.length > 0) {
@@ -4588,7 +4589,22 @@
       head.innerHTML = `<span>${isAr ? "أحدث الأعمال" : "Selected work"}</span><b>${String(portfolioProjects.length).padStart(2, "0")}</b>`;
       feed.appendChild(head);
       try { if (portfolioProjects[0]?.imageUrl) localStorage.setItem("mk-first-img", portfolioProjects[0].imageUrl); } catch {}
-      portfolioProjects.forEach((proj, index) => {
+      const catKey = (p) => (isAr ? p.categoryAr : p.categoryEn) || "";
+      const cats = [...new Set(portfolioProjects.map(catKey).filter(Boolean))];
+      if (cats.length > 1) {
+        const chips = document.createElement("div");
+        chips.className = "mfeed-chips";
+        const mk = (label, val) => `<button type="button" class="mfeed-chip${(window.__mfeedCat || "") === val ? " active" : ""}" data-cat="${val.replace(/"/g, "&quot;")}">${label.replace(/</g, "&lt;")}</button>`;
+        chips.innerHTML = mk(isAr ? "الكل" : "All", "") + cats.map((c) => mk(c, c)).join("");
+        chips.addEventListener("click", (e) => {
+          const b = e.target.closest(".mfeed-chip");
+          if (!b) return;
+          window.__mfeedCat = b.getAttribute("data-cat") || "";
+          buildMobileFeed();
+        });
+        feed.appendChild(chips);
+      }
+      portfolioProjects.filter((p) => !window.__mfeedCat || catKey(p) === window.__mfeedCat).forEach((proj, index) => {
         const title = isAr ? proj.titleAr : proj.titleEn;
         const cat = isAr ? proj.categoryAr : proj.categoryEn;
         const src = getProjectImageSources(proj.imageUrl || "").src;
@@ -5529,8 +5545,8 @@
         // Interactive Clickable Hyperlinks in Header
         doc.setFontSize(8.5);
         doc.setTextColor(147, 197, 253);
-        const emailLabel = "Email: Mkalwayzy@gmail.com";
-        doc.textWithLink(emailLabel, margin, 34, { url: "mailto:Mkalwayzy@gmail.com" });
+        const emailLabel = "Email: mkelwayzy@gmail.com";
+        doc.textWithLink(emailLabel, margin, 34, { url: "mailto:mkelwayzy@gmail.com" });
 
         const waLabel = "WhatsApp: +20 100 277 9252";
         doc.textWithLink(waLabel, margin + 56, 34, { url: "https://wa.me/201002779252" });
@@ -5728,7 +5744,7 @@
       doc.setTextColor(147, 197, 253);
       doc.textWithLink("Behance Portfolio (behance.net/Mkelwayzy)", margin + 4, y + 13, { url: "https://www.behance.net/Mkelwayzy" });
       doc.textWithLink("WhatsApp Direct (+20 100 277 9252)", margin + 78, y + 13, { url: "https://wa.me/201002779252" });
-      doc.textWithLink("Email (Mkalwayzy@gmail.com)", margin + 134, y + 13, { url: "mailto:Mkalwayzy@gmail.com" });
+      doc.textWithLink("Email (mkelwayzy@gmail.com)", margin + 134, y + 13, { url: "mailto:mkelwayzy@gmail.com" });
 
       // Page Numbers Footer on All Pages
       const totalPages = doc.internal.getNumberOfPages();
