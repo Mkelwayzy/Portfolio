@@ -4582,6 +4582,7 @@
       head.className = "mfeed-head";
       head.innerHTML = `<span>${isAr ? "أحدث الأعمال" : "Selected work"}</span><b>${String(portfolioProjects.length).padStart(2, "0")}</b>`;
       feed.appendChild(head);
+      try { if (portfolioProjects[0]?.imageUrl) localStorage.setItem("mk-first-img", portfolioProjects[0].imageUrl); } catch {}
       portfolioProjects.forEach((proj, index) => {
         const title = isAr ? proj.titleAr : proj.titleEn;
         const cat = isAr ? proj.categoryAr : proj.categoryEn;
