@@ -273,6 +273,7 @@
     if (!post || !modal) return;
     viewerPost = post;
     viewerIndex = 0;
+    if (window.mkGC) mkGC("/post/" + post.id, post.titleEn || post.id);
     modal.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.classList.add("blog-viewer-open");

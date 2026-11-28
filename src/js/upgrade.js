@@ -734,6 +734,16 @@
       ["Brief submissions", counts.brief_submission || 0]
     ];
     document.getElementById("analyticsSummary").innerHTML = summaries.map(([label, value]) => `<div class="ios-subcard rounded-2xl p-4"><span class="upgrade-kicker">${escape(label)}</span><strong style="display:block;font-size:24px;margin-top:5px">${value}</strong></div>`).join("");
+    try {
+      const gc = "https://mkelwayzy.goatcounter.com/counter/";
+      const num = async (p) => { try { const r = await fetch(gc + encodeURIComponent(p) + ".json"); if (!r.ok) return 0; const j = await r.json(); return parseInt(String(j.count).replace(/\D/g, ""), 10) || 0; } catch (e) { return 0; } };
+      const posts = (Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (window.BLOG_POSTS || []));
+      const [total, ...per] = await Promise.all([num("TOTAL"), ...posts.map((p) => num("/post/" + p.id))]);
+      const ranked = posts.map((p, i) => ({ p, n: per[i] })).sort((a, b) => b.n - a.n);
+      const top = ranked[0] && ranked[0].n > 0 ? ranked[0] : null;
+      const box = document.getElementById("analyticsSummary");
+      box.insertAdjacentHTML("beforeend", `<div class="ios-subcard rounded-2xl p-4"><span class="upgrade-kicker">Site views (GoatCounter)</span><strong style="display:block;font-size:24px;margin-top:5px">${total}</strong></div><div class="ios-subcard rounded-2xl p-4" style="grid-column:span 2"><span class="upgrade-kicker">Most viewed post</span><strong style="display:block;font-size:15px;margin-top:5px">${top ? escape(top.p.titleEn || top.p.id) + " · " + top.n : "No post views yet"}</strong></div>`);
+    } catch (e) { console.debug("GoatCounter stats unavailable", e); }
     const inquiriesResult = await client.from("portfolio_inquiries").select("*").order("created_at", { ascending: false }).limit(100);
     const inquiries = inquiriesResult.data || [];
     document.getElementById("inquiriesAdminList").innerHTML = inquiries.map((inquiry) => `
