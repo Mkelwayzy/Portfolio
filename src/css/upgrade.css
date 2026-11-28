@@ -125,3 +125,9 @@ html[dir="rtl"] .upgrade-btn.is-send.plane-go::before { animation-name: mk-plane
 @keyframes mk-spin { to { transform: rotate(360deg) } }
 #downloadPdfBtn.mk-dl-done::before { background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; animation: mk-heart .45s var(--mk-spring); }
 @media (prefers-reduced-motion: reduce) { #contactNowBtn.mk-ring svg, #contactNowBtn:hover svg, .mk-like.mk-pop svg, .mk-like.mk-pop i, #downloadPdfBtn.mk-dl-done::before { animation: none } #downloadPdfBtn.mk-dl-busy::before { animation-duration: 1.6s } }
+
+/* modal: footer never overlaps fields; stays reachable while the body scrolls */
+.upgrade-dialog { max-height: calc(100dvh - 32px); overscroll-behavior: contain; }
+.upgrade-dialog form > .upgrade-actions { position: sticky; bottom: -24px; margin: 18px -24px -24px; padding: 14px 24px 24px; background: var(--theme-surface); border-radius: 0 0 28px 28px; z-index: 2; }
+.upgrade-dialog form > .upgrade-kicker { margin: 10px 0 0; min-height: 0; }
+@media(max-width:639px){ .upgrade-dialog form > .upgrade-actions { bottom: -18px; margin: 16px -18px -18px; padding: 12px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 0 0 22px 22px; } }

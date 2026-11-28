@@ -1,0 +1,93 @@
+{
+ "slug": "visa-logo-refresh-base-design-2026",
+ "title": "Visa's 2026 Identity: Why Cropping the V Is a Smarter Move Than Redrawing the Logo",
+ "desc": "A design analysis of Visa's identity update by Base Design: the shortened symbol, the Visa Sans typeface and the colored frame element. What works, where the risk is, and what we can take into our own work.",
+ "kw": "Visa rebrand, Visa Sans, logo symbol, brand identity design, lockup",
+ "imgAlt": "Cover: a V cropped from the Visa logo beside three colored bars",
+ "cat": "Identity analysis",
+ "lead": "On 26 November 2026 Dezeen reported Visa's identity update, led by Base Design. As reported, the full wordmark stays as it is, and the change covers three things: a shortened symbol, a custom typeface and a colored visual element. My view is that this is the most mature decision in the project. Below is why, where I see risk, and what is worth taking into our own work.",
+ "sections": [
+  {
+   "h": "What was announced, briefly",
+   "p": [
+    "According to Dezeen, the wordmark adopted in 2021 did not change. The studio added a symbol taken from the logo itself by cropping the V, worked with Displaay Type Foundry on a new typeface called Visa Sans, and built a main element from colored bars that frame text and appear on posters. The studio's creative director said the challenge with a brand this famous is not recognition but fitting a new generation.",
+    "Everything I write after this paragraph is my own analysis. It is a reading of the announced design decisions, not a description of every published asset."
+   ]
+  },
+  {
+   "h": "The short symbol: the horizontal lockup problem",
+   "p": [
+    "A long horizontal logo breaks down when it shrinks into square or tight spaces: an app icon, a payment terminal screen, the corner of a card. The usual fix is to split the brand into a primary lockup and a standalone symbol. The common mistake is drawing a new symbol that has nothing to do with the wordmark, so the audience starts from zero.",
+    "Visa avoided that mistake. The symbol is cropped from the existing wordmark, so all the familiarity the brand has built carries over directly. The V is a logical choice because it is the clearest letter in the word, with its two slanted strokes, and it stays legible when the other letters are removed. This is the correct derivation: look in the existing logo for the part that carries the identity before inventing something new."
+   ]
+  },
+  {
+   "h": "Visa Sans: why design a typeface for a brand this size?",
+   "p": [
+    "According to Dezeen, the typeface is built on the current logo, with rounded edges echoing the rounded corner of the V. That means one detail of the logo has moved into all of the text. This is what separates a visual system from a logo placed over a generic font: when the typeface is part of the brand, ads, interfaces and invoices become an extension of the logo, even with no logo visible.",
+    "The risk I see: rounded terminals soften the letters and reduce the sense of formality, and at small sizes clarity depends on open counters and spacing more than on rounded ends. So the typeface will be judged at its smallest size, which matters for payment and verification text. I cannot judge it before seeing it in real use."
+   ]
+  },
+  {
+   "h": "The colored bars: the frame element",
+   "p": [
+    "The element the studio says gives the identity movement and direction is, in designers' terms, a frame element: a simple, stretchable shape that surrounds text or an image. Its value is that, as the creative director said, it works across sport, corporate and luxury contexts, so it does not force a single mood.",
+    "But elements built on bars and color blocks are common across many brands, and the real test is this: if you remove the logo, are the bars still recognized as Visa? If yes, they have become a visual asset. If not, they are decoration. I am holding my verdict until I see them used in real campaigns."
+   ]
+  },
+  {
+   "h": "What I want to see before a final verdict",
+   "p": [
+    "There are three tests that launch images do not show. The first is the optical balance of the symbol alone: when a letter is cropped from a word its visual weight changes, because it drew its balance from its neighbors, and it may need manual adjustment of stroke thickness and angles so it does not look heavy on one side or too open on the other. The second is the clear space around the symbol: is there a defined distance that prevents crowding near card numbers and other card elements? The third is the hierarchy between bars and logo: the colored element should serve the logo, not compete with it, and if it speaks louder than the symbol the identity loses its center.",
+    "These are questions worth asking of any identity before delivery, and I cannot see the answers in the published news, so my opinion is based on the announced decisions, not on use in practice."
+   ]
+  },
+  {
+   "h": "Why didn't they change the logo?",
+   "p": [
+    "Dezeen notes that quiet updates have become common, with Walmart and Google as examples, and that the Cracker Barrel chain changed its logo boldly, met a negative reaction online, backed down and restored the original. My reading: a well-known logo is an asset built up over years, and redrawing it because the team is tired of it is a loss that no sense of modernity covers. The smarter path is to change the identity tools around the logo and keep the logo until a real need appears."
+   ]
+  },
+  {
+   "h": "What we take into our own work",
+   "p": [
+    "Practical rules this project supports:"
+   ],
+   "ol": [
+    "Derive the symbol from the logo. Find the letter or part that survives shrinking and start from it.",
+    "Prepare three versions: horizontal lockup, vertical lockup and standalone symbol, with a minimum size for each.",
+    "Test the logo at 24 pixels wide before any approval. What cannot be read there will not be read in an app icon.",
+    "Pick one detail that repeats across the typeface, icons and shapes so the viewer feels one system.",
+    "Build one frame element and test it without the logo. If it is still attributed to the brand, it works.",
+    "Do not change the well-known logo before you have exhausted changing what surrounds it."
+   ]
+  },
+  {
+   "h": "The Arabic angle",
+   "p": [
+    "The same problem is harder with an Arabic logo, because connected letters make the word a single mass that is hard to shorten. The better approach is to choose a letter with a distinctive shape, preferably in its isolated or initial form, build the symbol from it, and then tune the optical balance between its mass and its white space. Avoid a crop that produces an abstract shape unrelated to the name. An Arabic symbol cropped from the wordmark is stronger than one drawn in isolation, for the same reason I gave about Visa."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Did Visa change its logo?",
+   "According to Dezeen, no. The wordmark adopted in 2021 stays, and a short symbol, a new typeface and a visual element were added."
+  ],
+  [
+   "Who designed the update?",
+   "Base Design, with Displaay Type Foundry on the typeface, according to Dezeen."
+  ],
+  [
+   "Why does a logo need a short symbol?",
+   "Because a long horizontal logo cannot be read in small spaces such as app icons and payment screens."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Dezeen: Base Design gives Visa a brand refresh for the next generation (26 November 2026)",
+   "u": "https://www.dezeen.com/2026/11/26/visa-logo-redesign-base-design/"
+  }
+ ],
+ "words": 996
+}

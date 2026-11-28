@@ -1,0 +1,120 @@
+{
+ "slug": "cairo-arabic-typeface-ofl-review",
+ "title": "The Cairo Typeface: A Design Reading of an Open-License Arabic Font from Cairo and What the OFL License Means for Designers",
+ "desc": "Arabic fonts series: a design reading of Mohamed Gaber's Cairo typeface: its Titillium Web origin, its Kufic style and weight axis, and the limits of the OFL license compared with restricted fonts.",
+ "kw": "Cairo font, Cairo Arabic typeface, free Arabic fonts, OFL license, Google Fonts Arabic, Arabic UI font",
+ "imgAlt": "Cover: a bold letter Qaf in golden yellow on a dark background",
+ "cat": "Arabic fonts",
+ "lead": "The second article in the Arabic Fonts series is about Cairo, designed by Mohamed Gaber, a type designer based in Cairo, and distributed by Google Fonts under an open license. I base the facts here on the font's page on Google Fonts, its repository on GitHub, the license file and the font description in Google's repository, and I separate my analysis from them. The design question: what does an open-license typeface give a designer, and what do you give up when you choose it?",
+ "sections": [
+  {
+   "h": "Where the typeface came from",
+   "p": [
+    "According to the font description in the Google Fonts repository and the README in the project repository, Mohamed Gaber extended the Latin Titillium Web family to support Arabic script, with a design based on the linear Kufic style. Google Fonts states that the designer is Mohamed Gaber in collaboration with the Accademia di Belle Arti di Urbino, and that the font was added to the library on 21 March 2019.",
+    "This fact defines the character of the whole typeface: it is a Latin typeface extended into Arabic, not an Arabic typeface to which Latin was added. I consider this a key decision when reading any use of it."
+   ]
+  },
+  {
+   "h": "The shape: wide openings and short heights",
+   "p": [
+    "The project describes the typeface as balancing classical and contemporary taste, with wide letter openings and short necks and tails that reduce line height while keeping it easy to read. It suggests using the light weights for text and the heavy ones for headlines. The Arabic part covers the Arabic, Persian and Urdu languages.",
+    "Here is what I see as a practical advantage: short necks and tails mean consecutive lines need less spacing, so an interface fits more content. This is my analytical opinion, because line height in Arabic is affected by how far letters extend below and above the line, and whatever is trimmed from it saves space in buttons, menus and tables."
+   ]
+  },
+  {
+   "h": "The variable font: weights from heavy to light on one axis",
+   "p": [
+    "According to the font data in the Google Fonts repository, Cairo comes as a variable font with two axes: a weight axis from 200 to 1000 and a slant axis from minus 11 to 11. The Google Fonts page lists eight named styles from ExtraLight 200 to Black 900.",
+    "In practice a variable font means one file covering many weights instead of a file per weight, and the possibility of setting an in-between weight that does not exist in static families. That serves anyone building a precise hierarchy in interfaces, for example a headline at 700, text at 400 and a field note at 300."
+   ]
+  },
+  {
+   "h": "The color font and typeface features",
+   "p": [
+    "The project states that every font in the family includes stylistic ligatures, and that there is a color version called Cairo-PLAY in which colors are defined inside the font itself, with support limited to a few applications such as Chrome version 98 and later and FontGoggles. So it is a feature not to be relied on in work you hand to a client before testing it in their environment."
+   ]
+  },
+  {
+   "h": "The license: the comparison that matters to a designer",
+   "p": [
+    "Cairo is under the SIL Open Font License version 1.1, according to the license file in the Google Fonts repository. The license text says the font may be used, studied, modified and redistributed freely as long as it is not sold on its own, that it may be embedded and bundled with software, that derivative works stay under the same license and do not use reserved names, and that the license requirement does not extend to documents produced with the font.",
+    "Compare that with what I wrote in the Thmanyah article: that font is free for commercial use, but its license forbids modification, redistribution and embedding that lets files be extracted. OFL allows embedding in websites and modifying the font. That is a fundamental difference for anyone building a website or app, because it decides whether you can host the font yourself."
+   ]
+  },
+  {
+   "h": "Where to get it and how it is developed",
+   "p": [
+    "The font is available through its Google Fonts page, and the project keeps an open repository on GitHub where font files are built automatically through GitHub Actions and contributions are invited. This open structure means any defect in the font can be reported and followed publicly, which differs from a closed font about which you know only what the owner publishes.",
+    "For a designer delivering work to a client, the practical rule stays the same: document the font's source, version number and license text in the identity handover file, so the client's team can install the same font after you without guessing."
+   ]
+  },
+  {
+   "h": "What the sources do not say",
+   "p": [
+    "None of the pages I consulted gives usage numbers for this font, so I do not claim it is the most widespread. What the repository states is 197 stars on GitHub and 23 forks, which indicates developer interest and is not a measure of its use on websites.",
+    "Nor do the sources assess the font's quality in long reading. My judgments here about visual familiarity are an opinion based on the font's Kufic structure, and the surest path is to test it yourself on real text at its real size before deciding."
+   ]
+  },
+  {
+   "h": "Where I recommend it and where I hold back",
+   "p": [
+    "This is my analytical opinion. I recommend Cairo for bilingual interfaces, apps and websites, because its Latin origin gives mixed Arabic and English sentences a close rhythm, and for dashboards and tables because its short heights are useful, and because its license puts no restrictions on the web.",
+    "I hold back on long text read on printed pages or in books, because its geometric Kufic structure is less familiar to the eye than Naskh fonts in extended reading. I also hold back on choosing it alone as an identity, because its wide spread makes many brands look alike, the same problem Thmanyah complained about on its official page regarding good fonts. The answer is to build distinctiveness around the font: color, layout, images and the weights you choose."
+   ]
+  },
+  {
+   "h": "A checklist before approving Cairo in a project",
+   "p": [
+    "Before delivery, run these steps:"
+   ],
+   "ol": [
+    "Test the real weights for headline, text and fields on the smallest target screen.",
+    "Set Arabic line height by hand and do not carry over the English value as it is.",
+    "Make sure the font loads from a single source, and decide whether you host it yourself or use Google Fonts.",
+    "Test numerals, diacritics and punctuation inside mixed sentences.",
+    "Do not rely on the color font Cairo-PLAY in deliverables that run in several browsers."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the Cairo typeface?",
+   "Mohamed Gaber, a type designer based in Cairo, according to the project repository and Google Fonts."
+  ],
+  [
+   "What is the Cairo license?",
+   "SIL Open Font License version 1.1, which allows use, modification, embedding and redistribution as long as the font is not sold on its own."
+  ],
+  [
+   "Is Cairo a variable font?",
+   "Yes, it supports a weight axis from 200 to 1000 and a slant axis, according to the font data in the Google Fonts repository."
+  ],
+  [
+   "Does it support Persian and Urdu?",
+   "Yes, according to the project description the Arabic part supports Arabic, Persian and Urdu."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Google Fonts: Cairo",
+   "u": "https://fonts.google.com/specimen/Cairo"
+  },
+  {
+   "t": "Cairo repository on GitHub (README and license)",
+   "u": "https://github.com/Gue3bara/Cairo"
+  },
+  {
+   "t": "google/fonts: Cairo font description",
+   "u": "https://github.com/google/fonts/blob/main/ofl/cairo/DESCRIPTION.en_us.html"
+  },
+  {
+   "t": "google/fonts: METADATA font data",
+   "u": "https://github.com/google/fonts/blob/cc5661d43cd4f9aad5567033a8e15ca28dc35c86/ofl/cairo/METADATA.pb"
+  },
+  {
+   "t": "google/fonts: OFL license file",
+   "u": "https://github.com/google/fonts/blob/main/ofl/cairo/OFL.txt"
+  }
+ ],
+ "words": 1023
+}

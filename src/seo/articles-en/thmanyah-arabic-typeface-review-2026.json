@@ -1,0 +1,116 @@
+{
+ "slug": "thmanyah-arabic-typeface-review-2026",
+ "title": "The Thmanyah Typeface: A Design Reading of a Free Arabic Font for Commercial Use, and What Its License Restricts",
+ "desc": "Arabic fonts series: an analysis of the Thmanyah typeface in terms of idea, its three families, weights and advanced features, with a documented summary of its license and its limits for logos, web and mobile.",
+ "kw": "Thmanyah font, Thmanyah font download, free Arabic fonts for commercial use, Thmanyah font license, Arabic typography",
+ "imgAlt": "Cover: the word Thmanyah in bold type on a dark background with a large letter Thaa",
+ "cat": "Arabic fonts",
+ "lead": "This is the first article in the Arabic Fonts series, and its subject is the Thmanyah typeface, which Thmanyah for Publishing and Distribution has made available as a free download. For the facts I rely on the font's official page, the license page and the Ask Thmanyah article, and I separate my analysis from them explicitly. The question that matters to a designer is not whether the typeface is beautiful, but: where does it work, and where does its license stop you?",
+ "sections": [
+  {
+   "h": "Why the typeface was designed: the problem the company describes",
+   "p": [
+    "The official page says the company began writing and designing with different Arabic fonts in 2017, and that choosing a distinctive Arabic font was a dry journey because the Arabic library is scarce compared with the English one. It adds that the few elegant fonts spread like wildfire, so all the designs on the market carry the same font.",
+    "That is the company's description of its experience, and I read it analytically as follows: scarcity of options creates visual similarity between brands, and a designer who picks the most widespread font gives up part of the client's distinctiveness. That is why any good addition to the Arabic library matters, whether or not its taste suits you."
+   ]
+  },
+  {
+   "h": "What the numbers say about the design process",
+   "p": [
+    "The official page states that the team studied more than 45 Arabic fonts, spent more than 1,200 hours on research and experiments, and produced more than 80 versions of the typeface with continuous refinement until reaching a version that fits Thmanyah's identity. It describes the typeface as if a calligrapher had written it, combining the authenticity of the hand with technical precision, and says the letter Haa became more fluid, with sharp angles that reflect the letter's strength.",
+    "These are figures claimed by the designing party and I cannot verify them from outside. What I can assess is the method: comparative study of dozens of fonts and then iteration across many versions is the natural path for any serious text typeface, because spacing and weight errors show up only in long use."
+   ]
+  },
+  {
+   "h": "Three families with five weights",
+   "p": [
+    "According to the official page the typeface comes in three families, each with five weights: Thin, Regular, Medium, Bold and Heavy:"
+   ],
+   "ul": [
+    "thmanyah Serif Display: for headlines, which the company describes as having elegant, eye-catching details.",
+    "thmanyah Serif Text: for long running text.",
+    "thmanyah Sans: which the site calls the Thmanyah digital font, designed for screen interfaces."
+   ]
+  },
+  {
+   "h": "A reading of this split",
+   "p": [
+    "Separating one family for headlines and another for text, in a typeface with serifs, is a good craft decision. Headlines tolerate detail and contrast, while long text needs clear openings and a calm rhythm. Having a Sans alongside them means the typeface covers the needs of a full identity: a headline with a written feel, readable text, and a digital interface, without having to mix Thmanyah with a font from another source.",
+    "Five weights are enough to build a clear hierarchy: a heavy weight for the main headline, regular for text and medium for emphasis. But I note that having many weights does not replace testing: test each weight at the size you will actually use before approving it in an identity."
+   ]
+  },
+  {
+   "h": "Advanced features: stylistic alternates and slanted kashida",
+   "p": [
+    "The Ask Thmanyah page explains that stylistic alternates are alternative forms for some letters that add extensions and ornaments, and are enabled with the Stylistic Alternates option in programs that support OpenType such as Illustrator, InDesign, Photoshop, Figma and Affinity. Slanted kashida adds a slanted extension to some letters to improve the composition, and is enabled with the Standard Ligatures option.",
+    "The company itself advises moderation: do not repeat alternates in adjacent words or overuse them in a sentence, and slanted kashida is preferred only on the last letter and the one before it. I fully agree: alternate ornament in a short headline gives personality, while repeating it in every word turns the headline into a confused handwriting and weakens reading."
+   ]
+  },
+  {
+   "h": "The license: what it allows and what it forbids",
+   "p": [
+    "According to the official license page and the Ask Thmanyah article, the typeface can be used in personal and commercial projects, including logos, identities, websites, apps, printed materials and outdoor signs. The font is downloaded from the official page after entering an email address, and the files arrive in a message. What the two texts forbid: modifying or renaming the font, redistributing it or hosting it for download, claiming ownership, selling it on its own, and using the Thmanyah name in a way that implies endorsement.",
+    "The most important clause for designers: you may not make the font files available in a way that lets others extract them, including embedding in websites. The license allows embedding in websites and apps only within a bundled or encrypted product. This is a literal interpretation of the text, not legal advice, so check the original license page or write to ask@thmanyah.com before any large commercial use."
+   ]
+  },
+  {
+   "h": "Practical limits to know before approving",
+   "p": [
+    "The official article explains that the typeface is available only as OpenType OTF with no TTF version, and that it is currently intended for Windows and Mac devices and does not support installation on iOS and Android, so it does not work inside mobile apps such as CapCut. It is also not available through font stores or cloud services such as Monotype. In Canva, uploading the font requires a plan that supports custom fonts such as Pro or Teams, and the free version does not allow it. In Word, some advanced features may not work in every version."
+   ]
+  },
+  {
+   "h": "When I would choose this typeface and when I would avoid it",
+   "p": [
+    "This is my analytical opinion, built on the information above. I recommend it for identities that need an editorial or cultural voice, and for print, presentations and video on a computer, because its written look gives text a familiar, serious character. I hold back when the project is an app or a website that needs open font embedding, when the client's team relies on mobile to produce content, or when the work needs changes to the letterforms, since the license forbids it.",
+    "There is a second point: a typeface that spread because it is free may fall into the trap the company itself described about other good fonts, namely that brands start to look alike. The answer is not to avoid it, but to build a different identity around it in color, layout and imagery."
+   ]
+  },
+  {
+   "h": "A test summary before delivery",
+   "p": [
+    "Before you approve any Arabic typeface in a client's identity, run these steps:"
+   ],
+   "ol": [
+    "Read the whole license and decide whether it covers web, apps and embedding.",
+    "Print a full Arabic paragraph at the real text size and read it with a critical eye.",
+    "Enable alternates in the headline only and test whether it reads at a glance.",
+    "Try the typeface at the smallest and largest points of use: an icon, a sign, a cover.",
+    "Give your client clear installation instructions and a fallback version for mobile if needed."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the Thmanyah typeface free for commercial use?",
+   "Yes, according to the official page and the license page, within the license limits: no modification, no redistribution and no standalone sale."
+  ],
+  [
+   "How do I download the Thmanyah typeface?",
+   "From the official page font.thmanyah.com, press the download button and enter your email, and the files arrive in an email."
+  ],
+  [
+   "Does the typeface work on mobile?",
+   "No. According to Ask Thmanyah it is intended for Windows and Mac and does not support installation on iOS or Android."
+  ],
+  [
+   "What is the font file format?",
+   "OpenType OTF only, with no TTF version."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Thmanyah font: official page",
+   "u": "https://font.thmanyah.com/"
+  },
+  {
+   "t": "Thmanyah font license (English)",
+   "u": "https://font.thmanyah.com/licenses-en"
+  },
+  {
+   "t": "Ask Thmanyah: The Thmanyah font for everyone (updated 21 October 2026)",
+   "u": "https://ask.thmanyah.com/%D8%AE%D8%B7-%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%AC%D9%85%D9%8A%D8%B9"
+  }
+ ],
+ "words": 1103
+}
