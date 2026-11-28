@@ -1,6 +1,8 @@
 // Static SEO pages: /, /ar /en, services, /articles, /blog, /p/<id>, sitemap, robots, IndexNow list
 const fs = require("fs"), path = require("path");
 const ORIGIN = "https://mkelwayzy.vercel.app";
+const CDN = fs.existsSync("assets/cdn/map.json") ? JSON.parse(fs.readFileSync("assets/cdn/map.json", "utf8")) : {};
+const loc = (u) => { const m = /portfolio-assets\/([0-9a-f-]{36})\./.exec(u || ""); if (m && CDN[m[1]]) { const ws = CDN[m[1]]; return "https://mkelwayzy.vercel.app/assets/cdn/" + m[1] + "-" + (ws.find((w) => w >= 1080) || ws[ws.length - 1]) + ".webp"; } return u; };
 const V = (fs.readFileSync("Portfolio.html", "utf8").match(/\?v=(\d+)/) || [])[1] || "1";
 const WA = "https://wa.me/201002779252";
 const BEH = "https://www.behance.net/Mkelwayzy", IG = "https://www.instagram.com/beigestudio.eg/";
@@ -140,12 +142,12 @@ const xml = urls.map((u) => {
   let alt = "";
   const m = u.loc.match(/\/(ar|en)\/(services\/[^/]+\/)?$/);
   if (m) alt = ["ar", "en"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${m[2] || ""}"/>`).join("");
-  return `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${alt}${u.images.slice(0, 5).map((i) => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join("")}</url>`;
+  return `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${alt}${u.images.filter(Boolean).slice(0, 5).map((i) => `<image:image><image:loc>${esc(loc(i))}</image:loc></image:image>`).join("")}</url>`;
 }).join("\n");
 w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xml}\n</urlset>\n`);
 w("robots.txt", `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /supabase/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 fs.writeFileSync("urls.txt", urls.map((u) => u.loc).join("\n") + "\n");
-fs.copyFileSync("Portfolio.html", "index.html");
+{ let h = fs.readFileSync("Portfolio.html", "utf8"); h = h.replace(/\/\*CDNMAP\*\/[\s\S]*?\/\*END\*\//, "/*CDNMAP*/" + JSON.stringify(CDN) + "/*END*/"); fs.writeFileSync("Portfolio.html", h); fs.writeFileSync("index.html", h); }
 console.log("pages", urls.length, "posts", posts.length, "articles", articles.length, "key", !!KEY);
 
 fs.writeFileSync("assets/articles.json", JSON.stringify(articles.map((a) => ({ slug: a.slug, t: a.titleAr, d: a.date.slice(0, 10), cat: a.cat || "", alt: a.imgAlt || "", min: a.readMin }))));
