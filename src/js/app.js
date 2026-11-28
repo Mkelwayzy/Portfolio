@@ -622,7 +622,7 @@
       const sigSvg = document.getElementById("defaultSignatureSvg");
 
       if (cmsConfig.customLogoDataUrl && customWrap && customImg && sigSvg) {
-        customImg.src = cmsConfig.customLogoDataUrl;
+        customImg.src = String(cmsConfig.customLogoDataUrl).replace("https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fe2ecb39-433b-4043-b1af-a0bf58eba0b7.svg", "/assets/cdn/fe2ecb39-433b-4043-b1af-a0bf58eba0b7.svg");
         if (customTxt) customTxt.textContent = cmsConfig.customLogoText || "";
         customWrap.classList.remove("hidden");
         customWrap.classList.add("flex");
