@@ -2271,6 +2271,7 @@
 .adm-tile[data-go="identity"], .cms-tab-btn[data-cms-tab="identity"], #cmsTabIdentity { --c: #f472b6; }
 .adm-tile[data-go="marketing"], .cms-tab-btn[data-cms-tab="marketing"], #cmsTabMarketing { --c: #e879f9; }
 .cms-tab-btn[data-cms-tab="home"] { --c: #d9c4a1; }
+.cms-tab-btn[data-cms-tab="analytics"], #cmsTabAnalytics { --c: #fb7185; }
 @media (max-width: 1023px) {
   /* icon chips */
   #adminDashboardView .adm-tile .adm-ic { background: color-mix(in srgb, var(--c) 20%, transparent) !important; }
@@ -2466,3 +2467,19 @@ html[data-theme="dark"] body > header.fixed::before { background: rgba(20,21,23,
 html[data-theme="dark"] .blog-card-title { color: #f2f2f0; }
 html[data-theme="dark"] .blog-card-date, html[data-theme="dark"] .blog-empty { color: #9a9da3; }
 html[data-theme="dark"] .blog-card-series { color: #d6b36a; }
+/* Admin analytics tab in dark admin */
+html.adm-dark #cmsTabAnalytics { background: #131417 !important; }
+html.adm-dark #cmsTabAnalytics .upgrade-btn { background: #d9c4a1; color: #111214; }
+html.adm-dark #cmsTabAnalytics .upgrade-btn.secondary { background: #232429; color: #f2f2f3; border: 1px solid #2f3036; }
+html.adm-dark #cmsTabAnalytics .upgrade-field { color: #c9cacd; }
+html.adm-dark #cmsTabAnalytics .upgrade-field input, html.adm-dark #cmsTabAnalytics .upgrade-field select, html.adm-dark #cmsTabAnalytics .upgrade-field textarea { background: #1b1c20; color: #f2f2f3; border: 1px solid #2b2c31; }
+html.adm-dark #cmsTabAnalytics .upgrade-field input[type="checkbox"] { width: auto; accent-color: #d9c4a1; }
+html.adm-dark #cmsTabAnalytics .ios-subcard { background: #1b1c20 !important; border: 1px solid #2b2c31 !important; box-shadow: none !important; }
+html.adm-dark #cmsTabAnalytics .ios-subcard strong, html.adm-dark #cmsTabAnalytics .ios-subcard p { color: #f2f2f3; }
+html.adm-dark #cmsTabAnalytics .upgrade-kicker { color: #8b8e95; }
+#cmsTabAnalytics #availabilityAdminEditor { grid-template-columns: 1fr; }
+#cmsTabAnalytics .upgrade-field input[type="date"] { min-height: 48px; }
+/* Admin bottom tab icons: always follow the tab color (fixes dark-on-dark active/lingering icons) */
+html #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn .ic,
+html.adm-dark #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn.bg-obsidian .ic,
+html.adm-dark #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn.active .ic { color: inherit !important; }

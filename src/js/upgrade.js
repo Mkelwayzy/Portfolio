@@ -694,10 +694,19 @@
       <h4 class="mt-8 mb-3 text-sm font-bold text-obsidian">Recent inquiries</h4><div id="inquiriesAdminList" class="space-y-3"></div>
     `;
     content.appendChild(panel);
+    tab.setAttribute("aria-label", "Analytics");
+    tab.title = "Analytics";
+    if (window.__admIconize) window.__admIconize(tab, "chart");
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".cms-tab-btn").forEach((button) => button.classList.remove("active"));
+      document.querySelectorAll(".cms-tab-btn").forEach((button) => {
+        button.classList.remove("active", "bg-obsidian", "text-white", "font-bold");
+        button.classList.add("text-slateText", "font-semibold");
+        button.setAttribute("aria-pressed", "false");
+      });
       document.querySelectorAll(".cms-tab-panel").forEach((section) => section.classList.add("hidden"));
-      tab.classList.add("active");
+      tab.classList.remove("text-slateText", "font-semibold");
+      tab.classList.add("active", "bg-obsidian", "text-white", "font-bold");
+      tab.setAttribute("aria-pressed", "true");
       panel.classList.remove("hidden");
       loadAdminPanel();
     });
@@ -711,9 +720,9 @@
     const editor = document.getElementById("availabilityAdminEditor");
     editor.innerHTML = `
       <label class="upgrade-field">Status<select id="adminAvailabilityStatus"><option value="available" ${current.status === "available" ? "selected" : ""}>Available</option><option value="limited" ${current.status === "limited" ? "selected" : ""}>Limited</option><option value="unavailable" ${current.status === "unavailable" ? "selected" : ""}>Unavailable</option></select></label>
-      <label class="upgrade-field">Expected date<input id="adminAvailabilityDate" type="date" value="${escape(current.expected_date || "")}" /></label>
-      <label class="upgrade-field">Message (EN)<textarea id="adminAvailabilityEn" rows="3">${escape(current.message_en || "")}</textarea></label>
-      <label class="upgrade-field">Message (AR)<textarea id="adminAvailabilityAr" rows="3" dir="rtl">${escape(current.message_ar || "")}</textarea></label>
+      <label class="upgrade-field">Next available date (optional)<input id="adminAvailabilityDate" type="date" value="${escape(current.expected_date || "")}" /></label>
+      <label class="upgrade-field">Message (EN)<textarea id="adminAvailabilityEn" rows="3" placeholder="Optional note shown on the site, e.g. Booking from March">${escape(current.message_en || "")}</textarea></label>
+      <label class="upgrade-field">Message (AR)<textarea id="adminAvailabilityAr" rows="3" dir="rtl" placeholder="ملاحظة اختيارية تظهر في الموقع">${escape(current.message_ar || "")}</textarea></label>
       <label class="upgrade-field"><span><input id="adminAvailabilityInquiries" type="checkbox" ${current.inquiries_enabled ? "checked" : ""} /> Enable project inquiries</span></label>
       <button type="button" id="saveAvailabilityBtn" class="upgrade-btn" style="align-self:end">Save availability</button>
     `;
