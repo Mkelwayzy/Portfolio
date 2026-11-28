@@ -63,9 +63,9 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (animate && !reduced) document.body.classList.add("theme-transition");
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem(LS.theme, theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#141517" : "#D9DADB";
+    if (animate) localStorage.setItem(LS.theme, theme);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = theme === "dark" ? "#141517" : "#D9DADB"; });
+    document.documentElement.style.colorScheme = theme;
     if (animate && !reduced) setTimeout(() => document.body.classList.remove("theme-transition"), 260);
   }
 
@@ -73,6 +73,7 @@
     let theme = localStorage.getItem(LS.theme);
     if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     applyTheme(theme, false);
+    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => { if (!localStorage.getItem(LS.theme)) { document.documentElement.dataset.theme = e.matches ? "dark" : "light"; } }); } catch (err) {}
     const utilities = document.getElementById("headerUtilityControls");
     if (!utilities || document.getElementById("themeToggleBtn")) return;
     const button = document.createElement("button");
@@ -80,7 +81,11 @@
     button.type = "button";
     button.className = "h-8 px-2.5 rounded-full text-[#111214] hover:bg-white/60 transition-all";
     button.setAttribute("aria-label", "Toggle theme");
-    button.textContent = "◐";
+    const SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    const paint = () => { const d = document.documentElement.dataset.theme === "dark"; button.innerHTML = d ? SUN : MOON; button.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); };
+    paint();
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     utilities.insertBefore(button, utilities.firstChild);
     button.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   }
