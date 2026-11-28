@@ -1,7 +1,7 @@
 /* HTML: network first with a short timeout, then cache. Versioned assets and images: cache first. */
-const CACHE = "mk-portfolio-v32";
+const CACHE = "mk-portfolio-v33";
 const IMG_CACHE = "mk-portfolio-img-v1";
-const SHELL = ["./Portfolio.html", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/css/styles.css", "./assets/css/upgrade.css", "./assets/css/tailwind.css"];
+const SHELL = ["./Portfolio.html", "./offline.html", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/css/styles.css", "./assets/css/upgrade.css", "./assets/css/tailwind.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).catch(() => {}));
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       Promise.race([fetch(req), timeout(2500)])
         .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("./Portfolio.html") || fetch(req)))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./Portfolio.html") || caches.match("./offline.html")))
     );
     return;
   }

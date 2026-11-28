@@ -1,22 +1,25 @@
 {
-  "id": "./Portfolio.html",
-  "name": "Mostafa Khaled — Creative Portfolio",
+  "id": "/Portfolio.html",
+  "name": "Mostafa Khaled | Brand & 3D Portfolio",
   "short_name": "MK Portfolio",
-  "start_url": "./Portfolio.html",
-  "scope": "./",
+  "description": "Brand identity, 3D product visualization, CGI and creative direction. هوية بصرية وتصميم ثلاثي الأبعاد.",
+  "lang": "ar",
+  "dir": "auto",
+  "start_url": "/Portfolio.html?source=pwa",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#111214",
-  "theme_color": "#111214",
-  "description": "Brand identity, 3D product visualization, CGI and creative direction.",
+  "background_color": "#141517",
+  "theme_color": "#141517",
+  "categories": ["portfolio", "design", "business"],
   "icons": [
-    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Admin / لوحة التحكم", "short_name": "Admin", "url": "./Portfolio.html#admin", "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Blog / المدونة", "short_name": "Blog", "url": "./Portfolio.html#blog", "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Blog | المدونة", "short_name": "Blog", "url": "/Portfolio.html?source=shortcut#blog", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Contact | تواصل", "short_name": "Contact", "url": "/Portfolio.html?source=shortcut#contact", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

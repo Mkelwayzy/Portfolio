@@ -637,6 +637,40 @@
 
   function installPwa() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);
+    installPrompt();
+    if (location.hash === "#contact") setTimeout(() => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} document.getElementById("contactNowBtn")?.click(); }, 900);
+  }
+
+  function installPrompt() {
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (standalone) return;
+    try { if (localStorage.getItem("mk-install-dismissed") && Date.now() - Number(localStorage.getItem("mk-install-dismissed")) < 30 * 864e5) return; } catch (e) {}
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+    let deferred = null;
+    const show = (text, onGo) => {
+      if (document.getElementById("mkInstall")) return;
+      const ar = isArabic();
+      const bar = document.createElement("div");
+      bar.id = "mkInstall";
+      bar.setAttribute("role", "region");
+      bar.style.cssText = "position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 120px);padding:5px 6px 5px 14px;border-radius:999px;background:#141517;color:#f4f4f1;font:600 12px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.28);white-space:nowrap";
+      const label = document.createElement(onGo ? "button" : "span");
+      label.textContent = text;
+      label.style.cssText = "background:none;border:0;color:inherit;font:inherit;padding:6px 4px;cursor:pointer";
+      if (onGo) label.addEventListener("click", onGo);
+      const x = document.createElement("button");
+      x.type = "button"; x.textContent = "\u00d7"; x.setAttribute("aria-label", ar ? "إغلاق" : "Close");
+      x.style.cssText = "background:rgba(255,255,255,.14);border:0;color:inherit;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer";
+      x.addEventListener("click", () => { bar.remove(); try { localStorage.setItem("mk-install-dismissed", String(Date.now())); } catch (e) {} });
+      bar.append(label, x);
+      document.body.appendChild(bar);
+    };
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferred = e;
+      setTimeout(() => show(isArabic() ? "ثبّت التطبيق" : "Install app", () => { deferred.prompt(); deferred.userChoice.finally(() => { document.getElementById("mkInstall")?.remove(); deferred = null; }); }), 6000);
+    });
+    window.addEventListener("appinstalled", () => document.getElementById("mkInstall")?.remove());
+    if (ios) setTimeout(() => show(isArabic() ? "للتثبيت: مشاركة ثم إضافة إلى الشاشة الرئيسية" : "Install: Share, then Add to Home Screen"), 8000);
   }
 
   function easterEggs() {
