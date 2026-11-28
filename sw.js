@@ -1,5 +1,5 @@
 /* HTML: network first with a short timeout, then cache. Versioned assets and images: cache first. */
-const CACHE = "mk-portfolio-v47";
+const CACHE = "mk-portfolio-v49";
 const IMG_CACHE = "mk-portfolio-img-v1";
 const SHELL = ["./Portfolio.html", "./offline.html", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/css/styles.css", "./assets/css/upgrade.css", "./assets/css/tailwind.css"];
 
@@ -12,7 +12,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== IMG_CACHE).map((key) => caches.delete(key))))
   );
-  self.clients.claim();
+  event.waitUntil(self.clients.claim().then(() => self.clients.matchAll({ type: "window" })).then((cs) => cs.forEach((c) => { try { c.navigate(c.url); } catch (e) {} })));
 });
 
 function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms)); }
@@ -41,9 +41,12 @@ self.addEventListener("fetch", (event) => {
   const isImg = req.destination === "image" || url.pathname.startsWith("/_vercel/image");
   if (same && (req.mode === "navigate" || req.destination === "document")) {
     event.respondWith(
-      Promise.race([fetch(req), timeout(2500)])
+      Promise.race([fetch(req, { cache: "no-cache" }), timeout(8000)])
         .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("./Portfolio.html") || caches.match("./offline.html")))
+        .catch(() => {
+          fetch(req, { cache: "no-cache" }).then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res)); }).catch(() => {});
+          return caches.match(req).then((hit) => hit || caches.match("./Portfolio.html") || caches.match("./offline.html"));
+        })
     );
     return;
   }

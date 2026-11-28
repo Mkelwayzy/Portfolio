@@ -27,6 +27,14 @@ delete ORG.priceRange;
 const crumbs = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c[0], item: c[1] })) });
 const bcHtml = (items) => `<div class="bc">${items.map((c, i) => (i < items.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a> / ` : esc(c[0]))).join("")}</div>`;
 const L = { ar: { home: "الرئيسية", svc: "الخدمات", art: "المقالات", blog: "المدونة", port: "معرض الأعمال", other: "English", open: "افتح معرض الأعمال التفاعلي", wa: "تواصل واتساب", read: "اقرأ المقال", all: "كل المقالات", rights: "مصطفى خالد، مصمم جرافيك" }, en: { home: "Home", svc: "Services", art: "Articles", blog: "Blog", port: "Portfolio", other: "العربية", open: "Open the interactive portfolio", wa: "WhatsApp me", read: "Read", all: "All articles", rights: "Mostafa Khaled, graphic designer" } };
+
+function fabHtml(lang) {
+  const A = lang === "ar";
+  const P = { work: "M3 4h18v6H3zM3 14h8v6H3zM15 14h6v6h-6z", art: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7", blog: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", cv: "M7 3h10v18H7zM10 8h4M10 12h4M10 16h2", about: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", wa: "M4 5h16v11H9l-5 4z" };
+  const it = (c, k, l, h, ext) => `<a class="mfi" style="--ac:${c}" href="${h}" role="menuitem"${ext ? ' rel="noopener"' : ""}><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k]}"/></svg></i><span>${l}</span></a>`;
+  return `<div class="mfab" id="mfab"><div class="mfp" id="mfp" role="menu" aria-label="${A ? "القائمة" : "Menu"}">${it("#3b6cf6", "work", A ? "الأعمال" : "All Work", `/?lang=${lang}#portfolio`)}${it("#8a5cf6", "art", A ? "المقالات" : "Articles", A ? "/articles/" : "/en/articles/")}${it("#e8801c", "blog", A ? "المدونة" : "Blog", A ? "/blog/" : "/en/blog/")}${it("#0e9f78", "cv", A ? "قوالب السيرة الذاتية" : "CV templates", A ? "/cv-templates/" : "/en/cv-templates/")}${it("#d6409f", "about", A ? "من أنا" : "About me", `/${lang}/`)}${it("#16a34a", "wa", A ? "تواصل الآن" : "Contact now", WA, 1)}</div><button type="button" id="mfb" class="mfb" aria-label="${A ? "القائمة" : "Menu"}" aria-expanded="false" aria-controls="mfp"><svg class="o" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="c" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<script>(function(){var d=document,h=d.documentElement,b=d.getElementById("mkTheme"),f=d.getElementById("mfab"),t=d.getElementById("mfb");if(b)b.onclick=function(){var n=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",n);try{localStorage.setItem("mk-theme-v1",n)}catch(e){}};if(t)t.onclick=function(e){e.stopPropagation();var o=f.getAttribute("data-open")!=="true";f.setAttribute("data-open",o);t.setAttribute("aria-expanded",o)};d.addEventListener("click",function(e){if(f&&!f.contains(e.target)){f.setAttribute("data-open","false");t.setAttribute("aria-expanded","false")}});if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.update()})}).catch(function(){})})()</script>`;
+}
 function shell(o) {
   const lang = o.lang || "ar", t = L[lang], dir = lang === "ar" ? "rtl" : "ltr";
   const alts = (o.alts || []).map((a) => `<link rel="alternate" hreflang="${a[0]}" href="${a[1]}">`).join("");
@@ -43,14 +51,15 @@ ${o.type === "article" ? `<meta property="article:published_time" content="${o.d
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}">
 ${(o.ld || []).map(J).join("")}</head><body>
-<header class="top"><div class="w wide"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب CV" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a>${o.other ? `<a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</nav></div></header>
-<main class="w${o.wide ? " wide" : ""}">${o.body}</main>
+<a class="skip" href="#main">${lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
+<header class="top"><div class="w wide"><div class="pill"><a class="logo" href="/${lang}/" aria-label="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><img src="/assets/marketing-logo.svg" alt="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}" width="120" height="40"></a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="${lang === "ar" ? "/blog/" : "/en/blog/"}">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a></nav><span class="tools"><button type="button" id="mkTheme" class="tbtn" aria-label="${lang === "ar" ? "تبديل الوضع الداكن" : "Toggle dark mode"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>${o.other ? `<a class="tbtn tl" href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "EN" : "AR"}</a>` : ""}</span></div></div></header>
+<main id="main" class="w${o.wide ? " wide" : ""}">${o.body}</main>
 <footer class="f" aria-label="${lang === "ar" ? "تذييل الموقع" : "Site footer"}"><div class="w wide"><div class="fg">
 <div class="fb"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><p>${lang === "ar" ? "مصمم جرافيك أول 2D و3D. هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات وحملات سوشيال ميديا لعلامات في مصر والسعودية وسلطنة عُمان." : "Senior 2D & 3D graphic designer. Brand identities, 3D product visuals, packaging and social media campaigns for brands in Egypt, Saudi Arabia and Oman."}</p><a class="fcta" href="${WA}" rel="noopener">${t.wa}</a></div>
 <nav class="fc" aria-label="${lang === "ar" ? "روابط سريعة" : "Quick links"}"><h2>${lang === "ar" ? "روابط سريعة" : "Quick links"}</h2><a href="/?lang=${lang}#portfolio">${t.port}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a></nav>
 <nav class="fc" aria-label="${t.svc}"><h2>${t.svc}</h2>${sh()}</nav>
 <div class="fc"><h2>${lang === "ar" ? "تواصل" : "Contact"}</h2><a href="${WA}" rel="noopener">WhatsApp</a><a href="mailto:mkelwayzy@gmail.com">mkelwayzy@gmail.com</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${BEH}" rel="me noopener">Behance</a><a href="https://www.linkedin.com/company/beigestudio-eg/" rel="me noopener">LinkedIn</a></div>
-</div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer></body></html>`;
+</div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer>${fabHtml(lang)}</body></html>`;
 }
 const pinBtn = (url, media, desc, lang) => `<a class="pin" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(media)}&description=${encodeURIComponent(desc)}" target="_blank" rel="noopener" data-pin-do="buttonPin" data-pin-custom="true">📌 ${lang === "ar" ? "احفظ على Pinterest" : "Save on Pinterest"}</a>`;
 const projFor = (s) => cms.projects.filter((p) => new RegExp(s.match, "i").test([p.categoryEn, p.titleEn].join(" "))).slice(0, 4);
@@ -82,7 +91,7 @@ ${rel.length && A ? `<h2>مقالات ذات صلة</h2>${artCards(rel)}` : ""}$
   const A = lang === "ar", url = `${ORIGIN}/${lang}/`;
   const title = A ? "مصطفى خالد | مصمم جرافيك: هوية بصرية، 3D، سوشيال ميديا" : "Mostafa Khaled | Graphic Designer: Brand Identity, 3D, Social Media";
   const desc = A ? "مصطفى خالد، مصمم جرافيك أول 2D و3D. تصميم هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات ومنيو وحملات سوشيال ميديا لعملاء في مصر والسعودية وعُمان." : "Mostafa Khaled, senior 2D & 3D graphic designer. Brand identity, 3D product visualization, packaging, menus and social campaigns for clients in Egypt, Saudi Arabia and Oman.";
-  const body = `<h1>${A ? "مصطفى خالد، مصمم جرافيك أول 2D و3D" : "Mostafa Khaled, senior 2D & 3D graphic designer"}</h1><p class="lead">${esc(A ? cms.config.aboutBioAr : cms.config.aboutBioEn)}</p>
+  const body = `<h1>${A ? "مصطفى خالد، مصمم جرافيك أول 2D و3D" : "Mostafa Khaled, senior 2D & 3D graphic designer"}</h1><p class="lead">${esc(A ? cms.config.aboutBioAr.replace(/\s*\([A-Za-z0-9&+ .\-]+\)/g, "") : cms.config.aboutBioEn)}</p>
 <div class="row"><a class="btn" href="/?lang=${lang}#portfolio">${L[lang].open}</a><a class="btn o" href="${WA}" rel="noopener">${L[lang].wa}</a></div>
 <h2 id="services">${L[lang].svc}</h2><div class="grid">${services.map((s) => `<a class="card" href="/${lang}/services/${s.slug}/"><div><b>${esc(A ? s.nameAr : s.nameEn)}</b><span>${esc((A ? s.descAr : s.descEn).slice(0, 110))}…</span></div></a>`).join("")}</div>
 <h2>${A ? "أعمال مختارة" : "Selected work"}</h2>${projCards(cms.projects.slice(0, 8), lang)}
@@ -98,14 +107,14 @@ for (const p of posts) {
   const url = `${ORIGIN}/p/${p.id}.html`, desc = (plain(p.captionAr || p.captionEn) || p.titleAr).slice(0, 170);
   const slides = p.slides.map((s) => `${ORIGIN}/${s}`), cap = plain(p.captionAr || p.captionEn);
   const isReel = p.type === "reel";
-  const body = `${bcHtml([[L.ar.home, "/ar/"], [L.ar.blog, "/blog/"], [p.titleAr, ""]])}<h1>${esc(p.titleAr)}</h1><p class="meta">${esc(p.date)} · ${esc(p.seriesAr || "")} · <span lang="en" dir="ltr">${esc(p.titleEn)}</span></p>
+  const body = `${bcHtml([[L.ar.home, "/ar/"], [L.ar.blog, "/blog/"], [p.titleAr, ""]])}<h1>${esc(p.titleAr)}</h1><p class="meta">${esc(p.date)} · ${esc(p.seriesAr || "")}</p>
 ${isReel ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
 <p class="lead">${esc(cap)}</p>
 ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel ? 1778 : 1250}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(p.titleAr)} - ${i + 1}/${p.slides.length}"><figcaption>${i + 1}/${p.slides.length}</figcaption></figure>`).join("")}
 <div class="row"><a class="btn" href="/#blog/${p.id}">${A_open()}</a>${p.link ? `<a class="btn o" href="${esc(p.link)}" rel="noopener">Instagram</a>` : ""}${pinBtn(url, slides[0], p.titleAr, "ar")}</div>
 <p><a href="/blog/">${L.ar.blog}</a> · <a href="/ar/services/${services[0].slug}/">${services[0].nameAr}</a> · <a href="/articles/">${L.ar.art}</a></p>`;
   function A_open() { return "افتح في معرض الأعمال"; }
-  w(`p/${p.id}.html`, shell({ lang: "ar", title: `${p.titleAr} | ${p.titleEn}`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleAr, body,
+  w(`p/${p.id}.html`, shell({ lang: "ar", other: `/en/p/${p.id}.html`, alts: [["ar", url], ["en", `${ORIGIN}/en/p/${p.id}.html`], ["x-default", url]], title: `${p.titleAr} | مصطفى خالد`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleAr, body,
     ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleAr, alternativeHeadline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "ar", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url, isPartOf: { "@type": "Blog", "@id": ORIGIN + "/blog/", name: "مدونة مصطفى خالد" }, ...(isReel ? { video: { "@type": "VideoObject", name: p.titleAr, description: desc, thumbnailUrl: slides[0], uploadDate: p.date, contentUrl: `${ORIGIN}/${p.video}` } } : {}) }, PERSON, ORG, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, ORIGIN + "/blog/"], [p.titleAr, url]])] }] }));
   add(url, p.date, slides.slice(0, 5));
 }
@@ -113,8 +122,32 @@ ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel
 {
   const url = ORIGIN + "/blog/", title = "مدونة التصميم | كاروسيل وريلز من بيج ستوديو", desc = "دروس تصميم قصيرة بالعربي: التباين والمساحة السلبية والألوان والتكوين وغيرها، على شكل كاروسيل وريلز من بيج ستوديو.";
   const items = posts.map((p) => `<a class="card" href="/p/${p.id}.html"><img src="/${p.slides[0]}" width="400" height="${p.type === "reel" ? 711 : 500}" loading="lazy" decoding="async" alt="${esc(p.titleAr)}"><div><b>${esc(p.titleAr)}</b><span>${esc(p.date)} · ${esc(p.seriesAr || "")}</span></div></a>`).join("");
-  w("blog/index.html", shell({ lang: "ar", title, desc, url, wide: true, body: `<h1>مدونة التصميم</h1><p class="lead">${esc(desc)}</p><div class="grid">${items}</div><p><a href="/articles/">${L.ar.art}</a></p>`,
+  w("blog/index.html", shell({ lang: "ar", title, desc, url, wide: true, other: "/en/blog/", alts: [["ar", url], ["en", ORIGIN + "/en/blog/"], ["x-default", url]], body: `<h1>مدونة التصميم</h1><p class="lead">${esc(desc)}</p><div class="grid">${items}</div><p><a href="/articles/">${L.ar.art}</a></p>`,
     ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": url, url, name: title, inLanguage: "ar" }, { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/p/${p.id}.html`, name: p.titleAr })) }, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, url]])] }] }));
+  add(url, today);
+}
+
+// ---------- English blog (strict language separation) ----------
+const BEN = JSON.parse(fs.readFileSync("src/seo/blog-en.json", "utf8"));
+fs.writeFileSync("assets/blog-en.json", JSON.stringify(BEN));
+for (const p of posts) {
+  const url = `${ORIGIN}/en/p/${p.id}.html`, arUrl = `${ORIGIN}/p/${p.id}.html`, cap = plain(BEN[p.id] || p.captionEn || ""), desc = (cap || p.titleEn).slice(0, 170);
+  const slides = p.slides.map((s) => `${ORIGIN}/${s}`), isReel = p.type === "reel";
+  const body = `${bcHtml([[L.en.home, "/en/"], [L.en.blog, "/en/blog/"], [p.titleEn, ""]])}<h1>${esc(p.titleEn)}</h1><p class="meta">${esc(p.date)} · ${esc(p.seriesEn || "")}</p>
+${isReel ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
+<p class="lead">${esc(cap)}</p>
+${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel ? 1778 : 1250}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(p.titleEn)} - ${i + 1}/${p.slides.length}"><figcaption>${i + 1}/${p.slides.length}</figcaption></figure>`).join("")}
+<div class="row"><a class="btn" href="/?lang=en#blog/${p.id}">Open in the interactive portfolio</a>${p.link ? `<a class="btn o" href="${esc(p.link)}" rel="noopener">Instagram</a>` : ""}${pinBtn(url, slides[0], p.titleEn, "en")}</div>
+<p><a href="/en/blog/">${L.en.blog}</a> · <a href="/en/services/${services[0].slug}/">${services[0].nameEn}</a> · <a href="/en/articles/">${L.en.art}</a></p>`;
+  w(`en/p/${p.id}.html`, shell({ lang: "en", other: `/p/${p.id}.html`, alts: [["ar", arUrl], ["en", url], ["x-default", arUrl]], title: `${p.titleEn} | Mostafa Khaled`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleEn, body,
+    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "en", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url }, PERSON, ORG, crumbs([[L.en.home, ORIGIN + "/en/"], [L.en.blog, ORIGIN + "/en/blog/"], [p.titleEn, url]])] }] }));
+  add(url, p.date, slides.slice(0, 5));
+}
+{
+  const url = ORIGIN + "/en/blog/", title = "Design Blog | Carousels and Reels from Beige Studio", desc = "Short graphic design lessons: contrast, negative space, color, composition and more, as carousels and reels from Beige Studio.";
+  const items = posts.map((p) => `<a class="card" href="/en/p/${p.id}.html"><img src="/${p.slides[0]}" width="400" height="${p.type === "reel" ? 711 : 500}" loading="lazy" decoding="async" alt="${esc(p.titleEn)}"><div><b>${esc(p.titleEn)}</b><span>${esc(p.date)} · ${esc(p.seriesEn || "")}</span></div></a>`).join("");
+  w("en/blog/index.html", shell({ lang: "en", title, desc, url, wide: true, other: "/blog/", alts: [["ar", ORIGIN + "/blog/"], ["en", url], ["x-default", ORIGIN + "/blog/"]], body: `<h1>Design blog</h1><p class="lead">${esc(desc)}</p><div class="grid">${items}</div><p><a href="/en/articles/">${L.en.art}</a></p>`,
+    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": url, url, name: title, inLanguage: "en" }, { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/en/p/${p.id}.html`, name: p.titleEn })) }, crumbs([[L.en.home, ORIGIN + "/en/"], [L.en.blog, url]])] }] }));
   add(url, today);
 }
 // ---------- long-form articles (ar + en) ----------

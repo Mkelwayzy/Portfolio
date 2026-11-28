@@ -637,7 +637,21 @@
   }
 
   function installPwa() {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);
+    if ("serviceWorker" in navigator) {
+      const hadCtl = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(console.error);
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtl && !sessionStorage.getItem("mk-sw-reloaded")) { sessionStorage.setItem("mk-sw-reloaded", "1"); location.reload(); } });
+      // freshness check: if the server has a newer build than the one running, reload once
+      try {
+        const cur = (document.querySelector('script[src*="app.js?v="]') || {}).src || "";
+        const mv = (cur.match(/v=(\d+)/) || [])[1];
+        if (mv && navigator.onLine) fetch("/Portfolio.html", { cache: "no-store" }).then((r) => r.text()).then((t) => {
+          const nv = (t.match(/app\.js\?v=(\d+)/) || [])[1];
+          const last = Number(localStorage.getItem("mk-fresh-reload") || 0);
+          if (nv && nv !== mv && Date.now() - last > 60000) { localStorage.setItem("mk-fresh-reload", String(Date.now())); location.reload(); }
+        }).catch(() => {});
+      } catch (e) {}
+    }
     installPrompt();
     microInteractions();
     if (location.hash === "#contact") setTimeout(() => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} document.getElementById("contactNowBtn")?.click(); }, 900);
