@@ -75,3 +75,7 @@ body.theme-transition, body.theme-transition * {
   .upgrade-dialog{padding:18px;border-radius:22px}.upgrade-grid,.pdf-project-list{grid-template-columns:1fr}
   .upgrade-results{grid-template-columns:1fr}.upgrade-result img{height:180px}.availability-banner{inset-inline:12px;bottom:12px;max-width:none}
 }
+
+.wa-fab{position:fixed;left:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+.wa-fab:active{transform:scale(.94)}
+html.adm-open .wa-fab{display:none}
