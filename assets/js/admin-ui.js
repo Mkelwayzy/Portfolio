@@ -1,0 +1,79 @@
+/* Mobile admin shell: Home quick actions, search, collapsible sections */
+(function () {
+  const mq = window.matchMedia("(max-width: 1023px)");
+  const view = document.getElementById("adminDashboardView");
+  if (!view) return;
+  const tabBtn = (t) => document.querySelector('.cms-tab-btn[data-cms-tab="' + t + '"]');
+  const go = (t) => { const b = tabBtn(t); if (b) b.click(); window.scrollTo(0, 0); };
+
+  // ---- tiles
+  document.getElementById("admTiles").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (!b) return;
+    const k = b.dataset.go;
+    if (k === "blog-new") { go("blog"); setTimeout(() => document.getElementById("blogAdminAddBtn").click(), 50); }
+    else if (k === "projects-new") { go("projects"); }
+    else go(k);
+  });
+
+  // ---- search
+  const search = document.getElementById("admSearch");
+  const results = document.getElementById("admResults");
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll("#admTiles .adm-tile").forEach((t) => {
+      t.style.display = !q || t.textContent.toLowerCase().includes(q) ? "" : "none";
+    });
+    if (!q) { results.classList.add("hidden"); results.innerHTML = ""; return; }
+    const posts = (Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : window.BLOG_POSTS || [])
+      .filter((p) => ((p.titleEn || "") + " " + (p.titleAr || "") + " " + (p.captionAr || "")).toLowerCase().includes(q)).slice(0, 8);
+    results.innerHTML = posts.length ? "<p class=adm-eyebrow>BLOG POSTS</p>" + posts.map((p) =>
+      `<button type="button" class="adm-result" data-post="${String(p.id).replace(/"/g, "")}"><b></b><span>${p.type === "reel" ? "Reel" : "Carousel"}</span></button>`).join("") : "";
+    results.querySelectorAll(".adm-result").forEach((r, i) => { r.querySelector("b").textContent = posts[i].titleAr || posts[i].titleEn || posts[i].id; });
+    results.classList.toggle("hidden", !posts.length);
+  });
+  results.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-post]");
+    if (!r) return;
+    go("blog");
+    window.dispatchEvent(new CustomEvent("blog-admin-edit", { detail: r.dataset.post }));
+  });
+
+  // ---- collapsible cards on phones
+  function enhance() {
+    if (!mq.matches) return;
+    document.querySelectorAll("#adminDashboardView .cms-tab-panel").forEach((panel) => {
+      if (panel.id === "cmsTabHome" || panel.id === "cmsTabBlog") return;
+      const cards = Array.from(panel.querySelectorAll(".glass-card, .ios-subcard")).filter((c) => !c.parentElement.closest(".glass-card, .ios-subcard") || c.parentElement.closest(".cms-tab-panel") === panel && !c.parentElement.closest(".glass-card, .ios-subcard"));
+      let first = true;
+      cards.forEach((card) => {
+        if (card.dataset.admCollapsible) return;
+        const heading = card.querySelector("h3, h4");
+        if (!heading) return;
+        let head = heading;
+        while (head.parentElement && head.parentElement !== card) head = head.parentElement;
+        if (head.parentElement !== card) return;
+        card.dataset.admCollapsible = "1";
+        head.classList.add("adm-head");
+        card.classList.add("adm-card");
+        if (!first) card.classList.add("adm-collapsed");
+        first = false;
+        head.addEventListener("click", (e) => {
+          if (e.target.closest("button, a, input, select, textarea, label")) return;
+          card.classList.toggle("adm-collapsed");
+        });
+      });
+    });
+  }
+
+  // ---- open on Home when the dashboard appears (phones)
+  let wasOpen = false;
+  const sync = () => {
+    const open = !view.classList.contains("hidden");
+    if (open && !wasOpen) { enhance(); if (mq.matches) go("home"); }
+    wasOpen = open;
+  };
+  new MutationObserver(sync).observe(view, { attributes: true, attributeFilter: ["class"] });
+  sync();
+  window.__admEnhance = enhance;
+})();

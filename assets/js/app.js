@@ -1,5 +1,6 @@
 
     let currentLang = "en";
+    let cmsBlogPosts = null;
     let resumeCountryFilter = "ALL";
     let partnersSectorFilter = "ALL";
     let activeProjectId = 1;
@@ -128,13 +129,19 @@
         resumeStats,
         aboutStats,
         aboutPillars,
-        aboutTags
+        aboutTags,
+        ...(Array.isArray(cmsBlogPosts) ? { blogPosts: cmsBlogPosts } : {})
       };
     }
 
     function applyCmsState(parsed) {
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         return { repairedProjectIds: false, migratedProjectCoverAspects: false };
+      }
+      if (Array.isArray(parsed.blogPosts)) {
+        cmsBlogPosts = parsed.blogPosts.filter((post) => post && typeof post === "object" && post.id);
+        window.__cmsBlogPosts = cmsBlogPosts;
+        window.dispatchEvent(new Event("cms-blog-updated"));
       }
       let repairedProjectIds = false;
       const migratedProjectCoverAspects = parsed.projectCoverAspectVersion !== CMS_PROJECT_COVER_ASPECT_VERSION;
@@ -391,6 +398,19 @@
       }
       return snapshot;
     }
+
+    window.__cmsBlogBridge = {
+      canEdit: () => Boolean(isAdminAuthenticated && cmsRemoteStateLoaded),
+      upload: (file, path, onProgress) => uploadCmsResumableFile(file, path, onProgress),
+      save: async (posts) => {
+        const previous = cmsBlogPosts;
+        cmsBlogPosts = posts;
+        const ok = await saveCmsState();
+        if (!ok) cmsBlogPosts = previous;
+        return ok;
+      },
+      error: () => lastCmsSaveError
+    };
 
     async function saveCmsState(onUploadProgress) {
       lastCmsSaveError = "";
