@@ -735,7 +735,7 @@
     ];
     document.getElementById("analyticsSummary").innerHTML = summaries.map(([label, value]) => `<div class="ios-subcard rounded-2xl p-4"><span class="upgrade-kicker">${escape(label)}</span><strong style="display:block;font-size:24px;margin-top:5px">${value}</strong></div>`).join("");
     try {
-      const gc = "https://mkelwayzy.goatcounter.com/counter/";
+      const gc = "https://mkelwayzy-portfolio.goatcounter.com/counter/";
       const num = async (p) => { try { const r = await fetch(gc + encodeURIComponent(p) + ".json"); if (!r.ok) return 0; const j = await r.json(); return parseInt(String(j.count).replace(/\D/g, ""), 10) || 0; } catch (e) { return 0; } };
       const posts = (Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (window.BLOG_POSTS || []));
       const [total, ...per] = await Promise.all([num("TOTAL"), ...posts.map((p) => num("/post/" + p.id))]);
