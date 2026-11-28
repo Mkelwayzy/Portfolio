@@ -265,14 +265,14 @@
     if (!p.date) p.date = new Date().toISOString().slice(0, 10);
     if (p.type !== "reel") delete p.video;
     const btn = $("bpSaveBtn");
-    btn.disabled = true; btn.textContent = "Saving…";
+    btn.disabled = true;
     const next = current().slice();
     const idx = next.findIndex((x) => x.id === p.id);
     if (idx >= 0) next[idx] = p; else next.unshift(p);
     const before = current().slice();
     const ok = await persist(next);
     if (ok) toast("تم الحفظ والنشر ✓ Saved", () => persist(before));
-    btn.disabled = false; btn.textContent = "Save & publish / حفظ ونشر";
+    btn.disabled = false;
     if (ok) { closeForm(); if (typeof window.renderBlogContent === "function") window.renderBlogContent(); }
   });
   $("bpCancelBtn").addEventListener("click", closeForm);
