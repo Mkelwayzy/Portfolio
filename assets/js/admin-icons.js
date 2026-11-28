@@ -54,6 +54,12 @@
     centerv: '<path d="M4 12h16"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/>',
     centerh: '<path d="M12 4v16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
     handshake: '<path d="M3 12l4-4 4 3 3-2 7 6"/><path d="M7 16l3 3M11 17l2 2"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    eyeoff: '<path d="M3 3l18 18"/><path d="M10.600 6.100A9.600 9.600 0 0 1 12 5c6.500 0 10 7 10 7a17 17 0 0 1-3.200 4"/><path d="M6.500 7.500C3.800 9.300 2 12 2 12s3.500 7 10 7c1.500 0 2.800-.4 4-.9"/>',
+    sort: '<path d="M7 4v16M3 16l4 4 4-4"/><path d="M17 20V4M13 8l4-4 4 4"/>',
+    slides: '<rect x="6" y="5" width="12" height="14" rx="2"/><path d="M3 8v8M21 8v8"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
     pin: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'
@@ -85,7 +91,7 @@
     if (d.mediaLayer) return d.mediaLayer === "front" ? "up" : "down";
     if (d.legacyMediaAction) return d.legacyMediaAction === "remove" ? "trash" : d.legacyMediaAction;
     if (d.pdfRemove != null || d.mediaRemove != null) return "trash";
-    if (d.act) return d.act === "del" ? "trash" : "pen";
+    if (d.act) return { del: "trash", dup: "copy", lnk: "link" }[d.act] || "pen";
     if (d.sa) return { left: "left", right: "right", rm: "trash" }[d.sa];
     const oc = b.getAttribute("onclick") || "";
     if (/deleteCmsProject|removeCms/.test(oc)) return "trash";

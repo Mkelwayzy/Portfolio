@@ -28,8 +28,8 @@
   }
 
   function getPosts() {
-    if (Array.isArray(window.__cmsBlogPosts)) return window.__cmsBlogPosts;
-    return Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+    const all = Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : []);
+    return all.filter((p) => !p.draft);
   }
 
   window.addEventListener("cms-blog-updated", function () {

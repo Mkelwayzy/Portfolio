@@ -2374,3 +2374,21 @@
 @media (prefers-reduced-motion: reduce) { #adminDashboardView *, .adm-stat { animation: none !important; transition: none !important; } }
 @media (max-width: 1023px) { #blogAdminForm .bp-savebar { bottom: -1px !important; margin-bottom: 0 !important; } #blogAdminForm:not(.hidden) { padding-bottom: 0 !important; } #blogAdminForm:not(.hidden) > .bp-savebar { position: sticky; } }
 @media (max-width: 1023px) { html body #adminDashboardView #blogAdminForm:not(.hidden) { padding-bottom: 0 !important; } }
+
+/* ===== Admin: filters, badges, autosave ===== */
+.adm-chips { display: none; }
+.adm-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 2px 8px; border-radius: 999px; margin-top: 4px; margin-inline-end: 4px; background: rgba(255,122,69,.18); color: #ff7a45; }
+.adm-badge-draft { background: rgba(245,197,66,.2); color: #d9a400; }
+.bp-autosave { font-size: 12px !important; color: #34d399 !important; min-height: 16px; margin: 0; }
+@media (max-width: 1023px) {
+  .adm-chips { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .adm-chips::-webkit-scrollbar { display: none; }
+  .adm-chips button { flex: 1 0 auto; min-width: 46px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(128,128,128,.14); color: #8b8e95; }
+  .adm-chips button .ic { width: 20px; height: 20px; }
+  .adm-chips button.on { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); box-shadow: inset 0 0 0 1.5px var(--c); }
+  #blogAdminList .adm-row-main { cursor: pointer; }
+  #blogAdminList .ic-btn { width: 40px !important; min-width: 40px !important; height: 44px; padding: 0 !important; }
+  #blogAdminList .ic-btn[data-ik="copy"] { color: #8b7bff; background: rgba(139,123,255,.14) !important; }
+  #blogAdminList .ic-btn[data-ik="link"] { color: #22d3c5; background: rgba(34,211,197,.14) !important; }
+  html.adm-dark #blogAdminList [data-act="edit"] p.text-obsidian { color: #f2f2f3 !important; }
+}

@@ -1,18 +1,22 @@
 {
+  "id": "./Portfolio.html",
   "name": "Mostafa Khaled — Creative Portfolio",
   "short_name": "MK Portfolio",
   "start_url": "./Portfolio.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#D9DADB",
+  "orientation": "portrait",
+  "background_color": "#111214",
   "theme_color": "#111214",
   "description": "Brand identity, 3D product visualization, CGI and creative direction.",
   "icons": [
-    {
-      "src": "./assets/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Admin / لوحة التحكم", "short_name": "Admin", "url": "./Portfolio.html#admin", "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Blog / المدونة", "short_name": "Blog", "url": "./Portfolio.html#blog", "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }] }
   ]
 }

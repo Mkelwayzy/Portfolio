@@ -31,25 +31,53 @@
     return posts;
   }
 
+  let fType = "all", fSort = "new";
+  const FILTERS = [["all", "grid", "الكل"], ["carousel", "slides", "كاروسيل"], ["reel", "play", "ريلز"], ["draft", "eyeoff", "مسودات"], ["soon", "clock", "قريبًا"], ["sort", "sort", "ترتيب"]];
+  function renderFilters() {
+    const box = $("blogAdminFilters");
+    if (!box) return;
+    box.innerHTML = FILTERS.map(([k, ic, lb]) => `<button type="button" data-f="${k}" data-ik="${ic}" aria-label="${lb}" title="${lb}" class="${(k === fType || (k === "sort" && fSort === "old")) ? "on" : ""}">${window.__admSvg ? window.__admSvg(ic) : lb}</button>`).join("");
+  }
+  const matches = (p, q) => {
+    if (q && !((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)) return false;
+    if (fType === "carousel") return p.type !== "reel";
+    if (fType === "reel") return p.type === "reel";
+    if (fType === "draft") return !!p.draft;
+    if (fType === "soon") return !!p.comingSoon;
+    return true;
+  };
   function renderList() {
     const all = current();
-    $("blogAdminCount").textContent = all.length + " posts / منشور" + (Array.isArray(window.__cmsBlogPosts) ? "" : " (not yet saved online / لم يتم الحفظ بعد)");
+    renderFilters();
+    $("blogAdminCount").textContent = all.length + " posts / منشور" + (all.some((p) => p.draft) ? " · " + all.filter((p) => p.draft).length + " draft" : "") + (Array.isArray(window.__cmsBlogPosts) ? "" : " (not yet saved online / لم يتم الحفظ بعد)");
     const q = (($("blogAdminSearch") || {}).value || "").trim().toLowerCase();
-    const emptyHtml = `<div class="adm-empty">${window.__admSvg ? window.__admSvg("news") : ""}<b>${q ? "مفيش نتائج" : "لسه مفيش منشورات"}</b><small>${q ? "جرب كلمة تانية" : "اضغط + لإضافة أول منشور"}</small></div>`;
-    list.innerHTML = all.length && !all.some((p) => !q || ((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)) || !all.length ? emptyHtml : all.map((p, i) => ({ p, i })).filter(({ p }) => !q || ((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)).map(({ p, i }) => {
+    let rows = all.map((p, i) => ({ p, i })).filter(({ p }) => matches(p, q));
+    if (fSort === "old") rows = rows.slice().sort((a, b) => String(a.p.date || "").localeCompare(String(b.p.date || "")));
+    const emptyHtml = `<div class="adm-empty">${window.__admSvg ? window.__admSvg("news") : ""}<b>${all.length ? "مفيش نتائج" : "لسه مفيش منشورات"}</b><small>${all.length ? "جرب فلتر أو كلمة تانية" : "اضغط + لإضافة أول منشور"}</small></div>`;
+    list.innerHTML = !rows.length ? emptyHtml : rows.map(({ p, i }) => {
       const thumb = (p.slides && p.slides[0]) || "";
       const title = p.titleEn || p.titleAr || p.id;
-      return `<div class="ios-subcard rounded-2xl p-3 flex items-center gap-3" data-i="${i}">
-        <img src="${esc(thumb)}" alt="" loading="lazy" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:#eee;flex:none" />
-        <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold text-obsidian truncate">${esc(title)}</p>
-          <p class="text-[10px] text-slateText truncate">${esc(p.type === "reel" ? "Reel" : "Carousel")} · ${esc((SERIES[p.series] || [p.series])[0])} · ${esc(p.date || "")}${p.comingSoon ? " · SOON" : ""}</p>
+      return `<div class="ios-subcard rounded-2xl p-3 flex items-center gap-2" data-i="${i}">
+        <div data-act="edit" class="adm-row-main flex items-center gap-3 min-w-0 flex-1" role="button" tabindex="0">
+          <img src="${esc(thumb)}" alt="" loading="lazy" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:#eee;flex:none" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-obsidian truncate">${esc(title)}</p>
+            <p class="text-[10px] text-slateText truncate">${esc(p.type === "reel" ? "Reel" : "Carousel")} · ${esc(p.date || "")}</p>
+            ${p.draft ? '<span class="adm-badge adm-badge-draft">DRAFT</span>' : ""}${p.comingSoon ? '<span class="adm-badge">SOON</span>' : ""}
+          </div>
         </div>
-        <button type="button" data-act="edit" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-obsidian">Edit</button>
-        <button type="button" data-act="del" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold" style="color:#b3261e">Delete</button>
+        <button type="button" data-act="dup" aria-label="Duplicate / نسخ" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">D</button>
+        ${p.link ? '<button type="button" data-act="lnk" aria-label="Copy link / نسخ الرابط" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">L</button>' : ""}
+        <button type="button" data-act="del" aria-label="Delete / حذف" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]" style="color:#b3261e">X</button>
       </div>`;
     }).join("");
   }
+  $("blogAdminFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-f]");
+    if (!b) return;
+    if (b.dataset.f === "sort") fSort = fSort === "new" ? "old" : "new"; else fType = b.dataset.f;
+    renderList();
+  });
 
   function renderSlides() {
     const wrap = $("bpSlides");
@@ -80,6 +108,8 @@
     $("bpDate").value = p.date || "";
     $("bpLink").value = p.link || "";
     $("bpSoon").checked = !!p.comingSoon;
+    $("bpDraft").checked = !!p.draft;
+    $("bpAutosave").textContent = "";
     $("bpCaption").value = p.captionAr || p.captionEn || "";
     status("");
     renderSlides();
@@ -96,15 +126,42 @@
     p.date = $("bpDate").value;
     p.link = $("bpLink").value.trim();
     p.comingSoon = $("bpSoon").checked;
+    if ($("bpDraft").checked) p.draft = true; else delete p.draft;
     const cap = $("bpCaption").value.trim();
     p.captionAr = cap;
     p.captionEn = cap;
     return p;
   }
 
+  const draftKey = (p) => "admBlogDraft:" + (editingIsNew ? "new" : p.id);
+  let autoTimer;
+  function autosave() {
+    if (!editing) return;
+    clearTimeout(autoTimer);
+    $("bpAutosave").textContent = "…";
+    autoTimer = setTimeout(() => {
+      try { const p = readForm(); localStorage.setItem(draftKey(p), JSON.stringify(Object.assign({ __t: Date.now() }, p))); $("bpAutosave").textContent = "✓ تم حفظ المسودة تلقائيًا على الجهاز"; } catch (e) {}
+    }, 700);
+  }
+  form.addEventListener("input", autosave);
+  form.addEventListener("change", autosave);
+  function clearDraft() { try { localStorage.removeItem("admBlogDraft:" + (editingIsNew ? "new" : (editing && editing.id))); } catch (e) {} }
+  // paste an Instagram link: detect type and clear "soon"
+  $("bpLink").addEventListener("input", () => {
+    const m = $("bpLink").value.match(/instagram\.com\/(?:[^/]+\/)?(reel|reels|p|tv)\/([\w-]+)/i);
+    if (!m) return;
+    $("bpType").value = /reel|tv/i.test(m[1]) ? "reel" : "carousel";
+    if ($("bpType").value === "reel") $("bpSeries").value = "reels";
+    $("bpSoon").checked = false;
+    readForm(); renderSlides();
+  });
   function openForm(p, isNew) {
     editing = JSON.parse(JSON.stringify(p));
     editingIsNew = isNew;
+    try {
+      const saved = JSON.parse(localStorage.getItem(draftKey(editing)) || "null");
+      if (saved && saved.id && (isNew || saved.__t > 0)) { editing = saved; delete editing.__t; toast("تم استرجاع المسودة المحفوظة"); }
+    } catch (e) {}
     fillForm();
     form.classList.remove("hidden");
     window.scrollTo(0, 0);
@@ -276,7 +333,7 @@
     const ok = await persist(next);
     if (ok) toast("تم الحفظ والنشر ✓ Saved", () => persist(before));
     btn.disabled = false;
-    if (ok) { closeForm(); if (typeof window.renderBlogContent === "function") window.renderBlogContent(); }
+    if (ok) { clearDraft(); closeForm(); if (typeof window.renderBlogContent === "function") window.renderBlogContent(); }
   });
   $("bpCancelBtn").addEventListener("click", closeForm);
   $("blogAdminAddBtn").addEventListener("click", () => {
@@ -288,6 +345,16 @@
     const i = Number(b.closest("[data-i]").dataset.i);
     const p = current()[i];
     if (b.dataset.act === "edit") openForm(p, false);
+    else if (b.dataset.act === "lnk") {
+      try { await navigator.clipboard.writeText(p.link); toast("تم نسخ الرابط ✓"); } catch (err) { prompt("Copy:", p.link); }
+    } else if (b.dataset.act === "dup") {
+      const copy = JSON.parse(JSON.stringify(p));
+      copy.id = newId(); copy.draft = true; copy.date = new Date().toISOString().slice(0, 10);
+      copy.titleEn = (copy.titleEn ? copy.titleEn + " (copy)" : ""); copy.titleAr = (copy.titleAr ? copy.titleAr + " (نسخة)" : "");
+      const before = current().slice();
+      const next = before.slice(); next.unshift(copy);
+      if (await persist(next)) toast("تم النسخ كمسودة ✓", () => persist(before));
+    }
     else if (b.dataset.act === "del") {
       if (!confirm("Delete this post? / تمسح المنشور ده؟\n" + (p.titleEn || p.titleAr || p.id))) return;
       const next = current().filter((_, k) => k !== i);
