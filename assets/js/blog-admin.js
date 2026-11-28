@@ -64,18 +64,22 @@
     list.innerHTML = !rows.length ? emptyHtml : rows.map(({ p, i }) => {
       const thumb = (p.slides && p.slides[0]) || "";
       const title = L(p.titleEn || p.titleAr, p.titleAr || p.titleEn) || p.id;
-      return `<div class="ios-subcard rounded-2xl p-3 flex items-center gap-2" data-i="${i}">
-        <div data-act="edit" class="adm-row-main flex items-center gap-3 min-w-0 flex-1" role="button" tabindex="0">
-          <img src="${esc(thumb)}" alt="" loading="lazy" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:#eee;flex:none" />
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold text-obsidian truncate">${esc(title)}</p>
-            <p class="text-[10px] text-slateText">${esc(p.type === "reel" ? L("Reel", "ريل") : L("Carousel", "كاروسيل"))} · <bdi>${esc(p.date || "")}</bdi></p>
-            ${p.draft ? '<span class="adm-badge adm-badge-draft">'+L("DRAFT","مسودة")+'</span>' : ""}${p.comingSoon ? '<span class="adm-badge">'+L("SOON","قريبًا")+'</span>' : ""}
+      const kind = p.type === "reel" ? L("Reel", "ريل") : L("Carousel", "كاروسيل");
+      const badges = (p.draft ? '<span class="adm-badge adm-badge-draft">' + L("DRAFT", "مسودة") + "</span>" : "") + (p.comingSoon ? '<span class="adm-badge">' + L("SOON", "قريبًا") + "</span>" : "");
+      return `<div class="bl-row" data-i="${i}">
+        <div data-act="edit" class="bl-main" role="button" tabindex="0">
+          <img class="bl-thumb" src="${esc(thumb)}" alt="" loading="lazy" />
+          <div class="bl-text">
+            <p class="bl-title">${esc(title)}</p>
+            <p class="bl-meta">${esc(kind)} · <bdi>${esc(p.date || "")}</bdi></p>
+            ${badges ? '<div class="bl-badges">' + badges + "</div>" : ""}
           </div>
         </div>
-        <button type="button" data-act="dup" aria-label="${L("Duplicate", "تكرار")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">D</button>
-        ${p.link ? '<button type="button" data-act="lnk" aria-label="${L("Copy link", "نسخ الرابط")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">L</button>' : ""}
-        <button type="button" data-act="del" aria-label="${L("Delete", "حذف")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]" style="color:#b3261e">X</button>
+        <div class="bl-actions">
+          <button type="button" data-act="dup" aria-label="${L("Duplicate", "تكرار")}" class="rounded-full">D</button>
+          ${p.link ? `<button type="button" data-act="lnk" aria-label="${L("Copy link", "نسخ الرابط")}" class="rounded-full">L</button>` : ""}
+          <button type="button" data-act="del" aria-label="${L("Delete", "حذف")}" class="rounded-full">X</button>
+        </div>
       </div>`;
     }).join("");
   }

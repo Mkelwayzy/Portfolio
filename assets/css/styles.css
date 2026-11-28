@@ -2404,3 +2404,20 @@
 #bpLink { direction: ltr; text-align: start; }
 html[dir="rtl"] #bpLink::placeholder { text-align: right; }
 #blogAdminList bdi { white-space: nowrap; }
+
+/* Blog tab: flat, calm posts list */
+#adminDashboardView #cmsTabBlog > .glass-card:first-child { background: transparent !important; background-image: none !important; border: 0 !important; box-shadow: none !important; padding: 8px 4px !important; }
+#blogAdminList { display: block; margin-top: 8px; gap: 0; }
+#blogAdminList.space-y-3 > * + * { margin-top: 0 !important; }
+#blogAdminList .bl-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(128,128,128,.16); }
+#blogAdminList .bl-row:last-child { border-bottom: 0; }
+#blogAdminList .bl-main { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+#blogAdminList .bl-thumb { width: 52px; height: 65px; object-fit: cover; border-radius: 12px; background: rgba(128,128,128,.2); flex: none; }
+#blogAdminList .bl-text { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; }
+#blogAdminList .bl-title { font-size: 14px; font-weight: 700; line-height: 1.35; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#blogAdminList .bl-meta { font-size: 11px; opacity: .6; margin: 0; }
+#blogAdminList .bl-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+#blogAdminList .bl-actions { display: flex; gap: 6px; flex: none; }
+#blogAdminList .bl-actions .ic-btn, #blogAdminList .bl-actions button { width: 38px; height: 38px; min-width: 38px !important; min-height: 38px !important; border-radius: 12px; padding: 0 !important; }
+#blogAdminList .bl-title, #blogAdminList .bl-meta { unicode-bidi: plaintext; text-align: start; }
+#blogAdminList .bl-meta { white-space: nowrap; }
