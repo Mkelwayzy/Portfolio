@@ -138,8 +138,8 @@ window.BLOG_POSTS = [
     "titleAr": "التسلسل البصري",
     "titleEn": "Visual Hierarchy",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSU83hllHd/",
+    "comingSoon": false,
     "captionAr": "التسلسل البصري: إيه أول حاجة العين تشوفها؟.المصدر: Visual hierarchy - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#التسلسل_البصري #تصميم #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c106/s-1.jpg",
