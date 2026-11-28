@@ -23,9 +23,19 @@
    "topic": "Egyptian Museum Turin identity by Migliore+Servetto",
    "date": "2026-11-28",
    "status": "published"
+  },
+  {
+   "slug": "thmanyah-arabic-typeface-review-2026",
+   "topic": "Thmanyah Arabic typeface (series: Arabic fonts)",
+   "date": "2026-11-28",
+   "status": "published"
   }
  ],
  "queue": [
+  {
+   "topic": "Arabic fonts series: next candidates must be well-documented with clear license (e.g. Noto Naskh/Kufi, IBM Plex Arabic, Cairo, Tajawal on Google Fonts OFL) - fetch official pages first",
+   "found": "2026-11-28"
+  },
   {
    "topic": "GTA VI marketing visual identity (TikTok #1 on 28 Nov)",
    "angle": "neon gradient aesthetic, logo, trailer typography",
