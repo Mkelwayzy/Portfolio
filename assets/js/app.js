@@ -709,7 +709,7 @@
       if (!yearSelect) return;
       const currentYear = new Date().getFullYear();
       const latestYear = Math.max(currentYear + 5, Number(selectedYear) || currentYear);
-      yearSelect.innerHTML = '<option value="">اختر السنة / Select year</option>' + Array.from({ length: latestYear - 2018 + 1 }, (_, index) => {
+      yearSelect.innerHTML = '<option value="">Select year / اختر السنة</option>' + Array.from({ length: latestYear - 2018 + 1 }, (_, index) => {
         const year = 2018 + index;
         return `<option value="${year}">${year}</option>`;
       }).join("");

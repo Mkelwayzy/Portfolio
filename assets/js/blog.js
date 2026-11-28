@@ -116,7 +116,7 @@
     if (titleEl) titleEl.textContent = ar ? "المدونة" : "Blog";
     if (subEl)
       subEl.textContent = ar
-        ? "كل كاروسيلات بيج إستوديو التعليمية في مكان واحد: اتصفحها سلايد بسلايد."
+        ? "كل كاروسيلات بيج إستوديو التعليمية في مكان واحد: تصفّحها سلايد بسلايد."
         : "Every Beige Studio educational carousel in one place, browsable slide by slide.";
     renderFilters();
     renderGrid();

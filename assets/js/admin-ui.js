@@ -24,15 +24,16 @@
   tiles.insertAdjacentElement("afterend", more);
   more.addEventListener("click", () => { tiles.classList.toggle("adm-more"); more.style.transform = tiles.classList.contains("adm-more") ? "rotate(90deg)" : ""; });
 
+  const L = window.__L || ((en, ar) => en);
   // ---- stats
   const statsEl = document.getElementById("admStats");
   const fmtAgo = (iso) => {
     if (!iso) return "—";
     const diff = (new Date(iso).getTime() - Date.now()) / 1000;
     const units = [["day", 86400], ["hour", 3600], ["minute", 60]];
-    const rtf = new Intl.RelativeTimeFormat("ar", { numeric: "auto" });
+    const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang === "ar" ? "ar" : "en", { numeric: "auto" });
     for (const [u, sec] of units) if (Math.abs(diff) >= sec) return rtf.format(Math.round(diff / sec), u);
-    return "الآن";
+    return L("just now", "الآن");
   };
   function postCount() { return (Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : window.BLOG_POSTS || []).length; }
   async function renderStats() {
@@ -40,10 +41,10 @@
     const card = (c, icon, num, label) => `<div class="adm-stat" style="--c:${c}"><span class="adm-stat-ic">${ic(icon)}</span><b class="${num == null ? "adm-skel" : ""}">${num == null ? "&nbsp;&nbsp;&nbsp;" : num}</b><small>${label}</small></div>`;
     const br = window.__cmsBlogBridge;
     const local = (() => { try { return localStorage.getItem("admLastEdit"); } catch (e) { return null; } })();
-    statsEl.innerHTML = card("#ff7a45", "news", postCount(), "المنشورات") + card("#8b7bff", "layers", br ? br.projectCount() : 0, "المشاريع") + card("#22d3c5", "clock", null, "آخر تعديل");
+    statsEl.innerHTML = card("#ff7a45", "news", postCount(), L("Posts", "المنشورات")) + card("#8b7bff", "layers", br ? br.projectCount() : 0, L("Projects", "المشاريع")) + card("#22d3c5", "clock", null, L("Last edit", "آخر تعديل"));
     let iso = br && br.lastEdit ? await br.lastEdit() : null;
     if (!iso) iso = local;
-    statsEl.innerHTML = card("#ff7a45", "news", postCount(), "المنشورات") + card("#8b7bff", "layers", br ? br.projectCount() : 0, "المشاريع") + card("#22d3c5", "clock", fmtAgo(iso), "آخر تعديل");
+    statsEl.innerHTML = card("#ff7a45", "news", postCount(), L("Posts", "المنشورات")) + card("#8b7bff", "layers", br ? br.projectCount() : 0, L("Projects", "المشاريع")) + card("#22d3c5", "clock", fmtAgo(iso), L("Last edit", "آخر تعديل"));
   }
   window.__admRenderStats = renderStats;
   tabBtn("home").addEventListener("click", () => setTimeout(renderStats, 30));

@@ -3,7 +3,7 @@ window.BLOG_POSTS = [
     "id": "r3",
     "type": "reel",
     "series": "reels",
-    "seriesAr": "ريلز",
+    "seriesAr": "الريلز",
     "seriesEn": "Reels",
     "titleAr": "ريل: قاعدة الأثلاث في التكوين",
     "titleEn": "Reel: Rule of Thirds in Composition",

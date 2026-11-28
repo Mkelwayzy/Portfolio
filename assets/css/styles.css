@@ -2392,3 +2392,15 @@
   #blogAdminList .ic-btn[data-ik="link"] { color: #22d3c5; background: rgba(34,211,197,.14) !important; }
   html.adm-dark #blogAdminList [data-act="edit"] p.text-obsidian { color: #f2f2f3 !important; }
 }
+
+/* Admin bidi hygiene: each text run is isolated so mixed Arabic/Latin lines don't scramble */
+#adminDashboardView label, #adminDashboardView legend, #adminDashboardView h1, #adminDashboardView h2, #adminDashboardView h3, #adminDashboardView h4, #adminDashboardView h5,
+#adminDashboardView .adm-badge, #adminDashboardView .adm-stat, #adminDashboardView .adm-empty, #adminDashboardView small, #adminDashboardView option,
+#blogAdminCount, #bpAutosave, #blogAdminList b, #blogAdminList small { unicode-bidi: plaintext; text-align: start; }
+#adminDashboardView input, #adminDashboardView textarea, #adminDashboardView select { unicode-bidi: plaintext; }
+#adminDashboardView .adm-tile b, #adminDashboardView .cms-tab-label { unicode-bidi: isolate; }
+.adm-num, #blogAdminCount bdi { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+#blogAdminList p, #blogAdminList .adm-badge { unicode-bidi: plaintext; text-align: start; }
+#bpLink { direction: ltr; text-align: start; }
+html[dir="rtl"] #bpLink::placeholder { text-align: right; }
+#blogAdminList bdi { white-space: nowrap; }

@@ -4,12 +4,14 @@
   const list = $("blogAdminList");
   const form = $("blogAdminForm");
   if (!list || !form) return;
+  const L = (en, ar) => (document.documentElement.lang === "ar" ? ar : en);
   const SERIES = {
     basics: ["Design Basics", "أساسيات الجرافيك"],
-    african: ["African Civilization", "الحضارة الأفريقية"],
-    islamic: ["Islamic Civilization", "الحضارة الإسلامية"],
-    reels: ["Reels", "ريلز"]
+    african: ["African Civilization", "التصميم والحضارة الأفريقية"],
+    islamic: ["Islamic Civilization", "التصميم والحضارة الإسلامية"],
+    reels: ["Reels", "الريلز"]
   };
+  document.addEventListener("adm-lang", () => { try { renderList(); } catch (e) {} });
   const listCard = list.closest(".glass-card");
   let posts = null;
   let editing = null; // working copy
@@ -32,11 +34,11 @@
   }
 
   let fType = "all", fSort = "new";
-  const FILTERS = [["all", "grid", "الكل"], ["carousel", "slides", "كاروسيل"], ["reel", "play", "ريلز"], ["draft", "eyeoff", "مسودات"], ["soon", "clock", "قريبًا"], ["sort", "sort", "ترتيب"]];
+  const FILTERS = [["all", "grid", "All", "الكل"], ["carousel", "slides", "Carousels", "الكاروسيل"], ["reel", "play", "Reels", "الريلز"], ["draft", "eyeoff", "Drafts", "المسودات"], ["soon", "clock", "Soon", "قريبًا"], ["sort", "sort", "Sort", "ترتيب"]];
   function renderFilters() {
     const box = $("blogAdminFilters");
     if (!box) return;
-    box.innerHTML = FILTERS.map(([k, ic, lb]) => `<button type="button" data-f="${k}" data-ik="${ic}" aria-label="${lb}" title="${lb}" class="${(k === fType || (k === "sort" && fSort === "old")) ? "on" : ""}">${window.__admSvg ? window.__admSvg(ic) : lb}</button>`).join("");
+    box.innerHTML = FILTERS.map(([k, ic, en, ar]) => { const lb = L(en, ar); return `<button type="button" data-f="${k}" data-ik="${ic}" aria-label="${lb}" title="${lb}" class="${(k === fType || (k === "sort" && fSort === "old")) ? "on" : ""}">${window.__admSvg ? window.__admSvg(ic) : lb}</button>`; }).join("");
   }
   const matches = (p, q) => {
     if (q && !((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)) return false;
@@ -49,26 +51,31 @@
   function renderList() {
     const all = current();
     renderFilters();
-    $("blogAdminCount").textContent = all.length + " posts / منشور" + (all.some((p) => p.draft) ? " · " + all.filter((p) => p.draft).length + " draft" : "") + (Array.isArray(window.__cmsBlogPosts) ? "" : " (not yet saved online / لم يتم الحفظ بعد)");
+    { const nd = all.filter((p) => p.draft).length, n = all.length, num = (x) => `<bdi>${x}</bdi>`;
+      const arN = (x, one, two, few, many) => x === 1 ? one : x === 2 ? two : x <= 10 ? `${num(x)} ${few}` : `${num(x)} ${many}`;
+      const parts = [L(`${num(n)} ${n === 1 ? "post" : "posts"}`, arN(n, "منشور واحد", "منشوران", "منشورات", "منشورًا"))];
+      if (nd) parts.push(L(`${num(nd)} ${nd === 1 ? "draft" : "drafts"}`, arN(nd, "مسودة واحدة", "مسودتان", "مسودات", "مسودة")));
+      if (!Array.isArray(window.__cmsBlogPosts)) parts.push(L("not saved online yet", "لم يُحفظ على الإنترنت بعد"));
+      $("blogAdminCount").innerHTML = parts.join(" · "); }
     const q = (($("blogAdminSearch") || {}).value || "").trim().toLowerCase();
     let rows = all.map((p, i) => ({ p, i })).filter(({ p }) => matches(p, q));
     if (fSort === "old") rows = rows.slice().sort((a, b) => String(a.p.date || "").localeCompare(String(b.p.date || "")));
-    const emptyHtml = `<div class="adm-empty">${window.__admSvg ? window.__admSvg("news") : ""}<b>${all.length ? "مفيش نتائج" : "لسه مفيش منشورات"}</b><small>${all.length ? "جرب فلتر أو كلمة تانية" : "اضغط + لإضافة أول منشور"}</small></div>`;
+    const emptyHtml = `<div class="adm-empty">${window.__admSvg ? window.__admSvg("news") : ""}<b>${all.length ? L("No results", "لا توجد نتائج") : L("No posts yet", "لا توجد منشورات بعد")}</b><small>${all.length ? L("Try another filter or keyword", "جرّب فلترًا أو كلمة أخرى") : L("Tap + to add your first post", "اضغط + لإضافة أول منشور")}</small></div>`;
     list.innerHTML = !rows.length ? emptyHtml : rows.map(({ p, i }) => {
       const thumb = (p.slides && p.slides[0]) || "";
-      const title = p.titleEn || p.titleAr || p.id;
+      const title = L(p.titleEn || p.titleAr, p.titleAr || p.titleEn) || p.id;
       return `<div class="ios-subcard rounded-2xl p-3 flex items-center gap-2" data-i="${i}">
         <div data-act="edit" class="adm-row-main flex items-center gap-3 min-w-0 flex-1" role="button" tabindex="0">
           <img src="${esc(thumb)}" alt="" loading="lazy" style="width:56px;height:70px;object-fit:cover;border-radius:10px;background:#eee;flex:none" />
           <div class="min-w-0 flex-1">
             <p class="text-xs font-bold text-obsidian truncate">${esc(title)}</p>
-            <p class="text-[10px] text-slateText truncate">${esc(p.type === "reel" ? "Reel" : "Carousel")} · ${esc(p.date || "")}</p>
-            ${p.draft ? '<span class="adm-badge adm-badge-draft">DRAFT</span>' : ""}${p.comingSoon ? '<span class="adm-badge">SOON</span>' : ""}
+            <p class="text-[10px] text-slateText">${esc(p.type === "reel" ? L("Reel", "ريل") : L("Carousel", "كاروسيل"))} · <bdi>${esc(p.date || "")}</bdi></p>
+            ${p.draft ? '<span class="adm-badge adm-badge-draft">'+L("DRAFT","مسودة")+'</span>' : ""}${p.comingSoon ? '<span class="adm-badge">'+L("SOON","قريبًا")+'</span>' : ""}
           </div>
         </div>
-        <button type="button" data-act="dup" aria-label="Duplicate / نسخ" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">D</button>
-        ${p.link ? '<button type="button" data-act="lnk" aria-label="Copy link / نسخ الرابط" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">L</button>' : ""}
-        <button type="button" data-act="del" aria-label="Delete / حذف" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]" style="color:#b3261e">X</button>
+        <button type="button" data-act="dup" aria-label="${L("Duplicate", "تكرار")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">D</button>
+        ${p.link ? '<button type="button" data-act="lnk" aria-label="${L("Copy link", "نسخ الرابط")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]">L</button>' : ""}
+        <button type="button" data-act="del" aria-label="${L("Delete", "حذف")}" class="rounded-full bg-white/80 px-3 py-1.5 text-[11px]" style="color:#b3261e">X</button>
       </div>`;
     }).join("");
   }
@@ -82,12 +89,12 @@
   function renderSlides() {
     const wrap = $("bpSlides");
     const isReel = editing.type === "reel";
-    $("bpMediaHeading").textContent = isReel ? "Cover / الغلاف + Video" : "Slides / السلايدات";
-    $("bpSlideLabel").textContent = isReel ? "Cover image (1080x1920)" : "Add slide images (in order)";
+    $("bpMediaHeading").textContent = isReel ? L("Cover + Video", "الغلاف والفيديو") : L("Slides", "الشرائح");
+    $("bpSlideLabel").textContent = isReel ? L("Cover image (1080x1920)", "صورة الغلاف (1080×1920)") : L("Add slide images (in order)", "أضف صور الشرائح بالترتيب");
     $("bpSlideFiles").multiple = !isReel;
     $("bpVideoWrap").classList.toggle("hidden", !isReel);
     renderPreview();
-    $("bpVideoCurrent").textContent = editing.video ? "Current video: " + editing.video : "No video yet";
+    $("bpVideoCurrent").textContent = editing.video ? L("Current video: ", "الفيديو الحالي: ") + editing.video : L("No video yet", "لا يوجد فيديو بعد");
     wrap.innerHTML = (editing.slides || []).map((u, i) => `<div style="position:relative" data-s="${i}">
       <img src="${esc(u)}" alt="" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#eee" />
       <span style="position:absolute;left:4px;top:4px;background:#111;color:#fff;border-radius:8px;font-size:10px;padding:1px 6px">${i + 1}</span>
@@ -100,7 +107,7 @@
 
   function fillForm() {
     const p = editing;
-    $("blogAdminFormTitle").textContent = editingIsNew ? "New post / منشور جديد" : "Edit post / تعديل";
+    $("blogAdminFormTitle").textContent = editingIsNew ? L("New post", "منشور جديد") : L("Edit post", "تعديل المنشور");
     $("bpType").value = p.type || "carousel";
     $("bpSeries").value = p.series || "basics";
     $("bpTitleEn").value = p.titleEn || "";
@@ -140,7 +147,7 @@
     clearTimeout(autoTimer);
     $("bpAutosave").textContent = "…";
     autoTimer = setTimeout(() => {
-      try { const p = readForm(); localStorage.setItem(draftKey(p), JSON.stringify(Object.assign({ __t: Date.now() }, p))); $("bpAutosave").textContent = "✓ تم حفظ المسودة تلقائيًا على الجهاز"; } catch (e) {}
+      try { const p = readForm(); localStorage.setItem(draftKey(p), JSON.stringify(Object.assign({ __t: Date.now() }, p))); $("bpAutosave").textContent = L("✓ Draft autosaved on this device", "✓ حُفظت المسودة تلقائيًا على هذا الجهاز"); } catch (e) {}
     }, 700);
   }
   form.addEventListener("input", autosave);
@@ -160,7 +167,7 @@
     editingIsNew = isNew;
     try {
       const saved = JSON.parse(localStorage.getItem(draftKey(editing)) || "null");
-      if (saved && saved.id && (isNew || saved.__t > 0)) { editing = saved; delete editing.__t; toast("تم استرجاع المسودة المحفوظة"); }
+      if (saved && saved.id && (isNew || saved.__t > 0)) { editing = saved; delete editing.__t; toast(L("Saved draft restored", "تمت استعادة المسودة المحفوظة")); }
     } catch (e) {}
     fillForm();
     form.classList.remove("hidden");
@@ -216,11 +223,11 @@
 
   function renderPreview() {
     if (!editing) return;
-    const t = $("bpTitleAr").value.trim() || $("bpTitleEn").value.trim() || "(بدون عنوان)";
+    const t = $("bpTitleAr").value.trim() || $("bpTitleEn").value.trim() || L("(Untitled)", "(بدون عنوان)");
     const thumb = (editing.slides && editing.slides[0]) || "";
     $("bpPreview").innerHTML = (thumb ? `<img src="${esc(thumb)}" alt="" />` : `<div class="bp-ph">${window.__admSvg ? window.__admSvg("image") : ""}</div>`) + `<div><b></b><span></span></div>`;
     $("bpPreview").querySelector("b").textContent = t;
-    $("bpPreview").querySelector("span").textContent = (editing.type === "reel" ? "Reel" : "Carousel · " + (editing.slides || []).length + " slides") + ($("bpSoon").checked ? " · SOON" : "");
+    $("bpPreview").querySelector("span").textContent = (editing.type === "reel" ? L("Reel", "ريل") : L("Carousel", "كاروسيل") + " · " + (editing.slides || []).length + " " + L("slides", "شرائح")) + ($("bpSoon").checked ? " · " + L("SOON", "قريبًا") : "");
   }
   ["bpTitleAr", "bpTitleEn", "bpSoon", "bpType"].forEach((id) => $(id).addEventListener("input", renderPreview));
   $("bpSoon").addEventListener("change", renderPreview);
@@ -239,7 +246,7 @@
   function toast(msg, undo) {
     let t = $("blogToast");
     if (!t) { t = document.createElement("div"); t.id = "blogToast"; document.body.appendChild(t); }
-    t.innerHTML = "<span></span>" + (undo ? "<button type=button>تراجع / Undo</button>" : "");
+    t.innerHTML = "<span></span>" + (undo ? "<button type=button>" + L("Undo", "تراجع") + "</button>" : "");
     t.firstChild.textContent = msg;
     if (undo) t.querySelector("button").onclick = () => { t.remove(); undo(); };
     clearTimeout(toastTimer);
@@ -247,7 +254,7 @@
   }
 
   async function uploadFiles(files, kind) {
-    if (!bridge() || !bridge().canEdit()) { status("Sign in as admin first / سجّل دخول الأدمن الأول", true); return []; }
+    if (!bridge() || !bridge().canEdit()) { status(L("Sign in as admin first", "سجّل الدخول كمسؤول أولًا"), true); return []; }
     const urls = [];
     for (let i = 0; i < files.length; i++) {
       let f = files[i];
@@ -255,15 +262,15 @@
       const ext = (f.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
       const path = `blog/${editing.id}-${Date.now()}-${i}.${ext}`;
       try {
-        status(`Uploading ${i + 1}/${files.length}… 0%`);
-        const url = await bridge().upload(f, path, (a, t) => status(`Uploading ${i + 1}/${files.length}… ${Math.round((a / t) * 100)}%`));
+        status(L("Uploading", "جارٍ الرفع") + ` ${i + 1}/${files.length}… 0%`);
+        const url = await bridge().upload(f, path, (a, t) => status(L("Uploading", "جارٍ الرفع") + ` ${i + 1}/${files.length}… ${Math.round((a / t) * 100)}%`));
         urls.push(url);
       } catch (e) {
-        status("Upload failed: " + (e && e.message ? e.message : e), true);
+        status(L("Upload failed: ", "تعذّر الرفع: ") + (e && e.message ? e.message : e), true);
         return urls;
       }
     }
-    status(kind === "video" ? "Video uploaded ✓" : urls.length + " image(s) uploaded ✓");
+    status(kind === "video" ? L("Video uploaded ✓", "تم رفع الفيديو ✓") : L(urls.length + " image(s) uploaded ✓", "تم رفع " + urls.length + " صورة ✓"));
     return urls;
   }
 
@@ -307,7 +314,7 @@
 
   async function persist(next, okMsg) {
     if (!bridge() || !bridge().canEdit()) {
-      alert("Sign in as admin first, then try again / سجّل دخول الأدمن الأول");
+      alert(L("Sign in as admin first, then try again.", "سجّل الدخول كمسؤول أولًا ثم أعد المحاولة."));
       return false;
     }
     const ok = await bridge().save(next);
@@ -319,9 +326,9 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const p = readForm();
-    if (!p.titleEn && !p.titleAr) { status("Add a title / اكتب عنوان", true); return; }
-    if (!p.slides || !p.slides.length) { status("Add at least one image / ضيف صورة", true); return; }
-    if (p.type === "reel" && !p.video) { status("Add the reel video / ضيف الفيديو", true); return; }
+    if (!p.titleEn && !p.titleAr) { status(L("Add a title", "أضف عنوانًا"), true); return; }
+    if (!p.slides || !p.slides.length) { status(L("Add at least one image", "أضف صورة واحدة على الأقل"), true); return; }
+    if (p.type === "reel" && !p.video) { status(L("Add the reel video", "أضف فيديو الريل"), true); return; }
     if (!p.date) p.date = new Date().toISOString().slice(0, 10);
     if (p.type !== "reel") delete p.video;
     const btn = $("bpSaveBtn");
@@ -331,7 +338,7 @@
     if (idx >= 0) next[idx] = p; else next.unshift(p);
     const before = current().slice();
     const ok = await persist(next);
-    if (ok) toast("تم الحفظ والنشر ✓ Saved", () => persist(before));
+    if (ok) toast(L("Saved and published ✓", "تم الحفظ والنشر ✓"), () => persist(before));
     btn.disabled = false;
     if (ok) { clearDraft(); closeForm(); if (typeof window.renderBlogContent === "function") window.renderBlogContent(); }
   });
@@ -346,20 +353,20 @@
     const p = current()[i];
     if (b.dataset.act === "edit") openForm(p, false);
     else if (b.dataset.act === "lnk") {
-      try { await navigator.clipboard.writeText(p.link); toast("تم نسخ الرابط ✓"); } catch (err) { prompt("Copy:", p.link); }
+      try { await navigator.clipboard.writeText(p.link); toast(L("Link copied ✓", "تم نسخ الرابط ✓")); } catch (err) { prompt(L("Copy:", "انسخ:"), p.link); }
     } else if (b.dataset.act === "dup") {
       const copy = JSON.parse(JSON.stringify(p));
       copy.id = newId(); copy.draft = true; copy.date = new Date().toISOString().slice(0, 10);
       copy.titleEn = (copy.titleEn ? copy.titleEn + " (copy)" : ""); copy.titleAr = (copy.titleAr ? copy.titleAr + " (نسخة)" : "");
       const before = current().slice();
       const next = before.slice(); next.unshift(copy);
-      if (await persist(next)) toast("تم النسخ كمسودة ✓", () => persist(before));
+      if (await persist(next)) toast(L("Duplicated as a draft ✓", "تم النسخ كمسودة ✓"), () => persist(before));
     }
     else if (b.dataset.act === "del") {
-      if (!confirm("Delete this post? / تمسح المنشور ده؟\n" + (p.titleEn || p.titleAr || p.id))) return;
+      if (!confirm(L("Delete this post?", "هل تريد حذف هذا المنشور؟") + "\n" + (p.titleEn || p.titleAr || p.id))) return;
       const next = current().filter((_, k) => k !== i);
       const before = current().slice();
-      if (await persist(next)) toast("تم الحذف Deleted", () => persist(before));
+      if (await persist(next)) toast(L("Deleted", "تم الحذف"), () => persist(before));
     }
   });
 

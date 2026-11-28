@@ -137,7 +137,7 @@
   // confirm project deletion (list buttons have no text anymore)
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button[onclick*='deleteCmsProject']");
-    if (b && !window.confirm("Delete this project? / تمسح المشروع؟")) { e.stopPropagation(); e.preventDefault(); }
+    if (b && !window.confirm(document.documentElement.lang === "ar" ? "هل تريد حذف هذا المشروع؟" : "Delete this project?")) { e.stopPropagation(); e.preventDefault(); }
   }, true);
 
   // mobile FAB menu: icon-only with accessible names
