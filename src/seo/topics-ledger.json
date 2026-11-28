@@ -17,7 +17,35 @@
    "topic": "Caixa bank rebrand by Tatil Design",
    "date": "2026-11-28",
    "status": "published"
+  },
+  {
+   "slug": "egyptian-museum-turin-new-identity-2026",
+   "topic": "Egyptian Museum Turin identity by Migliore+Servetto",
+   "date": "2026-11-28",
+   "status": "published"
   }
  ],
- "queue": []
+ "queue": [
+  {
+   "topic": "GTA VI marketing visual identity (TikTok #1 on 28 Nov)",
+   "angle": "neon gradient aesthetic, logo, trailer typography",
+   "found": "2026-11-28",
+   "source": "trendsmcp tiktok board"
+  },
+  {
+   "topic": "Visa refresh critique, Creative Bloq take (simple design)",
+   "angle": "skip unless new angle",
+   "found": "2026-11-28"
+  },
+  {
+   "topic": "Design Museum posters by Jony Ive and Margaret Calvert",
+   "angle": "road sign typography history, Dezeen 22 Nov",
+   "found": "2026-11-28"
+  },
+  {
+   "topic": "Subway maps and signs as graphic design icons",
+   "angle": "Designboom 24 Nov",
+   "found": "2026-11-28"
+  }
+ ]
 }
