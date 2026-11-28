@@ -39,8 +39,6 @@ function shell(o) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
 ${o.type === "article" ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}"><meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}">
 ${(o.ld || []).map(J).join("")}</head><body>
 <header class="top"><div class="w wide"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="/articles/">${t.art}</a><a href="/blog/">${t.blog}</a><a href="/?lang=${lang}#portfolio">${t.port}</a>${o.other ? `<a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</nav></div></header>

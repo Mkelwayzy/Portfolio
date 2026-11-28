@@ -1,0 +1,22 @@
+import json,subprocess,sys,os
+ART={
+'visa-logo-refresh-base-design-2026':'<g transform="translate(0,0)"><polygon points="40,40 130,40 200,230 270,40 360,40 240,330 160,330" fill="#fff"/><rect x="40" y="350" width="320" height="22" fill="#ffd23f"/><rect x="40" y="384" width="240" height="22" fill="#ff6b6b"/><rect x="40" y="418" width="160" height="22" fill="#4f6bff"/></g>',
+'pantone-color-of-the-year-2027-what-we-know':'<g>'+''.join('<rect x="%d" y="%d" width="86" height="320" rx="10" fill="%s"/>'%(40+i*92,40+(i%2)*40,c) for i,c in enumerate(['#bfeee9','#6fd3c8','#19b5a5','#0e8c93','#0b5e7a']))+'<text x="400" y="420" font-size="90" fill="#fff" font-family="Noto Sans Arabic" opacity=".9">?</text></g>'}
+def make(slug,w,h):
+    a=json.load(open('src/seo/articles/%s.json'%slug))
+    pin=h>w
+    svg=ART.get(slug,'')
+    html='''<html dir="rtl"><body style="margin:0;width:%dpx;height:%dpx;background:#141517;color:#f4f4f1;font-family:'Noto Sans Arabic';display:flex;flex-direction:%s;overflow:hidden">
+<div style="flex:%s;padding:%dpx;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:%dpx;color:%s;font-weight:700">%s</div>
+<div style="font-size:%dpx;line-height:1.45;font-weight:800">%s</div>
+<div style="font-size:%dpx;color:#a9abb0">MK · مصطفى خالد · mkelwayzy.vercel.app</div></div>
+<div style="flex:%s;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 400 460" width="%d" height="%d" direction="ltr">%s</svg></div></body></html>'''%(w,h,'column' if pin else 'row','1.2' if pin else '1.3',70 if pin else 56,34 if pin else 28,a['accent'],a['cat'],72 if pin else 50,a['titleAr'],26 if pin else 22,'1' if pin else '0.8',560 if pin else 380,644 if pin else 437,svg)
+    open('/tmp/c.html','w').write(html)
+    out='assets/articles/%s%s.png'%(slug,'-pin' if pin else '')
+    subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size=%d,%d'%(w,h),'--screenshot='+out,'file:///tmp/c.html'],capture_output=True)
+    from PIL import Image
+    im=Image.open(out).convert('RGB'); im.save(out.replace('.png','.jpg'),quality=80,optimize=True); os.remove(out)
+    print(out.replace('.png','.jpg'),os.path.getsize(out.replace('.png','.jpg')))
+for s in sys.argv[1:]:
+    make(s,1200,630); make(s,1000,1500)
