@@ -70,8 +70,25 @@
     if (v && !v.classList.contains("hidden") && typeof window.renderBlogContent === "function") window.renderBlogContent();
   });
 
+  let ARTS = null, artsLoading = false;
+  function loadArts() {
+    if (ARTS || artsLoading) return;
+    artsLoading = true;
+    fetch("/assets/articles.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((j) => {
+      ARTS = Array.isArray(j) ? j : [];
+      const v = document.getElementById("blogView");
+      if (v && !v.classList.contains("hidden")) window.renderBlogContent();
+    }).catch(() => { ARTS = []; });
+  }
+  function filteredArts() {
+    const a = ARTS || [];
+    if (activeFilter === "all" || activeFilter === "articles") return a;
+    if (activeFilter === "arfonts") return a.filter((x) => x.cat === "خطوط عربية");
+    return [];
+  }
   function filteredPosts() {
     const posts = getPosts();
+    if (activeFilter === "articles" || activeFilter === "arfonts") return [];
     if (activeFilter === "all") return posts;
     return posts.filter((p) => p.series === activeFilter);
   }
@@ -82,6 +99,8 @@
     const ar = isAr();
     const filters = [
       { key: "all", label: ar ? "الكل" : "All" },
+      ...(ARTS && ARTS.length ? [{ key: "articles", label: ar ? "مقالات" : "Articles" }] : []),
+      ...(ARTS && ARTS.some((x) => x.cat === "خطوط عربية") ? [{ key: "arfonts", label: ar ? "خطوط عربية" : "Arabic Fonts" }] : []),
       { key: "basics", label: ar ? "أساسيات الجرافيك" : "Design Basics" },
       { key: "african", label: ar ? "التصميم والحضارة الأفريقية" : "African Civilization" },
       { key: "islamic", label: ar ? "التصميم والحضارة الإسلامية" : "Islamic Civilization" },
@@ -107,11 +126,18 @@
     if (!grid) return;
     const ar = isAr();
     const posts = filteredPosts();
-    if (!posts.length) {
+    const arts = filteredArts();
+    const artCard = (a) => `
+        <a class="blog-card is-art" href="/articles/${esc(a.slug)}.html" aria-label="${esc(a.t)}" style="display:block;text-decoration:none;color:inherit">
+          <div class="blog-card-cover" style="aspect-ratio:1200/630"><img src="/assets/articles/${esc(a.slug)}.jpg" alt="${esc(a.alt)}" width="1200" height="630" loading="lazy" decoding="async" /><span class="blog-card-slides">${ar ? "مقال" : "Article"} · ${a.min} ${ar ? "د" : "min"}</span></div>
+          <div class="blog-card-body"><span class="blog-card-series">${esc(a.cat)}</span><h3 class="blog-card-title">${esc(a.t)}</h3><span class="blog-card-date">${formatDate(a.d)}</span></div>
+        </a>`;
+    const artsHtml = arts.map(artCard).join("");
+    if (!posts.length && !arts.length) {
       grid.innerHTML = `<p class="blog-empty">${ar ? "لا توجد مقالات بعد." : "No posts yet."}</p>`;
       return;
     }
-    grid.innerHTML = posts
+    grid.innerHTML = artsHtml + posts
       .map((p) => {
         const title = ar ? p.titleAr : p.titleEn;
         const series = ar ? p.seriesAr : p.seriesEn;
@@ -151,6 +177,7 @@
       subEl.textContent = ar
         ? "كل كاروسيلات بيج إستوديو التعليمية في مكان واحد: تصفّحها سلايد بسلايد."
         : "Every Beige Studio educational carousel in one place, browsable slide by slide.";
+    loadArts();
     renderFilters();
     renderGrid();
   };

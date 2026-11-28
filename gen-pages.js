@@ -147,3 +147,5 @@ w("robots.txt", `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /supaba
 fs.writeFileSync("urls.txt", urls.map((u) => u.loc).join("\n") + "\n");
 fs.copyFileSync("Portfolio.html", "index.html");
 console.log("pages", urls.length, "posts", posts.length, "articles", articles.length, "key", !!KEY);
+
+fs.writeFileSync("assets/articles.json", JSON.stringify(articles.map((a) => ({ slug: a.slug, t: a.titleAr, d: a.date.slice(0, 10), cat: a.cat || "", alt: a.imgAlt || "", min: a.readMin }))));
