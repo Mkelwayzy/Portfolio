@@ -101,8 +101,8 @@ window.BLOG_POSTS = [
     "titleAr": "الجشطالت: الإغلاق والاستمرار",
     "titleEn": "Gestalt: Closure & Continuity",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSNWpwFmjP/",
+    "comingSoon": false,
     "captionAr": "الجشطالت: الإغلاق والاستمرار: العين بتكمّل الناقص.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجشطالت #لوجو #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c105/s-1.jpg",
