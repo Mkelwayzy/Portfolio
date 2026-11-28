@@ -1936,3 +1936,70 @@
 .blog-card-cover.is-reel { background: #0f1115; }
 .blog-card-cover.is-reel img { object-fit: contain; }
 .blog-viewer-caption{white-space:pre-line;}
+
+/* ==================== ADMIN DASHBOARD: MOBILE-FIRST ==================== */
+@media (max-width: 767px) {
+  #adminDashboardView { padding: 0 !important; overflow-x: hidden; }
+  #adminDashboardView .cms-dashboard-frame {
+    min-height: 100dvh; padding: 0 0 96px; border: 0; border-radius: 0; box-shadow: none;
+    max-width: 100%; background: transparent; --cms-gap: 12px;
+  }
+  #adminDashboardView .cms-dashboard-frame > header {
+    position: sticky; top: 0; z-index: 40; border-radius: 0 0 22px 22px !important;
+    padding: 12px 14px !important; gap: 10px !important; flex-wrap: nowrap !important;
+    flex-direction: column; align-items: stretch !important;
+    background: rgba(240,241,243,.92) !important; backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  #adminDashboardView .cms-dashboard-frame > header h1 { font-size: 20px !important; margin-top: 0 !important; }
+  #adminDashboardView .cms-dashboard-frame > header p { display: none; }
+  #adminDashboardView .cms-dashboard-frame > header > div:last-child {
+    display: grid !important; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px;
+  }
+  #cmsHomeBtn { background: #111214 !important; color: #fff !important; }
+  #cmsHomeBtn, #cmsResetDefaultsBtn, #cmsLogoutBtn { min-height: 44px; font-size: 12px !important; padding: 0 8px !important; text-align: center; }
+  #cmsResetDefaultsBtn { border: 1px solid rgba(17,18,20,.12); }
+
+  .cms-dashboard-layout { display: block; padding: 0 12px; }
+  .cms-dashboard-content { padding-top: 12px; min-width: 0; }
+
+  /* bottom tab bar */
+  #adminDashboardView .cms-dashboard-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 50;
+    flex-direction: row; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.9);
+    background: rgba(246,247,248,.95); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 -10px 30px -12px rgba(17,18,20,.3);
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .cms-dashboard-nav::-webkit-scrollbar { display: none; }
+  #adminDashboardView .cms-tab-btn {
+    flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 3px;
+    min-width: 78px; min-height: 56px; padding: 6px 8px; text-align: center; scroll-snap-align: center;
+  }
+  #adminDashboardView .cms-tab-btn:hover { transform: none; }
+  #adminDashboardView .cms-tab-number { width: 24px; height: 24px; flex-basis: 24px; font-size: 10px; }
+  #adminDashboardView .cms-tab-label { font-size: 10.5px; white-space: nowrap; }
+
+  /* cards and forms */
+  #adminDashboardView .cms-tab-panel.glass-card,
+  #adminDashboardView .cms-tab-panel .glass-card { padding: 16px !important; border-radius: 22px !important; }
+  #adminDashboardView .ios-subcard { padding: 14px !important; }
+  #adminDashboardView .cms-tab-panel .grid:not(.cms-layout-canvas) { grid-template-columns: minmax(0, 1fr) !important; }
+  #adminDashboardView .cms-tab-panel .col-span-2,
+  #adminDashboardView .cms-tab-panel [class*="col-span-"] { grid-column: auto !important; }
+  #adminDashboardView input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  #adminDashboardView select, #adminDashboardView textarea {
+    font-size: 16px !important; min-height: 48px; width: 100%; max-width: 100%; border-radius: 14px;
+  }
+  #adminDashboardView textarea { min-height: 96px; }
+  #adminDashboardView label { font-size: 13px !important; }
+  #adminDashboardView button:not(.cms-tab-btn):not(.cms-layout-remove):not(.cms-layout-crop-toggle) { min-height: 44px; }
+  #adminDashboardView input[type="checkbox"], #adminDashboardView input[type="radio"] { width: 22px; height: 22px; min-height: 0; flex: 0 0 22px; }
+  #adminDashboardView .flex-wrap, #adminDashboardView .cms-tab-panel .flex.items-center.justify-between { flex-wrap: wrap; }
+  #adminDashboardView table { display: block; overflow-x: auto; max-width: 100%; }
+  #adminDashboardView img, #adminDashboardView video { max-width: 100%; height: auto; }
+  #adminDashboardView h3 { font-size: 18px !important; }
+  #adminDashboardView [id^="cmsTab"] { min-width: 0; max-width: 100%; }
+  #cmsToastBanner { position: sticky; top: 118px; z-index: 45; }
+}

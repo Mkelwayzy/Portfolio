@@ -66,6 +66,12 @@
     </div>
   </div>
 
+  <script>
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".cms-tab-btn");
+      if (b && window.innerWidth < 768) setTimeout(function () { b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); window.scrollTo(0, 0); var v = document.getElementById("adminDashboardView"); if (v) v.scrollTo({ top: 0 }); }, 30);
+    });
+  </script>
   <!-- Mobile floating menu: nav + contact + PDF in one button -->
   <div id="mobileFab" class="mobile-fab" data-open="false">
     <div id="mobileFabPanel" class="mobile-fab-panel" role="menu" aria-hidden="true">
