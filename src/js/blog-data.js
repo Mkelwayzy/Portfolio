@@ -175,11 +175,11 @@ window.BLOG_POSTS = [
   {
     "id": "c108",
     "series": "basics",
-    "titleAr": "الراستر والفكتور",
+    "titleAr": "الراستر مقابل الفكتور",
     "titleEn": "Raster vs Vector",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSilliFj6k/",
+    "comingSoon": false,
     "captionAr": "الراستر والفكتور: بكسلات ولا معادلات؟.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#فكتور #راستر #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c108/s-1.jpg",
