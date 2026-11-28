@@ -1,5 +1,37 @@
 /* Beige Studio design-education blog: carousel archive + viewer. */
 (function () {
+  /* Duplicate guards shared with the admin: same id, same Instagram post/reel, or same title. */
+  function igKey(u) {
+    const m = /instagram\.com\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/([\w-]+)/i.exec(String(u || ""));
+    return m ? "ig:" + m[1] : "";
+  }
+  function titleKey(t) {
+    return String(t || "").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[\s\p{P}\p{S}]+/gu, "");
+  }
+  function conflictKeys(p) {
+    return [p.id ? "id:" + p.id : "", igKey(p.link), titleKey(p.titleAr) ? "ta:" + titleKey(p.titleAr) : "", titleKey(p.titleEn) ? "te:" + titleKey(p.titleEn) : ""].filter(Boolean);
+  }
+  window.__blogConflict = function (post, others) {
+    const mine = conflictKeys(post);
+    for (const o of others) {
+      if (o === post || (o.id && o.id === post.id && post.__self)) continue;
+      const theirs = conflictKeys(o);
+      const hit = mine.find((k) => theirs.includes(k));
+      if (hit) return { other: o, kind: hit.startsWith("ig:") ? "link" : hit.startsWith("id:") ? "id" : "title" };
+    }
+    return null;
+  };
+  window.__blogDedupe = function (list) {
+    const seen = new Set(), out = [];
+    for (const p of list || []) {
+      const keys = conflictKeys(p);
+      if (keys.some((k) => seen.has(k))) continue;
+      keys.forEach((k) => seen.add(k));
+      out.push(p);
+    }
+    return out;
+  };
+
   let activeFilter = "all";
   let viewerPost = null;
   let viewerIndex = 0;
@@ -29,7 +61,7 @@
 
   function getPosts() {
     const all = Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : []);
-    return all.filter((p) => !p.draft);
+    return window.__blogDedupe(all).filter((p) => !p.draft);
   }
 
   window.addEventListener("cms-blog-updated", function () {

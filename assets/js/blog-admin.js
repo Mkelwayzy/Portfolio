@@ -28,7 +28,7 @@
   function current() {
     if (!posts) {
       const src = Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (window.BLOG_POSTS || []);
-      posts = JSON.parse(JSON.stringify(src));
+      posts = JSON.parse(JSON.stringify(window.__blogDedupe ? window.__blogDedupe(src) : src));
     }
     return posts;
   }
@@ -335,6 +335,15 @@
     if (p.type === "reel" && !p.video) { status(L("Add the reel video", "أضف فيديو الريل"), true); return; }
     if (!p.date) p.date = new Date().toISOString().slice(0, 10);
     if (p.type !== "reel") delete p.video;
+    const others = current().filter((x) => x.id !== p.id);
+    const dup = window.__blogConflict ? window.__blogConflict(p, others) : null;
+    if (dup) {
+      const nm = dup.other.titleAr || dup.other.titleEn || dup.other.id;
+      status(dup.kind === "link"
+        ? L("This Instagram link is already on the blog: ", "رابط إنستغرام هذا موجود بالفعل في المدونة: ") + nm
+        : L("A post with this title already exists: ", "يوجد منشور بنفس العنوان بالفعل: ") + nm, true);
+      return;
+    }
     const btn = $("bpSaveBtn");
     btn.disabled = true;
     const next = current().slice();
@@ -360,7 +369,7 @@
       try { await navigator.clipboard.writeText(p.link); toast(L("Link copied ✓", "تم نسخ الرابط ✓")); } catch (err) { prompt(L("Copy:", "انسخ:"), p.link); }
     } else if (b.dataset.act === "dup") {
       const copy = JSON.parse(JSON.stringify(p));
-      copy.id = newId(); copy.draft = true; copy.date = new Date().toISOString().slice(0, 10);
+      copy.id = newId(); copy.draft = true; copy.link = ""; copy.date = new Date().toISOString().slice(0, 10);
       copy.titleEn = (copy.titleEn ? copy.titleEn + " (copy)" : ""); copy.titleAr = (copy.titleAr ? copy.titleAr + " (نسخة)" : "");
       const before = current().slice();
       const next = before.slice(); next.unshift(copy);

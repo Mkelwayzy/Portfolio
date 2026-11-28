@@ -495,20 +495,20 @@
       search.addEventListener("click", openSearch);
       utilities.insertBefore(search, utilities.firstChild);
     }
+  }
 
-    function addUpgradeFloatingActions() {
-      if (document.getElementById("upgradeActionDock")) return;
-      const dock = document.createElement("div");
-      dock.id = "upgradeActionDock";
-      dock.className = "fixed bottom-4 start-1/2 z-[9500] hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/80 bg-white/75 p-1.5 shadow-lg backdrop-blur md:flex";
-      dock.innerHTML = `
-        <button type="button" data-upgrade-action="brief" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "موجز مشروع" : "Project brief"}</button>
-        <button type="button" data-upgrade-action="pdf" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "PDF مخصص" : "Custom PDF"}</button>
-      `;
-      dock.querySelector('[data-upgrade-action="brief"]').addEventListener("click", openBrief);
-      dock.querySelector('[data-upgrade-action="pdf"]').addEventListener("click", openPdfSelector);
-      document.body.appendChild(dock);
-    }
+  function addUpgradeFloatingActions() {
+    if (document.getElementById("upgradeActionDock")) return;
+    const dock = document.createElement("div");
+    dock.id = "upgradeActionDock";
+    dock.className = "fixed bottom-4 start-1/2 z-[9500] hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/80 bg-white/75 p-1.5 shadow-lg backdrop-blur md:flex";
+    dock.innerHTML = `
+      <button type="button" data-upgrade-action="brief" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "موجز مشروع" : "Project brief"}</button>
+      <button type="button" data-upgrade-action="pdf" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "PDF مخصص" : "Custom PDF"}</button>
+    `;
+    dock.querySelector('[data-upgrade-action="brief"]').addEventListener("click", openBrief);
+    dock.querySelector('[data-upgrade-action="pdf"]').addEventListener("click", openPdfSelector);
+    document.body.appendChild(dock);
   }
 
   function installPwa() {
