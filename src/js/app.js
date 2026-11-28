@@ -468,6 +468,10 @@
       try {
         const raw = localStorage.getItem(CMS_STORAGE_KEY);
         if (raw) applyCmsState(JSON.parse(raw));
+        else {
+          const cached = localStorage.getItem("mk-content-cache");
+          if (cached) applyCmsState(JSON.parse(cached));
+        }
       } catch (error) {
         console.error("Unable to load the previous local portfolio cache.", error);
       }
@@ -491,6 +495,7 @@
           if (resp.status === 406 || resp.status === 404) data = null;
           else if (!resp.ok) throw new Error(`Content request failed (${resp.status})`);
           else data = await resp.clone().json();
+          try { if (data?.content) localStorage.setItem("mk-content-cache", JSON.stringify(data.content)); } catch {}
         }
         cmsRemoteStateLoaded = true;
         cmsRemoteStateExists = Boolean(data);
