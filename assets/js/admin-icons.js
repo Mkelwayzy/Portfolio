@@ -70,7 +70,7 @@
   }
 
   function iconize(b) {
-    if (b.dataset.iconized || b.classList.contains("cms-layout-remove") || b.classList.contains("cms-layout-layer") || b.classList.contains("cms-layout-crop-toggle")) return;
+    if (b.id === "admMore" || b.dataset.iconized || b.classList.contains("cms-layout-remove") || b.classList.contains("cms-layout-layer") || b.classList.contains("cms-layout-crop-toggle")) return;
     if (b.querySelector("svg.ic")) return;
     const label = (b.getAttribute("aria-label") || b.textContent || "").replace(/\s+/g, " ").replace(/^[⌂＋+◫✎☎☺☰♥◐✦×✕‹›]|^\d\d|^Aa/g, "").trim();
     const key = pick(b);

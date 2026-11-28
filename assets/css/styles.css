@@ -2096,3 +2096,82 @@
   #mfabContact { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E"); }
   #mfabPdf { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E"); }
 }
+
+/* ===== Admin: calm, simple, airy (phones) ===== */
+@media (max-width: 1023px) {
+  body.admin-dashboard-active { background: #fafaf9 !important; }
+  #adminDashboardView { background: #fafaf9 !important; }
+  #adminDashboardView .glass-card, #adminDashboardView .ios-subcard, #adminDashboardView .cms-dashboard-frame > header,
+  #adminDashboardView .adm-tile, #adminDashboardView .adm-result, #adminDashboardView #blogAdminList .ios-subcard {
+    background: #fff !important; box-shadow: none !important; border: 0 !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  /* nested boxes disappear: sub-cards inside cards are plain sections */
+  #adminDashboardView .glass-card .ios-subcard, #adminDashboardView .glass-card .glass-card { background: transparent !important; padding: 8px 0 !important; border-radius: 0 !important; }
+  #adminDashboardView .cms-tab-panel { padding-inline: 4px; }
+  #adminDashboardView .cms-tab-panel.glass-card, #adminDashboardView .cms-tab-panel .glass-card { padding: 24px 20px !important; border-radius: 24px !important; }
+  #adminDashboardView .cms-tab-panel { --cms-gap: 20px; }
+  #adminDashboardView .cms-tab-panel > * + * { margin-top: 20px; }
+  #adminDashboardView form, #adminDashboardView .space-y-3 > * + *, #adminDashboardView .space-y-4 > * + * { }
+  #adminDashboardView .grid { gap: 20px !important; }
+  #adminDashboardView label { font-size: 14px !important; font-weight: 600; color: #3b3f45; line-height: 1.5; }
+  #adminDashboardView label > input, #adminDashboardView label > select, #adminDashboardView label > textarea { margin-top: 8px !important; }
+  #adminDashboardView input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), #adminDashboardView select, #adminDashboardView textarea {
+    background: #f4f4f2 !important; border: 1px solid transparent !important; min-height: 52px; padding: 0 16px; box-shadow: none !important; }
+  #adminDashboardView textarea { padding: 14px 16px; }
+  #adminDashboardView input:focus, #adminDashboardView select:focus, #adminDashboardView textarea:focus { background: #fff !important; border-color: #111214 !important; outline: 0; }
+  #adminDashboardView p, #adminDashboardView .text-xs, #adminDashboardView .text-\[11px\] { font-size: 14px !important; line-height: 1.6; }
+  #adminDashboardView [class*="text-[10px]"] { font-size: 12px !important; }
+  #adminDashboardView h3 { font-size: 20px !important; letter-spacing: -.01em; }
+
+  /* header: quiet */
+  #adminDashboardView .cms-dashboard-frame > header { padding: 14px 18px !important; border-radius: 0 0 24px 24px !important; }
+  #adminDashboardView .cms-dashboard-frame > header span, #adminDashboardView .cms-dashboard-frame > header p { display: none !important; }
+  #adminDashboardView .cms-dashboard-frame > header h2 { font-size: 18px !important; margin: 0; }
+  #cmsResetDefaultsBtn { display: none !important; }
+  #adminDashboardView .cms-dashboard-frame > header .ic-btn { background: transparent !important; color: #111214 !important; border: 0 !important; min-height: 44px; }
+  #adminDashboardView .cms-dashboard-frame > header > div { justify-content: space-between; }
+
+  /* bottom bar: flat */
+  #adminDashboardView .cms-dashboard-nav { background: #fff !important; box-shadow: none !important; border-top: 1px solid #eceae6 !important; border-radius: 0 !important; padding-top: 6px; }
+  #adminDashboardView .cms-tab-btn { background: transparent !important; box-shadow: none !important; border: 0 !important; color: #8a8d92 !important; min-height: 52px; }
+  #adminDashboardView .cms-tab-btn.active { background: transparent !important; color: #111214 !important; }
+  #adminDashboardView .cms-tab-btn.active::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #111214; margin-top: 2px; }
+
+  /* home: 2 primary actions + simple list */
+  .adm-hello { padding: 28px 8px 20px; }
+  .adm-hello h2 { font-size: 26px; }
+  #admSearch { background: #fff !important; box-shadow: none !important; border: 0 !important; }
+  .adm-tiles { gap: 14px !important; }
+  .adm-tile { min-height: 110px !important; border-radius: 24px !important; }
+  .adm-tile.ic-btn .ic { width: 30px; height: 30px; color: #111214; }
+  .adm-tile-primary { background: #111214 !important; }
+  .adm-tile-primary .ic { color: #fff !important; }
+  .adm-tiles .adm-tile:nth-child(n+5) { display: none; }
+  .adm-tiles.adm-more .adm-tile:nth-child(n+5) { display: flex; }
+  #admMore { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 14px; min-height: 52px; border-radius: 18px; background: transparent; color: #6b7076; }
+
+  /* blog */
+  #blogAdminList { gap: 12px; }
+  #blogAdminList .ios-subcard { padding: 12px !important; border-radius: 20px !important; }
+  #blogAdminList .ic-btn { background: #f4f4f2 !important; }
+  #cmsTabBlog .glass-card { padding: 24px 20px !important; }
+  #blogAdminForm > * + * { margin-top: 4px; }
+  #blogAdminForm .space-y-4 > * + * { margin-top: 22px !important; }
+  .bp-savebar { background: #fff !important; box-shadow: 0 -1px 0 #eceae6 !important; border-radius: 0 !important; margin: 0 -20px -24px; padding: 12px 20px; }
+  .bp-preview { background: #f4f4f2; color: #111214; }
+  .bp-drop { border-color: #dcdad5; background: transparent !important; }
+  /* collapsed by default: calmer pages */
+  .adm-card > .adm-head { padding-block: 6px; }
+}
+@media (max-width: 1023px) {
+  #adminDashboardView .cms-dashboard-frame > header { flex-direction: row !important; align-items: center !important; flex-wrap: nowrap !important; justify-content: space-between; }
+  #adminDashboardView .cms-dashboard-frame > header h1 { font-size: 18px !important; margin: 0 !important; }
+  #adminDashboardView .cms-dashboard-frame > header > div:last-child { display: flex; gap: 4px; flex: none; }
+  #adminDashboardView .cms-dashboard-frame > header .ic-btn { min-width: 44px !important; width: 44px; padding: 0 !important; }
+}
+@media (max-width: 1023px) {
+  #adminDashboardView .adm-tile-primary { background: #111214 !important; }
+  #adminDashboardView .adm-tiles .adm-tile:nth-child(n+5) { display: none !important; }
+  #adminDashboardView .adm-tiles.adm-more .adm-tile:nth-child(n+5) { display: inline-flex !important; }
+}

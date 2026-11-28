@@ -16,11 +16,20 @@
     else go(k);
   });
 
+  // ---- progressive disclosure: show 4 tiles, rest behind a toggle
+  const tiles = document.getElementById("admTiles");
+  const more = document.createElement("button");
+  more.id = "admMore"; more.type = "button"; more.setAttribute("aria-label", "More"); more.title = "More";
+  more.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+  tiles.insertAdjacentElement("afterend", more);
+  more.addEventListener("click", () => { tiles.classList.toggle("adm-more"); more.style.transform = tiles.classList.contains("adm-more") ? "rotate(90deg)" : ""; });
+
   // ---- search
   const search = document.getElementById("admSearch");
   const results = document.getElementById("admResults");
   search.addEventListener("input", () => {
     const q = search.value.trim().toLowerCase();
+    if (q) tiles.classList.add("adm-more");
     document.querySelectorAll("#admTiles .adm-tile").forEach((t) => {
       t.style.display = !q || t.textContent.toLowerCase().includes(q) ? "" : "none";
     });
@@ -45,7 +54,7 @@
     document.querySelectorAll("#adminDashboardView .cms-tab-panel").forEach((panel) => {
       if (panel.id === "cmsTabHome" || panel.id === "cmsTabBlog") return;
       const cards = Array.from(panel.querySelectorAll(".glass-card, .ios-subcard")).filter((c) => !c.parentElement.closest(".glass-card, .ios-subcard") || c.parentElement.closest(".cms-tab-panel") === panel && !c.parentElement.closest(".glass-card, .ios-subcard"));
-      let first = true;
+      let first = false;
       cards.forEach((card) => {
         if (card.dataset.admCollapsible) return;
         const heading = card.querySelector("h3, h4");
