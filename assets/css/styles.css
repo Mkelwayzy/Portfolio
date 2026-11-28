@@ -1918,3 +1918,17 @@
 }
 
 @media (max-width: 639px) { .mobile-fab-panel .mfab-item { direction: rtl; } html[dir="ltr"] .mobile-fab-panel .mfab-item { direction: ltr; } }
+
+/* ===== Mobile: full-width frosted glass header ===== */
+@media (max-width: 639px) {
+  body > header.fixed { padding-top: 10px; padding-bottom: 10px; }
+  body > header.fixed::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: auto;
+    background: rgba(236,237,240,.86);
+    backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 8px 24px -14px rgba(17,18,20,.35);
+  }
+  body > header.fixed > div { position: relative; z-index: 1; }
+  #homePortfolioView { padding-top: 118px !important; }
+}
