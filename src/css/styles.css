@@ -2446,7 +2446,7 @@ html[data-theme="dark"] .site-loader { background: radial-gradient(circle at 50%
 html[data-theme="dark"] #themeToggleBtn { color: #f2f2f0; }
 
 /* Mobile feed category chips */
-.mfeed-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin: 0 -2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mfeed-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; margin: 0 -16px 4px; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .mfeed-chips::-webkit-scrollbar { display: none; }
 .mfeed-chip { flex: 0 0 auto; border: 1px solid rgba(17,18,20,.14); background: rgba(255,255,255,.7); color: #111214; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; }
 .mfeed-chip.active { background: #111214; color: #fff; border-color: #111214; }
@@ -2483,3 +2483,8 @@ html.adm-dark #cmsTabAnalytics .upgrade-kicker { color: #8b8e95; }
 html #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn .ic,
 html.adm-dark #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn.bg-obsidian .ic,
 html.adm-dark #adminDashboardView .cms-tab-btn.ic-btn.cms-tab-btn.active .ic { color: inherit !important; }
+
+.mfeed-chips::after { content: ""; flex: 0 0 8px; }
+#portfolioSearchBtn { display: none !important; }
+html[data-theme="dark"] #customLogoImg { filter: brightness(0) invert(1); }
+html[data-theme="dark"] #customLogoText { color: #f2f2f0; }

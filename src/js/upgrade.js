@@ -555,16 +555,8 @@
   function addUtilityButtons() {
     const utilities = document.getElementById("headerUtilityControls");
     if (!utilities) return;
-    if (!document.getElementById("portfolioSearchBtn")) {
-      const search = document.createElement("button");
-      search.id = "portfolioSearchBtn";
-      search.type = "button";
-      search.className = "h-8 px-2 rounded-full text-xs font-semibold text-[#111214] hover:bg-white/60";
-      search.setAttribute("aria-label", "Search projects");
-      search.textContent = "⌕";
-      search.addEventListener("click", openSearch);
-      utilities.insertBefore(search, utilities.firstChild);
-    }
+    const oldSearch = document.getElementById("portfolioSearchBtn");
+    if (oldSearch) oldSearch.remove();
   }
 
   function renderSubscribeBox() {
