@@ -17,7 +17,7 @@ const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wri
 const img = (u, wd) => `/_vercel/image?url=${encodeURIComponent(u)}&w=${wd}&q=70`;
 const sets = (u) => `${img(u, 320)} 320w, ${img(u, 480)} 480w, ${img(u, 640)} 640w, ${img(u, 828)} 828w`;
 const plain = (s) => String(s || "").replace(/#\S+/g, "").replace(/\\n|\n/g, " ").replace(/\s+/g, " ").trim();
-for (const d of ["p", "ar", "en", "blog", "articles", "services"]) fs.rmSync(d, { recursive: true, force: true });
+for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates"]) fs.rmSync(d, { recursive: true, force: true });
 const urls = []; // {loc, lastmod, images[], alt[]}
 const add = (loc, lastmod, images) => urls.push({ loc, lastmod, images: images || [] });
 const today = new Date().toISOString().slice(0, 10);
@@ -43,9 +43,9 @@ ${o.type === "article" ? `<meta property="article:published_time" content="${o.d
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}">
 ${(o.ld || []).map(J).join("")}</head><body>
-<header class="top"><div class="w wide"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="/articles/">${t.art}</a><a href="/blog/">${t.blog}</a><a href="/?lang=${lang}#portfolio">${t.port}</a>${o.other ? `<a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</nav></div></header>
+<header class="top"><div class="w wide"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="/articles/">${t.art}</a><a href="/blog/">${t.blog}</a><a href="/cv-templates/">${lang === "ar" ? "قوالب CV" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a>${o.other ? `<a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</nav></div></header>
 <main class="w${o.wide ? " wide" : ""}">${o.body}</main>
-<footer class="f"><div class="w wide"><p>${sh()}</p><p><a href="/articles/">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${BEH}" rel="me noopener">Behance</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${WA}" rel="noopener">WhatsApp</a></p><p>© ${new Date().getFullYear()} ${t.rights}</p></div></footer></body></html>`;
+<footer class="f"><div class="w wide"><p>${sh()}</p><p><a href="/articles/">${t.art}</a><a href="/blog/">${t.blog}</a><a href="/cv-templates/">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a><a href="${BEH}" rel="me noopener">Behance</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${WA}" rel="noopener">WhatsApp</a></p><p>© ${new Date().getFullYear()} ${t.rights}</p></div></footer></body></html>`;
 }
 const pinBtn = (url, media, desc, lang) => `<a class="pin" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(media)}&description=${encodeURIComponent(desc)}" target="_blank" rel="noopener" data-pin-do="buttonPin" data-pin-custom="true">📌 ${lang === "ar" ? "احفظ على Pinterest" : "Save on Pinterest"}</a>`;
 const projFor = (s) => cms.projects.filter((p) => new RegExp(s.match, "i").test([p.categoryEn, p.titleEn].join(" "))).slice(0, 4);
@@ -134,6 +134,48 @@ ${rel.length ? `<h2>اقرأ أيضاً</h2>${artCards(rel)}` : ""}`;
   w("articles/index.html", shell({ lang: "ar", title, desc, url, wide: true, body: `<h1>مقالات التصميم الجرافيكي</h1><p class="lead">${esc(desc)}</p>${artCards(articles) || "<p>قريباً.</p>"}<h2>خدمات التصميم</h2><ul>${services.map((s) => `<li><a href="/ar/services/${s.slug}/">${esc(s.nameAr)}</a></li>`).join("")}</ul>`,
     ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": url, url, name: title, inLanguage: "ar" }, { "@type": "ItemList", itemListElement: articles.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/articles/${a.slug}.html`, name: a.titleAr })) }, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.art, url]])] }] }));
   add(url, today);
+}
+// ---------- CV templates page ----------
+{
+  const url = ORIGIN + "/cv-templates/", title = "قوالب سيرة ذاتية عربي وإنجليزي مجانية متوافقة مع ATS (Word وPDF)", desc = "ثلاثة قوالب سيرة ذاتية نظيفة بالعربية (RTL) والإنجليزية (LTR) بخط IBM Plex Sans Arabic. تحميل مجاني بصيغة DOCX وPDF، بتخطيط من عمود واحد يقرؤه نظام ATS.";
+  const T = [
+    { k: "classic", n: "كلاسيك", d: "عنوان في الوسط وخطوط رفيعة تفصل الأقسام. أهدأ الثلاثة وأنسبها للوظائف الإدارية والمالية والحكومية." },
+    { k: "modern", n: "مودرن", d: "لون أخضر مزرق واحد للاسم وعناوين الأقسام. يعطي السيرة هوية واضحة دون أن يربك القراءة، ويناسب التسويق والتصميم والتقنية." },
+    { k: "compact", n: "مدمج", d: "خط أصغر وأشرطة داكنة للعناوين. يتسع لمحتوى أكثر في صفحة واحدة، ويناسب من لديه سنوات خبرة كثيرة." },
+  ];
+  const card = (x) => `<article class="cvc"><h3>${x.n}</h3><p>${x.d}</p><div class="cvp"><a href="/assets/cv/cv-template-${x.k}-ar.pdf"><img src="/assets/cv/preview-${x.k}-ar.webp" width="520" height="590" decoding="async" alt="قالب سيرة ذاتية ${x.n} بالعربية"></a><a href="/assets/cv/cv-template-${x.k}-en.pdf"><img src="/assets/cv/preview-${x.k}-en.webp" width="520" height="590" decoding="async" alt="${x.k} CV template in English"></a></div><div class="row"><a class="btn" href="/assets/cv/cv-template-${x.k}-ar.docx" download>عربي Word</a><a class="btn o" href="/assets/cv/cv-template-${x.k}-ar.pdf" download>عربي PDF</a><a class="btn" href="/assets/cv/cv-template-${x.k}-en.docx" download>English Word</a><a class="btn o" href="/assets/cv/cv-template-${x.k}-en.pdf" download>English PDF</a></div></article>`;
+  const faq = [
+    ["هل القوالب مجانية فعلاً؟", "نعم. تحميلها مجاني بلا تسجيل ولا بريد إلكتروني، وتستطيع تعديلها كما تشاء لسيرتك الشخصية. لا يجوز إعادة بيعها كقوالب."],
+    ["ما معنى أن السيرة الذاتية متوافقة مع ATS؟", "أنظمة تتبع المتقدمين (ATS) تقرأ النص من الملف ثم تقسمه حسب عناوين الأقسام. لذلك بُنيت القوالب بعمود واحد، وبلا جداول أو صناديق نصية أو صور، وبعناوين أقسام معتادة. هذا يقلل احتمال أن يقرأ النظام ملفك بترتيب مختلط، لكنه لا يضمن القبول، فكل نظام يعمل بطريقته."],
+    ["أي صيغة أرسل للشركة: Word أم PDF؟", "إن لم تحدد الشركة صيغة فأرسل DOCX، لأن النص فيه يُخزَّن بترتيبه المنطقي وهو الأسلم مع النصوص العربية في أنظمة القراءة. استخدم PDF حين تُرسل الملف مباشرة إلى شخص سيقرؤه بعينه، لأن شكله ثابت على كل الأجهزة."],
+    ["لماذا تظهر الحروف مختلفة عندي بعد فتح الملف؟", "لأن الخط غير مثبت على جهازك. حمّل خط IBM Plex Sans Arabic من الرابط أعلاه وثبّته ثم أعد فتح الملف. الخط مرخص بترخيص SIL Open Font License، وهو يسمح بالاستخدام والتوزيع."],
+    ["هل أستطيع فتحها في Google Docs؟", "نعم. ارفع ملف DOCX إلى Google Drive وافتحه بـ Google Docs. الخط متوفر هناك ضمن قائمة الخطوط باسم IBM Plex Sans Arabic، فيبقى الشكل كما هو."],
+    ["كم صفحة يجب أن تكون السيرة الذاتية؟", "صفحة واحدة لمن لديه خبرة أقل من عشر سنوات، وصفحتان كحد أقصى لمن لديه أكثر. القوالب الثلاثة مصممة لتتسع لصفحة واحدة بمحتواها التجريبي."],
+  ];
+  const body = `${bcHtml([[L.ar.home, "/ar/"], ["قوالب السيرة الذاتية", ""]])}<h1>قوالب سيرة ذاتية عربي وإنجليزي مجانية، جاهزة للتحميل</h1>
+<p class="lead">ثلاثة قوالب بعمود واحد، كل قالب بنسختين: عربية من اليمين إلى اليسار، وإنجليزية من اليسار إلى اليمين. تحمّلها بصيغة Word لتعدّل عليها، أو PDF لترى الشكل النهائي. صممتها بخط IBM Plex Sans Arabic لأنه واضح في الأحجام الصغيرة ويجمع العربية واللاتينية في عائلة واحدة.</p>
+<div class="cvg">${T.map(card).join("")}</div>
+<h2>الخط: IBM Plex Sans Arabic</h2>
+<p>الخط مفتوح الترخيص (SIL OFL 1.1). حمّله وثبّته قبل فتح القوالب حتى تظهر كما صُممت. إن استخدمت Google Docs فهو موجود في قائمة الخطوط ولا تحتاج إلى تثبيت.</p>
+<div class="row"><a class="btn" href="/assets/cv/IBM-Plex-Sans-Arabic-OFL.zip" download>حمّل الخط (ZIP مع ملف الترخيص)</a><a class="btn o" href="https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic" rel="noopener">الخط على Google Fonts</a></div>
+<h2>كيف بُنيت لتناسب ATS</h2>
+<ul><li>عمود واحد دون جداول أو صناديق نصية، فيقرأ النظام الملف من الأعلى إلى الأسفل.</li><li>عناوين أقسام معتادة: الملخص المهني، الخبرة العملية، التعليم، المهارات، اللغات.</li><li>نص حقيقي بلا صور ولا أيقونات، وبلا معلومات في الرأس أو التذييل.</li><li>تواريخ واضحة تحت اسم الشركة، وليست في عمود جانبي.</li><li>أشرطة العناوين في القالب المدمج تنسيق فقرة وليست صورة، فلا تعيق قراءة النص.</li></ul>
+<h2>كيف تستعمل القالب في ست خطوات</h2>
+<ol><li>ثبّت الخط من الرابط أعلاه.</li><li>حمّل القالب بالصيغة واللغة التي تحتاجها.</li><li>استبدل النص التجريبي، واحذف الأقسام التي لا تنطبق عليك بدل أن تتركها فارغة.</li><li>اكتب كل نقطة خبرة كإنجاز واحد يبدأ بفعل، وأضف رقماً حيث أمكن.</li><li>خذ كلمات الوظيفة المطلوبة من الإعلان نفسه وضعها في الملخص والمهارات حيث تنطبق فعلاً.</li><li>احفظ الملف باسم واضح مثل «الاسم - المسمى الوظيفي - CV»، وافتح نسخة PDF لتتأكد أن كل شيء في صفحة واحدة.</li></ol>
+<h2>ما الذي يهم في تصميم السيرة الذاتية</h2>
+<p>السيرة الذاتية وثيقة تُقرأ في ثوانٍ، فالتصميم الجيد فيها هو ما يخدم هذه القراءة السريعة. القاعدة العامة في الصنعة: تسلسل بصري واضح بين الاسم والعناوين والنص، هوامش لا تقل عن 1.5 سم، وسطر لا يتجاوز نحو 90 حرفاً، ولون واحد بالكثير. في النص العربي تحديداً، يلزم ارتفاع سطر أكبر قليلاً من الإنجليزي لأن الحروف تمتد فوق الخط وتحته، وهذا مضبوط في القوالب.</p>
+<h2>أسئلة شائعة</h2>
+${faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+<h2>تحتاج سيرة ذاتية مصممة لك؟</h2>
+<p>إن أردت سيرة ذاتية مصممة على خبرتك ومجالك، أو هوية كاملة لحضورك المهني، راسلني على واتساب وأخبرك بما يناسبك.</p>
+<div class="row"><a class="btn" href="${WA}" rel="noopener">تواصل واتساب</a><a class="btn o" href="/ar/services/${services[0].slug}/">${esc(services[0].nameAr)}</a></div>`;
+  const ld = [{ "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "ar", isPartOf: { "@id": ORIGIN + "/#website" }, primaryImageOfPage: ORIGIN + "/assets/cv/og-cv-templates.jpg" },
+    { "@type": "ItemList", itemListElement: T.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "DigitalDocument", name: "قالب سيرة ذاتية " + x.n, description: x.d, inLanguage: ["ar", "en"], isAccessibleForFree: true, author: { "@id": ORIGIN + "/#person" }, encoding: ["docx", "pdf"].map((f) => ({ "@type": "MediaObject", contentUrl: `${ORIGIN}/assets/cv/cv-template-${x.k}-ar.${f}`, encodingFormat: f === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })) } })) },
+    { "@type": "FAQPage", mainEntity: faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) },
+    crumbs([[L.ar.home, ORIGIN + "/ar/"], ["قوالب السيرة الذاتية", url]])] }];
+  w("cv-templates/index.html", shell({ lang: "ar", title: title + " | مصطفى خالد", desc, url, wide: true, og: ORIGIN + "/assets/cv/og-cv-templates.jpg", ogw: 1200, ogh: 630, ogAlt: "قالبا سيرة ذاتية عربي وإنجليزي", body, ld }));
+  add(url, today, [ORIGIN + "/assets/cv/og-cv-templates.jpg"]);
 }
 // ---------- sitemap / robots / indexnow ----------
 const KEY = fs.existsSync("indexnow.key") ? fs.readFileSync("indexnow.key", "utf8").trim() : "";
