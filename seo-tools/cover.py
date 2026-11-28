@@ -7,21 +7,25 @@ ART={
 'caixa-rebrand-tatil-design-2026':'<g><line x1="60" y1="60" x2="340" y2="340" stroke="#1b6dd8" stroke-width="46" stroke-linecap="round"/><line x1="340" y1="60" x2="60" y2="340" stroke="#ff8a1f" stroke-width="46" stroke-linecap="round" opacity=".92"/></g>',
 'visa-logo-refresh-base-design-2026':'<g transform="translate(0,0)"><polygon points="40,40 130,40 200,230 270,40 360,40 240,330 160,330" fill="#fff"/><rect x="40" y="350" width="320" height="22" fill="#ffd23f"/><rect x="40" y="384" width="240" height="22" fill="#ff6b6b"/><rect x="40" y="418" width="160" height="22" fill="#4f6bff"/></g>',
 'pantone-color-of-the-year-2027-what-we-know':'<g>'+''.join('<rect x="%d" y="%d" width="86" height="320" rx="10" fill="%s"/>'%(40+i*92,40+(i%2)*40,c) for i,c in enumerate(['#bfeee9','#6fd3c8','#19b5a5','#0e8c93','#0b5e7a']))+'<text x="400" y="420" font-size="90" fill="#fff" font-family="Noto Sans Arabic" opacity=".9">?</text></g>'}
-def make(slug,w,h):
+def make(slug,w,h,lang='ar'):
     a=json.load(open('src/seo/articles/%s.json'%slug))
+    en=lang=='en'
+    if en:
+        e=json.load(open('src/seo/articles-en/%s.json'%slug)); a=dict(a); a['cat']=e['cat']; a['titleAr']=e['title']
     pin=h>w
     svg=ART.get(slug,'')
-    html='''<html dir="rtl"><body style="margin:0;width:%dpx;height:%dpx;background:#141517;color:#f4f4f1;font-family:'Noto Sans Arabic';display:flex;flex-direction:%s;overflow:hidden">
+    html='''<html dir="%s"><body style="margin:0;width:%dpx;height:%dpx;background:#141517;color:#f4f4f1;font-family:%s;display:flex;flex-direction:%s;overflow:hidden">
 <div style="flex:%s;padding:%dpx;display:flex;flex-direction:column;justify-content:space-between">
 <div style="font-size:%dpx;color:%s;font-weight:700">%s</div>
 <div style="font-size:%dpx;line-height:1.45;font-weight:800">%s</div>
-<div style="font-size:%dpx;color:#a9abb0">MK · مصطفى خالد · mkelwayzy.vercel.app</div></div>
-<div style="flex:%s;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 400 460" width="%d" height="%d" direction="ltr">%s</svg></div></body></html>'''%(w,h,'column' if pin else 'row','1.2' if pin else '1.3',70 if pin else 56,34 if pin else 28,a['accent'],a['cat'],72 if pin else 50,a['titleAr'],26 if pin else 22,'1' if pin else '0.8',560 if pin else 380,644 if pin else 437,svg)
+<div style="font-size:%dpx;color:#a9abb0">%s · mkelwayzy.vercel.app</div></div>
+<div style="flex:%s;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 400 460" width="%d" height="%d" direction="ltr">%s</svg></div></body></html>'''%('ltr' if en else 'rtl',w,h,"'Noto Sans','DejaVu Sans',sans-serif" if en else "'Noto Sans Arabic'",'column' if pin else 'row','1.2' if pin else '1.3',70 if pin else 56,34 if pin else 28,a['accent'],a['cat'],(58 if pin else 38) if en else (72 if pin else 50),a['titleAr'],26 if pin else 22,('MK · Mostafa Khaled' if en else 'MK · مصطفى خالد'),'1' if pin else '0.8',560 if pin else 380,644 if pin else 437,svg)
     open('/tmp/c.html','w').write(html)
-    out='assets/articles/%s%s.png'%(slug,'-pin' if pin else '')
+    out='assets/articles/%s%s%s.png'%(slug,'-en' if en else '','-pin' if pin else '')
     subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size=%d,%d'%(w,h),'--screenshot='+out,'file:///tmp/c.html'],capture_output=True)
     from PIL import Image
     im=Image.open(out).convert('RGB'); im.save(out.replace('.png','.jpg'),quality=80,optimize=True); os.remove(out)
     print(out.replace('.png','.jpg'),os.path.getsize(out.replace('.png','.jpg')))
 for s in sys.argv[1:]:
     make(s,1200,630); make(s,1000,1500)
+    if os.path.exists('src/seo/articles-en/%s.json'%s): make(s,1200,630,'en'); make(s,1000,1500,'en')

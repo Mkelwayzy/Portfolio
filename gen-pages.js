@@ -49,7 +49,7 @@ ${(o.ld || []).map(J).join("")}</head><body>
 <div class="fb"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><p>${lang === "ar" ? "مصمم جرافيك أول 2D و3D. هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات وحملات سوشيال ميديا لعلامات في مصر والسعودية وسلطنة عُمان." : "Senior 2D & 3D graphic designer. Brand identities, 3D product visuals, packaging and social media campaigns for brands in Egypt, Saudi Arabia and Oman."}</p><a class="fcta" href="${WA}" rel="noopener">${t.wa}</a></div>
 <nav class="fc" aria-label="${lang === "ar" ? "روابط سريعة" : "Quick links"}"><h2>${lang === "ar" ? "روابط سريعة" : "Quick links"}</h2><a href="/?lang=${lang}#portfolio">${t.port}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a></nav>
 <nav class="fc" aria-label="${t.svc}"><h2>${t.svc}</h2>${sh()}</nav>
-<div class="fc"><h2>${lang === "ar" ? "تواصل" : "Contact"}</h2><a href="${WA}" rel="noopener">WhatsApp</a><a href="mailto:mkelwayzy@gmail.com">mkelwayzy@gmail.com</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${BEH}" rel="me noopener">Behance</a></div>
+<div class="fc"><h2>${lang === "ar" ? "تواصل" : "Contact"}</h2><a href="${WA}" rel="noopener">WhatsApp</a><a href="mailto:mkelwayzy@gmail.com">mkelwayzy@gmail.com</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${BEH}" rel="me noopener">Behance</a><a href="https://www.linkedin.com/company/beigestudio-eg/" rel="me noopener">LinkedIn</a></div>
 </div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer></body></html>`;
 }
 const pinBtn = (url, media, desc, lang) => `<a class="pin" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(media)}&description=${encodeURIComponent(desc)}" target="_blank" rel="noopener" data-pin-do="buttonPin" data-pin-custom="true">📌 ${lang === "ar" ? "احفظ على Pinterest" : "Save on Pinterest"}</a>`;
@@ -57,7 +57,7 @@ const projFor = (s) => cms.projects.filter((p) => new RegExp(s.match, "i").test(
 const projCards = (list, lang) => `<div class="grid">${list.map((p) => `<figure class="card" style="margin:0"><img src="${img(p.imageUrl, 480)}" srcset="${sets(p.imageUrl)}" sizes="(max-width:600px) 90vw, 240px" width="480" height="480" loading="lazy" decoding="async" alt="${esc(lang === "ar" ? p.titleAr : p.titleEn)}"><div><b>${esc(lang === "ar" ? p.titleAr : p.titleEn)}</b><span>${esc(lang === "ar" ? p.categoryAr : p.categoryEn)} · ${esc(p.year)}</span></div></figure>`).join("")}</div>`;
 const ENART = {};
 if (fs.existsSync("src/seo/articles-en")) for (const f of fs.readdirSync("src/seo/articles-en").filter((f) => f.endsWith(".json"))) { const e = JSON.parse(fs.readFileSync("src/seo/articles-en/" + f, "utf8")); ENART[e.slug] = e; }
-const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter((a) => ENART[a.slug]) : list; return `<div class="grid">${l.map((a) => { const e = lang === "en" ? ENART[a.slug] : null; return `<a class="card" href="${lang === "en" ? "/en" : ""}/articles/${a.slug}.html"><img src="/assets/articles/${a.slug}.jpg" width="600" height="315" loading="lazy" decoding="async" alt="${esc(e ? e.imgAlt : a.imgAlt)}"><div><b>${esc(e ? e.title : a.titleAr)}</b><span>${esc(a.date.slice(0, 10))}</span></div></a>`; }).join("")}</div>`; };
+const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter((a) => ENART[a.slug]) : list; return `<div class="grid">${l.map((a) => { const e = lang === "en" ? ENART[a.slug] : null; return `<a class="card" href="${lang === "en" ? "/en" : ""}/articles/${a.slug}.html"><img src="/assets/articles/${a.slug}${lang === "en" ? "-en" : ""}.jpg" width="600" height="315" loading="lazy" decoding="async" alt="${esc(e ? e.imgAlt : a.imgAlt)}"><div><b>${esc(e ? e.title : a.titleAr)}</b><span>${esc(a.date.slice(0, 10))}</span></div></a>`; }).join("")}</div>`; };
 
 // ---------- service pages + landing ----------
 for (const lang of ["ar", "en"]) {
@@ -122,17 +122,17 @@ const ARTDIR = "articles";
 const AT = { ar: { read: (n) => `${n} دقائق قراءة`, by: "مصطفى خالد", faq: "أسئلة شائعة", src: "المصادر", svc: "خدمات مرتبطة", also: "اقرأ أيضاً", site: "مصطفى خالد", gp: "/articles/" }, en: { read: (n) => `${n} min read`, by: "Mostafa Khaled", faq: "FAQ", src: "Sources", svc: "Related services", also: "Read next", site: "Mostafa Khaled", gp: "/en/articles/" } };
 for (const a of articles) {
   const urls2 = { ar: `${ORIGIN}/articles/${a.slug}.html`, en: `${ORIGIN}/en/articles/${a.slug}.html` };
-  const cover = `${ORIGIN}/assets/articles/${a.slug}.jpg`, pin = `${ORIGIN}/assets/articles/${a.slug}-pin.jpg`;
   const hasEn = !!ENART[a.slug];
   const alts = hasEn ? [["ar", urls2.ar], ["en", urls2.en], ["x-default", urls2.ar]] : [];
   for (const lang of hasEn ? ["ar", "en"] : ["ar"]) {
     const en = lang === "en", E = ENART[a.slug], t = AT[lang], url = urls2[lang];
+    const sfx = en ? "-en" : "", cover = `${ORIGIN}/assets/articles/${a.slug}${sfx}.jpg`, pin = `${ORIGIN}/assets/articles/${a.slug}${sfx}-pin.jpg`;
     const v = en ? { title: E.title, desc: E.desc, lead: E.lead, sections: E.sections, faq: E.faq, sources: E.sources, imgAlt: E.imgAlt, kw: E.kw } : { title: a.titleAr, desc: a.descAr, lead: a.leadAr, sections: a.sections, faq: a.faq, sources: a.sources, imgAlt: a.imgAlt, kw: a.kw };
     const rel = (a.related || []).map((s) => articles.find((x) => x.slug === s)).filter(Boolean).slice(0, 3);
     const svc = (a.service || []).map((s) => services.find((x) => x.slug === s)).filter(Boolean);
     const body = `${bcHtml([[L[lang].home, `/${lang}/`], [L[lang].art, t.gp], [v.title, ""]])}<h1>${esc(v.title)}</h1><p class="meta">${esc(a.date.slice(0, 10))} · ${t.read(a.readMin)} · ${t.by}</p>
 <p class="lead">${esc(v.lead)}</p>
-<figure><img class="hero" src="/assets/articles/${a.slug}.jpg" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
+<figure><img class="hero" src="/assets/articles/${a.slug}${sfx}.jpg" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
 ${v.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.ol ? `<ol>${s.ol.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}`).join("")}
 ${v.faq && v.faq.length ? `<h2>${t.faq}</h2>${v.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}` : ""}
 ${v.sources && v.sources.length ? `<h2>${t.src}</h2><ul class="src">${v.sources.map((s) => `<li><a href="${esc(s.u)}" rel="noopener nofollow">${esc(s.t)}</a></li>`).join("")}</ul>` : ""}

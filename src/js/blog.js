@@ -129,7 +129,7 @@
     const arts = filteredArts();
     const artCard = (a) => { const en = !ar && a.te; const T = en ? a.te : a.t, C = en ? a.ce : a.cat, H = (en ? "/en" : "") + "/articles/" + a.slug + ".html"; return `
         <a class="blog-card is-art" href="${esc(H)}" aria-label="${esc(T)}" style="display:block;text-decoration:none;color:inherit">
-          <div class="blog-card-cover" style="aspect-ratio:1200/630"><img src="/assets/articles/${esc(a.slug)}.jpg" alt="${esc(en ? a.ae : a.alt)}" width="1200" height="630" loading="lazy" decoding="async" /><span class="blog-card-slides">${ar ? "مقال" : "Article"} · ${a.min} ${ar ? "د" : "min"}</span></div>
+          <div class="blog-card-cover" style="aspect-ratio:1200/630"><img src="/assets/articles/${esc(a.slug)}${en ? "-en" : ""}.jpg" alt="${esc(en ? a.ae : a.alt)}" width="1200" height="630" loading="lazy" decoding="async" /><span class="blog-card-slides">${ar ? "مقال" : "Article"} · ${a.min} ${ar ? "د" : "min"}</span></div>
           <div class="blog-card-body"><span class="blog-card-series">${esc(C)}</span><h3 class="blog-card-title">${esc(T)}</h3><span class="blog-card-date">${formatDate(a.d)}</span></div>
         </a>`; };
     const artsHtml = arts.map(artCard).join("");
