@@ -1,0 +1,20 @@
+:root{--bg:#f4f4f1;--fg:#111214;--mut:#5a5c60;--card:#fff;--line:#d9dadb;--acc:#111214}
+html[data-theme=dark]{--bg:#141517;--fg:#f4f4f1;--mut:#a9abb0;--card:#1c1d20;--line:#2b2d31;--acc:#f4f4f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.9 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+a{color:inherit}.w{max-width:760px;margin:0 auto;padding:0 20px}.wide{max-width:1040px}
+header.top{border-bottom:1px solid var(--line)}header.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{font-weight:700;text-decoration:none;letter-spacing:.02em}nav.m{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}nav.m a{text-decoration:none;color:var(--mut)}nav.m a:hover{color:var(--fg)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.35;margin:28px 0 12px}h2{font-size:clamp(21px,3.6vw,27px);line-height:1.45;margin:38px 0 10px}h3{font-size:19px;margin:24px 0 6px}
+p{margin:0 0 16px}.lead{font-size:19px;color:var(--mut)}.meta{font-size:14px;color:var(--mut);margin-bottom:20px}
+ul,ol{padding-inline-start:24px;margin:0 0 18px}li{margin-bottom:6px}
+img{max-width:100%;height:auto;display:block}figure{margin:22px 0}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.hero{border-radius:14px;width:100%;background:var(--card)}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}.row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:block}.card div{padding:12px 14px 14px}.card b{display:block;line-height:1.5}.card span{font-size:14px;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+.bc{font-size:14px;color:var(--mut);margin-top:18px}.bc a{text-decoration:none}
+.src{font-size:15px;color:var(--mut)}.src a{word-break:break-all}
+footer.f{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 44px;font-size:15px;color:var(--mut)}footer.f a{text-decoration:none;margin-inline-end:14px;display:inline-block}
+.pin{display:inline-flex;align-items:center;gap:6px;font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}

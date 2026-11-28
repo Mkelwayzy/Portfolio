@@ -1,0 +1,213 @@
+{
+ "config": {
+  "aboutBioAr": "مصمم جرافيك أول ثنائي وثلاثي الأبعاد (Senior 2D & 3D Graphic Designer) بخبرة واسعة في السوق المصري والسعودي. أتخصص حالياً في التصميم ثلاثي الأبعاد والـ CGI وبناء الهويات البصرية، وأجمع بين الرؤية الفنية والخبرة التقنية في كل مشروع أعمل عليه.",
+  "aboutBioEn": "Senior 2D & 3D Graphic Designer with extensive experience across the Egyptian and Saudi markets. Currently specializing as a 3D Designer, bringing strong creative vision and technical expertise to every brand and visual project.",
+  "heroSubAr": "أبرز هوية مشروعك بأنظمة بصرية متكاملة وتصميمات منتجات ثلاثية الأبعاد عالية الواقعية.",
+  "heroSubEn": "Showcase your identity with strategic brand systems and photorealistic 3D product visuals crafted for impact.",
+  "behanceUrl": "https://www.behance.net/Mkelwayzy",
+  "waNumber": "201002779252"
+ },
+ "projects": [
+  {
+   "id": 11,
+   "year": "2022",
+   "client": "Hempel (Obhur, Jeddah)",
+   "titleAr": "شركة همبل – تصميم منتجات الدهانات ثلاثية الأبعاد",
+   "titleEn": "Hempel – 3D Product Design & Coatings Visualization",
+   "categoryAr": "تصميم المنتجات ثلاثية الأبعاد والتصميم الصناعي",
+   "categoryEn": "3D Product Design & Industrial Visualization",
+   "roleEn": "3D Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/19d4d966-fcbc-4d28-8b35-ae707f81a757.png",
+   "descriptionEn": "A specialized 3D product design and visualization project for 'Hempel' in Obhur, Jeddah, a global leader in protective anti-corrosion coatings and home paints. Created 3D models and renders for a wide range of the brand's products to highlight their quality, durability, and visual appeal.",
+   "descriptionAr": "مشروع تصميم ونمذجة ثلاثية الأبعاد لصالح «شركة همبل» في أبحر بجدة، الرائدة عالمياً في الدهانات المقاومة للصدأ ودهانات المنازل. تم تصميم وتنفيذ مجسمات ورندرة ثلاثية الأبعاد لعدد من منتجات الشركة لإبراز جودتها ومتانتها وجاذبيتها البصرية.",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 10,
+   "year": "2026",
+   "client": "Al Busaidi Royal Family / Omani Heritage",
+   "titleAr": "العائلة البوسعيدية – تصاميم تولي السلطان هيثم ويوم التأسيس",
+   "titleEn": "Al Busaidi Royal Family – Accession & Founding Day Visuals",
+   "categoryAr": "تصميم مناسبات وطنية وملكية",
+   "categoryEn": "Royal & National Commemorative Design",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ae7095a1-8299-4fff-92cc-25926218b5b4.png",
+   "descriptionEn": "A commemorative visual design project consisting of two distinct artworks honoring the Al Busaidi ruling family in Oman: the first celebrating the accession of Sultan Haitham bin Tariq, and the second commemorating the founding of Oman by the Al Busaidi dynasty.",
+   "descriptionAr": "مشروع تصميم بصري تذكاري يتكون من عملين فنيين مميزين للاحتفاء بالعائلة الحاكمة في سلطنة عمان (العائلة البوسعيدية): الأول يوثق ذكرى تولي السلطان هيثم بن طارق مقاليد الحكم، والثاني يحتفي بيوم تأسيس الدولة العمانية على يد العائلة البوسعيدية.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Oman"
+  },
+  {
+   "id": 8,
+   "year": "2026",
+   "client": "Al Fursan Al Arab Car Rental",
+   "titleAr": "شركة الفرسان العرب – حملة تسويق وتصاميم تأجير السيارات",
+   "titleEn": "Al Fursan Al Arab – Car Rental Marketing Campaign & Visuals",
+   "categoryAr": "التسويق عبر السوشيال ميديا وإعلانات قطاع السيارات",
+   "categoryEn": "Social Media Marketing & Automotive Advertising",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c600adda-c64f-4eb5-842c-500e518ae340.png",
+   "descriptionEn": "A comprehensive social media advertising and marketing campaign for 'Al Fursan Al Arab', a prominent car rental company in Saudi Arabia. Designed a rich series of promotional creatives, daily rental offers (Pegas, MG, Tucson, Yaris), airport trip specials, and engaging community posts to drive customer acquisition.",
+   "descriptionAr": "حملة إعلانية وتسويقية متكاملة عبر منصات التواصل الاجتماعي لصالح «شركة الفرسان العرب» لتأجير السيارات في المملكة العربية السعودية. تم تصميم مجموعة غنية من التصاميم الترويجية، عروض الأسعار اليومية (بيجاس، إم جي، توسان، يارس)، عروض مشاوير المطار، والمنشورات التفاعلية لجذب العملاء.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 7,
+   "year": "2024",
+   "client": "Sultan Coffee Corner",
+   "titleAr": "ركن القهوة «سلطان» – تصميم المنيو والهوية البصرية",
+   "titleEn": "Sultan Coffee Corner – Menu Design & Brand Visuals",
+   "categoryAr": "تصميم المنيو والهوية البصرية",
+   "categoryEn": "Menu Design & Graphic Identity",
+   "roleEn": "Graphic & Menu Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9baae9ca-ad0b-46a5-8994-40497bed757b.png",
+   "descriptionEn": "A comprehensive menu design and visual identity project for 'Sultan Coffee Corner', located in Ahmed Maher facing the Baron Palace next to Sultan Hypermarket. Created an engaging, well-structured multi-page menu featuring fresh juices, milkshakes, hot & cold coffees, pancakes, waffles, and special offers.",
+   "descriptionAr": "مشروع تصميم منيو شامل والهوية البصرية لـ «ركن القهوة سلطان»، الواقع في شارع أحمد ماهر أمام قصر البارون بجوار هايبر ماركت السلطان. تم تصميم منيو تفصيلي ومتعدد الصفحات يضم العصائر الطازجة، المايلك شيك، المشروبات الساخنة والباردة، البان كيك، الوافل، والعروض الخاصة بطريقة جذابة ومنظمة.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Egypt"
+  },
+  {
+   "id": 6,
+   "year": "2026",
+   "client": "Shawhid Industrial Roads Co.",
+   "titleAr": "شركة شواهد للطرق الصناعية – تصميم ونمذجة منتج حواجز الطرق ثلاثية الأبعاد",
+   "titleEn": "Shawhid Industrial Roads – 3D Product Design & Visualization",
+   "categoryAr": "تصميم المنتجات ثلاثية الأبعاد والتصميم الصناعي",
+   "categoryEn": "3D Product Design & Industrial Visualization",
+   "roleEn": "3D Product & Industrial Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8c5256fe-12ea-4a11-9858-908ba4c3892e.jpg",
+   "descriptionEn": "A specialized 3D industrial product design project for 'Shawhid Industrial Roads Co.' in Saudi Arabia. Focused on creating innovative rolling safety barriers designed to safely redirect stray vehicles back onto the road, minimizing impact damage for drivers, vehicles, and the barrier structure itself.",
+   "descriptionAr": "مشروع تصميم صناعي ثلاثي الأبعاد لصالح «شركة شواهد للطرق الصناعية» في المملكة العربية السعودية. تركز المشروع على ابتكار وتصميم حواجز الطرق الأسطوانية الماصة للصدمات، والتي تعمل على إعادة المركبات المنحرفة إلى داخل الطريق بأقل قدر ممكن من الأضرار على السائق والمركبة والحاجز نفسه.",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 5,
+   "year": "2026",
+   "client": "Herbal & Oil Products",
+   "titleAr": "منتجات عشبة وزيت – إعادة تصميم المنتج والعبوة ثلاثية الأبعاد",
+   "titleEn": "Herbal & Oil Products – Product Redesign & 3D Packaging",
+   "categoryAr": "تصميم التغليف والعبوات ثلاثية الأبعاد",
+   "categoryEn": "Product Packaging & 3D Design",
+   "roleEn": "Graphic & 3D Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/4406d1f8-09db-4167-895a-3f67f317603b.jpg",
+   "descriptionEn": "A comprehensive product redesign and packaging project for 'Herbal & Oil Products', a specialized wellness and personal care store in Saudi Arabia. Focused on redesigning the exterior product look and developing realistic 3D packaging visualizations to elevate the brand's visual presentation.",
+   "descriptionAr": "مشروع شامل لإعادة تصميم المنتج والتغليف لمتجر «عشبة وزيت»، المتخصص في منتجات العناية الشخصية والعضوية في المملكة العربية السعودية. تركز العمل على إعادة تصميم المظهر الخارجي للمنتج وتطوير تصاميم عبوات ثلاثية الأبعاد واقعية لترقية العرض البصري للعلامة التجارية.",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 4,
+   "year": "2026",
+   "client": "Reem Cookies",
+   "titleAr": "ريم كوكيز – حملة السوشيال ميديا والتسويق",
+   "titleEn": "Reem Cookies – Social Media & Marketing Campaign",
+   "categoryAr": "حملة تسويق عبر منصات التواصل الاجتماعي",
+   "categoryEn": "Social Media Marketing Campaign",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/50b3733f-0fb5-4f92-8a3a-044d5106ee28.png",
+   "descriptionEn": "A dedicated social media and visual design campaign for 'Reem Cookies', a popular productive family brand in Saudi Arabia. Developed in collaboration with a Saudi marketing team to showcase artisanal baked goods, enhance brand engagement, and drive customer reach across digital platforms.",
+   "descriptionAr": "حملة تصميم وبصريات لمبرات التواصل الاجتماعي لبراند «ريم كوكيز»، أحد مشاريع الأسر المنتجة المميزة في المملكة العربية السعودية. تم تنفيذ العمل بالتعاون مع فريق تسويق سعودي لإبراز المخبوزات المصنوعة منزلياً، تعزيز تفاعل الجمهور، ورفع مستوى الوصول للعملاء عبر المنصات الرقمية.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 9,
+   "year": "2026",
+   "client": "Al Fursan Al Arab Car Rental",
+   "titleAr": "شركة الفرسان العرب – حملة اليوم الوطني السعودي",
+   "titleEn": "Al Fursan Al Arab – Saudi National Day Campaign",
+   "categoryAr": "حملة تسويقية بمناسبة اليوم الوطني",
+   "categoryEn": "National Day Marketing Campaign",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ef4e9a4a-7c86-4b1f-b0f6-747ef2d8c837.png",
+   "descriptionEn": "A special national campaign visual identity and social media creatives for 'Al Fursan Al Arab' celebrating the Saudi National Day (Saudi National Day 95 / 'عزنا بطبعنا'). Focused on creating patriotic themes, national motifs, and special festive car rental offers to engage the local community.",
+   "descriptionAr": "هوية بصرية وتصاميم سوشيال ميديا خاصة لحملة وطنية لـ «شركة الفرسان العرب» احتفاءً باليوم الوطني السعودي (اليوم الوطني السعودي 95 / شعار «عزنا بطبعنا»). تركز العمل على دمج الطابع الوطني، الزخارف التراثية، والعروض الاحتفالية الخاصة بتأجير السيارات لمشاركة المجتمع هذه المناسبة.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 3,
+   "year": "2026",
+   "client": "Lumina At-Home Spa",
+   "titleAr": "لومينا سبا المنزلي – الهوية البصرية والحملة التسويقية",
+   "titleEn": "Lumina At-Home Spa – Brand Identity & Marketing Campaign",
+   "categoryAr": "هوية علامة تجارية وتسويق عبر منصات التواصل الاجتماعي",
+   "categoryEn": "Brand Identity & Social Media Marketing",
+   "roleEn": "Brand Identity & Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5d6e12e3-0892-44a2-9382-32744ecf8882.png",
+   "descriptionEn": "A comprehensive brand identity and digital marketing campaign for 'Lumina At-Home Spa', a newly launched home spa service provider in Saudi Arabia. Built the brand from scratch, establishing its visual identity and executing targeted social media campaigns in collaboration with a Saudi marketing team to drive growth and market presence.",
+   "descriptionAr": "هوية بصرية متكاملة وحملة تسويق رقمي لبراند «لومينا سبا»، المزود الجديد لخدمات الإسبا المنزلي في المملكة العربية السعودية. تم بناء العلامة التجارية من الصفر، وتأسيس هويتها البصرية، وتنفيذ حملات مستهدفة عبر منصات التواصل الاجتماعي بالتعاون مع فريق تسويق سعودي لتحقيق النمو وتعزيز الحضور في السوق.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 2,
+   "year": "2026",
+   "client": "Samsu",
+   "titleAr": "براند سمسو – حملة تسويق إلكتروني",
+   "titleEn": "Samsu Brand – E-Commerce Marketing Campaign",
+   "categoryAr": "حملة تسويق إلكتروني",
+   "categoryEn": "Digital Marketing Campaign",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/452fc637-63b0-4f0b-a216-0bd63cc752e3.jpg",
+   "descriptionEn": "A specialized digital marketing and visual design campaign for 'Samsu', a prominent productive family brand in Saudi Arabia. Developed in collaboration with a Saudi marketing team to boost online sales, enhance brand presence, and engage audiences through targeted social media creatives.",
+   "descriptionAr": "حملة تسويق إلكتروني وتصميم بصرية لبراند «سمسو»، أحد مشاريع الأسر المنتجة البارزة في المملكة العربية السعودية. تم تنفيذ المشروع بالتعاون مع فريق تسويق سعودي بهدف زيادة المبيعات عبر الإنترنت، تعزيز حضور العلامة التجارية، والتفاعل مع الجمهور من خلال تصاميم مستهدفة لمنصات التواصل الاجتماعي.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Saudi Arabia"
+  },
+  {
+   "id": 1,
+   "year": "2026",
+   "client": "Dashmed",
+   "titleAr": "داشميد – حملة تسويقية متكاملة",
+   "titleEn": "Dashmed – Integrated Marketing Campaign",
+   "categoryAr": "حملة تسويقية متكاملة",
+   "categoryEn": "Integrated Marketing Campaign",
+   "roleEn": "Graphic Designer",
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/03cb8d41-86ea-452e-9378-55ffb5f07637.png",
+   "descriptionEn": "An integrated visual communication campaign for Dashmed, an Omani pharmaceutical and healthcare company based in Muscat. The project focused on strengthening the brand's digital presence and expanding its community reach through social media designs and a comprehensive range of printed marketing materials.",
+   "descriptionAr": "حملة اتصالية وتسويقية متكاملة لشركة داشميد، المتخصصة في المنتجات الدوائية والرعاية الصحية بمسقط، سلطنة عمان. استهدف المشروع تعزيز الحضور الرقمي للعلامة التجارية وتوسيع نطاق انتشارها المجتمعي من خلال تصاميم منصات التواصل الاجتماعي ومجموعة متنوعة من المواد التسويقية المطبوعة.",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "location": "Oman"
+  }
+ ]
+}
