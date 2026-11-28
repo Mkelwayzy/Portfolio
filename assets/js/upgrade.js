@@ -232,6 +232,26 @@
     document.body.appendChild(banner);
   }
 
+  function contactTargets() {
+    const wa = (document.getElementById("contactWaLink")?.href || "").match(/wa\.me\/(\d+)/);
+    const em = (document.getElementById("contactEmailLink")?.getAttribute("href") || "").replace(/^mailto:/i, "").split("?")[0];
+    return { wa: wa ? wa[1] : "201002779252", email: em || "Mkalwayzy@gmail.com" };
+  }
+
+  function sendViaWhatsApp(payload, lines) {
+    const t = contactTargets();
+    const text = (isArabic() ? "مرحبًا مصطفى، لدي استفسار عن مشروع:" : "Hi Mostafa, I have a project inquiry:") + "\n\n" + lines.filter(([, v]) => String(v || "").trim()).map(([k, v]) => `${k}: ${String(v).trim()}`).join("\n");
+    const url = `https://wa.me/${t.wa}?text=${encodeURIComponent(text)}`;
+    const mail = `mailto:${t.email}?subject=${encodeURIComponent(isArabic() ? "استفسار عن مشروع" : "Project inquiry")}&body=${encodeURIComponent(text)}`;
+    const w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;
+    return mail;
+  }
+
+  function emailFallbackHtml(mail) {
+    return `${isArabic() ? "تم فتح واتساب برسالة جاهزة. " : "WhatsApp opened with your message ready. "}<a href="${mail}" style="text-decoration:underline">${isArabic() ? "أو أرسلها بالبريد" : "Or send by email"}</a>`;
+  }
+
   async function submitInquiry(payload) {
     payload.description = payload.description || payload.brief?.description || "";
     payload.spam_score = spamScore(payload);
@@ -269,7 +289,7 @@
         <label class="upgrade-field">${isArabic() ? "وصف المشروع" : "Project description"}<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
         <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <p id="upgradeContactStatus" class="upgrade-kicker" aria-live="polite"></p>
-        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" data-brief>${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn">${isArabic() ? "إرسال الاستفسار" : "Send inquiry"}</button></div>
+        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" data-brief>${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn">${isArabic() ? "إرسال عبر واتساب" : "Send via WhatsApp"}</button></div>
       </form>
     `);
     modal.querySelector("[data-brief]").addEventListener("click", () => { modal.remove(); openBrief(); });
@@ -291,16 +311,13 @@
         status: "new"
       };
       const status = modal.querySelector("#upgradeContactStatus");
-      status.textContent = isArabic() ? "جارٍ الإرسال…" : "Sending…";
-      try {
-        await submitInquiry(payload);
-        await recordEvent("contact_submission", { projectType: payload.project_type });
-        status.textContent = isArabic() ? "تم إرسال الاستفسار بنجاح." : "Inquiry submitted successfully.";
-        setTimeout(() => modal.remove(), 900);
-      } catch (error) {
-        status.textContent = isArabic() ? "تعذر الإرسال. استخدم البريد أو واتساب." : "Unable to submit. Please use email or WhatsApp.";
-        console.error(error);
-      }
+      const L = isArabic();
+      const mail = sendViaWhatsApp(payload, [
+        [L ? "الاسم" : "Name", payload.name], [L ? "الشركة" : "Company", payload.company], [L ? "البريد" : "Email", payload.email],
+        [L ? "الدولة" : "Country", payload.country], [L ? "نوع المشروع" : "Project type", payload.project_type],
+        [L ? "الميزانية" : "Budget", payload.budget], [L ? "الوصف" : "Description", payload.description]
+      ]);
+      status.innerHTML = emailFallbackHtml(mail);
     });
   }
 
@@ -342,7 +359,7 @@
       modal.querySelectorAll(".brief-step").forEach((section) => section.classList.toggle("active", Number(section.dataset.step) === step));
       progress.style.width = `${step * 25}%`;
       back.disabled = step === 1;
-      next.textContent = step === 4 ? (isArabic() ? "إرسال الموجز" : "Submit brief") : (isArabic() ? "التالي" : "Next");
+      next.textContent = step === 4 ? (isArabic() ? "إرسال عبر واتساب" : "Send via WhatsApp") : (isArabic() ? "التالي" : "Next");
       if (step === 4) {
         const data = new FormData(form);
         const names = [...(form.elements.files?.files || [])].map((file) => file.name);
@@ -381,28 +398,15 @@
         timeline: String(data.get("timeline") || ""),
         communication: String(data.get("communication") || "")
       };
-      status.textContent = isArabic() ? "جارٍ إرسال الموجز…" : "Submitting brief…";
-      try {
-        await submitInquiry({
-          kind: "brief",
-          name: brief.company || brief.title,
-          company: brief.company,
-          email: null,
-          country: brief.targetCountry,
-          project_type: brief.projectType,
-          budget: brief.budget,
-          description: brief.requirements,
-          brief,
-          attachment_names: names,
-          status: "new"
-        });
-        await recordEvent("brief_submission", { projectType: brief.projectType });
-        status.textContent = isArabic() ? "تم إرسال موجز المشروع بنجاح." : "Project brief submitted successfully.";
-        setTimeout(() => modal.remove(), 1000);
-      } catch (error) {
-        status.textContent = isArabic() ? "تعذر إرسال الموجز." : "Unable to submit the brief.";
-        console.error(error);
-      }
+      const L = isArabic();
+      const mail = sendViaWhatsApp(brief, [
+        [L ? "عنوان المشروع" : "Project title", brief.title], [L ? "النوع" : "Type", brief.projectType], [L ? "الشركة" : "Company", brief.company],
+        [L ? "المجال" : "Industry", brief.industry], [L ? "الجمهور" : "Audience", brief.audience], [L ? "الدولة المستهدفة" : "Target country", brief.targetCountry],
+        [L ? "الميزانية" : "Budget", brief.budget], [L ? "المتطلبات" : "Requirements", brief.requirements], [L ? "المخرجات" : "Deliverables", brief.deliverables],
+        [L ? "الحجم" : "Size", brief.size], [L ? "الجدول الزمني" : "Timeline", brief.timeline], [L ? "التواصل المفضل" : "Preferred contact", brief.communication],
+        [L ? "ملفات (أرسلها في المحادثة)" : "Files (send in chat)", names.join(", ")]
+      ]);
+      status.innerHTML = emailFallbackHtml(mail);
     });
     showStep();
   }
