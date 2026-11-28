@@ -24,6 +24,38 @@
   tiles.insertAdjacentElement("afterend", more);
   more.addEventListener("click", () => { tiles.classList.toggle("adm-more"); more.style.transform = tiles.classList.contains("adm-more") ? "rotate(90deg)" : ""; });
 
+  // ---- stats
+  const statsEl = document.getElementById("admStats");
+  const fmtAgo = (iso) => {
+    if (!iso) return "—";
+    const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+    const units = [["day", 86400], ["hour", 3600], ["minute", 60]];
+    const rtf = new Intl.RelativeTimeFormat("ar", { numeric: "auto" });
+    for (const [u, sec] of units) if (Math.abs(diff) >= sec) return rtf.format(Math.round(diff / sec), u);
+    return "الآن";
+  };
+  function postCount() { return (Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : window.BLOG_POSTS || []).length; }
+  async function renderStats() {
+    const ic = window.__admSvg || (() => "");
+    const card = (c, icon, num, label) => `<div class="adm-stat" style="--c:${c}"><span class="adm-stat-ic">${ic(icon)}</span><b class="${num == null ? "adm-skel" : ""}">${num == null ? "&nbsp;&nbsp;&nbsp;" : num}</b><small>${label}</small></div>`;
+    const br = window.__cmsBlogBridge;
+    const local = (() => { try { return localStorage.getItem("admLastEdit"); } catch (e) { return null; } })();
+    statsEl.innerHTML = card("#ff7a45", "news", postCount(), "المنشورات") + card("#8b7bff", "layers", br ? br.projectCount() : 0, "المشاريع") + card("#22d3c5", "clock", null, "آخر تعديل");
+    let iso = br && br.lastEdit ? await br.lastEdit() : null;
+    if (!iso) iso = local;
+    statsEl.innerHTML = card("#ff7a45", "news", postCount(), "المنشورات") + card("#8b7bff", "layers", br ? br.projectCount() : 0, "المشاريع") + card("#22d3c5", "clock", fmtAgo(iso), "آخر تعديل");
+  }
+  window.__admRenderStats = renderStats;
+  tabBtn("home").addEventListener("click", () => setTimeout(renderStats, 30));
+  window.addEventListener("cms-blog-updated", () => { if (!document.getElementById("cmsTabHome").classList.contains("hidden")) renderStats(); });
+
+  // ---- tap feedback (haptic-like)
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    const b = e.target.closest("#adminDashboardView button, #adminDashboardView .adm-tile");
+    if (b && navigator.vibrate) { try { navigator.vibrate(8); } catch (x) {} }
+  }, { passive: true });
+
   // ---- search
   const search = document.getElementById("admSearch");
   const results = document.getElementById("admResults");

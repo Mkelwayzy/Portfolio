@@ -2309,3 +2309,68 @@
   .bp-preview { border-inline-start: 4px solid var(--c); }
 }
 @media (max-width: 1023px) { html.adm-dark #adminDashboardView .cms-dashboard-frame > header .ic { color: #f2f2f3 !important; } }
+
+/* ===== Admin: polish ===== */
+@keyframes admIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes admShimmer { 0% { background-position: -200px 0; } 100% { background-position: 200px 0; } }
+@keyframes admSheetOut { to { transform: translateY(60px); opacity: 0; } }
+@keyframes admPop { 0% { transform: scale(.94); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+.adm-stats { display: none; }
+.adm-skel { display: inline-block; border-radius: 8px; min-width: 38px; background: linear-gradient(90deg, rgba(128,128,128,.15), rgba(128,128,128,.32), rgba(128,128,128,.15)); background-size: 400px 100%; animation: admShimmer 1.2s infinite linear; color: transparent !important; }
+@media (max-width: 1023px) {
+  #adminDashboardView .cms-tab-panel:not(.hidden) { animation: admIn .28s cubic-bezier(.2,.8,.2,1); }
+  #adminDashboardView button, #adminDashboardView .adm-tile { transition: transform .14s ease, background-color .2s ease, opacity .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #adminDashboardView button:active, #adminDashboardView .adm-tile:active { transform: scale(.95); }
+  #adminDashboardView .adm-tiles .adm-tile { animation: admIn .35s cubic-bezier(.2,.8,.2,1) both; }
+  #adminDashboardView .adm-tiles .adm-tile:nth-child(2) { animation-delay: .04s; } #adminDashboardView .adm-tiles .adm-tile:nth-child(3) { animation-delay: .08s; }
+  #adminDashboardView .adm-tiles .adm-tile:nth-child(4) { animation-delay: .12s; } #adminDashboardView .adm-tiles .adm-tile:nth-child(5) { animation-delay: .16s; }
+  #adminDashboardView .adm-tiles .adm-tile:nth-child(6) { animation-delay: .2s; } #adminDashboardView .adm-tiles .adm-tile:nth-child(n+7) { animation-delay: .24s; }
+  #adminDashboardView .cms-tab-btn.active .ic { animation: admPop .35s ease; }
+
+  /* typography */
+  .adm-eyebrow { font-size: 11px !important; letter-spacing: .16em !important; }
+  #adminDashboardView h3 { font-size: 24px !important; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  #adminDashboardView h4 { font-size: 15px !important; font-weight: 700; }
+  #adminDashboardView label { letter-spacing: .005em; }
+  .adm-hello { padding: 24px 6px 18px; }
+  .adm-hello h2 { font-size: 34px !important; line-height: 1.15; }
+  #adminDashboardView .cms-tab-panel > * + * { margin-top: 16px; }
+
+  /* stats */
+  .adm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .adm-stat { background: #fff; border-radius: 20px; padding: 14px 12px; display: flex; flex-direction: column; gap: 2px; background-image: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%); animation: admIn .4s both; }
+  html.adm-dark .adm-stat { background-color: #16171a; }
+  .adm-stat-ic { width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); margin-bottom: 8px; }
+  .adm-stat-ic .ic { width: 18px; height: 18px; }
+  .adm-stat b { font-size: 22px; font-weight: 800; line-height: 1.1; color: #111214; }
+  html.adm-dark .adm-stat b { color: #f2f2f3; }
+  .adm-stat small { font-size: 12px; color: #8b8e95; font-weight: 600; }
+  .adm-stat:nth-child(3) b { font-size: 15px; line-height: 1.5; }
+
+  /* empty state */
+  .adm-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 12px; text-align: center; color: #8b8e95; }
+  .adm-empty .ic { width: 44px; height: 44px; color: var(--c); opacity: .8; margin-bottom: 6px; }
+  .adm-empty b { font-size: 17px; color: inherit; } .adm-empty small { font-size: 13px; }
+  html.adm-dark .adm-empty b { color: #f2f2f3 !important; }
+
+  /* list thumbnails skeleton + rows */
+  #blogAdminList img { background: linear-gradient(90deg, rgba(128,128,128,.12), rgba(128,128,128,.28), rgba(128,128,128,.12)) !important; background-size: 400px 100%; animation: admShimmer 1.4s infinite linear; }
+  #blogAdminList .ios-subcard { animation: admIn .3s both; }
+
+  /* sheet */
+  #blogAdminForm.closing { animation: admSheetOut .2s ease forwards !important; }
+  #blogAdminForm:not(.hidden)::before { width: 40px; height: 4px; margin: -16px auto 20px; }
+  #blogAdminForm:not(.hidden) { box-shadow: 0 0 0 100vmax rgba(0,0,0,.6), 0 -20px 60px -20px rgba(0,0,0,.6) !important; }
+  .bp-preview .bp-ph { width: 64px; aspect-ratio: 4/5; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); flex: none; }
+  .bp-preview .bp-ph .ic { width: 26px; height: 26px; }
+
+  /* header: no clipping */
+  #adminDashboardView .cms-dashboard-frame > header { padding: 10px 12px 10px 16px !important; overflow: visible; }
+  #adminDashboardView .cms-dashboard-frame > header > div:last-child { gap: 2px; }
+  #adminDashboardView .cms-dashboard-frame > header .ic-btn { width: 44px !important; min-width: 44px !important; height: 44px; border-radius: 14px !important; }
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header #cmsLogoutBtn { color: var(--bad) !important; }
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header #cmsLogoutBtn .ic { color: var(--bad) !important; }
+}
+@media (prefers-reduced-motion: reduce) { #adminDashboardView *, .adm-stat { animation: none !important; transition: none !important; } }
+@media (max-width: 1023px) { #blogAdminForm .bp-savebar { bottom: -1px !important; margin-bottom: 0 !important; } #blogAdminForm:not(.hidden) { padding-bottom: 0 !important; } #blogAdminForm:not(.hidden) > .bp-savebar { position: sticky; } }
+@media (max-width: 1023px) { html body #adminDashboardView #blogAdminForm:not(.hidden) { padding-bottom: 0 !important; } }

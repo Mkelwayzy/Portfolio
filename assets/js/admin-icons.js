@@ -54,11 +54,13 @@
     centerv: '<path d="M4 12h16"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/>',
     centerh: '<path d="M12 4v16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
     handshake: '<path d="M3 12l4-4 4 3 3-2 7 6"/><path d="M7 16l3 3M11 17l2 2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
     pin: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'
   };
   const svg = (k) => '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[k] || P.check) + "</svg>";
 
+  window.__admSvg = svg;
   const ID = { cmsHomeBtn: "back", cmsResetDefaultsBtn: "reset", cmsLogoutBtn: "logout", cmsCancelEditProjectBtn: "x", cmsProjectAiDraftBtn: "wand",
     cmsMediaImportButton: "imgplus", cmsPublishProjectPdfsBtn: "filecheck", cmsProjectSubmitBtn: "rocket", blogAdminAddBtn: "plus", bpSaveBtn: "check", bpCancelBtn: "x",
     cmsUseSignatureLogoBtn: "pen", closeProjectImageLightboxBtn: "x", blogViewerClose: "x", blogViewerPrev: "left", blogViewerNext: "right", admThemeBtn: "moon" };

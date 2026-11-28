@@ -35,7 +35,8 @@
     const all = current();
     $("blogAdminCount").textContent = all.length + " posts / منشور" + (Array.isArray(window.__cmsBlogPosts) ? "" : " (not yet saved online / لم يتم الحفظ بعد)");
     const q = (($("blogAdminSearch") || {}).value || "").trim().toLowerCase();
-    list.innerHTML = all.map((p, i) => ({ p, i })).filter(({ p }) => !q || ((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)).map(({ p, i }) => {
+    const emptyHtml = `<div class="adm-empty">${window.__admSvg ? window.__admSvg("news") : ""}<b>${q ? "مفيش نتائج" : "لسه مفيش منشورات"}</b><small>${q ? "جرب كلمة تانية" : "اضغط + لإضافة أول منشور"}</small></div>`;
+    list.innerHTML = all.length && !all.some((p) => !q || ((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)) || !all.length ? emptyHtml : all.map((p, i) => ({ p, i })).filter(({ p }) => !q || ((p.titleEn || "") + " " + (p.titleAr || "")).toLowerCase().includes(q)).map(({ p, i }) => {
       const thumb = (p.slides && p.slides[0]) || "";
       const title = p.titleEn || p.titleAr || p.id;
       return `<div class="ios-subcard rounded-2xl p-3 flex items-center gap-3" data-i="${i}">
@@ -108,7 +109,10 @@
     form.classList.remove("hidden");
     window.scrollTo(0, 0);
   }
-  function closeForm() { form.classList.add("hidden"); editing = null; window.scrollTo(0, 0); }
+  function closeForm() {
+    form.classList.add("closing");
+    setTimeout(() => { form.classList.remove("closing"); form.classList.add("hidden"); editing = null; }, 200);
+  }
 
   function newId() {
     const nums = current().map((p) => parseInt(String(p.id).replace(/\D/g, ""), 10)).filter(Number.isFinite);
@@ -157,7 +161,7 @@
     if (!editing) return;
     const t = $("bpTitleAr").value.trim() || $("bpTitleEn").value.trim() || "(بدون عنوان)";
     const thumb = (editing.slides && editing.slides[0]) || "";
-    $("bpPreview").innerHTML = `<img src="${esc(thumb)}" alt="" /><div><b></b><span></span></div>`;
+    $("bpPreview").innerHTML = (thumb ? `<img src="${esc(thumb)}" alt="" />` : `<div class="bp-ph">${window.__admSvg ? window.__admSvg("image") : ""}</div>`) + `<div><b></b><span></span></div>`;
     $("bpPreview").querySelector("b").textContent = t;
     $("bpPreview").querySelector("span").textContent = (editing.type === "reel" ? "Reel" : "Carousel · " + (editing.slides || []).length + " slides") + ($("bpSoon").checked ? " · SOON" : "");
   }
@@ -250,7 +254,7 @@
       return false;
     }
     const ok = await bridge().save(next);
-    if (ok) { posts = JSON.parse(JSON.stringify(next)); renderList(); if (okMsg) status(okMsg); }
+    if (ok) { posts = JSON.parse(JSON.stringify(next)); try { localStorage.setItem("admLastEdit", new Date().toISOString()); } catch (e) {} renderList(); if (okMsg) status(okMsg); }
     else alert("Not saved: " + (bridge().error() || "unknown error"));
     return ok;
   }

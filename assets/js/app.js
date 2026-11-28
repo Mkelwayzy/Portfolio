@@ -409,7 +409,15 @@
         if (!ok) cmsBlogPosts = previous;
         return ok;
       },
-      error: () => lastCmsSaveError
+      error: () => lastCmsSaveError,
+      projectCount: () => (Array.isArray(portfolioProjects) ? portfolioProjects.length : 0),
+      lastEdit: async () => {
+        try {
+          if (!supabaseClient) return null;
+          const { data } = await supabaseClient.from(CMS_CONTENT_TABLE).select("updated_at").eq("id", 1).maybeSingle();
+          return data && data.updated_at ? data.updated_at : null;
+        } catch (e) { return null; }
+      }
     };
 
     async function saveCmsState(onUploadProgress) {
