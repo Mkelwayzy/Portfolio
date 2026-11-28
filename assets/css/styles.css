@@ -2175,3 +2175,137 @@
   #adminDashboardView .adm-tiles .adm-tile:nth-child(n+5) { display: none !important; }
   #adminDashboardView .adm-tiles.adm-more .adm-tile:nth-child(n+5) { display: inline-flex !important; }
 }
+
+/* ===== Admin: shared list rows, hidden duplicates ===== */
+.adm-tile .adm-ic { display: none; }
+@media (max-width: 1023px) {
+  #adminDashboardView .adm-tile[data-go="blog"], #adminDashboardView .adm-tile[data-go="contact"], #admMore { display: none !important; }
+  #adminDashboardView .adm-tiles .adm-tile:nth-child(n+5) { display: flex !important; }
+  #adminDashboardView .adm-tiles .adm-tile[data-go="blog"], #adminDashboardView .adm-tiles .adm-tile[data-go="contact"] { display: none !important; }
+  .adm-tile .adm-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(17,18,20,.06); flex: none; font-style: normal; }
+  .adm-tile .adm-ic .ic { width: 22px; height: 22px; }
+  .adm-tiles { display: flex !important; flex-direction: column; gap: 10px !important; }
+  .adm-tile { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 14px !important; min-height: 68px !important; padding: 12px 16px !important; border-radius: 20px !important; text-align: start; position: relative; }
+  .adm-tile b { font-size: 16px; font-weight: 700; flex: 1; }
+  .adm-tile span:not(.adm-ic) { display: none; }
+  .adm-tile::after { content: "›"; font-size: 22px; opacity: .4; }
+  [dir="rtl"] .adm-tile::after { content: "‹"; }
+  .adm-tile.ic-btn .ic { width: 22px; height: 22px; }
+}
+
+/* ===== Admin: DARK app theme (default on phones) ===== */
+@media (max-width: 1023px) {
+  html.adm-dark body.admin-dashboard-active, html.adm-dark #adminDashboardView { background: #0b0b0d !important; color: #f2f2f3; }
+  html.adm-dark #adminDashboardView .glass-card, html.adm-dark #adminDashboardView .ios-subcard,
+  html.adm-dark #adminDashboardView .adm-tile, html.adm-dark #adminDashboardView .adm-result,
+  html.adm-dark #adminDashboardView #blogAdminList .ios-subcard { background: #16171a !important; color: #f2f2f3; }
+  html.adm-dark #adminDashboardView .glass-card .ios-subcard, html.adm-dark #adminDashboardView .glass-card .glass-card { background: transparent !important; }
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header { background: #0b0b0d !important; border-bottom: 1px solid #1f2024 !important; border-radius: 0 !important; }
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header h1 { color: #f2f2f3 !important; font-size: 20px !important; font-weight: 800; }
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header .ic-btn { color: #f2f2f3 !important; background: transparent !important; }
+  html.adm-dark #adminDashboardView .text-obsidian, html.adm-dark #adminDashboardView h2, html.adm-dark #adminDashboardView h3, html.adm-dark #adminDashboardView h4, html.adm-dark #adminDashboardView label, html.adm-dark #adminDashboardView b { color: #f2f2f3 !important; }
+  html.adm-dark #adminDashboardView .text-slateText, html.adm-dark #adminDashboardView p, html.adm-dark #adminDashboardView small, html.adm-dark .adm-eyebrow, html.adm-dark #adminDashboardView .adm-tile span { color: #8b8e95 !important; }
+  html.adm-dark #adminDashboardView input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), html.adm-dark #adminDashboardView select, html.adm-dark #adminDashboardView textarea,
+  html.adm-dark #admSearch { background: #1e1f23 !important; color: #f2f2f3 !important; }
+  html.adm-dark #adminDashboardView input::placeholder, html.adm-dark #adminDashboardView textarea::placeholder { color: #6a6d74; }
+  html.adm-dark #adminDashboardView input:focus, html.adm-dark #adminDashboardView select:focus, html.adm-dark #adminDashboardView textarea:focus { background: #1e1f23 !important; border-color: #d9c4a1 !important; }
+  html.adm-dark #adminDashboardView select option { background: #1e1f23; color: #f2f2f3; }
+  /* accent: sand */
+  html.adm-dark #adminDashboardView .bg-obsidian, html.adm-dark #adminDashboardView .adm-tile-primary, html.adm-dark #blogAdminAddBtn { background: #d9c4a1 !important; color: #17130c !important; }
+  html.adm-dark #adminDashboardView .bg-obsidian .ic, html.adm-dark #adminDashboardView .adm-tile-primary b, html.adm-dark #adminDashboardView .adm-tile-primary .ic, html.adm-dark #adminDashboardView .adm-tile-primary span { color: #17130c !important; }
+  html.adm-dark #adminDashboardView .adm-tile-primary .adm-ic { background: rgba(23,19,12,.12); }
+  html.adm-dark #adminDashboardView .adm-tile .adm-ic { background: #232429; }
+  html.adm-dark #adminDashboardView .bg-white\/80, html.adm-dark #adminDashboardView [class*="bg-white"], html.adm-dark #adminDashboardView .bg-black\/5 { background: #232429 !important; color: #f2f2f3 !important; border-color: transparent !important; }
+  html.adm-dark #adminDashboardView .rounded-full.bg-obsidian, html.adm-dark #adminDashboardView button.bg-obsidian { background: #d9c4a1 !important; }
+  html.adm-dark #bpSaveBtn { background: #d9c4a1 !important; color: #17130c !important; }
+  html.adm-dark #adminDashboardView .text-red-700, html.adm-dark #blogAdminList [data-act="del"] { color: #ff8a80 !important; background: rgba(255,138,128,.12) !important; }
+  html.adm-dark #adminDashboardView [class*="bg-red"] { background: rgba(255,138,128,.12) !important; }
+  html.adm-dark #blogAdminList .ic-btn { background: #232429 !important; color: #f2f2f3; }
+  html.adm-dark #blogAdminList .ic-btn[data-act="del"] { background: rgba(255,138,128,.12) !important; }
+  html.adm-dark #adminDashboardView .cms-dashboard-nav { background: #111214 !important; border-top: 1px solid #1f2024 !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn { color: #6f7279 !important; background: transparent !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn.active { color: #d9c4a1 !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn.active::after { background: #d9c4a1; }
+  html.adm-dark #adminDashboardView .adm-card > .adm-head::after, html.adm-dark #adminDashboardView .adm-tile::after { color: #8b8e95; }
+  html.adm-dark #adminDashboardView hr, html.adm-dark #adminDashboardView [class*="border-"] { border-color: #26272c !important; }
+  html.adm-dark .bp-savebar { background: #16171a !important; box-shadow: 0 -1px 0 #26272c !important; }
+  html.adm-dark .bp-preview { background: #1e1f23; color: #f2f2f3; }
+  html.adm-dark .bp-drop { border-color: #34363c; }
+  html.adm-dark #adminDashboardView .cms-tab-panel .glass-card { box-shadow: none !important; }
+  html.adm-dark #adminDashboardView table, html.adm-dark #adminDashboardView td, html.adm-dark #adminDashboardView th { color: #f2f2f3; }
+  html.adm-dark .adm-hello h2 { color: #f2f2f3 !important; font-size: 32px; letter-spacing: -.02em; }
+  html.adm-dark .adm-hello h2 small { color: #8b8e95; font-size: 14px; }
+  html.adm-dark #cmsToastBanner { background: #232429 !important; color: #f2f2f3 !important; }
+}
+
+/* ===== Admin: bottom-sheet form for the blog ===== */
+@media (max-width: 1023px) {
+  #blogAdminForm:not(.hidden) {
+    position: fixed !important; left: 0; right: 0; bottom: 0; top: 7vh; z-index: 70; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: 28px 28px 0 0 !important; padding: 28px 20px 0 !important; margin: 0 !important;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,.55) !important; animation: sheetUp .28s ease;
+  }
+  #blogAdminForm:not(.hidden)::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: rgba(128,128,128,.4); margin: -14px auto 18px; }
+  #blogAdminForm .bp-savebar { position: sticky; bottom: 0; margin: 0 -20px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
+  @keyframes sheetUp { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+.ic-btn.hidden, .ic-btn[hidden] { display: none !important; }
+@media (max-width: 1023px) {
+  html.adm-dark #adminDashboardView .cms-dashboard-frame > header button, html.adm-dark #adminDashboardView .cms-dashboard-frame > header .ic-btn { background: transparent !important; color: #f2f2f3 !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn.bg-obsidian, html.adm-dark #adminDashboardView .cms-tab-btn.active { background: transparent !important; color: #d9c4a1 !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn .cms-tab-number { background: transparent !important; color: inherit !important; }
+  #blogAdminForm:not(.hidden) { background: #fff !important; }
+  html.adm-dark #blogAdminForm:not(.hidden) { background: #16171a !important; }
+  @keyframes sheetUp { from { transform: translateY(40px); } to { transform: none; } }
+}
+
+/* ===== Admin: colour system (per-section accents) ===== */
+#adminDashboardView { --ok: #34d399; --bad: #ff6b6b; --c: #8b7bff; }
+.adm-tile[data-go="blog-new"], .cms-tab-btn[data-cms-tab="blog"], #cmsTabBlog { --c: #ff7a45; }
+.adm-tile[data-go="projects-new"], .cms-tab-btn[data-cms-tab="projects"], #cmsTabProjects { --c: #8b7bff; }
+.adm-tile[data-go="contact"], .cms-tab-btn[data-cms-tab="contact"], #cmsTabContact { --c: #22d3c5; }
+.adm-tile[data-go="content"], .cms-tab-btn[data-cms-tab="content"], #cmsTabContent { --c: #f5c542; }
+.adm-tile[data-go="about"], .cms-tab-btn[data-cms-tab="about"], #cmsTabAbout { --c: #4da3ff; }
+.adm-tile[data-go="resume"], .cms-tab-btn[data-cms-tab="resume"], #cmsTabResume { --c: #a3e635; }
+.adm-tile[data-go="partners"], .cms-tab-btn[data-cms-tab="partners"], #cmsTabPartners { --c: #38bdf8; }
+.adm-tile[data-go="identity"], .cms-tab-btn[data-cms-tab="identity"], #cmsTabIdentity { --c: #f472b6; }
+.adm-tile[data-go="marketing"], .cms-tab-btn[data-cms-tab="marketing"], #cmsTabMarketing { --c: #e879f9; }
+.cms-tab-btn[data-cms-tab="home"] { --c: #d9c4a1; }
+@media (max-width: 1023px) {
+  /* icon chips */
+  #adminDashboardView .adm-tile .adm-ic { background: color-mix(in srgb, var(--c) 20%, transparent) !important; }
+  #adminDashboardView .adm-tile .adm-ic .ic { color: var(--c) !important; }
+  #adminDashboardView .adm-tile { background-image: linear-gradient(120deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 60%) !important; }
+  /* primary tiles: solid gradient */
+  html.adm-dark #adminDashboardView .adm-tile-primary, #adminDashboardView .adm-tile-primary {
+    background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000)) !important; color: #fff !important; }
+  html.adm-dark #adminDashboardView .adm-tile-primary b, #adminDashboardView .adm-tile-primary b { color: #fff !important; }
+  #adminDashboardView .adm-tile-primary .adm-ic { background: rgba(255,255,255,.22) !important; }
+  #adminDashboardView .adm-tile-primary .adm-ic .ic { color: #fff !important; }
+  html.adm-dark #adminDashboardView .adm-tile-primary::after { color: #fff; }
+  /* bottom nav: coloured active, dim colour hint when idle */
+  html.adm-dark #adminDashboardView .cms-tab-btn, #adminDashboardView .cms-tab-btn { color: color-mix(in srgb, var(--c) 55%, #8a8d92) !important; }
+  html.adm-dark #adminDashboardView .cms-tab-btn.active, #adminDashboardView .cms-tab-btn.active { color: var(--c) !important; }
+  #adminDashboardView .cms-tab-btn.active::after { background: var(--c) !important; }
+  #adminDashboardView .cms-tab-btn.active .ic { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent)); }
+  /* panel header gradient + eyebrow */
+  #adminDashboardView .cms-tab-panel > .glass-card:first-child, #adminDashboardView #cmsTabBlog > .glass-card:first-child {
+    background-image: linear-gradient(165deg, color-mix(in srgb, var(--c) 16%, transparent), transparent 50%) !important; }
+  #adminDashboardView .cms-tab-panel .adm-eyebrow, #adminDashboardView #cmsTabBlog span.text-slateText { color: var(--c) !important; }
+  #adminDashboardView .cms-tab-panel input:focus, #adminDashboardView .cms-tab-panel select:focus, #adminDashboardView .cms-tab-panel textarea:focus { border-color: var(--c) !important; }
+  #adminDashboardView .cms-tab-panel input[type=checkbox], #adminDashboardView .cms-tab-panel input[type=radio] { accent-color: var(--c); }
+  #adminDashboardView .adm-card > .adm-head::before { content: ""; position: absolute; inset-inline-start: -2px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--c); opacity: .9; }
+  #adminDashboardView .adm-card > .adm-head { padding-inline-start: 12px; }
+  /* action colours */
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="plus"], #adminDashboardView .ic-btn[data-ik="plus"] { background: var(--c) !important; color: #fff !important; }
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="save"], html.adm-dark #adminDashboardView .ic-btn[data-ik="check"], html.adm-dark #adminDashboardView .ic-btn[data-ik="rocket"], html.adm-dark #adminDashboardView .ic-btn[data-ik="filecheck"], html.adm-dark #bpSaveBtn,
+  #adminDashboardView .ic-btn[data-ik="save"], #adminDashboardView .ic-btn[data-ik="check"], #adminDashboardView .ic-btn[data-ik="rocket"], #adminDashboardView .ic-btn[data-ik="filecheck"], #bpSaveBtn { background: var(--ok) !important; color: #04281b !important; }
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="trash"], #adminDashboardView .ic-btn[data-ik="trash"], html.adm-dark #blogAdminList [data-act="del"] { background: rgba(255,107,107,.16) !important; color: var(--bad) !important; }
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="x"], #adminDashboardView .ic-btn[data-ik="x"] { background: rgba(128,128,128,.18) !important; color: inherit !important; }
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="pen"] { background: color-mix(in srgb, var(--c) 22%, #16171a) !important; color: var(--c) !important; }
+  html.adm-dark #adminDashboardView .ic-btn[data-ik="wand"] { background: linear-gradient(135deg, #8b7bff, #e879f9) !important; color: #fff !important; }
+  #blogAdminAddBtn { box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--c) 70%, transparent) !important; }
+  #bpSaveBtn { box-shadow: 0 8px 24px -10px rgba(52,211,153,.7) !important; }
+  .bp-preview { border-inline-start: 4px solid var(--c); }
+}
+@media (max-width: 1023px) { html.adm-dark #adminDashboardView .cms-dashboard-frame > header .ic { color: #f2f2f3 !important; } }

@@ -86,3 +86,27 @@
   sync();
   window.__admEnhance = enhance;
 })();
+
+/* Theme: dark app-like admin by default, light switchable */
+(function () {
+  const root = document.documentElement;
+  const KEY = "admTheme";
+  const get = () => { try { return localStorage.getItem(KEY) || "dark"; } catch (e) { return "dark"; } };
+  const apply = (th) => {
+    root.classList.toggle("adm-dark", th === "dark");
+    const b = document.getElementById("admThemeBtn");
+    if (b) {
+      b.setAttribute("aria-label", th === "dark" ? "Light mode" : "Dark mode"); b.title = b.getAttribute("aria-label");
+      if (window.__admIconize) window.__admIconize(b, th === "dark" ? "sun" : "moon");
+    }
+  };
+  const header = document.querySelector("#adminDashboardView header > div:last-child");
+  if (header && !document.getElementById("admThemeBtn")) {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "admThemeBtn";
+    b.className = "rounded-full bg-white/80 px-4 py-2.5 text-xs font-semibold text-obsidian";
+    header.insertBefore(b, header.firstChild);
+    b.addEventListener("click", () => { const n = get() === "dark" ? "light" : "dark"; try { localStorage.setItem(KEY, n); } catch (e) {} apply(n); });
+  }
+  apply(get()); setTimeout(() => apply(get()), 0); setTimeout(() => apply(get()), 600);
+})();

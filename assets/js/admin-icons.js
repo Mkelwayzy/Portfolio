@@ -33,20 +33,45 @@
     download: '<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
     align: '<path d="M4 6h16M4 12h10M4 18h16"/>',
-    upload: '<path d="M12 16V5M7 9l5-5 5 5"/><path d="M5 20h14"/>'
+    upload: '<path d="M12 16V5M7 9l5-5 5 5"/><path d="M5 20h14"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    news: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M18 9h2v9a2 2 0 0 1-2 2"/><path d="M8 8h7M8 12h7M8 16h4"/>',
+    sqpen: '<path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.5 3.5a2 2 0 0 1 3 3L13 15l-4 1 1-4z"/>',
+    folderplus: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14h6"/>',
+    briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M3 13h18"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M13 16V8M18 16v-3"/>',
+    monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    building: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/>',
+    imgplus: '<path d="M14 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 18l5-5 4 4"/><path d="M18 3v6M15 6h6"/>',
+    rocket: '<path d="M5 19c0-3 1-5 3-6l5-5c3-3 6-3 7-4 0 1 0 4-4 7l-5 5c-1 2-3 3-6 3z"/><path d="M5 19l-1.500 1.500"/><circle cx="15" cy="9" r="1.300"/>',
+    filecheck: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14.500l2 2 3.500-3.500"/>',
+    moon: '<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>',
+    centerv: '<path d="M4 12h16"/><path d="M8 8l4-4 4 4M8 16l4 4 4-4"/>',
+    centerh: '<path d="M12 4v16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+    handshake: '<path d="M3 12l4-4 4 3 3-2 7 6"/><path d="M7 16l3 3M11 17l2 2"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/>',
+    pin: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>'
   };
   const svg = (k) => '<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[k] || P.check) + "</svg>";
 
   const ID = { cmsHomeBtn: "back", cmsResetDefaultsBtn: "reset", cmsLogoutBtn: "logout", cmsCancelEditProjectBtn: "x", cmsProjectAiDraftBtn: "wand",
-    cmsMediaImportButton: "upload", cmsPublishProjectPdfsBtn: "save", cmsProjectSubmitBtn: "upload", blogAdminAddBtn: "plus", bpSaveBtn: "check", bpCancelBtn: "x",
-    cmsUseSignatureLogoBtn: "pen", closeProjectImageLightboxBtn: "x", blogViewerClose: "x", blogViewerPrev: "left", blogViewerNext: "right" };
-  const TAB = { home: "home", projects: "folder", content: "text", resume: "file", partners: "users", about: "user", contact: "phone", identity: "palette", marketing: "spark", blog: "book" };
-  const GO = { "blog-new": "plus", "projects-new": "folder", blog: "book", contact: "phone", content: "text", about: "user", resume: "file", partners: "users", identity: "palette", marketing: "spark" };
+    cmsMediaImportButton: "imgplus", cmsPublishProjectPdfsBtn: "filecheck", cmsProjectSubmitBtn: "rocket", blogAdminAddBtn: "plus", bpSaveBtn: "check", bpCancelBtn: "x",
+    cmsUseSignatureLogoBtn: "pen", closeProjectImageLightboxBtn: "x", blogViewerClose: "x", blogViewerPrev: "left", blogViewerNext: "right", admThemeBtn: "moon" };
+  const TAB = { home: "home", projects: "layers", content: "text", resume: "file", partners: "users", about: "user", contact: "phone", identity: "palette", marketing: "spark", blog: "news" };
+  const GO = { "blog-new": "sqpen", "projects-new": "folderplus", blog: "news", contact: "phone", content: "text", about: "user", resume: "file", partners: "users", identity: "palette", marketing: "spark" };
   const RULES = [
+    [/education/i, "cap"], [/password|key/i, "key"], [/^(save|update|apply|publish)/i, "save"],
+    [/experience/i, "briefcase"], [/statistic|stat\b/i, "chart"], [/software/i, "monitor"], [/expertise|skill/i, "star"], [/sector/i, "building"],
+    [/partner/i, "handshake"], [/\btag\b/i, "tag"], [/section/i, "layout"], [/education/i, "cap"], [/resume/i, "file"], [/about/i, "user"], [/contact/i, "phone"], [/content/i, "text"],
     [/delete|remove|حذف|مسح|^[×✕]$/i, "trash"], [/cancel|إلغاء/i, "x"], [/^\+|add|new|جديد|import/i, "plus"],
     [/save|publish|apply|update|حفظ|نشر/i, "save"], [/edit|تعديل/i, "pen"], [/view|معاينة/i, "eye"], [/^up$|top/i, "up"], [/^down$|bottom/i, "down"],
-    [/left/i, "left"], [/right/i, "right"], [/center/i, "align"], [/grid|شبكة/i, "grid"], [/free|canvas|مساحة/i, "canvas"], [/signature|logo/i, "pen"],
-    [/default|nordic|sand|emerald|gray|slate|stone|mist/i, "palette"], [/password|key/i, "key"], [/ai|ذكاء/i, "wand"]
+    [/left/i, "left"], [/right/i, "right"], [/center y/i, "centerv"], [/center x/i, "centerh"], [/center/i, "align"], [/grid|شبكة/i, "grid"], [/free|canvas|مساحة/i, "canvas"], [/signature|logo/i, "pen"],
+    [/gray/i, "grid"], [/nordic|slate/i, "shield"], [/sand|stone/i, "layout"], [/emerald|mist/i, "pin"], [/password|key/i, "key"], [/\bai\b|ذكاء/i, "wand"]
   ];
 
   function pick(b) {
@@ -66,15 +91,24 @@
     if (/openProjectPage/.test(oc)) return "eye";
     const t = (b.getAttribute("aria-label") || b.dataset.label || b.textContent || "").trim();
     for (const [re, k] of RULES) if (re.test(t)) return k;
-    return "check";
+    window.__admUnmatched = (window.__admUnmatched || []).concat(t.slice(0, 40));
+    return t.length > 22 ? null : "check";
   }
 
   function iconize(b) {
-    if (b.id === "admMore" || b.dataset.iconized || b.classList.contains("cms-layout-remove") || b.classList.contains("cms-layout-layer") || b.classList.contains("cms-layout-crop-toggle")) return;
+    if (b.id === "admMore" || b.id === "admThemeBtn" || b.dataset.iconized || b.classList.contains("cms-layout-remove") || b.classList.contains("cms-layout-layer") || b.classList.contains("cms-layout-crop-toggle")) return;
     if (b.querySelector("svg.ic")) return;
     const label = (b.getAttribute("aria-label") || b.textContent || "").replace(/\s+/g, " ").replace(/^[⌂＋+◫✎☎☺☰♥◐✦×✕‹›]|^\d\d|^Aa/g, "").trim();
     const key = pick(b);
     if (!key) return;
+    b.dataset.ik = key;
+    if (b.classList.contains("adm-tile")) {
+      b.dataset.iconized = "1";
+      if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", b.textContent.trim());
+      const old = b.querySelector("i"); if (old) old.remove();
+      b.insertAdjacentHTML("afterbegin", '<em class="adm-ic">' + svg(key) + "</em>");
+      return;
+    }
     if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", label || key);
     if (!b.title) b.title = b.getAttribute("aria-label");
     b.dataset.iconized = "1";
@@ -82,6 +116,7 @@
     b.innerHTML = svg(key);
   }
 
+  window.__admIconize = (b, key) => { b.dataset.iconized = '1'; b.dataset.ik = key; b.classList.add('ic-btn'); b.innerHTML = svg(key); };
   function run() {
     document.querySelectorAll("#adminDashboardView button, #blogViewer .blog-viewer-btn").forEach(iconize);
   }

@@ -106,10 +106,9 @@
     editingIsNew = isNew;
     fillForm();
     form.classList.remove("hidden");
-    listCard.classList.add("hidden");
     window.scrollTo(0, 0);
   }
-  function closeForm() { form.classList.add("hidden"); listCard.classList.remove("hidden"); editing = null; window.scrollTo(0, 0); }
+  function closeForm() { form.classList.add("hidden"); editing = null; window.scrollTo(0, 0); }
 
   function newId() {
     const nums = current().map((p) => parseInt(String(p.id).replace(/\D/g, ""), 10)).filter(Number.isFinite);
