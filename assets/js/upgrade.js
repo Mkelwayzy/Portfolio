@@ -183,12 +183,12 @@
   }
 
   async function recordEvent(eventType, metadata = {}) {
-    if (sessionStorage.getItem("mk-analytics-opt-out") === "1") return;
+    if (sessionStorage.getItem("mk-analytics-opt-out") === "1" || sessionStorage.getItem("mk-no-analytics-table") === "1") return;
     const keys = visitorKeys();
     try {
       const client = await getSupabase();
       if (!client) return;
-      await client.from("portfolio_analytics_events").insert({
+      const { error: insertError } = await client.from("portfolio_analytics_events").insert({
         visitor_key: keys.visitor,
         session_key: keys.session,
         event_type: eventType,
@@ -196,23 +196,28 @@
         path: location.hash || location.pathname,
         metadata
       });
+      if (insertError && (insertError.code === "PGRST205" || insertError.code === "42P01")) sessionStorage.setItem("mk-no-analytics-table", "1");
     } catch (error) {
       console.debug("Analytics event was not recorded.", error);
     }
   }
 
+  let availabilityLoaded = false;
   async function loadAvailability() {
     try {
+      if (sessionStorage.getItem("mk-no-availability-table") === "1") return;
       const client = await getSupabase();
       if (!client) return;
-      const { data } = await client.from("portfolio_availability").select("*").eq("id", 1).maybeSingle();
-      if (data) availability = data;
+      const { data, error: availError } = await client.from("portfolio_availability").select("*").eq("id", 1).maybeSingle();
+      if (availError && (availError.code === "PGRST205" || availError.code === "42P01")) sessionStorage.setItem("mk-no-availability-table", "1");
+      if (data) { availability = data; availabilityLoaded = true; }
     } catch (error) {
       console.debug("Availability could not be loaded.", error);
     }
   }
 
   function availabilityBanner() {
+    if (!availabilityLoaded) return;
     if (!availability?.status) return;
     const current = document.getElementById("availabilityUpgradeBanner");
     if (current) current.remove();
@@ -628,7 +633,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     initializeTheme();
     addUtilityButtons();
-    addUpgradeFloatingActions();
     enhanceImageLoading();
     installPwa();
     easterEggs();

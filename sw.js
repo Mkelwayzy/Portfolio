@@ -1,5 +1,5 @@
 /* Network-first so new deploys always show immediately; cache is only the offline fallback. */
-const CACHE = "mk-portfolio-v8";
+const CACHE = "mk-portfolio-v9";
 const SHELL = ["./Portfolio.html", "./assets/favicon.svg", "./assets/icon-192.png"];
 
 self.addEventListener("install", (event) => {
