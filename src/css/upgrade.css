@@ -84,3 +84,9 @@ html.adm-open .wa-fab{display:none}
 @keyframes mkshimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
 .mfeed-media,.blog-card-cover{background-image:linear-gradient(90deg,#e5e6e8 0,#f0f1f2 50%,#e5e6e8 100%);background-size:400px 100%;animation:mkshimmer 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.mfeed-media,.blog-card-cover{animation:none}}
+.blog-subscribe{position:relative;max-width:480px;margin:32px auto 0;text-align:center}
+.blog-subscribe-title{font-size:13px;font-weight:600;margin-bottom:10px}
+.blog-subscribe-row{display:flex;gap:8px}
+.blog-subscribe-row input{flex:1;min-width:0;border-radius:999px;padding:10px 16px;font-size:13px;border:1px solid rgba(0,0,0,.12);background:#fff}
+.blog-subscribe-row button{border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;background:#111214;color:#fff}
+.blog-subscribe-note{font-size:12px;margin-top:8px;min-height:16px}

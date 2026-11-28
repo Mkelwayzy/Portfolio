@@ -324,7 +324,7 @@
             <label class="upgrade-field">${isArabic() ? "الدولة (اختياري)" : "Country (optional)"}<input name="country" maxlength="100" /></label>
           </div>
         </section>
-        <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+        <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none" />
         <p id="upgradeContactStatus" class="upgrade-kicker" aria-live="polite"></p>
         <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" id="contactSecondary">${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn" id="contactPrimary">${isArabic() ? "التالي" : "Next"}</button></div>
       </form>
@@ -562,6 +562,40 @@
     }
   }
 
+  function renderSubscribeBox() {
+    const grid = document.getElementById("blogGrid");
+    if (!grid) return;
+    let box = document.getElementById("blogSubscribe");
+    if (!box) {
+      box = document.createElement("form");
+      box.id = "blogSubscribe";
+      box.className = "blog-subscribe";
+      grid.parentNode.insertBefore(box, grid.nextSibling);
+      box.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const L = isArabic();
+        const email = box.elements.email.value.trim();
+        const note = box.querySelector(".blog-subscribe-note");
+        if (box.elements.website.value) return;
+        note.textContent = L ? "جارٍ الاشتراك…" : "Subscribing…";
+        const t = contactTargets();
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(t.email)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "New blog subscriber", _captcha: "false", _replyto: email, email, source: "blog" }) });
+        const data = await res.json().catch(() => ({}));
+          if (!res.ok || String(data.success) !== "true") throw new Error("failed");
+          note.textContent = L ? "تم الاشتراك. شكرًا لك!" : "Subscribed. Thank you!";
+          box.elements.email.value = "";
+        } catch (e) {
+          note.innerHTML = `<a href="mailto:${t.email}?subject=${encodeURIComponent("Subscribe")}&body=${encodeURIComponent(email)}" style="text-decoration:underline">${L ? "تعذر الاشتراك الآن، اضغط للاشتراك بالبريد" : "Could not subscribe now, tap to subscribe by email"}</a>`;
+        }
+      });
+    }
+    const L = isArabic();
+    const keep = box.elements.email ? box.elements.email.value : "";
+    box.innerHTML = `<p class="blog-subscribe-title">${L ? "اشترك لتصلك الكاروسيلات الجديدة" : "Get new carousels by email"}</p><div class="blog-subscribe-row"><input name="email" type="email" required maxlength="180" placeholder="${L ? "بريدك الإلكتروني" : "Your email"}" aria-label="${L ? "البريد الإلكتروني" : "Email"}" /><button type="submit">${L ? "اشترك" : "Subscribe"}</button></div><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none" /><p class="blog-subscribe-note" aria-live="polite"></p>`;
+    box.elements.email.value = keep;
+  }
+
   function addWhatsAppFab() {
     if (document.getElementById("waFab")) return;
     const a = document.createElement("a");
@@ -720,7 +754,17 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initializeTheme();
+    try {
+      const want = new URLSearchParams(location.search).get("lang") || localStorage.getItem("mk-lang");
+      if ((want === "ar" || want === "en") && document.documentElement.lang !== want) setTimeout(() => { if (document.documentElement.lang !== want) document.getElementById("langToggleBtn")?.click(); }, 1200);
+      new MutationObserver(() => { try { localStorage.setItem("mk-lang", document.documentElement.lang); } catch (e) {} }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    } catch (e) {}
     addWhatsAppFab();
+    if (typeof window.renderBlogContent === "function") {
+      const baseRender = window.renderBlogContent;
+      window.renderBlogContent = function () { baseRender.apply(this, arguments); renderSubscribeBox(); };
+      renderSubscribeBox();
+    }
     addUtilityButtons();
     enhanceImageLoading();
     installPwa();

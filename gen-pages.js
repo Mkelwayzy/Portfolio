@@ -31,4 +31,17 @@ for (const p of posts) {
 }
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+for (const [lang, title, desc] of [["ar", "مصطفى خالد | مصمم جرافيك: هوية بصرية وتصميم ثلاثي الأبعاد", "مصطفى خالد، مصمم جرافيك متخصص في الهوية البصرية وتصور المنتجات ثلاثية الأبعاد لعملاء في مصر والسعودية."], ["en", "Mostafa Khaled | Graphic Designer: Brand Identity & 3D", "Mostafa Khaled is a graphic designer specializing in brand identity, 3D product visualization, and CGI for clients in Egypt and Saudi Arabia."]]) {
+  fs.mkdirSync(lang, { recursive: true });
+  const target = `${ORIGIN}/Portfolio.html?lang=${lang}`;
+  fs.writeFileSync(`${lang}/index.html`, `<!DOCTYPE html>
+<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${ORIGIN}/${lang}/"><link rel="alternate" hreflang="ar" href="${ORIGIN}/ar/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${ORIGIN}/assets/icon-512.png">
+<meta http-equiv="refresh" content="0; url=${target}"><script>location.replace(${JSON.stringify(target)})</script></head><body><a href="${target}">${esc(title)}</a></body></html>
+`);
+  urls.push(`${ORIGIN}/${lang}/`);
+}
+fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log("pages", posts.length);
