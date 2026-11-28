@@ -221,6 +221,13 @@
     ensureShareButton();
     const shareBtn = document.getElementById("blogViewerShare");
     if (shareBtn) shareBtn.textContent = ar ? "مشاركة" : "Share";
+    const likeBtn = document.getElementById("blogViewerLike");
+    if (likeBtn && viewerPost) {
+      let liked = {};
+      try { liked = JSON.parse(localStorage.getItem("mk-liked") || "{}"); } catch (e) {}
+      likeBtn.setAttribute("aria-pressed", liked[viewerPost.id] ? "true" : "false");
+      likeBtn.querySelector("span").textContent = ar ? "أعجبني" : "Like";
+    }
     const followBtn = document.getElementById("blogViewerFollow");
     if (followBtn) followBtn.textContent = ar ? "تابعنا على إنستجرام" : "Follow on Instagram";
     try { history.replaceState(null, "", "#blog/" + viewerPost.id); } catch (e) {}
@@ -263,6 +270,22 @@
     follow.href = "https://www.instagram.com/beigestudio.eg/";
     link.parentNode.insertBefore(row, link);
     row.appendChild(link);
+    const like = document.createElement("button");
+    like.id = "blogViewerLike";
+    like.type = "button";
+    like.className = "blog-viewer-link mk-like";
+    like.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span></span>' + [0, 1, 2, 3, 4, 5].map((n) => '<i style="--a:' + n * 60 + 'deg;--n:' + n + '"></i>').join("");
+    like.addEventListener("click", () => {
+      if (!viewerPost) return;
+      let liked = {};
+      try { liked = JSON.parse(localStorage.getItem("mk-liked") || "{}"); } catch (e) {}
+      if (liked[viewerPost.id]) delete liked[viewerPost.id]; else liked[viewerPost.id] = 1;
+      try { localStorage.setItem("mk-liked", JSON.stringify(liked)); } catch (e) {}
+      like.classList.remove("mk-pop"); void like.offsetWidth;
+      if (liked[viewerPost.id]) like.classList.add("mk-pop");
+      updateViewer();
+    });
+    row.appendChild(like);
     row.appendChild(share);
     row.appendChild(follow);
   }

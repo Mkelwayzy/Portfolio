@@ -639,7 +639,30 @@
   function installPwa() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);
     installPrompt();
+    microInteractions();
     if (location.hash === "#contact") setTimeout(() => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} document.getElementById("contactNowBtn")?.click(); }, 900);
+  }
+
+  function microInteractions() {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const contact = document.getElementById("contactNowBtn");
+    if (contact && !reduced) {
+      const ring = () => { contact.classList.remove("mk-ring"); void contact.offsetWidth; contact.classList.add("mk-ring"); };
+      try { if (!sessionStorage.getItem("mk-ring")) { sessionStorage.setItem("mk-ring", "1"); setTimeout(ring, 4000); } } catch (e) {}
+      contact.addEventListener("click", ring);
+    }
+    const pdf = document.getElementById("downloadPdfBtn");
+    if (pdf) pdf.addEventListener("click", () => {
+      if (pdf.classList.contains("mk-dl-busy")) return;
+      pdf.classList.add("mk-dl-busy");
+      setTimeout(() => {
+        pdf.classList.remove("mk-dl-busy");
+        const failed = document.querySelector("#projectContactModal, #contactModal:not(.hidden)");
+        if (failed) return;
+        pdf.classList.add("mk-dl-done");
+        setTimeout(() => pdf.classList.remove("mk-dl-done"), 1200);
+      }, 2400);
+    });
   }
 
   function installPrompt() {

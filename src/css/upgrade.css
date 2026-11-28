@@ -106,3 +106,22 @@ html[dir="rtl"] .upgrade-btn.is-send::before { transform: scaleX(-1); }
 html[dir="rtl"] .upgrade-btn.is-send.plane-go::before { animation-name: mk-plane-rtl; }
 @keyframes mk-plane-rtl { 0% { transform: scaleX(-1); opacity: 1 } 60% { transform: translate(-14px, -14px) scaleX(-1) scale(.8); opacity: 0 } 61% { transform: translate(14px, 14px) scaleX(-1); opacity: 0 } 100% { transform: scaleX(-1); opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { #themeToggleBtn svg, .upgrade-btn.is-send.plane-go::before { animation: none } .mobile-fab-toggle { transition: none } }
+
+/* Bell ring (contact), like burst (blog), download ring (PDF): adapted from UI Moments (MIT, (c) 2026 guanmo-ai) */
+@keyframes mk-ring { 0%,100% { transform: rotate(0) } 15% { transform: rotate(24deg) } 30% { transform: rotate(-20deg) } 45% { transform: rotate(14deg) } 60% { transform: rotate(-9deg) } 75% { transform: rotate(4deg) } }
+#contactNowBtn svg { transform-origin: 50% 8%; }
+#contactNowBtn.mk-ring svg, #contactNowBtn:hover svg { animation: mk-ring .9s ease-in-out; }
+.mk-like { display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.mk-like svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .35s var(--mk-spring), fill .2s; }
+.mk-like[aria-pressed="true"] svg { fill: #e5484d; stroke: #e5484d; }
+.mk-like.mk-pop svg { animation: mk-heart .5s var(--mk-spring); }
+@keyframes mk-heart { 0% { transform: scale(.6) } 60% { transform: scale(1.35) } 100% { transform: scale(1) } }
+.mk-like i { position: absolute; left: 14px; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: #e5484d; opacity: 0; pointer-events: none; }
+.mk-like.mk-pop i { animation: mk-burst .55s ease-out; animation-delay: calc(var(--n) * 0ms); }
+@keyframes mk-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) } 100% { opacity: 0; transform: rotate(var(--a)) translateX(20px) scale(.4) } }
+#downloadPdfBtn.mk-dl-busy svg, #downloadPdfBtn.mk-dl-done svg { display: none; }
+#downloadPdfBtn.mk-dl-busy::before, #downloadPdfBtn.mk-dl-done::before { content: ""; width: 16px; height: 16px; flex: none; box-sizing: border-box; }
+#downloadPdfBtn.mk-dl-busy::before { border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: mk-spin .7s linear infinite; }
+@keyframes mk-spin { to { transform: rotate(360deg) } }
+#downloadPdfBtn.mk-dl-done::before { background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; animation: mk-heart .45s var(--mk-spring); }
+@media (prefers-reduced-motion: reduce) { #contactNowBtn.mk-ring svg, #contactNowBtn:hover svg, .mk-like.mk-pop svg, .mk-like.mk-pop i, #downloadPdfBtn.mk-dl-done::before { animation: none } #downloadPdfBtn.mk-dl-busy::before { animation-duration: 1.6s } }
