@@ -215,8 +215,8 @@ window.BLOG_POSTS = [
     "titleAr": "التباين في النص",
     "titleEn": "Text Contrast",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSqerkmlvh/",
+    "comingSoon": false,
     "captionAr": "التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#التباين #WCAG #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c109/s-1.jpg",
