@@ -65,8 +65,7 @@ window.BLOG_POSTS = [
     "titleAr": "الجشطالت: القرب والتشابه",
     "titleEn": "Gestalt: Proximity & Similarity",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSFaY9FoKH/",
     "captionAr": "الجشطالت: القرب والتشابه: العين بتجمّع لوحدها.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجشطالت #تصميم #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c104/s-1.jpg",
