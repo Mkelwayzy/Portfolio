@@ -1,5 +1,6 @@
 import json,subprocess,sys,os
 ART={
+'design-museum-10-year-posters-calvert-ive':'<rect x="40" y="90" width="320" height="220" rx="22" fill="#f5c400" stroke="#111" stroke-width="10"/><path d="M110 200 H290 M240 160 L290 200 L240 240" stroke="#111" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="185" y="310" width="30" height="100" fill="#888"/>',
 'cairo-arabic-typeface-ofl-review':'<text x="200" y="310" font-size="340" fill="#2fb4a0" text-anchor="middle" font-family="Noto Sans Arabic" font-weight="800">ق</text><rect x="60" y="360" width="280" height="14" fill="#fff" opacity=".5"/>',
 'thmanyah-arabic-typeface-review-2026':'<text x="200" y="300" font-size="340" fill="#f2c230" text-anchor="middle" font-family="Noto Sans Arabic" font-weight="800">ث</text><rect x="60" y="350" width="280" height="14" fill="#fff" opacity=".5"/>',
 'egyptian-museum-turin-new-identity-2026':'<g fill="none" stroke="#e8b923" stroke-width="30" stroke-linecap="round"><path d="M40 120 C110 40 170 200 240 120 S350 60 370 140"/><path d="M40 230 C110 150 170 310 240 230 S350 170 370 250" stroke="#1c9a82"/><path d="M40 340 C110 260 170 420 240 340 S350 280 370 360" stroke="#2b4cb3"/></g>',
