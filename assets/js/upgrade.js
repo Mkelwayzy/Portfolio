@@ -252,6 +252,32 @@
     return `${isArabic() ? "تم فتح واتساب برسالة جاهزة. " : "WhatsApp opened with your message ready. "}<a href="${mail}" style="text-decoration:underline">${isArabic() ? "أو أرسلها بالبريد" : "Or send by email"}</a>`;
   }
 
+  async function deliverInquiry(subjectTag, lines, statusEl, replyTo) {
+    const t = contactTargets();
+    const L = isArabic();
+    const fields = lines.filter(([, v]) => String(v || "").trim());
+    const text = (L ? "مرحبًا مصطفى، لدي استفسار عن مشروع:" : "Hi Mostafa, I have a project inquiry:") + "\n\n" + fields.map(([k, v]) => `${k}: ${String(v).trim()}`).join("\n");
+    const wa = `https://wa.me/${t.wa}?text=${encodeURIComponent(text)}`;
+    const mail = `mailto:${t.email}?subject=${encodeURIComponent(L ? "استفسار عن مشروع" : "Project inquiry")}&body=${encodeURIComponent(text)}`;
+    statusEl.textContent = L ? "جارٍ الإرسال…" : "Sending…";
+    try {
+      const body = { _subject: `Portfolio ${subjectTag}: ${fields[0] ? fields[0][1] : ""}`.slice(0, 150), _template: "table", _captcha: "false", message: text };
+      fields.forEach(([k, v]) => { body[k] = String(v); });
+      if (replyTo) body._replyto = replyTo;
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(t.email)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "send failed");
+      statusEl.innerHTML = `${L ? "تم الإرسال، وهنرد عليك قريبًا. " : "Sent. I will get back to you soon. "}<a href="${wa}" target="_blank" rel="noopener" style="text-decoration:underline">${L ? "كلمني على واتساب" : "Chat on WhatsApp too"}</a>`;
+      return true;
+    } catch (error) {
+      console.warn("form delivery failed, using WhatsApp", error);
+      const w = window.open(wa, "_blank", "noopener");
+      if (!w) location.href = wa;
+      statusEl.innerHTML = `${L ? "تم فتح واتساب برسالة جاهزة. " : "WhatsApp opened with your message ready. "}<a href="${mail}" style="text-decoration:underline">${L ? "أو أرسلها بالبريد" : "Or send by email"}</a>`;
+      return false;
+    }
+  }
+
   async function submitInquiry(payload) {
     payload.description = payload.description || payload.brief?.description || "";
     payload.spam_score = spamScore(payload);
@@ -312,12 +338,13 @@
       };
       const status = modal.querySelector("#upgradeContactStatus");
       const L = isArabic();
-      const mail = sendViaWhatsApp(payload, [
+      const btn = event.submitter; if (btn) btn.disabled = true;
+      await deliverInquiry("inquiry", [
         [L ? "الاسم" : "Name", payload.name], [L ? "الشركة" : "Company", payload.company], [L ? "البريد" : "Email", payload.email],
         [L ? "الدولة" : "Country", payload.country], [L ? "نوع المشروع" : "Project type", payload.project_type],
         [L ? "الميزانية" : "Budget", payload.budget], [L ? "الوصف" : "Description", payload.description]
-      ]);
-      status.innerHTML = emailFallbackHtml(mail);
+      ], status, payload.email);
+      if (btn) btn.disabled = false;
     });
   }
 
@@ -399,14 +426,15 @@
         communication: String(data.get("communication") || "")
       };
       const L = isArabic();
-      const mail = sendViaWhatsApp(brief, [
+      next.disabled = true;
+      await deliverInquiry("brief", [
         [L ? "عنوان المشروع" : "Project title", brief.title], [L ? "النوع" : "Type", brief.projectType], [L ? "الشركة" : "Company", brief.company],
         [L ? "المجال" : "Industry", brief.industry], [L ? "الجمهور" : "Audience", brief.audience], [L ? "الدولة المستهدفة" : "Target country", brief.targetCountry],
         [L ? "الميزانية" : "Budget", brief.budget], [L ? "المتطلبات" : "Requirements", brief.requirements], [L ? "المخرجات" : "Deliverables", brief.deliverables],
         [L ? "الحجم" : "Size", brief.size], [L ? "الجدول الزمني" : "Timeline", brief.timeline], [L ? "التواصل المفضل" : "Preferred contact", brief.communication],
         [L ? "ملفات (أرسلها في المحادثة)" : "Files (send in chat)", names.join(", ")]
-      ]);
-      status.innerHTML = emailFallbackHtml(mail);
+      ], status, null);
+      next.disabled = false;
     });
     showStep();
   }
