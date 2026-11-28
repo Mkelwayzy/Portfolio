@@ -727,6 +727,16 @@
     easterEggs();
     loadAvailability().then(availabilityBanner);
     recordEvent("page_view");
+    // Prefetch the first blog covers when idle, unless data saver or a slow network is on.
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    idle(() => {
+      if (window.__slowNet || !window.BLOG_POSTS) return;
+      (window.BLOG_POSTS || []).filter((p) => p.slides && p.slides[0] && !p.comingSoon).slice(0, 6).forEach((p) => {
+        const l = document.createElement("link");
+        l.rel = "prefetch"; l.as = "image"; l.href = window.__O(p.slides[0], 480);
+        document.head.appendChild(l);
+      });
+    });
 
     document.addEventListener("keydown", (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === "k") {

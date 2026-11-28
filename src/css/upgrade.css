@@ -81,3 +81,6 @@ body.theme-transition, body.theme-transition * {
 html.adm-open .wa-fab{display:none}
 .blog-viewer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .blog-viewer-actions .blog-viewer-link{margin:0;cursor:pointer;background:none;border:0;font:inherit}
+@keyframes mkshimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.mfeed-media,.blog-card-cover{background-image:linear-gradient(90deg,#e5e6e8 0,#f0f1f2 50%,#e5e6e8 100%);background-size:400px 100%;animation:mkshimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.mfeed-media,.blog-card-cover{animation:none}}
