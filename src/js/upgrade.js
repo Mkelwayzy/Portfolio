@@ -155,6 +155,10 @@
       { label: isArabic() ? "التبديل للوضع الداكن" : "Switch to Dark Theme", action: () => applyTheme("dark") },
       { label: isArabic() ? "التبديل للوضع الفاتح" : "Switch to Light Theme", action: () => applyTheme("light") }
     ];
+    const blogList = Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (window.BLOG_POSTS || []);
+    blogList.filter((p) => p && p.id && !p.draft && !p.comingSoon && !(p.publishAt && new Date(p.publishAt) > new Date())).forEach((p) => {
+      commands.push({ label: `${isArabic() ? "مدونة: " : "Blog: "}${p.titleAr} ${p.titleEn || ""}`.trim(), action: () => { window.PortfolioDataBridge?.switchPage?.("blog"); setTimeout(() => window.openBlogViewer?.(p.id), 150); } });
+    });
     const modal = modalShell("commandPalette", isArabic() ? "لوحة الأوامر" : "Command palette", `<div class="command-palette"><input id="commandInput" type="search" autocomplete="off" placeholder="${isArabic() ? "ابحث عن أمر..." : "Search commands..."}" /><div id="commandList" class="command-list"></div></div>`, true);
     const input = modal.querySelector("#commandInput");
     const list = modal.querySelector("#commandList");

@@ -6741,8 +6741,8 @@
         if (hash.startsWith("#project/")) {
           const id = parseInt(hash.replace("#project/", ""), 10);
           if (cmsPortfolioContentReady && !isNaN(id)) openProjectPage(id);
-        } else if (hash === "#resume" || hash === "#partners" || hash === "#about" || hash === "#blog") {
-          switchPage(hash.replace("#", ""));
+        } else if (hash === "#resume" || hash === "#partners" || hash === "#about" || hash === "#blog" || hash.startsWith("#blog/")) {
+          switchPage(hash.replace("#", "").split("/")[0]);
         } else if (hash === "#admin" && supabaseClient) {
           switchPage("admin");
         }

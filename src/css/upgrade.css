@@ -79,3 +79,5 @@ body.theme-transition, body.theme-transition * {
 .wa-fab{position:fixed;left:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
 .wa-fab:active{transform:scale(.94)}
 html.adm-open .wa-fab{display:none}
+.blog-viewer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.blog-viewer-actions .blog-viewer-link{margin:0;cursor:pointer;background:none;border:0;font:inherit}

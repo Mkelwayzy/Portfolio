@@ -120,6 +120,7 @@
     $("bpLink").value = p.link || "";
     $("bpSoon").checked = !!p.comingSoon;
     $("bpDraft").checked = !!p.draft;
+    $("bpPublishAt").value = p.publishAt || "";
     $("bpAutosave").textContent = "";
     $("bpCaption").value = p.captionAr || p.captionEn || "";
     status("");
@@ -138,6 +139,7 @@
     p.link = $("bpLink").value.trim();
     p.comingSoon = $("bpSoon").checked;
     if ($("bpDraft").checked) p.draft = true; else delete p.draft;
+    if ($("bpPublishAt").value) p.publishAt = $("bpPublishAt").value; else delete p.publishAt;
     const cap = $("bpCaption").value.trim();
     p.captionAr = cap;
     p.captionEn = cap;

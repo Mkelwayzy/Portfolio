@@ -61,7 +61,8 @@
 
   function getPosts() {
     const all = Array.isArray(window.__cmsBlogPosts) ? window.__cmsBlogPosts : (Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : []);
-    return window.__blogDedupe(all).filter((p) => !p.draft);
+    const now = Date.now();
+    return window.__blogDedupe(all).filter((p) => !p.draft && !(p.publishAt && new Date(p.publishAt).getTime() > now));
   }
 
   window.addEventListener("cms-blog-updated", function () {
@@ -217,10 +218,53 @@
         });
       });
     }
+    ensureShareButton();
+    const shareBtn = document.getElementById("blogViewerShare");
+    if (shareBtn) shareBtn.textContent = ar ? "مشاركة" : "Share";
+    const followBtn = document.getElementById("blogViewerFollow");
+    if (followBtn) followBtn.textContent = ar ? "تابعنا على إنستجرام" : "Follow on Instagram";
+    try { history.replaceState(null, "", "#blog/" + viewerPost.id); } catch (e) {}
     const prevBtn = document.getElementById("blogViewerPrev");
     const nextBtn = document.getElementById("blogViewerNext");
     if (prevBtn) prevBtn.disabled = viewerIndex === 0;
     if (nextBtn) nextBtn.disabled = viewerIndex === viewerPost.slides.length - 1;
+  }
+
+  function postUrl(p) {
+    return location.origin + "/p/" + encodeURIComponent(p.id) + ".html";
+  }
+
+  function ensureShareButton() {
+    if (document.getElementById("blogViewerShare")) return;
+    const meta = document.querySelector("#blogViewerModal .blog-viewer-meta");
+    const link = document.getElementById("blogViewerLink");
+    if (!meta || !link) return;
+    const row = document.createElement("div");
+    row.className = "blog-viewer-actions";
+    const share = document.createElement("button");
+    share.id = "blogViewerShare";
+    share.type = "button";
+    share.className = "blog-viewer-link";
+    share.addEventListener("click", async () => {
+      if (!viewerPost) return;
+      const ar = isAr();
+      const title = ar ? viewerPost.titleAr : viewerPost.titleEn;
+      const data = { title, text: title, url: postUrl(viewerPost) };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(data.url); share.textContent = ar ? "تم نسخ الرابط" : "Link copied"; setTimeout(updateViewer, 1500); }
+      } catch (e) {}
+    });
+    const follow = document.createElement("a");
+    follow.id = "blogViewerFollow";
+    follow.className = "blog-viewer-link";
+    follow.target = "_blank";
+    follow.rel = "noopener";
+    follow.href = "https://www.instagram.com/beigestudio.eg/";
+    link.parentNode.insertBefore(row, link);
+    row.appendChild(link);
+    row.appendChild(share);
+    row.appendChild(follow);
   }
 
   window.openBlogViewer = function (postId) {
@@ -247,6 +291,7 @@
     }
     document.body.classList.remove("blog-viewer-open");
     viewerPost = null;
+    if (/^#blog\//.test(location.hash)) { try { history.replaceState(null, "", "#blog"); } catch (e) {} }
   }
 
   function stepViewer(delta) {
@@ -290,5 +335,11 @@
       }, { passive: true });
     }
     window.renderBlogContent();
+    const m = /^#blog\/([\w-]+)/.exec(location.hash);
+    if (m) {
+      const id = m[1];
+      const tryOpen = () => { if (getPosts().some((p) => p.id === id)) { window.PortfolioDataBridge?.switchPage?.("blog"); window.openBlogViewer(id); return true; } return false; };
+      if (!tryOpen()) window.addEventListener("cms-blog-updated", tryOpen, { once: true });
+    }
   });
 })();
