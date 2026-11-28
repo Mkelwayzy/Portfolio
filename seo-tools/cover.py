@@ -1,5 +1,6 @@
 import json,subprocess,sys,os
 ART={
+'cairo-arabic-typeface-ofl-review':'<text x="200" y="310" font-size="340" fill="#2fb4a0" text-anchor="middle" font-family="Noto Sans Arabic" font-weight="800">ق</text><rect x="60" y="360" width="280" height="14" fill="#fff" opacity=".5"/>',
 'thmanyah-arabic-typeface-review-2026':'<text x="200" y="300" font-size="340" fill="#f2c230" text-anchor="middle" font-family="Noto Sans Arabic" font-weight="800">ث</text><rect x="60" y="350" width="280" height="14" fill="#fff" opacity=".5"/>',
 'egyptian-museum-turin-new-identity-2026':'<g fill="none" stroke="#e8b923" stroke-width="30" stroke-linecap="round"><path d="M40 120 C110 40 170 200 240 120 S350 60 370 140"/><path d="M40 230 C110 150 170 310 240 230 S350 170 370 250" stroke="#1c9a82"/><path d="M40 340 C110 260 170 420 240 340 S350 280 370 360" stroke="#2b4cb3"/></g>',
 'caixa-rebrand-tatil-design-2026':'<g><line x1="60" y1="60" x2="340" y2="340" stroke="#1b6dd8" stroke-width="46" stroke-linecap="round"/><line x1="340" y1="60" x2="60" y2="340" stroke="#ff8a1f" stroke-width="46" stroke-linecap="round" opacity=".92"/></g>',
