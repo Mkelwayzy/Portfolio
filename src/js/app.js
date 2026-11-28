@@ -4597,7 +4597,7 @@
         const knownRatio = ratios[proj.imageUrl || ""] || "1 / 1";
         el.innerHTML = `
           <div class="mfeed-media" style="aspect-ratio:${knownRatio}">
-            <img src="${safe(__O(src))}" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+            <img src="${safe(__O(src, 640))}" srcset="${[320, 480, 640, 828, 1080].map((w) => `${safe(__O(src, w))} ${w}w`).join(", ")}" sizes="100vw" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
             <span class="mfeed-num">${String(index + 1).padStart(2, "0")}</span>
           </div>
           <div class="mfeed-body">
