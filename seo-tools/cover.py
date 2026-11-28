@@ -1,5 +1,6 @@
 import json,subprocess,sys,os
 ART={
+'caixa-rebrand-tatil-design-2026':'<g><line x1="60" y1="60" x2="340" y2="340" stroke="#1b6dd8" stroke-width="46" stroke-linecap="round"/><line x1="340" y1="60" x2="60" y2="340" stroke="#ff8a1f" stroke-width="46" stroke-linecap="round" opacity=".92"/></g>',
 'visa-logo-refresh-base-design-2026':'<g transform="translate(0,0)"><polygon points="40,40 130,40 200,230 270,40 360,40 240,330 160,330" fill="#fff"/><rect x="40" y="350" width="320" height="22" fill="#ffd23f"/><rect x="40" y="384" width="240" height="22" fill="#ff6b6b"/><rect x="40" y="418" width="160" height="22" fill="#4f6bff"/></g>',
 'pantone-color-of-the-year-2027-what-we-know':'<g>'+''.join('<rect x="%d" y="%d" width="86" height="320" rx="10" fill="%s"/>'%(40+i*92,40+(i%2)*40,c) for i,c in enumerate(['#bfeee9','#6fd3c8','#19b5a5','#0e8c93','#0b5e7a']))+'<text x="400" y="420" font-size="90" fill="#fff" font-family="Noto Sans Arabic" opacity=".9">?</text></g>'}
 def make(slug,w,h):
