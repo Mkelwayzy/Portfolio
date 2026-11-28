@@ -90,3 +90,19 @@ html.adm-open .wa-fab{display:none}
 .blog-subscribe-row input{flex:1;min-width:0;border-radius:999px;padding:10px 16px;font-size:13px;border:1px solid rgba(0,0,0,.12);background:#fff}
 .blog-subscribe-row button{border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;background:#111214;color:#fff}
 .blog-subscribe-note{font-size:12px;margin-top:8px;min-height:16px}
+
+/*! Spring curve and micro-interaction ideas adapted from UI Moments (MIT, (c) 2026 guanmo-ai) https://github.com/guanmo-ai/ui-moments . See /assets/NOTICE-ui-moments.txt */
+:root { --mk-spring: cubic-bezier(.3, 1.45, .5, 1); }
+@keyframes mk-icon-pop { 0% { transform: rotate(-90deg) scale(.4); opacity: 0 } 100% { transform: none; opacity: 1 } }
+#themeToggleBtn svg { animation: mk-icon-pop .45s var(--mk-spring) both; }
+#themeToggleBtn:active svg { transform: scale(.85); }
+.mobile-fab-toggle { transition: transform .4s var(--mk-spring), background-color .2s; }
+.mobile-fab-toggle[aria-expanded="true"] { transform: rotate(90deg); }
+.mobile-fab-toggle[aria-expanded="true"]:active { transform: rotate(90deg) scale(.93); }
+.upgrade-btn.is-send::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-inline-end: 6px; vertical-align: -2px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[dir="rtl"] .upgrade-btn.is-send::before { transform: scaleX(-1); }
+@keyframes mk-plane { 0% { transform: none; opacity: 1 } 60% { transform: translate(14px, -14px) scale(.8); opacity: 0 } 61% { transform: translate(-14px, 14px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+.upgrade-btn.is-send.plane-go::before { animation: mk-plane .9s var(--mk-spring); }
+html[dir="rtl"] .upgrade-btn.is-send.plane-go::before { animation-name: mk-plane-rtl; }
+@keyframes mk-plane-rtl { 0% { transform: scaleX(-1); opacity: 1 } 60% { transform: translate(-14px, -14px) scaleX(-1) scale(.8); opacity: 0 } 61% { transform: translate(14px, 14px) scaleX(-1); opacity: 0 } 100% { transform: scaleX(-1); opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { #themeToggleBtn svg, .upgrade-btn.is-send.plane-go::before { animation: none } .mobile-fab-toggle { transition: none } }

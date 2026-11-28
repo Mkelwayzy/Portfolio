@@ -344,6 +344,7 @@
       modal.querySelector("#contactProgress").style.width = `${cStep * 50}%`;
       cSecondary.textContent = cStep === 1 ? (isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief") : (isArabic() ? "السابق" : "Back");
       cPrimary.textContent = cStep === 1 ? (isArabic() ? "التالي" : "Next") : (isArabic() ? "إرسال" : "Send");
+      cPrimary.classList.toggle("is-send", cStep === 2);
     };
     cSecondary.addEventListener("click", () => { if (cStep === 1) { modal.remove(); openBrief(); } else { cStep = 1; showCStep(); } });
     modal.querySelector("form").addEventListener("submit", async (event) => {
@@ -371,7 +372,7 @@
       };
       const status = modal.querySelector("#upgradeContactStatus");
       const L = isArabic();
-      const btn = event.submitter; if (btn) btn.disabled = true;
+      const btn = event.submitter; if (btn) { btn.disabled = true; btn.classList.add("plane-go"); setTimeout(() => btn.classList.remove("plane-go"), 950); }
       await deliverInquiry("inquiry", [
         [L ? "الاسم" : "Name", payload.name], [L ? "الشركة" : "Company", payload.company], [L ? "البريد" : "Email", payload.email],
         [L ? "الدولة" : "Country", payload.country], [L ? "نوع المشروع" : "Project type", payload.project_type],
