@@ -235,8 +235,8 @@ window.BLOG_POSTS = [
     "titleAr": "النص على الصور: المشكلة والحل",
     "titleEn": "Text on Images",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSyBHKmmfX/",
+    "comingSoon": false,
     "captionAr": "مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #تباين #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c110/s-1.jpg",
@@ -255,8 +255,8 @@ window.BLOG_POSTS = [
     "titleAr": "مشكلة: خطوط كتير",
     "titleEn": "Too Many Typefaces",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgS6FwqGiBk/",
+    "comingSoon": false,
     "captionAr": "مشكلة: خطوط كتير: المشكلة والحل.المصدر: Typeface - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #تايبوغرافي #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c111/s-1.jpg",
@@ -275,8 +275,8 @@ window.BLOG_POSTS = [
     "titleAr": "مشكلة: اللوجو بيبوظ لما يكبر",
     "titleEn": "Why Logos Need Vector",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgTBFNkGvVj/",
+    "comingSoon": false,
     "captionAr": "مشكلة: اللوجو بيبوّظ لما يكبر: المشكلة والحل.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #لوجو #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c112/s-1.jpg",
