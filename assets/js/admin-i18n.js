@@ -50,7 +50,7 @@
       el.setAttribute("placeholder", isAr() ? el.getAttribute("data-ar-ph") : el.getAttribute("data-en-ph"));
     });
     r.querySelectorAll("input[type=text],input:not([type]),input[type=url],input[type=email],input[type=tel]").forEach(function (el) {
-      var v = el.value || ""; if (v) el.dir = (/[\u0600-\u06FF]/.test(v) ? "auto" : (/[\d@]|https?:/.test(v) ? "ltr" : "auto"));
+      var v = el.value || ""; if (v && !el.hasAttribute("data-ltr")) el.dir = (/[\u0600-\u06FF]/.test(v) ? "auto" : (/[\d@]|https?:/.test(v) ? "ltr" : "auto"));
     });
   }
   var busy = false, timer = null;

@@ -2421,3 +2421,5 @@ html[dir="rtl"] #bpLink::placeholder { text-align: right; }
 #blogAdminList .bl-actions .ic-btn, #blogAdminList .bl-actions button { width: 38px; height: 38px; min-width: 38px !important; min-height: 38px !important; border-radius: 12px; padding: 0 !important; }
 #blogAdminList .bl-title, #blogAdminList .bl-meta { unicode-bidi: plaintext; text-align: start; }
 #blogAdminList .bl-meta { white-space: nowrap; }
+#adminDashboardView input[data-ltr] { direction: ltr !important; unicode-bidi: isolate !important; text-align: left; }
+html[dir="rtl"] #adminDashboardView input[data-ltr] { text-align: right; }
