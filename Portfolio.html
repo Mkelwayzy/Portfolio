@@ -61,7 +61,7 @@
     (function () {
       var S = [320, 480, 640, 828, 1080, 1440], host = location.hostname;
       var on = !/^(localhost|127\.|0\.0\.0\.0)/.test(host) && location.protocol === "https:";
-      var need = Math.min(1440, Math.ceil(Math.min(window.innerWidth || 390, 900) * Math.min(window.devicePixelRatio || 1, 2)));
+      var need = Math.min(1440, Math.ceil(Math.min(window.innerWidth || 390, 900) * Math.min(window.devicePixelRatio || 1, 1.5)));
       window.__O = function (u, w) {
         try {
           if (!on || !u || typeof u !== "string") return u;
@@ -72,14 +72,14 @@
           if (loc) u = "/" + u.replace(/^(\.\/)?\/?/, "");
           var t = w || need, i = 0;
           while (i < S.length - 1 && S[i] < t) i++;
-          return "/_vercel/image?url=" + encodeURIComponent(u) + "&w=" + S[i] + "&q=70";
+          return "/_vercel/image?url=" + encodeURIComponent(u) + "&w=" + S[i] + "&q=68";
         } catch (e) { return u; }
       };
     })();
   </script>
-  <link rel="stylesheet" href="./assets/css/styles.css?v=1795872300" />
-  <link rel="stylesheet" href="./assets/css/upgrade.css?v=1795872300" />
-  <link rel="stylesheet" href="./assets/css/tailwind.css?v=1795872300" />
+  <link rel="stylesheet" href="./assets/css/styles.css?v=1795872600" />
+  <link rel="stylesheet" href="./assets/css/upgrade.css?v=1795872600" />
+  <link rel="stylesheet" href="./assets/css/tailwind.css?v=1795872600" />
 </head>
 <body class="architectural-grid min-h-screen flex flex-col justify-between selection:bg-obsidian selection:text-white">
   <div id="siteLoader" class="site-loader" role="status" aria-live="polite" aria-label="Preparing your portfolio / جارٍ تجهيز معرض الأعمال">
@@ -1326,15 +1326,15 @@
     </div>
   </div>
 
-  <script defer src="./assets/js/supabase-config.js?v=1795872300"></script>
-  <script defer src="./assets/js/blog-data.js?v=1795872300"></script>
-  <script defer src="./assets/js/blog.js?v=1795872300"></script>
-  <script defer src="./assets/js/app.js?v=1795872300"></script>
-  <script defer src="./assets/js/admin-ar.js?v=1795872300"></script>
-  <script defer src="./assets/js/admin-i18n.js?v=1795872300"></script>
-  <script defer src="./assets/js/admin-ui.js?v=1795872300"></script>
-  <script defer src="./assets/js/admin-icons.js?v=1795872300"></script>
-  <script defer src="./assets/js/blog-admin.js?v=1795872300"></script>
-  <script defer src="./assets/js/upgrade.js?v=1795872300"></script>
+  <script defer src="./assets/js/supabase-config.js?v=1795872600"></script>
+  <script defer src="./assets/js/blog-data.js?v=1795872600"></script>
+  <script defer src="./assets/js/blog.js?v=1795872600"></script>
+  <script defer src="./assets/js/app.js?v=1795872600"></script>
+  <script defer src="./assets/js/admin-ar.js?v=1795872600"></script>
+  <script defer src="./assets/js/admin-i18n.js?v=1795872600"></script>
+  <script defer src="./assets/js/admin-ui.js?v=1795872600"></script>
+  <script defer src="./assets/js/admin-icons.js?v=1795872600"></script>
+  <script defer src="./assets/js/blog-admin.js?v=1795872600"></script>
+  <script defer src="./assets/js/upgrade.js?v=1795872600"></script>
 </body>
 </html>

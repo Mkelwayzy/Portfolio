@@ -1,695 +1,75 @@
-(() => {
-  "strict";
-
-  const LS = {
-    theme: "mk-theme-v1",
-    visitor: "mk-visitor-v1",
-    session: "mk-session-v1",
-    preferences: "mk-portfolio-preferences-v1"
-  };
-  const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[char]));
-  const isArabic = () => window.PortfolioDataBridge?.getLanguage?.() === "ar";
-  const projects = () => window.PortfolioDataBridge?.getProjects?.() || [];
-  let supabase = null;
-  let availability = { status: "available", message_en: "Available for selected projects.", message_ar: "متاح للمشاريع المختارة.", expected_date: null, inquiries_enabled: true };
-
-  function randomKey(prefix) {
-    const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
-    return `${prefix}_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  }
-
-  function visitorKeys() {
-    let visitor = localStorage.getItem(LS.visitor);
-    if (!visitor) {
-      visitor = randomKey("visitor");
-      localStorage.setItem(LS.visitor, visitor);
-    }
-    let session = sessionStorage.getItem(LS.session);
-    if (!session) {
-      session = randomKey("session");
-      sessionStorage.setItem(LS.session, session);
-    }
-    return { visitor, session };
-  }
-
-  async function getSupabase() {
-    if (supabase) return supabase;
-    supabase = window.PortfolioDataBridge?.getSupabase?.() || null;
-    if (!supabase) {
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      supabase = window.PortfolioDataBridge?.getSupabase?.() || null;
-    }
-    return supabase;
-  }
-
-  function modalShell(id, title, content, compact = false) {
-    const existing = document.getElementById(id);
-    if (existing) existing.remove();
-    const el = document.createElement("div");
-    el.id = id;
-    el.className = "upgrade-modal";
-    el.setAttribute("role", "dialog");
-    el.setAttribute("aria-modal", "true");
-    el.innerHTML = `<div class="upgrade-dialog ${compact ? "compact" : ""}"><div class="upgrade-actions"><div><span class="upgrade-kicker">${isArabic() ? "استوديو مصطفى خالد" : "Mostafa Khaled Studio"}</span><h2 class="upgrade-title">${escape(title)}</h2></div><button type="button" class="upgrade-close" aria-label="${isArabic() ? "إغلاق" : "Close"}">×</button></div>${content}</div>`;
-    document.body.appendChild(el);
-    el.querySelector(".upgrade-close").addEventListener("click", () => el.remove());
-    el.addEventListener("mousedown", (event) => { if (event.target === el) el.remove(); });
-    el.querySelector("input,textarea,select,button")?.focus();
-    return el;
-  }
-
-  function applyTheme(theme, animate = true) {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (animate && !reduced) document.body.classList.add("theme-transition");
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem(LS.theme, theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#141517" : "#D9DADB";
-    if (animate && !reduced) setTimeout(() => document.body.classList.remove("theme-transition"), 260);
-  }
-
-  function initializeTheme() {
-    let theme = localStorage.getItem(LS.theme);
-    if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    applyTheme(theme, false);
-    const utilities = document.getElementById("headerUtilityControls");
-    if (!utilities || document.getElementById("themeToggleBtn")) return;
-    const button = document.createElement("button");
-    button.id = "themeToggleBtn";
-    button.type = "button";
-    button.className = "h-8 px-2.5 rounded-full text-[#111214] hover:bg-white/60 transition-all";
-    button.setAttribute("aria-label", "Toggle theme");
-    button.textContent = "◐";
-    utilities.insertBefore(button, utilities.firstChild);
-    button.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-  }
-
-  function normalizeText(value) {
-    return String(value || "")
-      .toLocaleLowerCase()
-      .normalize("NFKC")
-      .replace(/[إأآا]/g, "ا")
-      .replace(/ى/g, "ي")
-      .replace(/ة/g, "ه")
-      .replace(/[^\p{L}\p{N}\s]+/gu, " ");
-  }
-
-  function searchProjects(query) {
-    const normalized = normalizeText(query);
-    if (!normalized.trim()) return projects();
-    const terms = normalized.split(/\s+/).filter(Boolean);
-    const scores = { "3d": ["3d", "cgi", "blender", "product", "exhibition", "booth"], branding: ["brand", "branding", "identity", "logo"], social: ["social", "campaign", "marketing"], realestate: ["real estate", "عقار", "compound", "property"], packaging: ["packaging", "package", "product"], ui: ["ui", "interface", "app", "application"] };
-    return projects().map((project) => {
-      const text = normalizeText([
-        project.titleEn, project.titleAr, project.categoryEn, project.categoryAr,
-        project.descriptionEn, project.descriptionAr, project.deliverablesEn, project.deliverablesAr,
-        project.location, project.locationAr, ...(project.tools || [])
-      ].filter(Boolean).join(" "));
-      let score = 0;
-      terms.forEach((term) => {
-        if (text.includes(term)) score += 4;
-        Object.entries(scores).forEach(([, words]) => {
-          if (words.includes(term) && words.some((word) => text.includes(word))) score += 2;
-        });
-      });
-      return { project, score };
-    }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score).map((entry) => entry.project).slice(0, 9);
-  }
-
-  function openSearch() {
-    const title = isArabic() ? "ابحث في الأعمال" : "Search projects";
-    const modal = modalShell("portfolioSearchModal", title, `
-      <div class="upgrade-search"><input id="portfolioSearchInput" type="search" autocomplete="off" placeholder="${isArabic() ? "مثال: هوية عقارية أو معرض 3D..." : "Try: 3D product, exhibition, branding..."}" /></div>
+(()=>{"strict";const y={theme:"mk-theme-v1",visitor:"mk-visitor-v1",session:"mk-session-v1",preferences:"mk-portfolio-preferences-v1"},m=e=>String(e!=null?e:"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[t]),i=()=>{var e,t;return((t=(e=window.PortfolioDataBridge)==null?void 0:e.getLanguage)==null?void 0:t.call(e))==="ar"},h=()=>{var e,t;return((t=(e=window.PortfolioDataBridge)==null?void 0:e.getProjects)==null?void 0:t.call(e))||[]};let v=null,g={status:"available",message_en:"Available for selected projects.",message_ar:"\u0645\u062A\u0627\u062D \u0644\u0644\u0645\u0634\u0627\u0631\u064A\u0639 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629.",expected_date:null,inquiries_enabled:!0};function _(e){const t=new Uint8Array(16);return crypto.getRandomValues(t),`${e}_${Array.from(t,a=>a.toString(16).padStart(2,"0")).join("")}`}function F(){let e=localStorage.getItem(y.visitor);e||(e=_("visitor"),localStorage.setItem(y.visitor,e));let t=sessionStorage.getItem(y.session);return t||(t=_("session"),sessionStorage.setItem(y.session,t)),{visitor:e,session:t}}async function $(){var e,t,a,l;return v||(v=((t=(e=window.PortfolioDataBridge)==null?void 0:e.getSupabase)==null?void 0:t.call(e))||null,v||(await new Promise(s=>setTimeout(s,300)),v=((l=(a=window.PortfolioDataBridge)==null?void 0:a.getSupabase)==null?void 0:l.call(a))||null),v)}function w(e,t,a,l=!1){var d;const s=document.getElementById(e);s&&s.remove();const o=document.createElement("div");return o.id=e,o.className="upgrade-modal",o.setAttribute("role","dialog"),o.setAttribute("aria-modal","true"),o.innerHTML=`<div class="upgrade-dialog ${l?"compact":""}"><div class="upgrade-actions"><div><span class="upgrade-kicker">${i()?"\u0627\u0633\u062A\u0648\u062F\u064A\u0648 \u0645\u0635\u0637\u0641\u0649 \u062E\u0627\u0644\u062F":"Mostafa Khaled Studio"}</span><h2 class="upgrade-title">${m(t)}</h2></div><button type="button" class="upgrade-close" aria-label="${i()?"\u0625\u063A\u0644\u0627\u0642":"Close"}">\xD7</button></div>${a}</div>`,document.body.appendChild(o),o.querySelector(".upgrade-close").addEventListener("click",()=>o.remove()),o.addEventListener("mousedown",n=>{n.target===o&&o.remove()}),(d=o.querySelector("input,textarea,select,button"))==null||d.focus(),o}function S(e,t=!0){const a=matchMedia("(prefers-reduced-motion: reduce)").matches;t&&!a&&document.body.classList.add("theme-transition"),document.documentElement.dataset.theme=e,localStorage.setItem(y.theme,e);const l=document.querySelector('meta[name="theme-color"]');l&&(l.content=e==="dark"?"#141517":"#D9DADB"),t&&!a&&setTimeout(()=>document.body.classList.remove("theme-transition"),260)}function M(){let e=localStorage.getItem(y.theme);e||(e=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),S(e,!1);const t=document.getElementById("headerUtilityControls");if(!t||document.getElementById("themeToggleBtn"))return;const a=document.createElement("button");a.id="themeToggleBtn",a.type="button",a.className="h-8 px-2.5 rounded-full text-[#111214] hover:bg-white/60 transition-all",a.setAttribute("aria-label","Toggle theme"),a.textContent="\u25D0",t.insertBefore(a,t.firstChild),a.addEventListener("click",()=>S(document.documentElement.dataset.theme==="dark"?"light":"dark"))}function E(e){return String(e||"").toLocaleLowerCase().normalize("NFKC").replace(/[إأآا]/g,"\u0627").replace(/ى/g,"\u064A").replace(/ة/g,"\u0647").replace(/[^\p{L}\p{N}\s]+/gu," ")}function R(e){const t=E(e);if(!t.trim())return h();const a=t.split(/\s+/).filter(Boolean),l={"3d":["3d","cgi","blender","product","exhibition","booth"],branding:["brand","branding","identity","logo"],social:["social","campaign","marketing"],realestate:["real estate","\u0639\u0642\u0627\u0631","compound","property"],packaging:["packaging","package","product"],ui:["ui","interface","app","application"]};return h().map(s=>{const o=E([s.titleEn,s.titleAr,s.categoryEn,s.categoryAr,s.descriptionEn,s.descriptionAr,s.deliverablesEn,s.deliverablesAr,s.location,s.locationAr,...s.tools||[]].filter(Boolean).join(" "));let d=0;return a.forEach(n=>{o.includes(n)&&(d+=4),Object.entries(l).forEach(([,r])=>{r.includes(n)&&r.some(u=>o.includes(u))&&(d+=2)})}),{project:s,score:d}}).filter(s=>s.score>0).sort((s,o)=>o.score-s.score).map(s=>s.project).slice(0,9)}function A(){const e=i()?"\u0627\u0628\u062D\u062B \u0641\u064A \u0627\u0644\u0623\u0639\u0645\u0627\u0644":"Search projects",t=w("portfolioSearchModal",e,`
+      <div class="upgrade-search"><input id="portfolioSearchInput" type="search" autocomplete="off" placeholder="${i()?"\u0645\u062B\u0627\u0644: \u0647\u0648\u064A\u0629 \u0639\u0642\u0627\u0631\u064A\u0629 \u0623\u0648 \u0645\u0639\u0631\u0636 3D...":"Try: 3D product, exhibition, branding..."}" /></div>
       <div id="portfolioSearchResults" class="upgrade-results"></div>
-    `);
-    const input = modal.querySelector("#portfolioSearchInput");
-    const results = modal.querySelector("#portfolioSearchResults");
-    const render = () => {
-      const found = searchProjects(input.value);
-      results.innerHTML = found.map((project) => `
-        <button type="button" class="upgrade-result" data-project-id="${project.id}">
-          <img src="${escape(project.imageUrl)}" alt="" loading="lazy" />
-          <div><strong>${escape(isArabic() ? project.titleAr : project.titleEn)}</strong><span>${escape(isArabic() ? project.categoryAr : project.categoryEn)} · ${escape(project.year)}</span></div>
+    `),a=t.querySelector("#portfolioSearchInput"),l=t.querySelector("#portfolioSearchResults"),s=()=>{const o=R(a.value);l.innerHTML=o.map(d=>`
+        <button type="button" class="upgrade-result" data-project-id="${d.id}">
+          <img src="${m(d.imageUrl)}" alt="" loading="lazy" />
+          <div><strong>${m(i()?d.titleAr:d.titleEn)}</strong><span>${m(i()?d.categoryAr:d.categoryEn)} \xB7 ${m(d.year)}</span></div>
         </button>
-      `).join("") || `<p>${isArabic() ? "لا توجد نتائج مطابقة." : "No matching projects found."}</p>`;
-      results.querySelectorAll("[data-project-id]").forEach((button) => button.addEventListener("click", () => {
-        modal.remove();
-        window.PortfolioDataBridge?.openProject?.(Number(button.dataset.projectId));
-      }));
-    };
-    input.addEventListener("input", render);
-    render();
-  }
+      `).join("")||`<p>${i()?"\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u062A\u0627\u0626\u062C \u0645\u0637\u0627\u0628\u0642\u0629.":"No matching projects found."}</p>`,l.querySelectorAll("[data-project-id]").forEach(d=>d.addEventListener("click",()=>{var n,r;t.remove(),(r=(n=window.PortfolioDataBridge)==null?void 0:n.openProject)==null||r.call(n,Number(d.dataset.projectId))}))};a.addEventListener("input",s),s()}function j(){const e=[{label:i()?"\u0627\u0644\u0639\u0648\u062F\u0629 \u0644\u0644\u0631\u0626\u064A\u0633\u064A\u0629":"Go to Home",action:()=>{var n,r;return(r=(n=window.PortfolioDataBridge)==null?void 0:n.switchPage)==null?void 0:r.call(n,"home")}},{label:i()?"\u062A\u0635\u0641\u062D \u0627\u0644\u0623\u0639\u0645\u0627\u0644":"Browse Projects",action:A},{label:i()?"\u0627\u0644\u0633\u064A\u0631\u0629 \u0627\u0644\u0645\u0647\u0646\u064A\u0629":"Open Resume",action:()=>{var n,r;return(r=(n=window.PortfolioDataBridge)==null?void 0:n.switchPage)==null?void 0:r.call(n,"resume")}},{label:i()?"\u0627\u0644\u0634\u0631\u0643\u0627\u0621":"Open Partners",action:()=>{var n,r;return(r=(n=window.PortfolioDataBridge)==null?void 0:n.switchPage)==null?void 0:r.call(n,"partners")}},{label:i()?"\u0646\u0628\u0630\u0629 \u0639\u0646\u064A":"Open About",action:()=>{var n,r;return(r=(n=window.PortfolioDataBridge)==null?void 0:n.switchPage)==null?void 0:r.call(n,"about")}},{label:i()?"\u0627\u0644\u062A\u0648\u0627\u0635\u0644":"Open Contact",action:k},{label:i()?"\u0633\u0624\u0627\u0644 \u0645\u0648\u062C\u0632 \u0644\u0644\u0645\u0634\u0631\u0648\u0639":"Create Project Brief",action:P},{label:i()?"\u062A\u0648\u0644\u064A\u062F \u0628\u0648\u0631\u062A\u0641\u0648\u0644\u064A\u0648 PDF":"Create Custom PDF",action:q},{label:i()?"\u0627\u0644\u062A\u0628\u062F\u064A\u0644 \u0644\u0644\u0648\u0636\u0639 \u0627\u0644\u062F\u0627\u0643\u0646":"Switch to Dark Theme",action:()=>S("dark")},{label:i()?"\u0627\u0644\u062A\u0628\u062F\u064A\u0644 \u0644\u0644\u0648\u0636\u0639 \u0627\u0644\u0641\u0627\u062A\u062D":"Switch to Light Theme",action:()=>S("light")}],t=w("commandPalette",i()?"\u0644\u0648\u062D\u0629 \u0627\u0644\u0623\u0648\u0627\u0645\u0631":"Command palette",`<div class="command-palette"><input id="commandInput" type="search" autocomplete="off" placeholder="${i()?"\u0627\u0628\u062D\u062B \u0639\u0646 \u0623\u0645\u0631...":"Search commands..."}" /><div id="commandList" class="command-list"></div></div>`,!0),a=t.querySelector("#commandInput"),l=t.querySelector("#commandList");let s=e,o=0;const d=()=>{l.innerHTML=s.map((n,r)=>`<button type="button" class="command-item ${r===o?"active":""}" data-index="${r}"><span>${m(n.label)}</span><span>\u21B5</span></button>`).join(""),l.querySelectorAll(".command-item").forEach(n=>n.addEventListener("click",()=>{t.remove(),s[Number(n.dataset.index)].action()}))};a.addEventListener("input",()=>{const n=E(a.value);s=e.filter(r=>E(r.label).includes(n)),o=0,d()}),a.addEventListener("keydown",n=>{n.key==="ArrowDown"&&(o=Math.min(s.length-1,o+1),n.preventDefault(),d()),n.key==="ArrowUp"&&(o=Math.max(0,o-1),n.preventDefault(),d()),n.key==="Enter"&&s[o]&&(t.remove(),s[o].action()),n.key==="Escape"&&t.remove()}),d()}async function L(e,t={}){if(sessionStorage.getItem("mk-analytics-opt-out")==="1"||sessionStorage.getItem("mk-no-analytics-table")==="1")return;const a=F();try{const l=await $();if(!l)return;const{error:s}=await l.from("portfolio_analytics_events").insert({visitor_key:a.visitor,session_key:a.session,event_type:e,project_id:t.projectId?String(t.projectId):null,path:location.hash||location.pathname,metadata:t});s&&(s.code==="PGRST205"||s.code==="42P01")&&sessionStorage.setItem("mk-no-analytics-table","1")}catch(l){console.debug("Analytics event was not recorded.",l)}}let C=!1;async function B(){try{if(sessionStorage.getItem("mk-no-availability-table")==="1")return;const e=await $();if(!e)return;const{data:t,error:a}=await e.from("portfolio_availability").select("*").eq("id",1).maybeSingle();a&&(a.code==="PGRST205"||a.code==="42P01")&&sessionStorage.setItem("mk-no-availability-table","1"),t&&(g=t,C=!0)}catch(e){console.debug("Availability could not be loaded.",e)}}function I(){if(!C||!(g!=null&&g.status))return;const e=document.getElementById("availabilityUpgradeBanner");e&&e.remove();const t=i(),a=g.status==="limited"?t?"\u062A\u0648\u0641\u0631 \u0645\u062D\u062F\u0648\u062F":"Limited Availability":g.status==="unavailable"?t?"\u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u062D\u0627\u0644\u064A\u064B\u0627":"Currently Unavailable":t?"\u0645\u062A\u0627\u062D \u0644\u0644\u0645\u0634\u0627\u0631\u064A\u0639":"Available for Projects",l=t?g.message_ar:g.message_en,s=document.createElement("aside");s.id="availabilityUpgradeBanner",s.className="availability-banner",s.innerHTML=`<button type="button"><span class="upgrade-status"><span class="upgrade-status-dot ${g.status}"></span>${m(a)}</span><span style="display:block;margin-top:6px;font-size:11px;line-height:1.5">${m(l)}${g.expected_date?`<br>${m(t?"\u0645\u0648\u0639\u062F \u0639\u0648\u062F\u0629 \u0627\u0644\u0627\u062A\u0627\u062D\u0629":"Next availability")}: ${m(g.expected_date)}`:""}</span></button>`,s.querySelector("button").addEventListener("click",k),document.body.appendChild(s)}function D(){var a,l;const e=(((a=document.getElementById("contactWaLink"))==null?void 0:a.href)||"").match(/wa\.me\/(\d+)/),t=(((l=document.getElementById("contactEmailLink"))==null?void 0:l.getAttribute("href"))||"").replace(/^mailto:/i,"").split("?")[0];return{wa:e?e[1]:"201002779252",email:t||"Mkalwayzy@gmail.com"}}function J(e,t){const a=D(),l=(i()?"\u0645\u0631\u062D\u0628\u064B\u0627 \u0645\u0635\u0637\u0641\u0649\u060C \u0644\u062F\u064A \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0639\u0646 \u0645\u0634\u0631\u0648\u0639:":"Hi Mostafa, I have a project inquiry:")+`
 
-  function openCommandPalette() {
-    const commands = [
-      { label: isArabic() ? "العودة للرئيسية" : "Go to Home", action: () => window.PortfolioDataBridge?.switchPage?.("home") },
-      { label: isArabic() ? "تصفح الأعمال" : "Browse Projects", action: openSearch },
-      { label: isArabic() ? "السيرة المهنية" : "Open Resume", action: () => window.PortfolioDataBridge?.switchPage?.("resume") },
-      { label: isArabic() ? "الشركاء" : "Open Partners", action: () => window.PortfolioDataBridge?.switchPage?.("partners") },
-      { label: isArabic() ? "نبذة عني" : "Open About", action: () => window.PortfolioDataBridge?.switchPage?.("about") },
-      { label: isArabic() ? "التواصل" : "Open Contact", action: openContactForm },
-      { label: isArabic() ? "سؤال موجز للمشروع" : "Create Project Brief", action: openBrief },
-      { label: isArabic() ? "توليد بورتفوليو PDF" : "Create Custom PDF", action: openPdfSelector },
-      { label: isArabic() ? "التبديل للوضع الداكن" : "Switch to Dark Theme", action: () => applyTheme("dark") },
-      { label: isArabic() ? "التبديل للوضع الفاتح" : "Switch to Light Theme", action: () => applyTheme("light") }
-    ];
-    const modal = modalShell("commandPalette", isArabic() ? "لوحة الأوامر" : "Command palette", `<div class="command-palette"><input id="commandInput" type="search" autocomplete="off" placeholder="${isArabic() ? "ابحث عن أمر..." : "Search commands..."}" /><div id="commandList" class="command-list"></div></div>`, true);
-    const input = modal.querySelector("#commandInput");
-    const list = modal.querySelector("#commandList");
-    let filtered = commands;
-    let active = 0;
-    const render = () => {
-      list.innerHTML = filtered.map((command, index) => `<button type="button" class="command-item ${index === active ? "active" : ""}" data-index="${index}"><span>${escape(command.label)}</span><span>↵</span></button>`).join("");
-      list.querySelectorAll(".command-item").forEach((item) => item.addEventListener("click", () => {
-        modal.remove();
-        filtered[Number(item.dataset.index)].action();
-      }));
-    };
-    input.addEventListener("input", () => {
-      const term = normalizeText(input.value);
-      filtered = commands.filter((command) => normalizeText(command.label).includes(term));
-      active = 0;
-      render();
-    });
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowDown") { active = Math.min(filtered.length - 1, active + 1); event.preventDefault(); render(); }
-      if (event.key === "ArrowUp") { active = Math.max(0, active - 1); event.preventDefault(); render(); }
-      if (event.key === "Enter" && filtered[active]) { modal.remove(); filtered[active].action(); }
-      if (event.key === "Escape") modal.remove();
-    });
-    render();
-  }
+`+t.filter(([,n])=>String(n||"").trim()).map(([n,r])=>`${n}: ${String(r).trim()}`).join(`
+`),s=`https://wa.me/${a.wa}?text=${encodeURIComponent(l)}`,o=`mailto:${a.email}?subject=${encodeURIComponent(i()?"\u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0639\u0646 \u0645\u0634\u0631\u0648\u0639":"Project inquiry")}&body=${encodeURIComponent(l)}`;return window.open(s,"_blank","noopener")||(location.href=s),o}function Q(e){return`${i()?"\u062A\u0645 \u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0627\u0647\u0632\u0629. ":"WhatsApp opened with your message ready. "}<a href="${e}" style="text-decoration:underline">${i()?"\u0623\u0648 \u0623\u0631\u0633\u0644\u0647\u0627 \u0628\u0627\u0644\u0628\u0631\u064A\u062F":"Or send by email"}</a>`}async function T(e,t,a,l){const s=D(),o=i(),d=t.filter(([,c])=>String(c||"").trim()),n=(o?"\u0645\u0631\u062D\u0628\u064B\u0627 \u0645\u0635\u0637\u0641\u0649\u060C \u0644\u062F\u064A \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0639\u0646 \u0645\u0634\u0631\u0648\u0639:":"Hi Mostafa, I have a project inquiry:")+`
 
-  async function recordEvent(eventType, metadata = {}) {
-    if (sessionStorage.getItem("mk-analytics-opt-out") === "1" || sessionStorage.getItem("mk-no-analytics-table") === "1") return;
-    const keys = visitorKeys();
-    try {
-      const client = await getSupabase();
-      if (!client) return;
-      const { error: insertError } = await client.from("portfolio_analytics_events").insert({
-        visitor_key: keys.visitor,
-        session_key: keys.session,
-        event_type: eventType,
-        project_id: metadata.projectId ? String(metadata.projectId) : null,
-        path: location.hash || location.pathname,
-        metadata
-      });
-      if (insertError && (insertError.code === "PGRST205" || insertError.code === "42P01")) sessionStorage.setItem("mk-no-analytics-table", "1");
-    } catch (error) {
-      console.debug("Analytics event was not recorded.", error);
-    }
-  }
-
-  let availabilityLoaded = false;
-  async function loadAvailability() {
-    try {
-      if (sessionStorage.getItem("mk-no-availability-table") === "1") return;
-      const client = await getSupabase();
-      if (!client) return;
-      const { data, error: availError } = await client.from("portfolio_availability").select("*").eq("id", 1).maybeSingle();
-      if (availError && (availError.code === "PGRST205" || availError.code === "42P01")) sessionStorage.setItem("mk-no-availability-table", "1");
-      if (data) { availability = data; availabilityLoaded = true; }
-    } catch (error) {
-      console.debug("Availability could not be loaded.", error);
-    }
-  }
-
-  function availabilityBanner() {
-    if (!availabilityLoaded) return;
-    if (!availability?.status) return;
-    const current = document.getElementById("availabilityUpgradeBanner");
-    if (current) current.remove();
-    const arabic = isArabic();
-    const statusLabel = availability.status === "limited" ? (arabic ? "توفر محدود" : "Limited Availability") : availability.status === "unavailable" ? (arabic ? "غير متاح حاليًا" : "Currently Unavailable") : (arabic ? "متاح للمشاريع" : "Available for Projects");
-    const message = arabic ? availability.message_ar : availability.message_en;
-    const banner = document.createElement("aside");
-    banner.id = "availabilityUpgradeBanner";
-    banner.className = "availability-banner";
-    banner.innerHTML = `<button type="button"><span class="upgrade-status"><span class="upgrade-status-dot ${availability.status}"></span>${escape(statusLabel)}</span><span style="display:block;margin-top:6px;font-size:11px;line-height:1.5">${escape(message)}${availability.expected_date ? `<br>${escape(arabic ? "موعد عودة الاتاحة" : "Next availability")}: ${escape(availability.expected_date)}` : ""}</span></button>`;
-    banner.querySelector("button").addEventListener("click", openContactForm);
-    document.body.appendChild(banner);
-  }
-
-  function contactTargets() {
-    const wa = (document.getElementById("contactWaLink")?.href || "").match(/wa\.me\/(\d+)/);
-    const em = (document.getElementById("contactEmailLink")?.getAttribute("href") || "").replace(/^mailto:/i, "").split("?")[0];
-    return { wa: wa ? wa[1] : "201002779252", email: em || "Mkalwayzy@gmail.com" };
-  }
-
-  function sendViaWhatsApp(payload, lines) {
-    const t = contactTargets();
-    const text = (isArabic() ? "مرحبًا مصطفى، لدي استفسار عن مشروع:" : "Hi Mostafa, I have a project inquiry:") + "\n\n" + lines.filter(([, v]) => String(v || "").trim()).map(([k, v]) => `${k}: ${String(v).trim()}`).join("\n");
-    const url = `https://wa.me/${t.wa}?text=${encodeURIComponent(text)}`;
-    const mail = `mailto:${t.email}?subject=${encodeURIComponent(isArabic() ? "استفسار عن مشروع" : "Project inquiry")}&body=${encodeURIComponent(text)}`;
-    const w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
-    return mail;
-  }
-
-  function emailFallbackHtml(mail) {
-    return `${isArabic() ? "تم فتح واتساب برسالة جاهزة. " : "WhatsApp opened with your message ready. "}<a href="${mail}" style="text-decoration:underline">${isArabic() ? "أو أرسلها بالبريد" : "Or send by email"}</a>`;
-  }
-
-  async function deliverInquiry(subjectTag, lines, statusEl, replyTo) {
-    const t = contactTargets();
-    const L = isArabic();
-    const fields = lines.filter(([, v]) => String(v || "").trim());
-    const text = (L ? "مرحبًا مصطفى، لدي استفسار عن مشروع:" : "Hi Mostafa, I have a project inquiry:") + "\n\n" + fields.map(([k, v]) => `${k}: ${String(v).trim()}`).join("\n");
-    const wa = `https://wa.me/${t.wa}?text=${encodeURIComponent(text)}`;
-    const mail = `mailto:${t.email}?subject=${encodeURIComponent(L ? "استفسار عن مشروع" : "Project inquiry")}&body=${encodeURIComponent(text)}`;
-    statusEl.textContent = L ? "جارٍ الإرسال…" : "Sending…";
-    try {
-      const body = { _subject: `Portfolio ${subjectTag}: ${fields[0] ? fields[0][1] : ""}`.slice(0, 150), _template: "table", _captcha: "false", message: text };
-      fields.forEach(([k, v]) => { body[k] = String(v); });
-      if (replyTo) body._replyto = replyTo;
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(t.email)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "send failed");
-      statusEl.innerHTML = `${L ? "تم الإرسال، وهنرد عليك قريبًا. " : "Sent. I will get back to you soon. "}<a href="${wa}" target="_blank" rel="noopener" style="text-decoration:underline">${L ? "كلمني على واتساب" : "Chat on WhatsApp too"}</a>`;
-      return true;
-    } catch (error) {
-      console.warn("form delivery failed, using WhatsApp", error);
-      const w = window.open(wa, "_blank", "noopener");
-      if (!w) location.href = wa;
-      statusEl.innerHTML = `${L ? "تم فتح واتساب برسالة جاهزة. " : "WhatsApp opened with your message ready. "}<a href="${mail}" style="text-decoration:underline">${L ? "أو أرسلها بالبريد" : "Or send by email"}</a>`;
-      return false;
-    }
-  }
-
-  async function submitInquiry(payload) {
-    payload.description = payload.description || payload.brief?.description || "";
-    payload.spam_score = spamScore(payload);
-    if (payload.spam_score >= 3) payload.status = "spam";
-    const client = await getSupabase();
-    if (!client) throw new Error(isArabic() ? "الخدمة غير متاحة حاليًا." : "Submission service is unavailable.");
-    const { error } = await client.from("portfolio_inquiries").insert(payload);
-    if (error) throw error;
-  }
-
-  function spamScore(payload) {
-    let score = 0;
-    const text = `${payload.name || ""} ${payload.description || ""}`.toLowerCase();
-    if (/https?:\/\/|www\./i.test(text)) score += 2;
-    if (/buy now|crypto|casino|seo.{0,20}guarantee/i.test(text)) score += 2;
-    if (!payload.email && !payload.description) score += 1;
-    return score;
-  }
-
-  function openContactForm() {
-    if (availability.status === "unavailable" || availability.inquiries_enabled === false) {
-      alert(isArabic() ? "الاستفسارات مغلقة حاليًا. يرجى التواصل عبر القنوات المتاحة." : "New inquiries are currently closed. Please use an existing contact channel.");
-      return;
-    }
-    const modal = modalShell("projectContactModal", isArabic() ? "ابدأ مشروعك" : "Start a Project", `
+`+d.map(([c,p])=>`${c}: ${String(p).trim()}`).join(`
+`),r=`https://wa.me/${s.wa}?text=${encodeURIComponent(n)}`,u=`mailto:${s.email}?subject=${encodeURIComponent(o?"\u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0639\u0646 \u0645\u0634\u0631\u0648\u0639":"Project inquiry")}&body=${encodeURIComponent(n)}`;a.textContent=o?"\u062C\u0627\u0631\u064D \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u2026":"Sending\u2026";try{const c={_subject:`Portfolio ${e}: ${d[0]?d[0][1]:""}`.slice(0,150),_template:"table",_captcha:"false",message:n};d.forEach(([f,x])=>{c[f]=String(x)}),l&&(c._replyto=l);const p=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(s.email)}`,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(c)}),b=await p.json().catch(()=>({}));if(!p.ok||String(b.success)!=="true")throw new Error(b.message||"send failed");return a.innerHTML=`${o?"\u062A\u0645 \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u060C \u0648\u0647\u0646\u0631\u062F \u0639\u0644\u064A\u0643 \u0642\u0631\u064A\u0628\u064B\u0627. ":"Sent. I will get back to you soon. "}<a href="${r}" target="_blank" rel="noopener" style="text-decoration:underline">${o?"\u0643\u0644\u0645\u0646\u064A \u0639\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628":"Chat on WhatsApp too"}</a>`,!0}catch(c){return console.warn("form delivery failed, using WhatsApp",c),window.open(r,"_blank","noopener")||(location.href=r),a.innerHTML=`${o?"\u062A\u0645 \u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0627\u0647\u0632\u0629. ":"WhatsApp opened with your message ready. "}<a href="${u}" style="text-decoration:underline">${o?"\u0623\u0648 \u0623\u0631\u0633\u0644\u0647\u0627 \u0628\u0627\u0644\u0628\u0631\u064A\u062F":"Or send by email"}</a>`,!1}}async function X(e){var l;e.description=e.description||((l=e.brief)==null?void 0:l.description)||"",e.spam_score=N(e),e.spam_score>=3&&(e.status="spam");const t=await $();if(!t)throw new Error(i()?"\u0627\u0644\u062E\u062F\u0645\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u064B\u0627.":"Submission service is unavailable.");const{error:a}=await t.from("portfolio_inquiries").insert(e);if(a)throw a}function N(e){let t=0;const a=`${e.name||""} ${e.description||""}`.toLowerCase();return/https?:\/\/|www\./i.test(a)&&(t+=2),/buy now|crypto|casino|seo.{0,20}guarantee/i.test(a)&&(t+=2),!e.email&&!e.description&&(t+=1),t}function k(){if(g.status==="unavailable"||g.inquiries_enabled===!1){alert(i()?"\u0627\u0644\u0627\u0633\u062A\u0641\u0633\u0627\u0631\u0627\u062A \u0645\u063A\u0644\u0642\u0629 \u062D\u0627\u0644\u064A\u064B\u0627. \u064A\u0631\u062C\u0649 \u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0645\u062A\u0627\u062D\u0629.":"New inquiries are currently closed. Please use an existing contact channel.");return}const e=w("projectContactModal",i()?"\u0627\u0628\u062F\u0623 \u0645\u0634\u0631\u0648\u0639\u0643":"Start a Project",`
       <form id="upgradeContactForm">
         <div class="upgrade-grid">
-          <label class="upgrade-field">${isArabic() ? "الاسم" : "Name"}<input name="name" required maxlength="120" /></label>
-          <label class="upgrade-field">${isArabic() ? "اسم الشركة" : "Company"}<input name="company" maxlength="160" /></label>
-          <label class="upgrade-field">${isArabic() ? "البريد الإلكتروني" : "Email"}<input name="email" type="email" required maxlength="180" /></label>
-          <label class="upgrade-field">${isArabic() ? "الدولة" : "Country"}<input name="country" maxlength="100" /></label>
-          <label class="upgrade-field">${isArabic() ? "نوع المشروع" : "Project type"}<select name="project_type"><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
-          <label class="upgrade-field">${isArabic() ? "الميزانية" : "Budget"}<select name="budget"><option>Not specified</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$7,000</option><option>$7,000+</option></select></label>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u0627\u0633\u0645":"Name"}<input name="name" required maxlength="120" /></label>
+          <label class="upgrade-field">${i()?"\u0627\u0633\u0645 \u0627\u0644\u0634\u0631\u0643\u0629":"Company"}<input name="company" maxlength="160" /></label>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A":"Email"}<input name="email" type="email" required maxlength="180" /></label>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u062F\u0648\u0644\u0629":"Country"}<input name="country" maxlength="100" /></label>
+          <label class="upgrade-field">${i()?"\u0646\u0648\u0639 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project type"}<select name="project_type"><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629":"Budget"}<select name="budget"><option>Not specified</option><option>Under $1,000</option><option>$1,000\u2013$3,000</option><option>$3,000\u2013$7,000</option><option>$7,000+</option></select></label>
         </div>
-        <label class="upgrade-field">${isArabic() ? "وصف المشروع" : "Project description"}<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
+        <label class="upgrade-field">${i()?"\u0648\u0635\u0641 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project description"}<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
         <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <p id="upgradeContactStatus" class="upgrade-kicker" aria-live="polite"></p>
-        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" data-brief>${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn">${isArabic() ? "إرسال عبر واتساب" : "Send via WhatsApp"}</button></div>
+        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" data-brief>${i()?"\u0625\u0646\u0634\u0627\u0621 \u0645\u0648\u062C\u0632 \u062A\u0641\u0635\u064A\u0644\u064A":"Create detailed brief"}</button><button type="submit" class="upgrade-btn">${i()?"\u0625\u0631\u0633\u0627\u0644 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628":"Send via WhatsApp"}</button></div>
       </form>
-    `);
-    modal.querySelector("[data-brief]").addEventListener("click", () => { modal.remove(); openBrief(); });
-    modal.querySelector("form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (event.currentTarget.website?.value) return;
-      const form = new FormData(event.currentTarget);
-      const payload = {
-        kind: "contact",
-        name: String(form.get("name") || "").trim(),
-        company: String(form.get("company") || "").trim(),
-        email: String(form.get("email") || "").trim(),
-        country: String(form.get("country") || "").trim(),
-        project_type: String(form.get("project_type") || "").trim(),
-        budget: String(form.get("budget") || "").trim(),
-        description: String(form.get("description") || "").trim(),
-        brief: {},
-        attachment_names: [],
-        status: "new"
-      };
-      const status = modal.querySelector("#upgradeContactStatus");
-      const L = isArabic();
-      const btn = event.submitter; if (btn) btn.disabled = true;
-      await deliverInquiry("inquiry", [
-        [L ? "الاسم" : "Name", payload.name], [L ? "الشركة" : "Company", payload.company], [L ? "البريد" : "Email", payload.email],
-        [L ? "الدولة" : "Country", payload.country], [L ? "نوع المشروع" : "Project type", payload.project_type],
-        [L ? "الميزانية" : "Budget", payload.budget], [L ? "الوصف" : "Description", payload.description]
-      ], status, payload.email);
-      if (btn) btn.disabled = false;
-    });
-  }
-
-  function openBrief() {
-    if (availability.status === "unavailable" || availability.inquiries_enabled === false) {
-      openContactForm();
-      return;
-    }
-    const modal = modalShell("projectBriefModal", isArabic() ? "مولد موجز المشروع" : "Project Brief Generator", `
+    `);e.querySelector("[data-brief]").addEventListener("click",()=>{e.remove(),P()}),e.querySelector("form").addEventListener("submit",async t=>{var n;if(t.preventDefault(),(n=t.currentTarget.website)!=null&&n.value)return;const a=new FormData(t.currentTarget),l={kind:"contact",name:String(a.get("name")||"").trim(),company:String(a.get("company")||"").trim(),email:String(a.get("email")||"").trim(),country:String(a.get("country")||"").trim(),project_type:String(a.get("project_type")||"").trim(),budget:String(a.get("budget")||"").trim(),description:String(a.get("description")||"").trim(),brief:{},attachment_names:[],status:"new"},s=e.querySelector("#upgradeContactStatus"),o=i(),d=t.submitter;d&&(d.disabled=!0),await T("inquiry",[[o?"\u0627\u0644\u0627\u0633\u0645":"Name",l.name],[o?"\u0627\u0644\u0634\u0631\u0643\u0629":"Company",l.company],[o?"\u0627\u0644\u0628\u0631\u064A\u062F":"Email",l.email],[o?"\u0627\u0644\u062F\u0648\u0644\u0629":"Country",l.country],[o?"\u0646\u0648\u0639 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project type",l.project_type],[o?"\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629":"Budget",l.budget],[o?"\u0627\u0644\u0648\u0635\u0641":"Description",l.description]],s,l.email),d&&(d.disabled=!1)})}function P(){if(g.status==="unavailable"||g.inquiries_enabled===!1){k();return}const e=w("projectBriefModal",i()?"\u0645\u0648\u0644\u062F \u0645\u0648\u062C\u0632 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project Brief Generator",`
       <form id="upgradeBriefForm">
         <div class="brief-progress"><span id="briefProgress" style="width:25%"></span></div>
         <section class="brief-step active" data-step="1">
-          <label class="upgrade-field">${isArabic() ? "عنوان المشروع" : "Project title"}<input name="title" required maxlength="160" /></label>
-          <label class="upgrade-field">${isArabic() ? "نوع المشروع" : "Project type"}<select name="projectType" required><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
-          <label class="upgrade-field">${isArabic() ? "اسم الشركة أو العلامة" : "Company / brand"}<input name="company" maxlength="160" /></label>
+          <label class="upgrade-field">${i()?"\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project title"}<input name="title" required maxlength="160" /></label>
+          <label class="upgrade-field">${i()?"\u0646\u0648\u0639 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project type"}<select name="projectType" required><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
+          <label class="upgrade-field">${i()?"\u0627\u0633\u0645 \u0627\u0644\u0634\u0631\u0643\u0629 \u0623\u0648 \u0627\u0644\u0639\u0644\u0627\u0645\u0629":"Company / brand"}<input name="company" maxlength="160" /></label>
         </section>
         <section class="brief-step" data-step="2">
-          <div class="upgrade-grid"><label class="upgrade-field">${isArabic() ? "المجال الصناعي" : "Industry"}<input name="industry" maxlength="160" /></label><label class="upgrade-field">${isArabic() ? "الجمهور المستهدف" : "Target audience"}<input name="audience" maxlength="240" /></label><label class="upgrade-field">${isArabic() ? "الدولة المستهدفة" : "Target country"}<input name="targetCountry" maxlength="100" /></label><label class="upgrade-field">${isArabic() ? "الميزانية" : "Budget"}<input name="budget" maxlength="100" /></label></div>
-          <label class="upgrade-field">${isArabic() ? "الأهداف والمتطلبات التفصيلية" : "Objectives & requirements"}<textarea name="requirements" required maxlength="5000" rows="6"></textarea></label>
+          <div class="upgrade-grid"><label class="upgrade-field">${i()?"\u0627\u0644\u0645\u062C\u0627\u0644 \u0627\u0644\u0635\u0646\u0627\u0639\u064A":"Industry"}<input name="industry" maxlength="160" /></label><label class="upgrade-field">${i()?"\u0627\u0644\u062C\u0645\u0647\u0648\u0631 \u0627\u0644\u0645\u0633\u062A\u0647\u062F\u0641":"Target audience"}<input name="audience" maxlength="240" /></label><label class="upgrade-field">${i()?"\u0627\u0644\u062F\u0648\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u062F\u0641\u0629":"Target country"}<input name="targetCountry" maxlength="100" /></label><label class="upgrade-field">${i()?"\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629":"Budget"}<input name="budget" maxlength="100" /></label></div>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u0623\u0647\u062F\u0627\u0641 \u0648\u0627\u0644\u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0641\u0635\u064A\u0644\u064A\u0629":"Objectives & requirements"}<textarea name="requirements" required maxlength="5000" rows="6"></textarea></label>
         </section>
         <section class="brief-step" data-step="3">
-          <label class="upgrade-field">${isArabic() ? "المخرجات المطلوبة" : "Required deliverables"}<textarea name="deliverables" required maxlength="3000" rows="4"></textarea></label>
-          <div class="upgrade-grid"><label class="upgrade-field">${isArabic() ? "حجم المشروع" : "Estimated size"}<select name="size"><option>Small</option><option>Medium</option><option>Large</option></select></label><label class="upgrade-field">${isArabic() ? "الجدول الزمني" : "Timeline"}<input name="timeline" maxlength="160" /></label></div>
-          <label class="upgrade-field">${isArabic() ? "طريقة التواصل المفضلة" : "Preferred communication"}<select name="communication"><option>WhatsApp</option><option>Email</option><option>Video call</option></select></label>
-          <label class="upgrade-field">${isArabic() ? "مراجع وملفات (أسماء الملفات فقط)" : "Reference files (names only)"}<input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" /></label>
+          <label class="upgrade-field">${i()?"\u0627\u0644\u0645\u062E\u0631\u062C\u0627\u062A \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629":"Required deliverables"}<textarea name="deliverables" required maxlength="3000" rows="4"></textarea></label>
+          <div class="upgrade-grid"><label class="upgrade-field">${i()?"\u062D\u062C\u0645 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Estimated size"}<select name="size"><option>Small</option><option>Medium</option><option>Large</option></select></label><label class="upgrade-field">${i()?"\u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u0632\u0645\u0646\u064A":"Timeline"}<input name="timeline" maxlength="160" /></label></div>
+          <label class="upgrade-field">${i()?"\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0627\u0644\u0645\u0641\u0636\u0644\u0629":"Preferred communication"}<select name="communication"><option>WhatsApp</option><option>Email</option><option>Video call</option></select></label>
+          <label class="upgrade-field">${i()?"\u0645\u0631\u0627\u062C\u0639 \u0648\u0645\u0644\u0641\u0627\u062A (\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0641\u0642\u0637)":"Reference files (names only)"}<input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" /></label>
         </section>
         <section class="brief-step" data-step="4"><div id="briefReview" class="upgrade-grid"></div></section>
         <p id="briefStatus" class="upgrade-kicker" aria-live="polite"></p>
-        <div class="upgrade-actions"><button type="button" id="briefBack" class="upgrade-btn secondary">${isArabic() ? "السابق" : "Back"}</button><button type="button" id="briefNext" class="upgrade-btn">${isArabic() ? "التالي" : "Next"}</button></div>
+        <div class="upgrade-actions"><button type="button" id="briefBack" class="upgrade-btn secondary">${i()?"\u0627\u0644\u0633\u0627\u0628\u0642":"Back"}</button><button type="button" id="briefNext" class="upgrade-btn">${i()?"\u0627\u0644\u062A\u0627\u0644\u064A":"Next"}</button></div>
       </form>
-    `);
-    let step = 1;
-    const form = modal.querySelector("form");
-    const progress = modal.querySelector("#briefProgress");
-    const back = modal.querySelector("#briefBack");
-    const next = modal.querySelector("#briefNext");
-    const status = modal.querySelector("#briefStatus");
-    const showStep = () => {
-      modal.querySelectorAll(".brief-step").forEach((section) => section.classList.toggle("active", Number(section.dataset.step) === step));
-      progress.style.width = `${step * 25}%`;
-      back.disabled = step === 1;
-      next.textContent = step === 4 ? (isArabic() ? "إرسال عبر واتساب" : "Send via WhatsApp") : (isArabic() ? "التالي" : "Next");
-      if (step === 4) {
-        const data = new FormData(form);
-        const names = [...(form.elements.files?.files || [])].map((file) => file.name);
-        const entries = [
-          ["title", data.get("title")], ["projectType", data.get("projectType")], ["company", data.get("company")],
-          ["industry", data.get("industry")], ["audience", data.get("audience")], ["targetCountry", data.get("targetCountry")],
-          ["budget", data.get("budget")], ["deliverables", data.get("deliverables")], ["timeline", data.get("timeline")],
-          ["communication", data.get("communication")], ["files", names.join(", ") || "None"]
-        ];
-        modal.querySelector("#briefReview").innerHTML = entries.map(([key, value]) => `<div><span class="upgrade-kicker">${escape(key)}</span><p style="margin:4px 0 0;font-size:12px">${escape(value)}</p></div>`).join("");
-      }
-    };
-    back.addEventListener("click", () => { if (step > 1) { step -= 1; showStep(); } });
-    next.addEventListener("click", async () => {
-      if (step < 4) {
-        const section = modal.querySelector(`.brief-step[data-step="${step}"]`);
-        const fields = [...section.querySelectorAll("[required]")];
-        if (fields.some((field) => !field.reportValidity())) return;
-        step += 1;
-        showStep();
-        return;
-      }
-      const data = new FormData(form);
-      const names = [...(form.elements.files?.files || [])].map((file) => file.name).filter((name) => name.length <= 180);
-      const brief = {
-        title: String(data.get("title") || ""),
-        projectType: String(data.get("projectType") || ""),
-        company: String(data.get("company") || ""),
-        industry: String(data.get("industry") || ""),
-        audience: String(data.get("audience") || ""),
-        targetCountry: String(data.get("targetCountry") || ""),
-        budget: String(data.get("budget") || ""),
-        requirements: String(data.get("requirements") || ""),
-        deliverables: String(data.get("deliverables") || ""),
-        size: String(data.get("size") || ""),
-        timeline: String(data.get("timeline") || ""),
-        communication: String(data.get("communication") || "")
-      };
-      const L = isArabic();
-      next.disabled = true;
-      await deliverInquiry("brief", [
-        [L ? "عنوان المشروع" : "Project title", brief.title], [L ? "النوع" : "Type", brief.projectType], [L ? "الشركة" : "Company", brief.company],
-        [L ? "المجال" : "Industry", brief.industry], [L ? "الجمهور" : "Audience", brief.audience], [L ? "الدولة المستهدفة" : "Target country", brief.targetCountry],
-        [L ? "الميزانية" : "Budget", brief.budget], [L ? "المتطلبات" : "Requirements", brief.requirements], [L ? "المخرجات" : "Deliverables", brief.deliverables],
-        [L ? "الحجم" : "Size", brief.size], [L ? "الجدول الزمني" : "Timeline", brief.timeline], [L ? "التواصل المفضل" : "Preferred contact", brief.communication],
-        [L ? "ملفات (أرسلها في المحادثة)" : "Files (send in chat)", names.join(", ")]
-      ], status, null);
-      next.disabled = false;
-    });
-    showStep();
-  }
-
-  async function openPdfSelector() {
-    const modal = modalShell("customPdfModal", isArabic() ? "أنشئ بورتفوليو مخصص" : "Create a Custom Portfolio PDF", `
-      <div class="upgrade-actions"><label class="upgrade-field" style="width:220px">${isArabic() ? "تصفية حسب التصنيف" : "Filter by category"}<select id="pdfCategoryFilter"><option value="">${isArabic() ? "كل التصنيفات" : "All categories"}</option></select></label><button type="button" id="selectAllPdfProjects" class="upgrade-btn secondary">${isArabic() ? "تحديد الكل" : "Select all"}</button></div>
+    `);let t=1;const a=e.querySelector("form"),l=e.querySelector("#briefProgress"),s=e.querySelector("#briefBack"),o=e.querySelector("#briefNext"),d=e.querySelector("#briefStatus"),n=()=>{var r;if(e.querySelectorAll(".brief-step").forEach(u=>u.classList.toggle("active",Number(u.dataset.step)===t)),l.style.width=`${t*25}%`,s.disabled=t===1,o.textContent=t===4?i()?"\u0625\u0631\u0633\u0627\u0644 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628":"Send via WhatsApp":i()?"\u0627\u0644\u062A\u0627\u0644\u064A":"Next",t===4){const u=new FormData(a),c=[...((r=a.elements.files)==null?void 0:r.files)||[]].map(b=>b.name),p=[["title",u.get("title")],["projectType",u.get("projectType")],["company",u.get("company")],["industry",u.get("industry")],["audience",u.get("audience")],["targetCountry",u.get("targetCountry")],["budget",u.get("budget")],["deliverables",u.get("deliverables")],["timeline",u.get("timeline")],["communication",u.get("communication")],["files",c.join(", ")||"None"]];e.querySelector("#briefReview").innerHTML=p.map(([b,f])=>`<div><span class="upgrade-kicker">${m(b)}</span><p style="margin:4px 0 0;font-size:12px">${m(f)}</p></div>`).join("")}};s.addEventListener("click",()=>{t>1&&(t-=1,n())}),o.addEventListener("click",async()=>{var b;if(t<4){if([...e.querySelector(`.brief-step[data-step="${t}"]`).querySelectorAll("[required]")].some(K=>!K.reportValidity()))return;t+=1,n();return}const r=new FormData(a),u=[...((b=a.elements.files)==null?void 0:b.files)||[]].map(f=>f.name).filter(f=>f.length<=180),c={title:String(r.get("title")||""),projectType:String(r.get("projectType")||""),company:String(r.get("company")||""),industry:String(r.get("industry")||""),audience:String(r.get("audience")||""),targetCountry:String(r.get("targetCountry")||""),budget:String(r.get("budget")||""),requirements:String(r.get("requirements")||""),deliverables:String(r.get("deliverables")||""),size:String(r.get("size")||""),timeline:String(r.get("timeline")||""),communication:String(r.get("communication")||"")},p=i();o.disabled=!0,await T("brief",[[p?"\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639":"Project title",c.title],[p?"\u0627\u0644\u0646\u0648\u0639":"Type",c.projectType],[p?"\u0627\u0644\u0634\u0631\u0643\u0629":"Company",c.company],[p?"\u0627\u0644\u0645\u062C\u0627\u0644":"Industry",c.industry],[p?"\u0627\u0644\u062C\u0645\u0647\u0648\u0631":"Audience",c.audience],[p?"\u0627\u0644\u062F\u0648\u0644\u0629 \u0627\u0644\u0645\u0633\u062A\u0647\u062F\u0641\u0629":"Target country",c.targetCountry],[p?"\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629":"Budget",c.budget],[p?"\u0627\u0644\u0645\u062A\u0637\u0644\u0628\u0627\u062A":"Requirements",c.requirements],[p?"\u0627\u0644\u0645\u062E\u0631\u062C\u0627\u062A":"Deliverables",c.deliverables],[p?"\u0627\u0644\u062D\u062C\u0645":"Size",c.size],[p?"\u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u0632\u0645\u0646\u064A":"Timeline",c.timeline],[p?"\u0627\u0644\u062A\u0648\u0627\u0635\u0644 \u0627\u0644\u0645\u0641\u0636\u0644":"Preferred contact",c.communication],[p?"\u0645\u0644\u0641\u0627\u062A (\u0623\u0631\u0633\u0644\u0647\u0627 \u0641\u064A \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629)":"Files (send in chat)",u.join(", ")]],d,null),o.disabled=!1}),n()}async function q(){const e=w("customPdfModal",i()?"\u0623\u0646\u0634\u0626 \u0628\u0648\u0631\u062A\u0641\u0648\u0644\u064A\u0648 \u0645\u062E\u0635\u0635":"Create a Custom Portfolio PDF",`
+      <div class="upgrade-actions"><label class="upgrade-field" style="width:220px">${i()?"\u062A\u0635\u0641\u064A\u0629 \u062D\u0633\u0628 \u0627\u0644\u062A\u0635\u0646\u064A\u0641":"Filter by category"}<select id="pdfCategoryFilter"><option value="">${i()?"\u0643\u0644 \u0627\u0644\u062A\u0635\u0646\u064A\u0641\u0627\u062A":"All categories"}</option></select></label><button type="button" id="selectAllPdfProjects" class="upgrade-btn secondary">${i()?"\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0643\u0644":"Select all"}</button></div>
       <div id="pdfProjectList" class="pdf-project-list"></div>
       <p id="pdfStatus" class="upgrade-kicker" aria-live="polite"></p>
-      <button type="button" id="generatePdfBtn" class="upgrade-btn">${isArabic() ? "إنشاء PDF وتنزيله" : "Generate & download PDF"}</button>
-    `);
-    const filter = modal.querySelector("#pdfCategoryFilter");
-    const list = modal.querySelector("#pdfProjectList");
-    const categories = [...new Set(projects().map((project) => isArabic() ? project.categoryAr : project.categoryEn).filter(Boolean))].sort();
-    filter.innerHTML += categories.map((category) => `<option value="${escape(category)}">${escape(category)}</option>`).join("");
-    const renderList = () => {
-      const category = filter.value;
-      const visible = projects().filter((project) => !category || (isArabic() ? project.categoryAr : project.categoryEn) === category);
-      list.innerHTML = visible.map((project) => `<label class="pdf-project-option"><input type="checkbox" name="selectedPdfProject" value="${project.id}" checked /><span><strong>${escape(isArabic() ? project.titleAr : project.titleEn)}</strong><br><span class="upgrade-kicker">${escape(isArabic() ? project.categoryAr : project.categoryEn)}</span></span></label>`).join("");
-    };
-    filter.addEventListener("change", renderList);
-    modal.querySelector("#selectAllPdfProjects").addEventListener("click", () => list.querySelectorAll("input").forEach((input) => { input.checked = true; }));
-    renderList();
-    modal.querySelector("#generatePdfBtn").addEventListener("click", async () => {
-      const selectedIds = new Set([...list.querySelectorAll("input:checked")].map((input) => Number(input.value)));
-      const selected = projects().filter((project) => selectedIds.has(project.id));
-      if (!selected.length) {
-        modal.querySelector("#pdfStatus").textContent = isArabic() ? "اختر مشروعًا واحدًا على الأقل." : "Select at least one project.";
-        return;
-      }
-      const status = modal.querySelector("#pdfStatus");
-      status.textContent = isArabic() ? "جارٍ إنشاء ملف PDF…" : "Generating PDF…";
-      try {
-        if (!window.jspdf) await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
-        const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
-        let y = 30;
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(24);
-        doc.text(isArabic() ? "مصطفى خالد" : "Mostafa Khaled", 18, y);
-        y += 12;
-        doc.setFontSize(12);
-        doc.text(isArabic() ? "بورتفوليو إبداعي مخصص" : "Selected Creative Portfolio", 18, y);
-        y += 16;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.text(isArabic() ? "مختارات الأعمال" : "Selected Projects", 18, y);
-        y += 10;
-        selected.forEach((project) => {
-          if (y > 255) { doc.addPage(); y = 22; }
-          const title = isArabic() ? project.titleAr : project.titleEn;
-          const description = isArabic() ? project.descriptionAr : project.descriptionEn;
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(13);
-          doc.text(String(title || ""), 18, y);
-          y += 7;
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9);
-          const category = isArabic() ? project.categoryAr : project.categoryEn;
-          doc.text(`${category || ""} | ${project.year || ""} | ${isArabic() ? project.locationAr : project.location || ""}`, 18, y);
-          y += 6;
-          const lines = doc.splitTextToSize(String(description || ""), 174);
-          doc.text(lines, 18, y);
-          y += lines.length * 4.5 + 8;
-        });
-        doc.save("Mostafa_Khaled_Selected_Portfolio.pdf");
-        await recordEvent("pdf_download", { selected: selected.length });
-        status.textContent = isArabic() ? "تم إنشاء وتنزيل ملف PDF." : "PDF generated and downloaded.";
-      } catch (error) {
-        status.textContent = isArabic() ? "تعذر إنشاء ملف PDF." : "Unable to generate PDF.";
-        console.error(error);
-      }
-    });
-  }
-
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = src;
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
-  function addUtilityButtons() {
-    const utilities = document.getElementById("headerUtilityControls");
-    if (!utilities) return;
-    if (!document.getElementById("portfolioSearchBtn")) {
-      const search = document.createElement("button");
-      search.id = "portfolioSearchBtn";
-      search.type = "button";
-      search.className = "h-8 px-2 rounded-full text-xs font-semibold text-[#111214] hover:bg-white/60";
-      search.setAttribute("aria-label", "Search projects");
-      search.textContent = "⌕";
-      search.addEventListener("click", openSearch);
-      utilities.insertBefore(search, utilities.firstChild);
-    }
-  }
-
-  function addUpgradeFloatingActions() {
-    if (document.getElementById("upgradeActionDock")) return;
-    const dock = document.createElement("div");
-    dock.id = "upgradeActionDock";
-    dock.className = "fixed bottom-4 start-1/2 z-[9500] hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/80 bg-white/75 p-1.5 shadow-lg backdrop-blur md:flex";
-    dock.innerHTML = `
-      <button type="button" data-upgrade-action="brief" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "موجز مشروع" : "Project brief"}</button>
-      <button type="button" data-upgrade-action="pdf" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${isArabic() ? "PDF مخصص" : "Custom PDF"}</button>
-    `;
-    dock.querySelector('[data-upgrade-action="brief"]').addEventListener("click", openBrief);
-    dock.querySelector('[data-upgrade-action="pdf"]').addEventListener("click", openPdfSelector);
-    document.body.appendChild(dock);
-  }
-
-  function installPwa() {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.error);
-  }
-
-  function easterEggs() {
-    let secret = "";
-    window.addEventListener("keydown", (event) => {
-      secret = (secret + event.key.toLocaleLowerCase()).slice(-2);
-      if (secret === "mk") applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    });
-  }
-
-  function enhanceImageLoading() {
-    const observer = new MutationObserver(() => {
-      document.querySelectorAll("img:not([data-upgrade-image])").forEach((image, index) => {
-        image.dataset.upgradeImage = "1";
-        if (!image.loading) image.loading = index === 0 ? "eager" : "lazy";
-        if (!image.decoding) image.decoding = "async";
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  }
-
-  window.openProjectContactForm = openContactForm;
-  window.openProjectBrief = openBrief;
-  window.openCustomPortfolioPdf = openPdfSelector;
-  window.openPortfolioSearch = openSearch;
-  window.openPortfolioCommandPalette = openCommandPalette;
-
-  function adminPanel() {
-    if (!window.PortfolioDataBridge?.isAdmin?.()) return;
-    const nav = document.querySelector(".cms-dashboard-nav");
-    const content = document.querySelector(".cms-dashboard-content");
-    if (!nav || !content || document.querySelector('[data-cms-tab="analytics"]')) return;
-    const tab = document.createElement("button");
-    tab.type = "button";
-    tab.dataset.cmsTab = "analytics";
-    tab.className = "cms-tab-btn text-slateText font-semibold";
-    tab.setAttribute("aria-pressed", "false");
-    tab.innerHTML = '<span class="cms-tab-number">09</span><span class="cms-tab-label">Analytics & Inquiries</span>';
-    nav.appendChild(tab);
-    const panel = document.createElement("div");
-    panel.id = "cmsTabAnalytics";
-    panel.className = "cms-tab-panel hidden glass-card rounded-[28px] p-6 sm:p-8";
-    panel.innerHTML = `
+      <button type="button" id="generatePdfBtn" class="upgrade-btn">${i()?"\u0625\u0646\u0634\u0627\u0621 PDF \u0648\u062A\u0646\u0632\u064A\u0644\u0647":"Generate & download PDF"}</button>
+    `),t=e.querySelector("#pdfCategoryFilter"),a=e.querySelector("#pdfProjectList"),l=[...new Set(h().map(o=>i()?o.categoryAr:o.categoryEn).filter(Boolean))].sort();t.innerHTML+=l.map(o=>`<option value="${m(o)}">${m(o)}</option>`).join("");const s=()=>{const o=t.value,d=h().filter(n=>!o||(i()?n.categoryAr:n.categoryEn)===o);a.innerHTML=d.map(n=>`<label class="pdf-project-option"><input type="checkbox" name="selectedPdfProject" value="${n.id}" checked /><span><strong>${m(i()?n.titleAr:n.titleEn)}</strong><br><span class="upgrade-kicker">${m(i()?n.categoryAr:n.categoryEn)}</span></span></label>`).join("")};t.addEventListener("change",s),e.querySelector("#selectAllPdfProjects").addEventListener("click",()=>a.querySelectorAll("input").forEach(o=>{o.checked=!0})),s(),e.querySelector("#generatePdfBtn").addEventListener("click",async()=>{const o=new Set([...a.querySelectorAll("input:checked")].map(r=>Number(r.value))),d=h().filter(r=>o.has(r.id));if(!d.length){e.querySelector("#pdfStatus").textContent=i()?"\u0627\u062E\u062A\u0631 \u0645\u0634\u0631\u0648\u0639\u064B\u0627 \u0648\u0627\u062D\u062F\u064B\u0627 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.":"Select at least one project.";return}const n=e.querySelector("#pdfStatus");n.textContent=i()?"\u062C\u0627\u0631\u064D \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 PDF\u2026":"Generating PDF\u2026";try{window.jspdf||await z("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");const r=new window.jspdf.jsPDF({unit:"mm",format:"a4"});let u=30;r.setFont("helvetica","bold"),r.setFontSize(24),r.text(i()?"\u0645\u0635\u0637\u0641\u0649 \u062E\u0627\u0644\u062F":"Mostafa Khaled",18,u),u+=12,r.setFontSize(12),r.text(i()?"\u0628\u0648\u0631\u062A\u0641\u0648\u0644\u064A\u0648 \u0625\u0628\u062F\u0627\u0639\u064A \u0645\u062E\u0635\u0635":"Selected Creative Portfolio",18,u),u+=16,r.setFont("helvetica","normal"),r.setFontSize(10),r.text(i()?"\u0645\u062E\u062A\u0627\u0631\u0627\u062A \u0627\u0644\u0623\u0639\u0645\u0627\u0644":"Selected Projects",18,u),u+=10,d.forEach(c=>{u>255&&(r.addPage(),u=22);const p=i()?c.titleAr:c.titleEn,b=i()?c.descriptionAr:c.descriptionEn;r.setFont("helvetica","bold"),r.setFontSize(13),r.text(String(p||""),18,u),u+=7,r.setFont("helvetica","normal"),r.setFontSize(9);const f=i()?c.categoryAr:c.categoryEn;r.text(`${f||""} | ${c.year||""} | ${i()?c.locationAr:c.location||""}`,18,u),u+=6;const x=r.splitTextToSize(String(b||""),174);r.text(x,18,u),u+=x.length*4.5+8}),r.save("Mostafa_Khaled_Selected_Portfolio.pdf"),await L("pdf_download",{selected:d.length}),n.textContent=i()?"\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0648\u062A\u0646\u0632\u064A\u0644 \u0645\u0644\u0641 PDF.":"PDF generated and downloaded."}catch(r){n.textContent=i()?"\u062A\u0639\u0630\u0631 \u0625\u0646\u0634\u0627\u0621 \u0645\u0644\u0641 PDF.":"Unable to generate PDF.",console.error(r)}})}function z(e){return new Promise((t,a)=>{const l=document.createElement("script");l.src=e,l.onload=t,l.onerror=a,document.head.appendChild(l)})}function U(){const e=document.getElementById("headerUtilityControls");if(e&&!document.getElementById("portfolioSearchBtn")){const t=document.createElement("button");t.id="portfolioSearchBtn",t.type="button",t.className="h-8 px-2 rounded-full text-xs font-semibold text-[#111214] hover:bg-white/60",t.setAttribute("aria-label","Search projects"),t.textContent="\u2315",t.addEventListener("click",A),e.insertBefore(t,e.firstChild)}}function Y(){if(document.getElementById("upgradeActionDock"))return;const e=document.createElement("div");e.id="upgradeActionDock",e.className="fixed bottom-4 start-1/2 z-[9500] hidden -translate-x-1/2 items-center gap-2 rounded-full border border-white/80 bg-white/75 p-1.5 shadow-lg backdrop-blur md:flex",e.innerHTML=`
+      <button type="button" data-upgrade-action="brief" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${i()?"\u0645\u0648\u062C\u0632 \u0645\u0634\u0631\u0648\u0639":"Project brief"}</button>
+      <button type="button" data-upgrade-action="pdf" class="rounded-full px-3 py-2 text-[10px] font-bold text-[#111214] hover:bg-white">${i()?"PDF \u0645\u062E\u0635\u0635":"Custom PDF"}</button>
+    `,e.querySelector('[data-upgrade-action="brief"]').addEventListener("click",P),e.querySelector('[data-upgrade-action="pdf"]').addEventListener("click",q),document.body.appendChild(e)}function H(){"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js").catch(console.error)}function O(){let e="";window.addEventListener("keydown",t=>{e=(e+t.key.toLocaleLowerCase()).slice(-2),e==="mk"&&S(document.documentElement.dataset.theme==="dark"?"light":"dark")})}function W(){new MutationObserver(()=>{document.querySelectorAll("img:not([data-upgrade-image])").forEach((t,a)=>{t.dataset.upgradeImage="1",t.loading||(t.loading=a===0?"eager":"lazy"),t.decoding||(t.decoding="async")})}).observe(document.body,{childList:!0,subtree:!0})}window.openProjectContactForm=k,window.openProjectBrief=P,window.openCustomPortfolioPdf=q,window.openPortfolioSearch=A,window.openPortfolioCommandPalette=j;function G(){var s,o;if(!((o=(s=window.PortfolioDataBridge)==null?void 0:s.isAdmin)!=null&&o.call(s)))return;const e=document.querySelector(".cms-dashboard-nav"),t=document.querySelector(".cms-dashboard-content");if(!e||!t||document.querySelector('[data-cms-tab="analytics"]'))return;const a=document.createElement("button");a.type="button",a.dataset.cmsTab="analytics",a.className="cms-tab-btn text-slateText font-semibold",a.setAttribute("aria-pressed","false"),a.innerHTML='<span class="cms-tab-number">09</span><span class="cms-tab-label">Analytics & Inquiries</span>',e.appendChild(a);const l=document.createElement("div");l.id="cmsTabAnalytics",l.className="cms-tab-panel hidden glass-card rounded-[28px] p-6 sm:p-8",l.innerHTML=`
       <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="text-lg font-bold text-obsidian">Portfolio analytics</h3><p class="text-xs text-slateText">Privacy-conscious first-party event totals.</p></div><button type="button" id="analyticsExportBtn" class="upgrade-btn secondary">Export CSV</button></div>
       <div id="availabilityAdminEditor" class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
       <div id="analyticsSummary" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
       <h4 class="mt-8 mb-3 text-sm font-bold text-obsidian">Recent inquiries</h4><div id="inquiriesAdminList" class="space-y-3"></div>
-    `;
-    content.appendChild(panel);
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".cms-tab-btn").forEach((button) => button.classList.remove("active"));
-      document.querySelectorAll(".cms-tab-panel").forEach((section) => section.classList.add("hidden"));
-      tab.classList.add("active");
-      panel.classList.remove("hidden");
-      loadAdminPanel();
-    });
-  }
-
-  async function loadAdminPanel() {
-    const client = await getSupabase();
-    if (!client) return;
-    const availabilityResult = await client.from("portfolio_availability").select("*").eq("id", 1).maybeSingle();
-    const current = availabilityResult.data || { status: "available", message_en: "", message_ar: "", expected_date: "", inquiries_enabled: true };
-    const editor = document.getElementById("availabilityAdminEditor");
-    editor.innerHTML = `
-      <label class="upgrade-field">Status<select id="adminAvailabilityStatus"><option value="available" ${current.status === "available" ? "selected" : ""}>Available</option><option value="limited" ${current.status === "limited" ? "selected" : ""}>Limited</option><option value="unavailable" ${current.status === "unavailable" ? "selected" : ""}>Unavailable</option></select></label>
-      <label class="upgrade-field">Expected date<input id="adminAvailabilityDate" type="date" value="${escape(current.expected_date || "")}" /></label>
-      <label class="upgrade-field">Message (EN)<textarea id="adminAvailabilityEn" rows="3">${escape(current.message_en || "")}</textarea></label>
-      <label class="upgrade-field">Message (AR)<textarea id="adminAvailabilityAr" rows="3" dir="rtl">${escape(current.message_ar || "")}</textarea></label>
-      <label class="upgrade-field"><span><input id="adminAvailabilityInquiries" type="checkbox" ${current.inquiries_enabled ? "checked" : ""} /> Enable project inquiries</span></label>
+    `,t.appendChild(l),a.addEventListener("click",()=>{document.querySelectorAll(".cms-tab-btn").forEach(d=>d.classList.remove("active")),document.querySelectorAll(".cms-tab-panel").forEach(d=>d.classList.add("hidden")),a.classList.add("active"),l.classList.remove("hidden"),V()})}async function V(){const e=await $();if(!e)return;const a=(await e.from("portfolio_availability").select("*").eq("id",1).maybeSingle()).data||{status:"available",message_en:"",message_ar:"",expected_date:"",inquiries_enabled:!0},l=document.getElementById("availabilityAdminEditor");l.innerHTML=`
+      <label class="upgrade-field">Status<select id="adminAvailabilityStatus"><option value="available" ${a.status==="available"?"selected":""}>Available</option><option value="limited" ${a.status==="limited"?"selected":""}>Limited</option><option value="unavailable" ${a.status==="unavailable"?"selected":""}>Unavailable</option></select></label>
+      <label class="upgrade-field">Expected date<input id="adminAvailabilityDate" type="date" value="${m(a.expected_date||"")}" /></label>
+      <label class="upgrade-field">Message (EN)<textarea id="adminAvailabilityEn" rows="3">${m(a.message_en||"")}</textarea></label>
+      <label class="upgrade-field">Message (AR)<textarea id="adminAvailabilityAr" rows="3" dir="rtl">${m(a.message_ar||"")}</textarea></label>
+      <label class="upgrade-field"><span><input id="adminAvailabilityInquiries" type="checkbox" ${a.inquiries_enabled?"checked":""} /> Enable project inquiries</span></label>
       <button type="button" id="saveAvailabilityBtn" class="upgrade-btn" style="align-self:end">Save availability</button>
-    `;
-    document.getElementById("saveAvailabilityBtn").addEventListener("click", async () => {
-      await client.from("portfolio_availability").update({
-        status: document.getElementById("adminAvailabilityStatus").value,
-        expected_date: document.getElementById("adminAvailabilityDate").value || null,
-        message_en: document.getElementById("adminAvailabilityEn").value,
-        message_ar: document.getElementById("adminAvailabilityAr").value,
-        inquiries_enabled: document.getElementById("adminAvailabilityInquiries").checked,
-        updated_at: new Date().toISOString()
-      }).eq("id", 1);
-      await loadAvailability();
-      availabilityBanner();
-    });
-    const eventsResult = await client.from("portfolio_analytics_events").select("event_type,project_id,created_at").order("created_at", { ascending: false }).limit(5000);
-    const events = eventsResult.data || [];
-    const counts = events.reduce((acc, event) => { acc[event.event_type] = (acc[event.event_type] || 0) + 1; return acc; }, {});
-    const summaries = [
-      ["Page / project views", (counts.project_view || 0) + (counts.page_view || 0)],
-      ["PDF downloads", counts.pdf_download || 0],
-      ["Contact submissions", counts.contact_submission || 0],
-      ["Brief submissions", counts.brief_submission || 0]
-    ];
-    document.getElementById("analyticsSummary").innerHTML = summaries.map(([label, value]) => `<div class="ios-subcard rounded-2xl p-4"><span class="upgrade-kicker">${escape(label)}</span><strong style="display:block;font-size:24px;margin-top:5px">${value}</strong></div>`).join("");
-    const inquiriesResult = await client.from("portfolio_inquiries").select("*").order("created_at", { ascending: false }).limit(100);
-    const inquiries = inquiriesResult.data || [];
-    document.getElementById("inquiriesAdminList").innerHTML = inquiries.map((inquiry) => `
-      <article class="ios-subcard rounded-2xl p-4"><div class="flex items-center justify-between gap-3"><strong>${escape(inquiry.name)}</strong><select data-inquiry-status="${escape(inquiry.id)}"><option ${inquiry.status === "new" ? "selected" : ""}>new</option><option ${inquiry.status === "reviewing" ? "selected" : ""}>reviewing</option><option ${inquiry.status === "approved" ? "selected" : ""}>approved</option><option ${inquiry.status === "closed" ? "selected" : ""}>closed</option><option ${inquiry.status === "spam" ? "selected" : ""}>spam</option></select></div><p class="mt-2 text-xs text-slateText">${escape(inquiry.project_type || inquiry.kind)} · ${escape(inquiry.description || "")}</p></article>
-    `).join("") || `<p class="text-xs text-slateText">No inquiries yet.</p>`;
-    document.querySelectorAll("[data-inquiry-status]").forEach((select) => select.addEventListener("change", async () => {
-      await client.from("portfolio_inquiries").update({ status: select.value, updated_at: new Date().toISOString() }).eq("id", select.dataset.inquiryStatus);
-    }));
-    document.getElementById("analyticsExportBtn").onclick = () => {
-      const csv = ["event_type,project_id,created_at", ...events.map((event) => [event.event_type, event.project_id || "", event.created_at].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))].join("\n");
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      link.download = "portfolio-analytics.csv";
-      link.click();
-      URL.revokeObjectURL(link.href);
-    };
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initializeTheme();
-    addUtilityButtons();
-    enhanceImageLoading();
-    installPwa();
-    easterEggs();
-    loadAvailability().then(availabilityBanner);
-    recordEvent("page_view");
-
-    document.addEventListener("keydown", (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLocaleLowerCase() === "k") {
-        event.preventDefault();
-        openCommandPalette();
-      }
-      if (event.key === "Escape") document.querySelectorAll(".upgrade-modal").forEach((modal) => modal.remove());
-    });
-
-    const hashObserver = setInterval(() => {
-      if (location.hash.startsWith("#project/")) {
-        const projectId = location.hash.split("/")[1];
-        const key = `mk-project-viewed-${projectId}`;
-        if (!sessionStorage.getItem(key)) {
-          sessionStorage.setItem(key, "1");
-          recordEvent("project_view", { projectId });
-        }
-      }
-      adminPanel();
-    }, 1500);
-    window.addEventListener("beforeunload", () => clearInterval(hashObserver));
-  });
-})();
+    `,document.getElementById("saveAvailabilityBtn").addEventListener("click",async()=>{await e.from("portfolio_availability").update({status:document.getElementById("adminAvailabilityStatus").value,expected_date:document.getElementById("adminAvailabilityDate").value||null,message_en:document.getElementById("adminAvailabilityEn").value,message_ar:document.getElementById("adminAvailabilityAr").value,inquiries_enabled:document.getElementById("adminAvailabilityInquiries").checked,updated_at:new Date().toISOString()}).eq("id",1),await B(),I()});const o=(await e.from("portfolio_analytics_events").select("event_type,project_id,created_at").order("created_at",{ascending:!1}).limit(5e3)).data||[],d=o.reduce((c,p)=>(c[p.event_type]=(c[p.event_type]||0)+1,c),{}),n=[["Page / project views",(d.project_view||0)+(d.page_view||0)],["PDF downloads",d.pdf_download||0],["Contact submissions",d.contact_submission||0],["Brief submissions",d.brief_submission||0]];document.getElementById("analyticsSummary").innerHTML=n.map(([c,p])=>`<div class="ios-subcard rounded-2xl p-4"><span class="upgrade-kicker">${m(c)}</span><strong style="display:block;font-size:24px;margin-top:5px">${p}</strong></div>`).join("");const u=(await e.from("portfolio_inquiries").select("*").order("created_at",{ascending:!1}).limit(100)).data||[];document.getElementById("inquiriesAdminList").innerHTML=u.map(c=>`
+      <article class="ios-subcard rounded-2xl p-4"><div class="flex items-center justify-between gap-3"><strong>${m(c.name)}</strong><select data-inquiry-status="${m(c.id)}"><option ${c.status==="new"?"selected":""}>new</option><option ${c.status==="reviewing"?"selected":""}>reviewing</option><option ${c.status==="approved"?"selected":""}>approved</option><option ${c.status==="closed"?"selected":""}>closed</option><option ${c.status==="spam"?"selected":""}>spam</option></select></div><p class="mt-2 text-xs text-slateText">${m(c.project_type||c.kind)} \xB7 ${m(c.description||"")}</p></article>
+    `).join("")||'<p class="text-xs text-slateText">No inquiries yet.</p>',document.querySelectorAll("[data-inquiry-status]").forEach(c=>c.addEventListener("change",async()=>{await e.from("portfolio_inquiries").update({status:c.value,updated_at:new Date().toISOString()}).eq("id",c.dataset.inquiryStatus)})),document.getElementById("analyticsExportBtn").onclick=()=>{const c=["event_type,project_id,created_at",...o.map(b=>[b.event_type,b.project_id||"",b.created_at].map(f=>`"${String(f).replace(/"/g,'""')}"`).join(","))].join(`
+`),p=document.createElement("a");p.href=URL.createObjectURL(new Blob([c],{type:"text/csv"})),p.download="portfolio-analytics.csv",p.click(),URL.revokeObjectURL(p.href)}}document.addEventListener("DOMContentLoaded",()=>{M(),U(),W(),H(),O(),B().then(I),L("page_view"),document.addEventListener("keydown",t=>{(t.ctrlKey||t.metaKey)&&t.key.toLocaleLowerCase()==="k"&&(t.preventDefault(),j()),t.key==="Escape"&&document.querySelectorAll(".upgrade-modal").forEach(a=>a.remove())});const e=setInterval(()=>{if(location.hash.startsWith("#project/")){const t=location.hash.split("/")[1],a=`mk-project-viewed-${t}`;sessionStorage.getItem(a)||(sessionStorage.setItem(a,"1"),L("project_view",{projectId:t}))}G()},1500);window.addEventListener("beforeunload",()=>clearInterval(e))})})();

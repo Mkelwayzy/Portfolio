@@ -1,575 +1,73 @@
-window.BLOG_POSTS = [
-  {
-    "id": "r4",
-    "type": "reel",
-    "series": "reels",
-    "seriesAr": "الريلز",
-    "seriesEn": "Reels",
-    "titleAr": "ريل: عجلة الألوان والألوان المتكاملة",
-    "titleEn": "Reel: Color Wheel & Complementary Colors",
-    "date": "2026-11-28",
-    "slides": [
-      "assets/blog/r4/s-1.jpg"
-    ],
-    "link": "https://www.instagram.com/beigestudio.eg/reel/DgSQLlBuBKd/",
-    "captionAr": "عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia.\nموضوع الريل: عجلة الألوان والألوان المتكاملة.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #نظرية_الألوان #عجلة_الألوان #ريلز #graphicdesign #colortheory",
-    "captionEn": "عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia.\nموضوع الريل: عجلة الألوان والألوان المتكاملة.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #نظرية_الألوان #عجلة_الألوان #ريلز #graphicdesign #colortheory",
-    "video": "assets/blog/r4/video.mp4"
-  },
-  {
-    "id": "r3",
-    "type": "reel",
-    "series": "reels",
-    "seriesAr": "الريلز",
-    "seriesEn": "Reels",
-    "titleAr": "ريل: قاعدة الأثلاث في التكوين",
-    "titleEn": "Reel: Rule of Thirds in Composition",
-    "date": "2026-11-28",
-    "slides": [
-      "assets/blog/r3/s-1.jpg"
-    ],
-    "link": "https://www.instagram.com/beigestudio.eg/reel/DgR6igouXfM/",
-    "captionAr": "قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia.\nموضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #تكوين #قاعدة_الأثلاث #ريلز #graphicdesign #ruleofthirds",
-    "captionEn": "قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia.\nموضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.\nللتواصل: @beigestudio.eg\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #تكوين #قاعدة_الأثلاث #ريلز #graphicdesign #ruleofthirds",
-    "video": "assets/blog/r3/video.mp4"
-  },
-  {
-    "id": "c101",
-    "series": "basics",
-    "titleAr": "قاعدة الأثلاث",
-    "titleEn": "Rule of Thirds",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgRvjnxFpSd/",
-    "comingSoon": false,
-    "captionAr": "قاعدة الأثلاث: ازاي تقسّم الكادر.المصدر: Rule of thirds - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#قاعدة_الأثلاث #composition #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c101/s-1.jpg",
-      "assets/blog/c101/s-2.jpg",
-      "assets/blog/c101/s-3.jpg",
-      "assets/blog/c101/s-4.jpg",
-      "assets/blog/c101/s-5.jpg",
-      "assets/blog/c101/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c102",
-    "series": "basics",
-    "titleAr": "عجلة الألوان",
-    "titleEn": "The Color Wheel",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgR2OPnlqTX/",
-    "comingSoon": false,
-    "captionAr": "عجلة الألوان: من الأساسي للثانوي.المصدر: Color wheel - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#عجلة_الألوان #نظرية_الألوان #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c102/s-1.jpg",
-      "assets/blog/c102/s-2.jpg",
-      "assets/blog/c102/s-3.jpg",
-      "assets/blog/c102/s-4.jpg",
-      "assets/blog/c102/s-5.jpg",
-      "assets/blog/c102/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c103",
-    "series": "basics",
-    "titleAr": "الألوان المتكاملة",
-    "titleEn": "Complementary Colors",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgR-DkdltqV/",
-    "comingSoon": false,
-    "captionAr": "الألوان المتكاملة: اللون ونقيضه.المصدر: Complementary colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الألوان_المتكاملة #الألوان #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c103/s-1.jpg",
-      "assets/blog/c103/s-2.jpg",
-      "assets/blog/c103/s-3.jpg",
-      "assets/blog/c103/s-4.jpg",
-      "assets/blog/c103/s-5.jpg",
-      "assets/blog/c103/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c104",
-    "series": "basics",
-    "titleAr": "الجشطالت: القرب والتشابه",
-    "titleEn": "Gestalt: Proximity & Similarity",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgSFaY9FoKH/",
-    "captionAr": "الجشطالت: القرب والتشابه: العين بتجمّع لوحدها.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجشطالت #تصميم #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c104/s-1.jpg",
-      "assets/blog/c104/s-2.jpg",
-      "assets/blog/c104/s-3.jpg",
-      "assets/blog/c104/s-4.jpg",
-      "assets/blog/c104/s-5.jpg",
-      "assets/blog/c104/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c105",
-    "series": "basics",
-    "titleAr": "الجشطالت: الإغلاق والاستمرار",
-    "titleEn": "Gestalt: Closure & Continuity",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgSNWpwFmjP/",
-    "comingSoon": false,
-    "captionAr": "الجشطالت: الإغلاق والاستمرار: العين بتكمّل الناقص.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجشطالت #لوجو #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c105/s-1.jpg",
-      "assets/blog/c105/s-2.jpg",
-      "assets/blog/c105/s-3.jpg",
-      "assets/blog/c105/s-4.jpg",
-      "assets/blog/c105/s-5.jpg",
-      "assets/blog/c105/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c106",
-    "series": "basics",
-    "titleAr": "التسلسل البصري",
-    "titleEn": "Visual Hierarchy",
-    "date": "2026-11-28",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgSU83hllHd/",
-    "comingSoon": false,
-    "captionAr": "التسلسل البصري: إيه أول حاجة العين تشوفها؟.المصدر: Visual hierarchy - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#التسلسل_البصري #تصميم #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c106/s-1.jpg",
-      "assets/blog/c106/s-2.jpg",
-      "assets/blog/c106/s-3.jpg",
-      "assets/blog/c106/s-4.jpg",
-      "assets/blog/c106/s-5.jpg",
-      "assets/blog/c106/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c107",
-    "series": "basics",
-    "titleAr": "المساحة السلبية",
-    "titleEn": "Negative Space",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "المساحة السلبية: الفراغ جزء من التصميم.المصدر: Negative space - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#المساحة_السلبية #تصميم_جرافيك #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c107/s-1.jpg",
-      "assets/blog/c107/s-2.jpg",
-      "assets/blog/c107/s-3.jpg",
-      "assets/blog/c107/s-4.jpg",
-      "assets/blog/c107/s-5.jpg",
-      "assets/blog/c107/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c108",
-    "series": "basics",
-    "titleAr": "الراستر والفكتور",
-    "titleEn": "Raster vs Vector",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "الراستر والفكتور: بكسلات ولا معادلات؟.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#فكتور #راستر #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c108/s-1.jpg",
-      "assets/blog/c108/s-2.jpg",
-      "assets/blog/c108/s-3.jpg",
-      "assets/blog/c108/s-4.jpg",
-      "assets/blog/c108/s-5.jpg",
-      "assets/blog/c108/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c109",
-    "series": "basics",
-    "titleAr": "التباين في النص",
-    "titleEn": "Text Contrast",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#التباين #WCAG #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c109/s-1.jpg",
-      "assets/blog/c109/s-2.jpg",
-      "assets/blog/c109/s-3.jpg",
-      "assets/blog/c109/s-4.jpg",
-      "assets/blog/c109/s-5.jpg",
-      "assets/blog/c109/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c110",
-    "series": "basics",
-    "titleAr": "النص على الصور: المشكلة والحل",
-    "titleEn": "Text on Images",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #تباين #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c110/s-1.jpg",
-      "assets/blog/c110/s-2.jpg",
-      "assets/blog/c110/s-3.jpg",
-      "assets/blog/c110/s-4.jpg",
-      "assets/blog/c110/s-5.jpg",
-      "assets/blog/c110/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c111",
-    "series": "basics",
-    "titleAr": "مشكلة: خطوط كتير",
-    "titleEn": "Too Many Typefaces",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "مشكلة: خطوط كتير: المشكلة والحل.المصدر: Typeface - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #تايبوغرافي #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c111/s-1.jpg",
-      "assets/blog/c111/s-2.jpg",
-      "assets/blog/c111/s-3.jpg",
-      "assets/blog/c111/s-4.jpg",
-      "assets/blog/c111/s-5.jpg",
-      "assets/blog/c111/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c112",
-    "series": "basics",
-    "titleAr": "مشكلة: اللوجو بيبوظ لما يكبر",
-    "titleEn": "Why Logos Need Vector",
-    "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
-    "captionAr": "مشكلة: اللوجو بيبوّظ لما يكبر: المشكلة والحل.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #لوجو #تصميم #تصميم_جرافيك #graphicdesign",
-    "slides": [
-      "assets/blog/c112/s-1.jpg",
-      "assets/blog/c112/s-2.jpg",
-      "assets/blog/c112/s-3.jpg",
-      "assets/blog/c112/s-4.jpg",
-      "assets/blog/c112/s-5.jpg",
-      "assets/blog/c112/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c7",
-    "series": "basics",
-    "titleAr": "الباوهاوس",
-    "titleEn": "The Bauhaus",
-    "date": "2026-11-27",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgPwfgDFnH1/",
-    "comingSoon": false,
-    "captionAr": "الباوهاوس: مدرسة ألمانية جمعت الحرف اليدوية بالفنون الجميلة من 1919 لـ 1933.\nموضوع النهارده: تاريخ التصميم، الباوهاوس.\nتابعنا لمزيد من أساسيات الجرافيك ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #الباوهاوس #تاريخ_التصميم #graphicdesign #bauhaus",
-    "slides": [
-      "assets/blog/c7/s-1.jpg",
-      "assets/blog/c7/s-2.jpg",
-      "assets/blog/c7/s-3.jpg",
-      "assets/blog/c7/s-4.jpg",
-      "assets/blog/c7/s-5.jpg",
-      "assets/blog/c7/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c8",
-    "series": "basics",
-    "titleAr": "أساسيات التايبوغرافي",
-    "titleEn": "Typography Basics",
-    "date": "2026-11-27",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgQBHReluut/",
-    "comingSoon": false,
-    "captionAr": "الكيرنج والليدينج وارتفاع x والسيريف: أساسيات التايبوغرافي في 5 سلايدات.\nموضوع النهارده: أساسيات التايبوغرافي.\nتابعنا لمزيد من أساسيات الجرافيك ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #تايبوغرافي #الخطوط #graphicdesign #typography",
-    "slides": [
-      "assets/blog/c8/s-1.jpg",
-      "assets/blog/c8/s-2.jpg",
-      "assets/blog/c8/s-3.jpg",
-      "assets/blog/c8/s-4.jpg",
-      "assets/blog/c8/s-5.jpg",
-      "assets/blog/c8/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c9",
-    "series": "basics",
-    "titleAr": "أساسيات الألوان",
-    "titleEn": "Color Basics",
-    "date": "2026-11-27",
-    "link": "https://www.instagram.com/beigestudio.eg/p/DgQSouJmoyl/",
-    "comingSoon": false,
-    "captionAr": "RGB وCMYK: الشاشة بتطلّع ضوء والطباعة بتستخدم حبر.\nموضوع النهارده: أساسيات الألوان.\nتابعنا لمزيد من أساسيات الجرافيك ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #نظرية_الألوان #الألوان #graphicdesign #cmyk",
-    "slides": [
-      "assets/blog/c9/s-1.jpg",
-      "assets/blog/c9/s-2.jpg",
-      "assets/blog/c9/s-3.jpg",
-      "assets/blog/c9/s-4.jpg",
-      "assets/blog/c9/s-5.jpg",
-      "assets/blog/c9/s-6.jpg"
-    ],
-    "seriesAr": "أساسيات الجرافيك",
-    "seriesEn": "Graphic Design Basics"
-  },
-  {
-    "id": "c1",
-    "series": "african",
-    "titleAr": "رموز الأدينكرا",
-    "titleEn": "Adinkra Symbols",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531979746302193664/",
-    "comingSoon": false,
-    "captionAr": "رموز الأدينكرا من غانا: ختم من قرعة وحبر من لحاء شجرة، وكل رمز ليه معنى.\nالجزء 1 من سلسلة \"التصميم والحضارة الأفريقية\".\nالجزء الجاي: الجزء 2: الكنتي. تابعنا عشان ما يفوتكش ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #أدينكرا #graphicdesign #africandesign",
-    "slides": [
-      "assets/blog/c1/s-1.jpg",
-      "assets/blog/c1/s-2.jpg",
-      "assets/blog/c1/s-3.jpg",
-      "assets/blog/c1/s-4.jpg",
-      "assets/blog/c1/s-5.jpg",
-      "assets/blog/c1/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "c2",
-    "series": "african",
-    "titleAr": "الكنتي",
-    "titleEn": "Kente Cloth",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531983677992353792/",
-    "comingSoon": false,
-    "captionAr": "الكنتي: شرايط ضيقة بعرض 4 بوصات بتتخيط مع بعض، وكل نقشة ليها اسم.\nالجزء 2 من سلسلة \"التصميم والحضارة الأفريقية\".\nالجزء الجاي: الجزء 3: الأدير. تابعنا عشان ما يفوتكش ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #كنتي #graphicdesign #textiledesign",
-    "slides": [
-      "assets/blog/c2/s-1.jpg",
-      "assets/blog/c2/s-2.jpg",
-      "assets/blog/c2/s-3.jpg",
-      "assets/blog/c2/s-4.jpg",
-      "assets/blog/c2/s-5.jpg",
-      "assets/blog/c2/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "c3",
-    "series": "african",
-    "titleAr": "الأدير",
-    "titleEn": "Adire Textiles",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531987161085059073/",
-    "comingSoon": false,
-    "captionAr": "الأدير من نيجيريا: ربط وصبغ بالنيلة، والمساحة البيضا جزء من التصميم.\nالجزء 3 من سلسلة \"التصميم والحضارة الأفريقية\".\nالجزء الجاي: الجزء 4: البوغولانفيني. تابعنا عشان ما يفوتكش ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #أدير #graphicdesign #patterndesign",
-    "slides": [
-      "assets/blog/c3/s-1.jpg",
-      "assets/blog/c3/s-2.jpg",
-      "assets/blog/c3/s-3.jpg",
-      "assets/blog/c3/s-4.jpg",
-      "assets/blog/c3/s-5.jpg",
-      "assets/blog/c3/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "c4",
-    "series": "african",
-    "titleAr": "البوغولانفيني",
-    "titleEn": "Bogolanfini (Mud Cloth)",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531990434571513856/",
-    "comingSoon": false,
-    "captionAr": "البوغولانفيني من مالي: قماش الطين، والرموز فيه بتحكي مثل أو أغنية.\nالجزء 4 من سلسلة \"التصميم والحضارة الأفريقية\".\nالجزء الجاي: الجزء 5: بيوت الندبيلي. تابعنا عشان ما يفوتكش ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #مالي #graphicdesign #patterndesign",
-    "slides": [
-      "assets/blog/c4/s-1.jpg",
-      "assets/blog/c4/s-2.jpg",
-      "assets/blog/c4/s-3.jpg",
-      "assets/blog/c4/s-4.jpg",
-      "assets/blog/c4/s-5.jpg",
-      "assets/blog/c4/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "c5",
-    "series": "african",
-    "titleAr": "بيوت الندبيلي",
-    "titleEn": "Ndebele House Art",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531994313308708864/",
-    "comingSoon": false,
-    "captionAr": "بيوت الندبيلي في جنوب أفريقيا: خطوط سميكة وألوان قوية بتتقري من بعيد.\nالجزء 5 من سلسلة \"التصميم والحضارة الأفريقية\".\nالجزء الجاي: الجزء 6: الخط الجعزي. تابعنا عشان ما يفوتكش ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #الندبيلي #graphicdesign #colordesign",
-    "slides": [
-      "assets/blog/c5/s-1.jpg",
-      "assets/blog/c5/s-2.jpg",
-      "assets/blog/c5/s-3.jpg",
-      "assets/blog/c5/s-4.jpg",
-      "assets/blog/c5/s-5.jpg",
-      "assets/blog/c5/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "c6",
-    "series": "african",
-    "titleAr": "الخط الجعزي",
-    "titleEn": "Ge'ez Script",
-    "date": "2026-11-27",
-    "link": "https://www.linkedin.com/feed/update/urn:li:activity:7531997497913896960/",
-    "comingSoon": false,
-    "captionAr": "الخط الجعزي (الفيدل): 26 حرف، كل واحد ليه 7 أشكال، أكتر من 200 رمز.\nالجزء 6 من سلسلة \"التصميم والحضارة الأفريقية\".\nتابعنا بسلسلة جديدة بكرة ➡️\nالتصاميم اتعملت بمساعدة الذكاء الاصطناعي.\nللتواصل: البيانات في آخر سلايد.\n#تصميم #تصميم_جرافيك #مصمم_جرافيك #أفريقيا #الفن_الأفريقي #الخط_الجعزي #graphicdesign #typography",
-    "slides": [
-      "assets/blog/c6/s-1.jpg",
-      "assets/blog/c6/s-2.jpg",
-      "assets/blog/c6/s-3.jpg",
-      "assets/blog/c6/s-4.jpg",
-      "assets/blog/c6/s-5.jpg",
-      "assets/blog/c6/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الأفريقية",
-    "seriesEn": "Design & African Civilization"
-  },
-  {
-    "id": "ic1",
-    "series": "islamic",
-    "titleAr": "الخط الكوفي",
-    "titleEn": "Kufic Script",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "أول خط ظهر بقوة في المصاحف وعلى العمارة، وشكله مستقيم وزواياه حادة.\nالجزء 1 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic1/s-1.jpg",
-      "assets/blog/ic1/s-2.jpg",
-      "assets/blog/ic1/s-3.jpg",
-      "assets/blog/ic1/s-4.jpg",
-      "assets/blog/ic1/s-5.jpg",
-      "assets/blog/ic1/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  },
-  {
-    "id": "ic2",
-    "series": "islamic",
-    "titleAr": "نقطة الألف",
-    "titleEn": "The Alif Dot",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "كل حرف في الخط العربي ليه مقاس ثابت بيتحسب بنقط.\nالجزء 2 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic2/s-1.jpg",
-      "assets/blog/ic2/s-2.jpg",
-      "assets/blog/ic2/s-3.jpg",
-      "assets/blog/ic2/s-4.jpg",
-      "assets/blog/ic2/s-5.jpg",
-      "assets/blog/ic2/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  },
-  {
-    "id": "ic3",
-    "series": "islamic",
-    "titleAr": "الزخرفة الهندسية",
-    "titleEn": "Geometric Ornament",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "من أشهر ملامح الفن الإسلامي، وبتتبني من أشكال بسيطة.\nالجزء 3 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic3/s-1.jpg",
-      "assets/blog/ic3/s-2.jpg",
-      "assets/blog/ic3/s-3.jpg",
-      "assets/blog/ic3/s-4.jpg",
-      "assets/blog/ic3/s-5.jpg",
-      "assets/blog/ic3/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  },
-  {
-    "id": "ic4",
-    "series": "islamic",
-    "titleAr": "المشربية",
-    "titleEn": "Mashrabiya",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "شاشة خشب كانت من معالم شكل القاهرة.\nالجزء 4 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic4/s-1.jpg",
-      "assets/blog/ic4/s-2.jpg",
-      "assets/blog/ic4/s-3.jpg",
-      "assets/blog/ic4/s-4.jpg",
-      "assets/blog/ic4/s-5.jpg",
-      "assets/blog/ic4/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  },
-  {
-    "id": "ic5",
-    "series": "islamic",
-    "titleAr": "جامع السلطان حسن",
-    "titleEn": "Sultan Hassan Mosque",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "اتبنى في القاهرة بين 1356 و1363، وارتفاعه حوالي 65 متر.\nالجزء 5 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic5/s-1.jpg",
-      "assets/blog/ic5/s-2.jpg",
-      "assets/blog/ic5/s-3.jpg",
-      "assets/blog/ic5/s-4.jpg",
-      "assets/blog/ic5/s-5.jpg",
-      "assets/blog/ic5/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  },
-  {
-    "id": "ic6",
-    "series": "islamic",
-    "titleAr": "المصحف المزخرف",
-    "titleEn": "Illuminated Manuscripts",
-    "date": null,
-    "link": "https://www.instagram.com/beigestudio.eg/",
-    "comingSoon": false,
-    "captionAr": "المماليك في مصر سابوا مصاحف مزخرفة بالذهب واللون.\nالجزء 6 من سلسلة \"التصميم والحضارة الإسلامية\".\nللتواصل: البيانات في آخر سلايد.",
-    "slides": [
-      "assets/blog/ic6/s-1.jpg",
-      "assets/blog/ic6/s-2.jpg",
-      "assets/blog/ic6/s-3.jpg",
-      "assets/blog/ic6/s-4.jpg",
-      "assets/blog/ic6/s-5.jpg",
-      "assets/blog/ic6/s-6.jpg"
-    ],
-    "seriesAr": "التصميم والحضارة الإسلامية",
-    "seriesEn": "Design & Islamic Civilization"
-  }
-];
+window.BLOG_POSTS=[{id:"r4",type:"reel",series:"reels",seriesAr:"\u0627\u0644\u0631\u064A\u0644\u0632",seriesEn:"Reels",titleAr:"\u0631\u064A\u0644: \u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629",titleEn:"Reel: Color Wheel & Complementary Colors",date:"2026-11-28",slides:["assets/blog/r4/s-1.jpg"],link:"https://www.instagram.com/beigestudio.eg/reel/DgSQLlBuBKd/",captionAr:`\u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0627\u0633\u064A\u0629 \u0648\u062B\u0627\u0646\u0648\u064A\u0629 \u0648\u062B\u0627\u0644\u062B\u064A\u0629\u060C \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0642\u0627\u0628\u0644\u0629 \u0645\u062A\u0643\u0627\u0645\u0644\u0629. \u0627\u0644\u0645\u0635\u062F\u0631: Wikipedia.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0631\u064A\u0644: \u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: @beigestudio.eg
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0646\u0638\u0631\u064A\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0639\u062C\u0644\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0631\u064A\u0644\u0632 #graphicdesign #colortheory`,captionEn:`\u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0623\u0633\u0627\u0633\u064A\u0629 \u0648\u062B\u0627\u0646\u0648\u064A\u0629 \u0648\u062B\u0627\u0644\u062B\u064A\u0629\u060C \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0642\u0627\u0628\u0644\u0629 \u0645\u062A\u0643\u0627\u0645\u0644\u0629. \u0627\u0644\u0645\u0635\u062F\u0631: Wikipedia.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0631\u064A\u0644: \u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0648\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: @beigestudio.eg
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0646\u0638\u0631\u064A\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0639\u062C\u0644\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0631\u064A\u0644\u0632 #graphicdesign #colortheory`,video:"assets/blog/r4/video.mp4"},{id:"r3",type:"reel",series:"reels",seriesAr:"\u0627\u0644\u0631\u064A\u0644\u0632",seriesEn:"Reels",titleAr:"\u0631\u064A\u0644: \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B \u0641\u064A \u0627\u0644\u062A\u0643\u0648\u064A\u0646",titleEn:"Reel: Rule of Thirds in Composition",date:"2026-11-28",slides:["assets/blog/r3/s-1.jpg"],link:"https://www.instagram.com/beigestudio.eg/reel/DgR6igouXfM/",captionAr:`\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B: \u0642\u0633\u0651\u0645 \u0627\u0644\u0643\u0627\u062F\u0631 \u0644\u062A\u0633\u0639 \u0623\u062C\u0632\u0627\u0621 \u0648\u062D\u0637 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u0647\u0645 \u0639\u0644\u0649 \u062A\u0642\u0627\u0637\u0639. \u0627\u0644\u0645\u0635\u062F\u0631: Wikipedia.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0631\u064A\u0644: \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B (Rule of thirds) \u0641\u064A \u0627\u0644\u062A\u0643\u0648\u064A\u0646.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: @beigestudio.eg
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u062A\u0643\u0648\u064A\u0646 #\u0642\u0627\u0639\u062F\u0629_\u0627\u0644\u0623\u062B\u0644\u0627\u062B #\u0631\u064A\u0644\u0632 #graphicdesign #ruleofthirds`,captionEn:`\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B: \u0642\u0633\u0651\u0645 \u0627\u0644\u0643\u0627\u062F\u0631 \u0644\u062A\u0633\u0639 \u0623\u062C\u0632\u0627\u0621 \u0648\u062D\u0637 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u0647\u0645 \u0639\u0644\u0649 \u062A\u0642\u0627\u0637\u0639. \u0627\u0644\u0645\u0635\u062F\u0631: Wikipedia.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0631\u064A\u0644: \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B (Rule of thirds) \u0641\u064A \u0627\u0644\u062A\u0643\u0648\u064A\u0646.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: @beigestudio.eg
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u062A\u0643\u0648\u064A\u0646 #\u0642\u0627\u0639\u062F\u0629_\u0627\u0644\u0623\u062B\u0644\u0627\u062B #\u0631\u064A\u0644\u0632 #graphicdesign #ruleofthirds`,video:"assets/blog/r3/video.mp4"},{id:"c101",series:"basics",titleAr:"\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B",titleEn:"Rule of Thirds",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgRvjnxFpSd/",comingSoon:!1,captionAr:"\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0623\u062B\u0644\u0627\u062B: \u0627\u0632\u0627\u064A \u062A\u0642\u0633\u0651\u0645 \u0627\u0644\u0643\u0627\u062F\u0631.\u0627\u0644\u0645\u0635\u062F\u0631: Rule of thirds - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0642\u0627\u0639\u062F\u0629_\u0627\u0644\u0623\u062B\u0644\u0627\u062B #composition #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c101/s-1.jpg","assets/blog/c101/s-2.jpg","assets/blog/c101/s-3.jpg","assets/blog/c101/s-4.jpg","assets/blog/c101/s-5.jpg","assets/blog/c101/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c102",series:"basics",titleAr:"\u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646",titleEn:"The Color Wheel",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgR2OPnlqTX/",comingSoon:!1,captionAr:"\u0639\u062C\u0644\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646: \u0645\u0646 \u0627\u0644\u0623\u0633\u0627\u0633\u064A \u0644\u0644\u062B\u0627\u0646\u0648\u064A.\u0627\u0644\u0645\u0635\u062F\u0631: Color wheel - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0639\u062C\u0644\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0646\u0638\u0631\u064A\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c102/s-1.jpg","assets/blog/c102/s-2.jpg","assets/blog/c102/s-3.jpg","assets/blog/c102/s-4.jpg","assets/blog/c102/s-5.jpg","assets/blog/c102/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c103",series:"basics",titleAr:"\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629",titleEn:"Complementary Colors",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgR-DkdltqV/",comingSoon:!1,captionAr:"\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629: \u0627\u0644\u0644\u0648\u0646 \u0648\u0646\u0642\u064A\u0636\u0647.\u0627\u0644\u0645\u0635\u062F\u0631: Complementary colors - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u0623\u0644\u0648\u0627\u0646_\u0627\u0644\u0645\u062A\u0643\u0627\u0645\u0644\u0629 #\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c103/s-1.jpg","assets/blog/c103/s-2.jpg","assets/blog/c103/s-3.jpg","assets/blog/c103/s-4.jpg","assets/blog/c103/s-5.jpg","assets/blog/c103/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c104",series:"basics",titleAr:"\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A: \u0627\u0644\u0642\u0631\u0628 \u0648\u0627\u0644\u062A\u0634\u0627\u0628\u0647",titleEn:"Gestalt: Proximity & Similarity",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgSFaY9FoKH/",captionAr:"\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A: \u0627\u0644\u0642\u0631\u0628 \u0648\u0627\u0644\u062A\u0634\u0627\u0628\u0647: \u0627\u0644\u0639\u064A\u0646 \u0628\u062A\u062C\u0645\u0651\u0639 \u0644\u0648\u062D\u062F\u0647\u0627.\u0627\u0644\u0645\u0635\u062F\u0631: Gestalt psychology - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c104/s-1.jpg","assets/blog/c104/s-2.jpg","assets/blog/c104/s-3.jpg","assets/blog/c104/s-4.jpg","assets/blog/c104/s-5.jpg","assets/blog/c104/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c105",series:"basics",titleAr:"\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A: \u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u0648\u0627\u0644\u0627\u0633\u062A\u0645\u0631\u0627\u0631",titleEn:"Gestalt: Closure & Continuity",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgSNWpwFmjP/",comingSoon:!1,captionAr:"\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A: \u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u0648\u0627\u0644\u0627\u0633\u062A\u0645\u0631\u0627\u0631: \u0627\u0644\u0639\u064A\u0646 \u0628\u062A\u0643\u0645\u0651\u0644 \u0627\u0644\u0646\u0627\u0642\u0635.\u0627\u0644\u0645\u0635\u062F\u0631: Gestalt psychology - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u062C\u0634\u0637\u0627\u0644\u062A #\u0644\u0648\u062C\u0648 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c105/s-1.jpg","assets/blog/c105/s-2.jpg","assets/blog/c105/s-3.jpg","assets/blog/c105/s-4.jpg","assets/blog/c105/s-5.jpg","assets/blog/c105/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c106",series:"basics",titleAr:"\u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0627\u0644\u0628\u0635\u0631\u064A",titleEn:"Visual Hierarchy",date:"2026-11-28",link:"https://www.instagram.com/beigestudio.eg/p/DgSU83hllHd/",comingSoon:!1,captionAr:"\u0627\u0644\u062A\u0633\u0644\u0633\u0644 \u0627\u0644\u0628\u0635\u0631\u064A: \u0625\u064A\u0647 \u0623\u0648\u0644 \u062D\u0627\u062C\u0629 \u0627\u0644\u0639\u064A\u0646 \u062A\u0634\u0648\u0641\u0647\u0627\u061F.\u0627\u0644\u0645\u0635\u062F\u0631: Visual hierarchy - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u062A\u0633\u0644\u0633\u0644_\u0627\u0644\u0628\u0635\u0631\u064A #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c106/s-1.jpg","assets/blog/c106/s-2.jpg","assets/blog/c106/s-3.jpg","assets/blog/c106/s-4.jpg","assets/blog/c106/s-5.jpg","assets/blog/c106/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c107",series:"basics",titleAr:"\u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0633\u0644\u0628\u064A\u0629",titleEn:"Negative Space",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0633\u0644\u0628\u064A\u0629: \u0627\u0644\u0641\u0631\u0627\u063A \u062C\u0632\u0621 \u0645\u0646 \u0627\u0644\u062A\u0635\u0645\u064A\u0645.\u0627\u0644\u0645\u0635\u062F\u0631: Negative space - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u0645\u0633\u0627\u062D\u0629_\u0627\u0644\u0633\u0644\u0628\u064A\u0629 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c107/s-1.jpg","assets/blog/c107/s-2.jpg","assets/blog/c107/s-3.jpg","assets/blog/c107/s-4.jpg","assets/blog/c107/s-5.jpg","assets/blog/c107/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c108",series:"basics",titleAr:"\u0627\u0644\u0631\u0627\u0633\u062A\u0631 \u0648\u0627\u0644\u0641\u0643\u062A\u0648\u0631",titleEn:"Raster vs Vector",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0627\u0644\u0631\u0627\u0633\u062A\u0631 \u0648\u0627\u0644\u0641\u0643\u062A\u0648\u0631: \u0628\u0643\u0633\u0644\u0627\u062A \u0648\u0644\u0627 \u0645\u0639\u0627\u062F\u0644\u0627\u062A\u061F.\u0627\u0644\u0645\u0635\u062F\u0631: Vector graphics - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0641\u0643\u062A\u0648\u0631 #\u0631\u0627\u0633\u062A\u0631 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c108/s-1.jpg","assets/blog/c108/s-2.jpg","assets/blog/c108/s-3.jpg","assets/blog/c108/s-4.jpg","assets/blog/c108/s-5.jpg","assets/blog/c108/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c109",series:"basics",titleAr:"\u0627\u0644\u062A\u0628\u0627\u064A\u0646 \u0641\u064A \u0627\u0644\u0646\u0635",titleEn:"Text Contrast",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0627\u0644\u062A\u0628\u0627\u064A\u0646 \u0641\u064A \u0627\u0644\u0646\u0635: \u0646\u0635 \u064A\u062A\u0642\u0631\u064A \u0648\u0644\u0627 \u0644\u0623\u061F.\u0627\u0644\u0645\u0635\u062F\u0631: WCAG 2.1 - W3C Understanding SC 1.4.3.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0627\u0644\u062A\u0628\u0627\u064A\u0646 #WCAG #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c109/s-1.jpg","assets/blog/c109/s-2.jpg","assets/blog/c109/s-3.jpg","assets/blog/c109/s-4.jpg","assets/blog/c109/s-5.jpg","assets/blog/c109/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c110",series:"basics",titleAr:"\u0627\u0644\u0646\u0635 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u0631: \u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0648\u0627\u0644\u062D\u0644",titleEn:"Text on Images",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0645\u0634\u0643\u0644\u0629: \u0627\u0644\u0646\u0635 \u0645\u0634 \u0628\u0627\u064A\u0646 \u0639\u0644\u0649 \u0627\u0644\u0635\u0648\u0631\u0629: \u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0648\u0627\u0644\u062D\u0644.\u0627\u0644\u0645\u0635\u062F\u0631: WCAG 2.1 - W3C Understanding SC 1.4.3.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0645\u0634\u0643\u0644\u0629_\u0648\u062D\u0644 #\u062A\u0628\u0627\u064A\u0646 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c110/s-1.jpg","assets/blog/c110/s-2.jpg","assets/blog/c110/s-3.jpg","assets/blog/c110/s-4.jpg","assets/blog/c110/s-5.jpg","assets/blog/c110/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c111",series:"basics",titleAr:"\u0645\u0634\u0643\u0644\u0629: \u062E\u0637\u0648\u0637 \u0643\u062A\u064A\u0631",titleEn:"Too Many Typefaces",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0645\u0634\u0643\u0644\u0629: \u062E\u0637\u0648\u0637 \u0643\u062A\u064A\u0631: \u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0648\u0627\u0644\u062D\u0644.\u0627\u0644\u0645\u0635\u062F\u0631: Typeface - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0645\u0634\u0643\u0644\u0629_\u0648\u062D\u0644 #\u062A\u0627\u064A\u0628\u0648\u063A\u0631\u0627\u0641\u064A #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c111/s-1.jpg","assets/blog/c111/s-2.jpg","assets/blog/c111/s-3.jpg","assets/blog/c111/s-4.jpg","assets/blog/c111/s-5.jpg","assets/blog/c111/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c112",series:"basics",titleAr:"\u0645\u0634\u0643\u0644\u0629: \u0627\u0644\u0644\u0648\u062C\u0648 \u0628\u064A\u0628\u0648\u0638 \u0644\u0645\u0627 \u064A\u0643\u0628\u0631",titleEn:"Why Logos Need Vector",date:"2026-11-28",link:null,comingSoon:!0,captionAr:"\u0645\u0634\u0643\u0644\u0629: \u0627\u0644\u0644\u0648\u062C\u0648 \u0628\u064A\u0628\u0648\u0651\u0638 \u0644\u0645\u0627 \u064A\u0643\u0628\u0631: \u0627\u0644\u0645\u0634\u0643\u0644\u0629 \u0648\u0627\u0644\u062D\u0644.\u0627\u0644\u0645\u0635\u062F\u0631: Vector graphics - Wikipedia.\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.#\u0645\u0634\u0643\u0644\u0629_\u0648\u062D\u0644 #\u0644\u0648\u062C\u0648 #\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #graphicdesign",slides:["assets/blog/c112/s-1.jpg","assets/blog/c112/s-2.jpg","assets/blog/c112/s-3.jpg","assets/blog/c112/s-4.jpg","assets/blog/c112/s-5.jpg","assets/blog/c112/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c7",series:"basics",titleAr:"\u0627\u0644\u0628\u0627\u0648\u0647\u0627\u0648\u0633",titleEn:"The Bauhaus",date:"2026-11-27",link:"https://www.instagram.com/beigestudio.eg/p/DgPwfgDFnH1/",comingSoon:!1,captionAr:`\u0627\u0644\u0628\u0627\u0648\u0647\u0627\u0648\u0633: \u0645\u062F\u0631\u0633\u0629 \u0623\u0644\u0645\u0627\u0646\u064A\u0629 \u062C\u0645\u0639\u062A \u0627\u0644\u062D\u0631\u0641 \u0627\u0644\u064A\u062F\u0648\u064A\u0629 \u0628\u0627\u0644\u0641\u0646\u0648\u0646 \u0627\u0644\u062C\u0645\u064A\u0644\u0629 \u0645\u0646 1919 \u0644\u0640 1933.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647: \u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0635\u0645\u064A\u0645\u060C \u0627\u0644\u0628\u0627\u0648\u0647\u0627\u0648\u0633.
+\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0627\u0644\u0628\u0627\u0648\u0647\u0627\u0648\u0633 #\u062A\u0627\u0631\u064A\u062E_\u0627\u0644\u062A\u0635\u0645\u064A\u0645 #graphicdesign #bauhaus`,slides:["assets/blog/c7/s-1.jpg","assets/blog/c7/s-2.jpg","assets/blog/c7/s-3.jpg","assets/blog/c7/s-4.jpg","assets/blog/c7/s-5.jpg","assets/blog/c7/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c8",series:"basics",titleAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u0627\u064A\u0628\u0648\u063A\u0631\u0627\u0641\u064A",titleEn:"Typography Basics",date:"2026-11-27",link:"https://www.instagram.com/beigestudio.eg/p/DgQBHReluut/",comingSoon:!1,captionAr:`\u0627\u0644\u0643\u064A\u0631\u0646\u062C \u0648\u0627\u0644\u0644\u064A\u062F\u064A\u0646\u062C \u0648\u0627\u0631\u062A\u0641\u0627\u0639 x \u0648\u0627\u0644\u0633\u064A\u0631\u064A\u0641: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u0627\u064A\u0628\u0648\u063A\u0631\u0627\u0641\u064A \u0641\u064A 5 \u0633\u0644\u0627\u064A\u062F\u0627\u062A.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u0627\u064A\u0628\u0648\u063A\u0631\u0627\u0641\u064A.
+\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u062A\u0627\u064A\u0628\u0648\u063A\u0631\u0627\u0641\u064A #\u0627\u0644\u062E\u0637\u0648\u0637 #graphicdesign #typography`,slides:["assets/blog/c8/s-1.jpg","assets/blog/c8/s-2.jpg","assets/blog/c8/s-3.jpg","assets/blog/c8/s-4.jpg","assets/blog/c8/s-5.jpg","assets/blog/c8/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c9",series:"basics",titleAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u0623\u0644\u0648\u0627\u0646",titleEn:"Color Basics",date:"2026-11-27",link:"https://www.instagram.com/beigestudio.eg/p/DgQSouJmoyl/",comingSoon:!1,captionAr:`RGB \u0648CMYK: \u0627\u0644\u0634\u0627\u0634\u0629 \u0628\u062A\u0637\u0644\u0651\u0639 \u0636\u0648\u0621 \u0648\u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u0628\u062A\u0633\u062A\u062E\u062F\u0645 \u062D\u0628\u0631.
+\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0647: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u0623\u0644\u0648\u0627\u0646.
+\u062A\u0627\u0628\u0639\u0646\u0627 \u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0646\u0638\u0631\u064A\u0629_\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #\u0627\u0644\u0623\u0644\u0648\u0627\u0646 #graphicdesign #cmyk`,slides:["assets/blog/c9/s-1.jpg","assets/blog/c9/s-2.jpg","assets/blog/c9/s-3.jpg","assets/blog/c9/s-4.jpg","assets/blog/c9/s-5.jpg","assets/blog/c9/s-6.jpg"],seriesAr:"\u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062C\u0631\u0627\u0641\u064A\u0643",seriesEn:"Graphic Design Basics"},{id:"c1",series:"african",titleAr:"\u0631\u0645\u0648\u0632 \u0627\u0644\u0623\u062F\u064A\u0646\u0643\u0631\u0627",titleEn:"Adinkra Symbols",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531979746302193664/",comingSoon:!1,captionAr:`\u0631\u0645\u0648\u0632 \u0627\u0644\u0623\u062F\u064A\u0646\u0643\u0631\u0627 \u0645\u0646 \u063A\u0627\u0646\u0627: \u062E\u062A\u0645 \u0645\u0646 \u0642\u0631\u0639\u0629 \u0648\u062D\u0628\u0631 \u0645\u0646 \u0644\u062D\u0627\u0621 \u0634\u062C\u0631\u0629\u060C \u0648\u0643\u0644 \u0631\u0645\u0632 \u0644\u064A\u0647 \u0645\u0639\u0646\u0649.
+\u0627\u0644\u062C\u0632\u0621 1 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062C\u0627\u064A: \u0627\u0644\u062C\u0632\u0621 2: \u0627\u0644\u0643\u0646\u062A\u064A. \u062A\u0627\u0628\u0639\u0646\u0627 \u0639\u0634\u0627\u0646 \u0645\u0627 \u064A\u0641\u0648\u062A\u0643\u0634 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0623\u062F\u064A\u0646\u0643\u0631\u0627 #graphicdesign #africandesign`,slides:["assets/blog/c1/s-1.jpg","assets/blog/c1/s-2.jpg","assets/blog/c1/s-3.jpg","assets/blog/c1/s-4.jpg","assets/blog/c1/s-5.jpg","assets/blog/c1/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"c2",series:"african",titleAr:"\u0627\u0644\u0643\u0646\u062A\u064A",titleEn:"Kente Cloth",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531983677992353792/",comingSoon:!1,captionAr:`\u0627\u0644\u0643\u0646\u062A\u064A: \u0634\u0631\u0627\u064A\u0637 \u0636\u064A\u0642\u0629 \u0628\u0639\u0631\u0636 4 \u0628\u0648\u0635\u0627\u062A \u0628\u062A\u062A\u062E\u064A\u0637 \u0645\u0639 \u0628\u0639\u0636\u060C \u0648\u0643\u0644 \u0646\u0642\u0634\u0629 \u0644\u064A\u0647\u0627 \u0627\u0633\u0645.
+\u0627\u0644\u062C\u0632\u0621 2 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062C\u0627\u064A: \u0627\u0644\u062C\u0632\u0621 3: \u0627\u0644\u0623\u062F\u064A\u0631. \u062A\u0627\u0628\u0639\u0646\u0627 \u0639\u0634\u0627\u0646 \u0645\u0627 \u064A\u0641\u0648\u062A\u0643\u0634 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0643\u0646\u062A\u064A #graphicdesign #textiledesign`,slides:["assets/blog/c2/s-1.jpg","assets/blog/c2/s-2.jpg","assets/blog/c2/s-3.jpg","assets/blog/c2/s-4.jpg","assets/blog/c2/s-5.jpg","assets/blog/c2/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"c3",series:"african",titleAr:"\u0627\u0644\u0623\u062F\u064A\u0631",titleEn:"Adire Textiles",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531987161085059073/",comingSoon:!1,captionAr:`\u0627\u0644\u0623\u062F\u064A\u0631 \u0645\u0646 \u0646\u064A\u062C\u064A\u0631\u064A\u0627: \u0631\u0628\u0637 \u0648\u0635\u0628\u063A \u0628\u0627\u0644\u0646\u064A\u0644\u0629\u060C \u0648\u0627\u0644\u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u0628\u064A\u0636\u0627 \u062C\u0632\u0621 \u0645\u0646 \u0627\u0644\u062A\u0635\u0645\u064A\u0645.
+\u0627\u0644\u062C\u0632\u0621 3 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062C\u0627\u064A: \u0627\u0644\u062C\u0632\u0621 4: \u0627\u0644\u0628\u0648\u063A\u0648\u0644\u0627\u0646\u0641\u064A\u0646\u064A. \u062A\u0627\u0628\u0639\u0646\u0627 \u0639\u0634\u0627\u0646 \u0645\u0627 \u064A\u0641\u0648\u062A\u0643\u0634 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0623\u062F\u064A\u0631 #graphicdesign #patterndesign`,slides:["assets/blog/c3/s-1.jpg","assets/blog/c3/s-2.jpg","assets/blog/c3/s-3.jpg","assets/blog/c3/s-4.jpg","assets/blog/c3/s-5.jpg","assets/blog/c3/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"c4",series:"african",titleAr:"\u0627\u0644\u0628\u0648\u063A\u0648\u0644\u0627\u0646\u0641\u064A\u0646\u064A",titleEn:"Bogolanfini (Mud Cloth)",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531990434571513856/",comingSoon:!1,captionAr:`\u0627\u0644\u0628\u0648\u063A\u0648\u0644\u0627\u0646\u0641\u064A\u0646\u064A \u0645\u0646 \u0645\u0627\u0644\u064A: \u0642\u0645\u0627\u0634 \u0627\u0644\u0637\u064A\u0646\u060C \u0648\u0627\u0644\u0631\u0645\u0648\u0632 \u0641\u064A\u0647 \u0628\u062A\u062D\u0643\u064A \u0645\u062B\u0644 \u0623\u0648 \u0623\u063A\u0646\u064A\u0629.
+\u0627\u0644\u062C\u0632\u0621 4 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062C\u0627\u064A: \u0627\u0644\u062C\u0632\u0621 5: \u0628\u064A\u0648\u062A \u0627\u0644\u0646\u062F\u0628\u064A\u0644\u064A. \u062A\u0627\u0628\u0639\u0646\u0627 \u0639\u0634\u0627\u0646 \u0645\u0627 \u064A\u0641\u0648\u062A\u0643\u0634 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0645\u0627\u0644\u064A #graphicdesign #patterndesign`,slides:["assets/blog/c4/s-1.jpg","assets/blog/c4/s-2.jpg","assets/blog/c4/s-3.jpg","assets/blog/c4/s-4.jpg","assets/blog/c4/s-5.jpg","assets/blog/c4/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"c5",series:"african",titleAr:"\u0628\u064A\u0648\u062A \u0627\u0644\u0646\u062F\u0628\u064A\u0644\u064A",titleEn:"Ndebele House Art",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531994313308708864/",comingSoon:!1,captionAr:`\u0628\u064A\u0648\u062A \u0627\u0644\u0646\u062F\u0628\u064A\u0644\u064A \u0641\u064A \u062C\u0646\u0648\u0628 \u0623\u0641\u0631\u064A\u0642\u064A\u0627: \u062E\u0637\u0648\u0637 \u0633\u0645\u064A\u0643\u0629 \u0648\u0623\u0644\u0648\u0627\u0646 \u0642\u0648\u064A\u0629 \u0628\u062A\u062A\u0642\u0631\u064A \u0645\u0646 \u0628\u0639\u064A\u062F.
+\u0627\u0644\u062C\u0632\u0621 5 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u0627\u0644\u062C\u0632\u0621 \u0627\u0644\u062C\u0627\u064A: \u0627\u0644\u062C\u0632\u0621 6: \u0627\u0644\u062E\u0637 \u0627\u0644\u062C\u0639\u0632\u064A. \u062A\u0627\u0628\u0639\u0646\u0627 \u0639\u0634\u0627\u0646 \u0645\u0627 \u064A\u0641\u0648\u062A\u0643\u0634 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0627\u0644\u0646\u062F\u0628\u064A\u0644\u064A #graphicdesign #colordesign`,slides:["assets/blog/c5/s-1.jpg","assets/blog/c5/s-2.jpg","assets/blog/c5/s-3.jpg","assets/blog/c5/s-4.jpg","assets/blog/c5/s-5.jpg","assets/blog/c5/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"c6",series:"african",titleAr:"\u0627\u0644\u062E\u0637 \u0627\u0644\u062C\u0639\u0632\u064A",titleEn:"Ge'ez Script",date:"2026-11-27",link:"https://www.linkedin.com/feed/update/urn:li:activity:7531997497913896960/",comingSoon:!1,captionAr:`\u0627\u0644\u062E\u0637 \u0627\u0644\u062C\u0639\u0632\u064A (\u0627\u0644\u0641\u064A\u062F\u0644): 26 \u062D\u0631\u0641\u060C \u0643\u0644 \u0648\u0627\u062D\u062F \u0644\u064A\u0647 7 \u0623\u0634\u0643\u0627\u0644\u060C \u0623\u0643\u062A\u0631 \u0645\u0646 200 \u0631\u0645\u0632.
+\u0627\u0644\u062C\u0632\u0621 6 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629".
+\u062A\u0627\u0628\u0639\u0646\u0627 \u0628\u0633\u0644\u0633\u0644\u0629 \u062C\u062F\u064A\u062F\u0629 \u0628\u0643\u0631\u0629 \u27A1\uFE0F
+\u0627\u0644\u062A\u0635\u0627\u0645\u064A\u0645 \u0627\u062A\u0639\u0645\u0644\u062A \u0628\u0645\u0633\u0627\u0639\u062F\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.
+#\u062A\u0635\u0645\u064A\u0645 #\u062A\u0635\u0645\u064A\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0645\u0635\u0645\u0645_\u062C\u0631\u0627\u0641\u064A\u0643 #\u0623\u0641\u0631\u064A\u0642\u064A\u0627 #\u0627\u0644\u0641\u0646_\u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A #\u0627\u0644\u062E\u0637_\u0627\u0644\u062C\u0639\u0632\u064A #graphicdesign #typography`,slides:["assets/blog/c6/s-1.jpg","assets/blog/c6/s-2.jpg","assets/blog/c6/s-3.jpg","assets/blog/c6/s-4.jpg","assets/blog/c6/s-5.jpg","assets/blog/c6/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0623\u0641\u0631\u064A\u0642\u064A\u0629",seriesEn:"Design & African Civilization"},{id:"ic1",series:"islamic",titleAr:"\u0627\u0644\u062E\u0637 \u0627\u0644\u0643\u0648\u0641\u064A",titleEn:"Kufic Script",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0623\u0648\u0644 \u062E\u0637 \u0638\u0647\u0631 \u0628\u0642\u0648\u0629 \u0641\u064A \u0627\u0644\u0645\u0635\u0627\u062D\u0641 \u0648\u0639\u0644\u0649 \u0627\u0644\u0639\u0645\u0627\u0631\u0629\u060C \u0648\u0634\u0643\u0644\u0647 \u0645\u0633\u062A\u0642\u064A\u0645 \u0648\u0632\u0648\u0627\u064A\u0627\u0647 \u062D\u0627\u062F\u0629.
+\u0627\u0644\u062C\u0632\u0621 1 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic1/s-1.jpg","assets/blog/ic1/s-2.jpg","assets/blog/ic1/s-3.jpg","assets/blog/ic1/s-4.jpg","assets/blog/ic1/s-5.jpg","assets/blog/ic1/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"},{id:"ic2",series:"islamic",titleAr:"\u0646\u0642\u0637\u0629 \u0627\u0644\u0623\u0644\u0641",titleEn:"The Alif Dot",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0643\u0644 \u062D\u0631\u0641 \u0641\u064A \u0627\u0644\u062E\u0637 \u0627\u0644\u0639\u0631\u0628\u064A \u0644\u064A\u0647 \u0645\u0642\u0627\u0633 \u062B\u0627\u0628\u062A \u0628\u064A\u062A\u062D\u0633\u0628 \u0628\u0646\u0642\u0637.
+\u0627\u0644\u062C\u0632\u0621 2 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic2/s-1.jpg","assets/blog/ic2/s-2.jpg","assets/blog/ic2/s-3.jpg","assets/blog/ic2/s-4.jpg","assets/blog/ic2/s-5.jpg","assets/blog/ic2/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"},{id:"ic3",series:"islamic",titleAr:"\u0627\u0644\u0632\u062E\u0631\u0641\u0629 \u0627\u0644\u0647\u0646\u062F\u0633\u064A\u0629",titleEn:"Geometric Ornament",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0645\u0646 \u0623\u0634\u0647\u0631 \u0645\u0644\u0627\u0645\u062D \u0627\u0644\u0641\u0646 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u060C \u0648\u0628\u062A\u062A\u0628\u0646\u064A \u0645\u0646 \u0623\u0634\u0643\u0627\u0644 \u0628\u0633\u064A\u0637\u0629.
+\u0627\u0644\u062C\u0632\u0621 3 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic3/s-1.jpg","assets/blog/ic3/s-2.jpg","assets/blog/ic3/s-3.jpg","assets/blog/ic3/s-4.jpg","assets/blog/ic3/s-5.jpg","assets/blog/ic3/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"},{id:"ic4",series:"islamic",titleAr:"\u0627\u0644\u0645\u0634\u0631\u0628\u064A\u0629",titleEn:"Mashrabiya",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0634\u0627\u0634\u0629 \u062E\u0634\u0628 \u0643\u0627\u0646\u062A \u0645\u0646 \u0645\u0639\u0627\u0644\u0645 \u0634\u0643\u0644 \u0627\u0644\u0642\u0627\u0647\u0631\u0629.
+\u0627\u0644\u062C\u0632\u0621 4 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic4/s-1.jpg","assets/blog/ic4/s-2.jpg","assets/blog/ic4/s-3.jpg","assets/blog/ic4/s-4.jpg","assets/blog/ic4/s-5.jpg","assets/blog/ic4/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"},{id:"ic5",series:"islamic",titleAr:"\u062C\u0627\u0645\u0639 \u0627\u0644\u0633\u0644\u0637\u0627\u0646 \u062D\u0633\u0646",titleEn:"Sultan Hassan Mosque",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0627\u062A\u0628\u0646\u0649 \u0641\u064A \u0627\u0644\u0642\u0627\u0647\u0631\u0629 \u0628\u064A\u0646 1356 \u06481363\u060C \u0648\u0627\u0631\u062A\u0641\u0627\u0639\u0647 \u062D\u0648\u0627\u0644\u064A 65 \u0645\u062A\u0631.
+\u0627\u0644\u062C\u0632\u0621 5 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic5/s-1.jpg","assets/blog/ic5/s-2.jpg","assets/blog/ic5/s-3.jpg","assets/blog/ic5/s-4.jpg","assets/blog/ic5/s-5.jpg","assets/blog/ic5/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"},{id:"ic6",series:"islamic",titleAr:"\u0627\u0644\u0645\u0635\u062D\u0641 \u0627\u0644\u0645\u0632\u062E\u0631\u0641",titleEn:"Illuminated Manuscripts",date:null,link:"https://www.instagram.com/beigestudio.eg/",comingSoon:!1,captionAr:`\u0627\u0644\u0645\u0645\u0627\u0644\u064A\u0643 \u0641\u064A \u0645\u0635\u0631 \u0633\u0627\u0628\u0648\u0627 \u0645\u0635\u0627\u062D\u0641 \u0645\u0632\u062E\u0631\u0641\u0629 \u0628\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0644\u0648\u0646.
+\u0627\u0644\u062C\u0632\u0621 6 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 "\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629".
+\u0644\u0644\u062A\u0648\u0627\u0635\u0644: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0641\u064A \u0622\u062E\u0631 \u0633\u0644\u0627\u064A\u062F.`,slides:["assets/blog/ic6/s-1.jpg","assets/blog/ic6/s-2.jpg","assets/blog/ic6/s-3.jpg","assets/blog/ic6/s-4.jpg","assets/blog/ic6/s-5.jpg","assets/blog/ic6/s-6.jpg"],seriesAr:"\u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0627\u0644\u062D\u0636\u0627\u0631\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064A\u0629",seriesEn:"Design & Islamic Civilization"}];
