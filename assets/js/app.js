@@ -4591,8 +4591,11 @@
         el.setAttribute("role", "button");
         el.setAttribute("tabindex", "0");
         const safe = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+        let ratios = {};
+        try { ratios = JSON.parse(localStorage.getItem("mk-img-ratio") || "{}"); } catch {}
+        const knownRatio = ratios[proj.imageUrl || ""] || "1 / 1";
         el.innerHTML = `
-          <div class="mfeed-media">
+          <div class="mfeed-media" style="aspect-ratio:${knownRatio}">
             <img src="${safe(__O(src))}" alt="${safe(title)}" ${index < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
             <span class="mfeed-num">${String(index + 1).padStart(2, "0")}</span>
           </div>
@@ -4601,6 +4604,17 @@
             <h3 class="mfeed-title">${safe(title)}</h3>
             <span class="mfeed-cta">${isAr ? "شوف المشروع" : "View project"} <i aria-hidden="true">${isAr ? "←" : "→"}</i></span>
           </div>`;
+        const feedImg = el.querySelector(".mfeed-media img");
+        const rememberRatio = () => {
+          if (!feedImg.naturalWidth) return;
+          try {
+            const r = JSON.parse(localStorage.getItem("mk-img-ratio") || "{}");
+            r[proj.imageUrl || ""] = `${feedImg.naturalWidth} / ${feedImg.naturalHeight}`;
+            localStorage.setItem("mk-img-ratio", JSON.stringify(r));
+          } catch {}
+          el.querySelector(".mfeed-media").style.aspectRatio = `${feedImg.naturalWidth} / ${feedImg.naturalHeight}`;
+        };
+        if (feedImg.complete) rememberRatio(); else feedImg.addEventListener("load", rememberRatio, { once: true });
         el.addEventListener("click", () => openProjectPage(proj.id));
         el.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProjectPage(proj.id); }
