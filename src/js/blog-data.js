@@ -158,8 +158,8 @@ window.BLOG_POSTS = [
     "titleAr": "المساحة السلبية",
     "titleEn": "Negative Space",
     "date": "2026-11-28",
-    "link": null,
-    "comingSoon": true,
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgSbq1ZFqpl/",
+    "comingSoon": false,
     "captionAr": "المساحة السلبية: الفراغ جزء من التصميم.المصدر: Negative space - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#المساحة_السلبية #تصميم_جرافيك #تصميم #تصميم_جرافيك #graphicdesign",
     "slides": [
       "assets/blog/c107/s-1.jpg",
