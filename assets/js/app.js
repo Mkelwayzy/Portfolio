@@ -1418,19 +1418,21 @@
       }
 
       const pageLabels = isAr
-        ? { home: "الأعمال", resume: "السيرة الذاتية", partners: "الشركاء", about: "من أنا" }
-        : { home: "Portfolio", resume: "Resume", partners: "Partners", about: "About" };
+        ? { home: "الأعمال", resume: "السيرة الذاتية", partners: "الشركاء", blog: "المدونة", about: "من أنا" }
+        : { home: "Portfolio", resume: "Resume", partners: "Partners", blog: "Blog", about: "About" };
       const pageDescriptions = isAr
         ? {
             home: "مصطفى خالد، مصمم جرافيك متخصص في الهويات البصرية وتصميم المنتجات ثلاثية الأبعاد وCGI.",
             resume: "السيرة الذاتية لمصطفى خالد وخبراته في التصميم والهوية البصرية و3D.",
             partners: "علامات تجارية وشركات تعاون معها مصطفى خالد في التصميم.",
+            blog: "مدونة بيج إستوديو: كاروسيلات تعليمية في أساسيات التصميم والحضارتين الإسلامية والأفريقية.",
             about: "تعرف على مصطفى خالد وتخصصه في الهوية البصرية وتصميم 3D."
           }
         : {
             home: "Mostafa Khaled is a graphic designer specializing in brand identity, 3D product visualization, and CGI.",
             resume: "Experience and skills of Mostafa Khaled in graphic design, brand identity, and 3D.",
             partners: "Brands and businesses that have worked with Mostafa Khaled.",
+            blog: "The Beige Studio blog: educational carousels on design basics, Islamic and African visual civilization.",
             about: "Learn about Mostafa Khaled and his work in brand identity and 3D design."
           };
       const pageTitle = pageName === "home"
@@ -4483,7 +4485,8 @@
 
         card.innerHTML = `
           <div class="card-inner">
-            <img alt="${title}" loading="lazy" decoding="async" />
+            <img class="card-backdrop-img" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <img class="card-main-img" alt="${title}" loading="lazy" decoding="async" />
             ${isRecommended ? `
               <div class="absolute top-3.5 start-3.5 px-2.5 py-1 rounded-full bg-[#111214]/85 backdrop-blur-md border border-white/30 text-[10px] font-bold text-white shadow-sm pointer-events-none">
                 ${recLabel}
@@ -4499,11 +4502,15 @@
             </div>
           </div>
         `;
-        const image = card.querySelector("img");
+        const image = card.querySelector(".card-main-img");
         if (image) {
           image.dataset.imageSrc = imageSources.src;
           image.dataset.imageSrcset = imageSources.srcset;
           image.sizes = "(max-width: 639px) 68vw, 300px";
+        }
+        const backdropImage = card.querySelector(".card-backdrop-img");
+        if (backdropImage) {
+          backdropImage.dataset.imageSrc = imageSources.src;
         }
 
         card.addEventListener("pointerdown", () => {
@@ -4576,11 +4583,15 @@
           card.style.opacity = "1";
           card.style.pointerEvents = "auto";
 
-          const image = card.querySelector("img");
+          const image = card.querySelector(".card-main-img");
           if (image && !image.getAttribute("src") && image.dataset.imageSrc) {
             if (image.dataset.imageSrcset) image.srcset = image.dataset.imageSrcset;
             image.fetchPriority = absD < 0.5 ? "high" : "auto";
             image.setAttribute("src", image.dataset.imageSrc);
+          }
+          const backdropImage = card.querySelector(".card-backdrop-img");
+          if (backdropImage && !backdropImage.getAttribute("src") && backdropImage.dataset.imageSrc) {
+            backdropImage.setAttribute("src", backdropImage.dataset.imageSrc);
           }
 
           const theta = d * angleStep;
@@ -4884,6 +4895,7 @@
         home: document.getElementById("homePortfolioView"),
         resume: document.getElementById("resumeView"),
         partners: document.getElementById("partnersView"),
+        blog: document.getElementById("blogView"),
         about: document.getElementById("aboutView"),
         project: document.getElementById("projectPageView"),
         admin: document.getElementById("adminDashboardView")
@@ -4934,6 +4946,7 @@
       if (pageName === "resume") renderResumeContent();
       if (pageName === "partners") renderPartnersContent();
       if (pageName === "about") renderAboutContent();
+      if (pageName === "blog" && typeof window.renderBlogContent === "function") window.renderBlogContent();
       if (pageName === "admin") renderAdminDashboard();
       window.scrollTo(0, 0);
     }
@@ -5028,6 +5041,17 @@
       if (coverBox) {
         const coverAspect = isReemCookiesProject ? "aspect-square" : (isSamsuBrandProject ? "project-cover-natural-size" : (proj.coverAspect || "aspect-[3/4]"));
         coverBox.className = `rounded-[24px] overflow-hidden bg-[#E5E6E8] ${coverAspect} shadow-md border border-white/85 relative group`;
+        let coverBackdrop = coverBox.querySelector(".project-cover-backdrop");
+        if (!coverBackdrop) {
+          coverBackdrop = document.createElement("img");
+          coverBackdrop.className = "project-cover-backdrop";
+          coverBackdrop.alt = "";
+          coverBackdrop.setAttribute("aria-hidden", "true");
+          coverBox.insertBefore(coverBackdrop, coverBox.firstChild);
+        }
+        coverBackdrop.src = proj.imageUrl;
+        document.getElementById("modalProjectImage").classList.remove("object-cover");
+        document.getElementById("modalProjectImage").classList.add("object-contain", "relative", "z-[1]");
       }
       document.getElementById("modalProjectImage").src = proj.imageUrl;
       document.getElementById("modalProjectImage").alt = isAr ? proj.titleAr : proj.titleEn;
@@ -5328,6 +5352,7 @@
           home: "homePortfolioView",
           resume: "resumeView",
           partners: "partnersView",
+          blog: "blogView",
           about: "aboutView"
         }).find(([, elementId]) => !document.getElementById(elementId)?.classList.contains("hidden"))?.[0] || "home";
         updatePageMetadata(currentPage);
@@ -5358,6 +5383,7 @@
         home: isAr ? "الأعمال" : "All Work",
         resume: isAr ? "السيرة الذاتية" : "Resume",
         partners: isAr ? "الشركاء" : "Partners",
+        blog: isAr ? "المدونة" : "Blog",
         about: isAr ? "من أنا" : "About me"
       };
       document.querySelectorAll(".nav-pill-btn").forEach((btn) => {
@@ -5370,6 +5396,7 @@
       renderResumeContent();
       renderPartnersContent();
       renderAboutContent();
+      if (typeof window.renderBlogContent === "function") window.renderBlogContent();
       const activeProjectView = document.getElementById("projectPageView");
       if (activeProjectView && !activeProjectView.classList.contains("hidden")) {
         renderProjectPage(activeProjectId);
@@ -6621,7 +6648,7 @@
         if (hash.startsWith("#project/")) {
           const id = parseInt(hash.replace("#project/", ""), 10);
           if (cmsPortfolioContentReady && !isNaN(id)) openProjectPage(id);
-        } else if (hash === "#resume" || hash === "#partners" || hash === "#about") {
+        } else if (hash === "#resume" || hash === "#partners" || hash === "#about" || hash === "#blog") {
           switchPage(hash.replace("#", ""));
         } else if (hash === "#admin" && supabaseClient) {
           switchPage("admin");

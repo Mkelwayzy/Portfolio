@@ -109,6 +109,7 @@
         <button type="button" data-page="home" class="nav-pill-btn active bg-[#111214] text-white font-semibold shadow-sm px-4 py-1.5 rounded-full text-xs transition-all">All Work</button>
         <button type="button" data-page="resume" class="nav-pill-btn text-[#5A5C60] font-medium hover:text-[#111214] px-4 py-1.5 rounded-full text-xs transition-all">Resume</button>
         <button type="button" data-page="partners" class="nav-pill-btn text-[#5A5C60] font-medium hover:text-[#111214] px-4 py-1.5 rounded-full text-xs transition-all">Partners</button>
+        <button type="button" data-page="blog" class="nav-pill-btn text-[#5A5C60] font-medium hover:text-[#111214] px-4 py-1.5 rounded-full text-xs transition-all">Blog</button>
         <button type="button" data-page="about" class="nav-pill-btn text-[#5A5C60] font-medium hover:text-[#111214] px-4 py-1.5 rounded-full text-xs transition-all">About me</button>
       </nav>
 
@@ -131,6 +132,7 @@
         <button type="button" data-page="home" class="nav-pill-btn active" aria-current="page">All Work</button>
         <button type="button" data-page="resume" class="nav-pill-btn">Resume</button>
         <button type="button" data-page="partners" class="nav-pill-btn">Partners</button>
+        <button type="button" data-page="blog" class="nav-pill-btn">Blog</button>
         <button type="button" data-page="about" class="nav-pill-btn">About me</button>
       </nav>
     </div>
@@ -231,6 +233,18 @@
   <!-- ==================== 4. PAGE: ABOUT ME ==================== -->
   <section id="aboutView" class="hidden min-h-screen w-full pt-28 pb-24 px-5 sm:px-10 lg:px-16">
     <div id="aboutDynamicContainer" class="max-w-6xl mx-auto space-y-6"></div>
+  </section>
+
+  <!-- ==================== 4.5 PAGE: BLOG (CAROUSEL ARCHIVE) ==================== -->
+  <section id="blogView" class="hidden min-h-screen w-full pt-28 pb-24 px-5 sm:px-10 lg:px-16">
+    <div class="max-w-6xl mx-auto">
+      <header class="text-center mb-6 sm:mb-8">
+        <h2 id="blogTitle" class="text-2xl sm:text-4xl font-serif text-obsidian">Blog</h2>
+        <p id="blogSubtitle" class="mt-2 text-xs sm:text-sm text-slateText max-w-xl mx-auto leading-relaxed"></p>
+      </header>
+      <div id="blogFilters" class="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8"></div>
+      <div id="blogGrid" class="blog-grid"></div>
+    </div>
   </section>
 
   <!-- ==================== 5. DEDICATED SINGLE PROJECT PAGE VIEW ==================== -->
@@ -1118,7 +1132,28 @@
     </figure>
   </div>
 
+  <!-- Blog carousel viewer -->
+  <div id="blogViewerModal" role="dialog" aria-modal="true" aria-labelledby="blogViewerTitle" class="hidden fixed inset-0 z-[11000] flex-col items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+    <button id="blogViewerClose" type="button" aria-label="Close" class="blog-viewer-close">✕</button>
+    <div id="blogViewerStage" class="blog-viewer-stage">
+      <button id="blogViewerPrev" type="button" aria-label="Previous slide" class="blog-viewer-nav blog-viewer-prev">‹</button>
+      <img id="blogViewerImage" src="" alt="" class="blog-viewer-image" draggable="false" />
+      <button id="blogViewerNext" type="button" aria-label="Next slide" class="blog-viewer-nav blog-viewer-next">›</button>
+    </div>
+    <div class="blog-viewer-meta">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="blogViewerTitle" class="text-sm sm:text-base font-bold text-white"></h3>
+        <span id="blogViewerCounter" class="text-xs text-white/70 font-mono shrink-0"></span>
+      </div>
+      <div id="blogViewerDots" class="blog-viewer-dots"></div>
+      <p id="blogViewerCaption" class="blog-viewer-caption"></p>
+      <a id="blogViewerLink" href="#" target="_blank" rel="noopener" class="blog-viewer-link"></a>
+    </div>
+  </div>
+
   <script src="./assets/js/supabase-config.js"></script>
+  <script src="./assets/js/blog-data.js"></script>
+  <script src="./assets/js/blog.js"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/upgrade.js"></script>
 </body>

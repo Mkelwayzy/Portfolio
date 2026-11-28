@@ -1,0 +1,230 @@
+/* Beige Studio design-education blog: carousel archive + viewer. */
+(function () {
+  let activeFilter = "all";
+  let viewerPost = null;
+  let viewerIndex = 0;
+  let touchStartX = null;
+  let touchStartY = null;
+
+  function isAr() {
+    return document.documentElement.lang === "ar";
+  }
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatDate(iso) {
+    try {
+      const locale = isAr() ? "ar-EG-u-nu-latn" : "en-GB";
+      return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso + "T12:00:00"));
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function getPosts() {
+    return Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+  }
+
+  function filteredPosts() {
+    const posts = getPosts();
+    if (activeFilter === "all") return posts;
+    return posts.filter((p) => p.series === activeFilter);
+  }
+
+  function renderFilters() {
+    const wrap = document.getElementById("blogFilters");
+    if (!wrap) return;
+    const ar = isAr();
+    const filters = [
+      { key: "all", label: ar ? "الكل" : "All" },
+      { key: "basics", label: ar ? "أساسيات الجرافيك" : "Design Basics" },
+      { key: "african", label: ar ? "التصميم والحضارة الأفريقية" : "African Civilization" },
+      { key: "islamic", label: ar ? "التصميم والحضارة الإسلامية" : "Islamic Civilization" }
+    ];
+    wrap.innerHTML = filters
+      .map(
+        (f) => `
+        <button type="button" data-blog-filter="${f.key}"
+          class="blog-filter-btn ${activeFilter === f.key ? "active" : ""}">${esc(f.label)}</button>`
+      )
+      .join("");
+    wrap.querySelectorAll("[data-blog-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-blog-filter");
+        window.renderBlogContent();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("blogGrid");
+    if (!grid) return;
+    const ar = isAr();
+    const posts = filteredPosts();
+    if (!posts.length) {
+      grid.innerHTML = `<p class="blog-empty">${ar ? "لا توجد مقالات بعد." : "No posts yet."}</p>`;
+      return;
+    }
+    grid.innerHTML = posts
+      .map((p) => {
+        const title = ar ? p.titleAr : p.titleEn;
+        const series = ar ? p.seriesAr : p.seriesEn;
+        return `
+        <article class="blog-card" data-blog-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(title)}">
+          <div class="blog-card-cover">
+            <img src="${esc(p.slides[0])}" alt="${esc(title)}" loading="lazy" decoding="async" />
+            <span class="blog-card-slides">${p.slides.length} ${ar ? "سلايدات" : "slides"}</span>
+            ${p.comingSoon ? `<span class="blog-card-soon">${ar ? "قريبًا" : "Soon"}</span>` : ""}
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-card-series">${esc(series)}</span>
+            <h3 class="blog-card-title">${esc(title)}</h3>
+            ${p.date ? `<span class="blog-card-date">${formatDate(p.date)}</span>` : ""}
+          </div>
+        </article>`;
+      })
+      .join("");
+    grid.querySelectorAll("[data-blog-id]").forEach((card) => {
+      const open = () => window.openBlogViewer(card.getAttribute("data-blog-id"));
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  window.renderBlogContent = function () {
+    const ar = isAr();
+    const titleEl = document.getElementById("blogTitle");
+    const subEl = document.getElementById("blogSubtitle");
+    if (titleEl) titleEl.textContent = ar ? "المدونة" : "Blog";
+    if (subEl)
+      subEl.textContent = ar
+        ? "كل كاروسيلات بيج إستوديو التعليمية في مكان واحد: اتصفحها سلايد بسلايد."
+        : "Every Beige Studio educational carousel in one place, browsable slide by slide.";
+    renderFilters();
+    renderGrid();
+  };
+
+  function updateViewer() {
+    if (!viewerPost) return;
+    const ar = isAr();
+    const img = document.getElementById("blogViewerImage");
+    const counter = document.getElementById("blogViewerCounter");
+    const caption = document.getElementById("blogViewerCaption");
+    const titleEl = document.getElementById("blogViewerTitle");
+    const linkEl = document.getElementById("blogViewerLink");
+    const dots = document.getElementById("blogViewerDots");
+    if (img) {
+      img.src = viewerPost.slides[viewerIndex];
+      img.alt = (ar ? viewerPost.titleAr : viewerPost.titleEn) + " - " + (viewerIndex + 1);
+    }
+    if (counter) counter.textContent = `${viewerIndex + 1} / ${viewerPost.slides.length}`;
+    if (titleEl) titleEl.textContent = ar ? viewerPost.titleAr : viewerPost.titleEn;
+    if (caption) caption.textContent = viewerPost.captionAr || "";
+    if (linkEl) {
+      if (viewerPost.link) {
+        linkEl.classList.remove("hidden");
+        linkEl.href = viewerPost.link;
+        linkEl.textContent = ar ? "شاهد المنشور ↗" : "View post ↗";
+      } else {
+        linkEl.classList.add("hidden");
+        linkEl.removeAttribute("href");
+      }
+    }
+    if (dots) {
+      dots.innerHTML = viewerPost.slides
+        .map(
+          (_, i) =>
+            `<button type="button" data-slide-dot="${i}" aria-label="${i + 1}" class="blog-dot ${i === viewerIndex ? "active" : ""}"></button>`
+        )
+        .join("");
+      dots.querySelectorAll("[data-slide-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          viewerIndex = Number(dot.getAttribute("data-slide-dot"));
+          updateViewer();
+        });
+      });
+    }
+    const prevBtn = document.getElementById("blogViewerPrev");
+    const nextBtn = document.getElementById("blogViewerNext");
+    if (prevBtn) prevBtn.disabled = viewerIndex === 0;
+    if (nextBtn) nextBtn.disabled = viewerIndex === viewerPost.slides.length - 1;
+  }
+
+  window.openBlogViewer = function (postId) {
+    const post = getPosts().find((p) => p.id === postId);
+    const modal = document.getElementById("blogViewerModal");
+    if (!post || !modal) return;
+    viewerPost = post;
+    viewerIndex = 0;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.classList.add("blog-viewer-open");
+    updateViewer();
+    const closeBtn = document.getElementById("blogViewerClose");
+    if (closeBtn) closeBtn.focus();
+  };
+
+  function closeBlogViewer() {
+    const modal = document.getElementById("blogViewerModal");
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.body.classList.remove("blog-viewer-open");
+    viewerPost = null;
+  }
+
+  function stepViewer(delta) {
+    if (!viewerPost) return;
+    const next = viewerIndex + delta;
+    if (next < 0 || next >= viewerPost.slides.length) return;
+    viewerIndex = next;
+    updateViewer();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("blogViewerModal");
+    if (!modal) return;
+    document.getElementById("blogViewerClose")?.addEventListener("click", closeBlogViewer);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeBlogViewer();
+    });
+    document.getElementById("blogViewerPrev")?.addEventListener("click", () => stepViewer(-1));
+    document.getElementById("blogViewerNext")?.addEventListener("click", () => stepViewer(1));
+    document.addEventListener("keydown", (e) => {
+      if (!viewerPost) return;
+      if (e.key === "Escape") closeBlogViewer();
+      if (e.key === "ArrowLeft") stepViewer(-1);
+      if (e.key === "ArrowRight") stepViewer(1);
+    });
+    const stage = document.getElementById("blogViewerStage");
+    if (stage) {
+      stage.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepViewer(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+    window.renderBlogContent();
+  });
+})();
