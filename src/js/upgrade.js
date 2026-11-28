@@ -308,24 +308,48 @@
     }
     const modal = modalShell("projectContactModal", isArabic() ? "ابدأ مشروعك" : "Start a Project", `
       <form id="upgradeContactForm">
-        <div class="upgrade-grid">
-          <label class="upgrade-field">${isArabic() ? "الاسم" : "Name"}<input name="name" required maxlength="120" /></label>
-          <label class="upgrade-field">${isArabic() ? "اسم الشركة" : "Company"}<input name="company" maxlength="160" /></label>
-          <label class="upgrade-field">${isArabic() ? "البريد الإلكتروني" : "Email"}<input name="email" type="email" required maxlength="180" /></label>
-          <label class="upgrade-field">${isArabic() ? "الدولة" : "Country"}<input name="country" maxlength="100" /></label>
-          <label class="upgrade-field">${isArabic() ? "نوع المشروع" : "Project type"}<select name="project_type"><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
-          <label class="upgrade-field">${isArabic() ? "الميزانية" : "Budget"}<select name="budget"><option>Not specified</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$7,000</option><option>$7,000+</option></select></label>
-        </div>
-        <label class="upgrade-field">${isArabic() ? "وصف المشروع" : "Project description"}<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
+        <div class="brief-progress"><span id="contactProgress" style="width:50%"></span></div>
+        <section class="brief-step active" data-cstep="1">
+          <div class="upgrade-grid">
+            <label class="upgrade-field">${isArabic() ? "الاسم" : "Name"}<input name="name" required maxlength="120" /></label>
+            <label class="upgrade-field">${isArabic() ? "البريد الإلكتروني" : "Email"}<input name="email" type="email" required maxlength="180" /></label>
+            <label class="upgrade-field">${isArabic() ? "نوع المشروع" : "Project type"}<select name="project_type"><option>Graphic Design</option><option>Branding & Visual Identity</option><option>Social Media Design</option><option>Print & Editorial</option><option>3D Product Visualization</option><option>Exhibition & Spatial Design</option><option>Motion Graphics</option><option>Other</option></select></label>
+            <label class="upgrade-field">${isArabic() ? "الميزانية" : "Budget"}<select name="budget"><option>Not specified</option><option>Under $1,000</option><option>$1,000–$3,000</option><option>$3,000–$7,000</option><option>$7,000+</option></select></label>
+          </div>
+        </section>
+        <section class="brief-step" data-cstep="2">
+          <label class="upgrade-field">${isArabic() ? "وصف المشروع" : "Project description"}<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
+          <div class="upgrade-grid">
+            <label class="upgrade-field">${isArabic() ? "اسم الشركة (اختياري)" : "Company (optional)"}<input name="company" maxlength="160" /></label>
+            <label class="upgrade-field">${isArabic() ? "الدولة (اختياري)" : "Country (optional)"}<input name="country" maxlength="100" /></label>
+          </div>
+        </section>
         <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <p id="upgradeContactStatus" class="upgrade-kicker" aria-live="polite"></p>
-        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" data-brief>${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn">${isArabic() ? "إرسال عبر واتساب" : "Send via WhatsApp"}</button></div>
+        <div class="upgrade-actions"><button type="button" class="upgrade-btn secondary" id="contactSecondary">${isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief"}</button><button type="submit" class="upgrade-btn" id="contactPrimary">${isArabic() ? "التالي" : "Next"}</button></div>
       </form>
     `);
-    modal.querySelector("[data-brief]").addEventListener("click", () => { modal.remove(); openBrief(); });
+    const cForm = modal.querySelector("form");
+    const cSecondary = modal.querySelector("#contactSecondary");
+    const cPrimary = modal.querySelector("#contactPrimary");
+    let cStep = 1;
+    cForm.noValidate = true;
+    const showCStep = () => {
+      cForm.querySelectorAll("[data-cstep]").forEach((el) => el.classList.toggle("active", Number(el.dataset.cstep) === cStep));
+      modal.querySelector("#contactProgress").style.width = `${cStep * 50}%`;
+      cSecondary.textContent = cStep === 1 ? (isArabic() ? "إنشاء موجز تفصيلي" : "Create detailed brief") : (isArabic() ? "السابق" : "Back");
+      cPrimary.textContent = cStep === 1 ? (isArabic() ? "التالي" : "Next") : (isArabic() ? "إرسال" : "Send");
+    };
+    cSecondary.addEventListener("click", () => { if (cStep === 1) { modal.remove(); openBrief(); } else { cStep = 1; showCStep(); } });
     modal.querySelector("form").addEventListener("submit", async (event) => {
       event.preventDefault();
       if (event.currentTarget.website?.value) return;
+      if (cStep === 1) {
+        const bad = [...cForm.querySelectorAll('[data-cstep="1"] [required]')].find((f) => !f.reportValidity());
+        if (!bad) { cStep = 2; showCStep(); }
+        return;
+      }
+      if (!cForm.elements.description.reportValidity()) return;
       const form = new FormData(event.currentTarget);
       const payload = {
         kind: "contact",

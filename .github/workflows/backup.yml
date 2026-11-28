@@ -1,0 +1,24 @@
+name: Daily content backup
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download public content
+        run: |
+          curl -fsS -H "apikey: sb_publishable_uBWbMeybcJej_nKI2MeYeg_DaE6Zc5T" -H "Accept: application/vnd.pgrst.object+json" \
+            "https://anvadgrhanqewgxygisg.supabase.co/rest/v1/portfolio_content?select=content&id=eq.1" -o /tmp/c.json
+          python3 -c "import json;d=json.load(open('/tmp/c.json'));assert d.get('content'),'empty';json.dump(d['content'],open('backups/content-latest.json','w'),ensure_ascii=False,indent=1,sort_keys=True)"
+          cp backups/content-latest.json "backups/content-$(date -u +%F).json"
+      - name: Commit if changed
+        run: |
+          git config user.name "backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+          git add backups
+          git diff --cached --quiet || (git commit -m "Daily content backup" && git push)
