@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r9",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: الليدنج في التصميم",
+    "titleEn": "Reel: Leading",
+    "date": "2026-11-29",
+    "slides": [
+      "assets/blog/r9/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgVcZVwONg-/",
+    "captionAr": "الليدنج: المسافة بين الأسطر: ماثيو بتريك بينصح بـ20% لـ45% من حجم الخط. المصدر: Wikipedia.\nموضوع الريل: Leading في التصميم.\nللتواصل: @beigestudio.eg\n#ليدنج #تايبوغرافي #تصميم_جرافيك #graphicdesign",
+    "captionEn": "الليدنج: المسافة بين الأسطر: ماثيو بتريك بينصح بـ20% لـ45% من حجم الخط. المصدر: Wikipedia.\nموضوع الريل: Leading في التصميم.\nللتواصل: @beigestudio.eg\n#ليدنج #تايبوغرافي #تصميم_جرافيك #graphicdesign",
+    "video": "assets/blog/r9/video.mp4"
+  },
+  {
     "id": "r8",
     "type": "reel",
     "series": "reels",
