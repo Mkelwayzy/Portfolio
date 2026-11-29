@@ -1,5 +1,6 @@
 import json,subprocess,sys,os
 ART={
+'sainsbury-museum-identity-north-design-2026':'<g fill="none" stroke="#8fa3b0" stroke-width="12"><path d="M80 340V120h240v220"/><path d="M120 340V160h160v180"/><path d="M160 340V200h80v140"/></g>',
 'turners-house-identity-stop-look-and-listen-2026':'<g fill="none" stroke="#c9a24b" stroke-width="14"><rect x="100" y="60" width="200" height="280" rx="100"/><line x1="200" y1="60" x2="200" y2="340"/><line x1="100" y1="200" x2="300" y2="200"/></g>',
 'design-museum-10-year-posters-calvert-ive':'<rect x="40" y="90" width="320" height="220" rx="22" fill="#f5c400" stroke="#111" stroke-width="10"/><path d="M110 200 H290 M240 160 L290 200 L240 240" stroke="#111" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="185" y="310" width="30" height="100" fill="#888"/>',
 'cairo-arabic-typeface-ofl-review':'<text x="200" y="310" font-size="340" fill="#2fb4a0" text-anchor="middle" font-family="Noto Sans Arabic" font-weight="800">ق</text><rect x="60" y="360" width="280" height="14" fill="#fff" opacity=".5"/>',

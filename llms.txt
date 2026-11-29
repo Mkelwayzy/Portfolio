@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Sainsbury Museum's New Identity: When a Building Plan Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/sainsbury-museum-identity-north-design-2026.html): Studio North Design built the Sainsbury Museum and Art Centre identity from an early Norman Foster sketch and a uniwidth typeface. A design 
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
 - [Ten Designers, One Poster Each: What the Design Museum's Birthday Posters Say About the Language of Signs and Minimalism](https://mkelwayzy.vercel.app/en/articles/design-museum-10-year-posters-calvert-ive.html): A design reading of the posters for the tenth anniversary of the Design Museum in Kensington, from Margaret Calvert's yellow road sign to th
 - [The Cairo Typeface: A Design Reading of an Open-License Arabic Font from Cairo and What the OFL License Means for Designers](https://mkelwayzy.vercel.app/en/articles/cairo-arabic-typeface-ofl-review.html): Arabic fonts series: a design reading of Mohamed Gaber's Cairo typeface: its Titillium Web origin, its Kufic style and weight axis, and the 
@@ -60,6 +61,7 @@
 - [Ge'ez Script](https://mkelwayzy.vercel.app/en/p/c6.html): Ge'ez script (Fidel): 26 letters, each with 7 forms, more than 200 symbols. Part 6 of the series "Design and African Civilization". Follow u
 
 ## Arabic articles and posts
+- [هوية Sainsbury Museum الجديدة: حين يصبح مخطط المبنى شعاراً](https://mkelwayzy.vercel.app/articles/sainsbury-museum-identity-north-design-2026.html): استوديو North Design يصمم هوية متحف Sainsbury في نورويتش انطلاقاً من رسم أولي لنورمان فوستر وخط أحادي العرض. قراءة تصميمية في القرارات المعل
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.
 - [عشرة مصممين وملصق واحد لكل منهم: ماذا تقول ملصقات عيد ميلاد متحف التصميم في لندن عن لغة الإشارات والحد الأدنى؟](https://mkelwayzy.vercel.app/articles/design-museum-10-year-posters-calvert-ive.html): قراءة تصميمية في ملصقات الذكرى العاشرة لمتحف التصميم في كنسينغتون، من لافتة مارغريت كالفرت الصفراء إلى ملصق جوني آيف ومصممين آخرين.
 - [خط Cairo: قراءة تصميمية في خط عربي مفتوح الترخيص من القاهرة وما تعنيه رخصة OFL للمصمم](https://mkelwayzy.vercel.app/articles/cairo-arabic-typeface-ofl-review.html): سلسلة خطوط عربية: قراءة تصميمية في خط Cairo لمحمد جابر: أصله من Titillium Web وأسلوبه الكوفي ومحور الوزن، وحدود ترخيص OFL مقابل الخطوط المقي
