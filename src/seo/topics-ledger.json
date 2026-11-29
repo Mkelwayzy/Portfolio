@@ -53,6 +53,12 @@
    "topic": "Sainsbury Museum and Art Centre identity by North Design",
    "date": "2026-11-29",
    "status": "published"
+  },
+  {
+   "slug": "denver-design-district-identity-wunder-werkz-2026",
+   "topic": "Denver Design District identity by Wunder Werkz",
+   "date": "2026-11-29",
+   "status": "published"
   }
  ],
  "queue": [
@@ -77,7 +83,6 @@
    "found": "2026-11-28"
   },
   "Tendrel heat networks brand by Designhouse",
-  "Denver Design District rebrand",
   "Byron burgers rebrand by Interstate"
  ]
 }
