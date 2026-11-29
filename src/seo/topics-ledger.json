@@ -105,6 +105,40 @@
  ],
  "queue": [
   {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /portfolio-ranker/ - Portfolio ranker: best 6 projects and their order. Rate idea, execution, story, client type 1-5; strongest first, second strongest last; copy as text",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/portfolio-ranker/ (en: /en/portfolio-ranker/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /quote-link/ - Quote link: fixed dated quote in one link with approve button that prepares client's email reply",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/quote-link/ (en: /en/quote-link/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /pricing/ - Pricing calculator: pick work type, quantity, turnaround, get a project brief, request quote on WhatsApp",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/pricing/ (en: /en/pricing/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /installments-tracker/ - Installment and subscription tracker: payments left, final date, countdown, saved on device",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/installments-tracker/ (en: /en/installments-tracker/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /margin-calculator/ - Discount and profit margin calculator: lowest safe price, break-even, offer poster PNG",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/margin-calculator/ (en: /en/margin-calculator/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /brand-handover/ - Brand guidelines generator: logo rules, colors HEX/RGB/CMYK/contrast, fonts, mockups, export HTML/PDF/ZIP",
+   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/brand-handover/ (en: /en/brand-handover/). Read the live page and its src/js first, invent nothing",
+   "found": "2026-11-29"
+  },
+  {
+   "topic": "TOOL ARTICLE: real hourly rate tool - NOT FOUND on live site or repo as of 29 Nov 22:26 (no URL). Do not write until parent gives URL",
+   "found": "2026-11-29"
+  },
+  {
    "topic": "Arabic fonts series: next candidates must be well-documented with clear license (e.g. Noto Naskh/Kufi, IBM Plex Arabic, Cairo, Tajawal on Google Fonts OFL) - fetch official pages first",
    "found": "2026-11-28"
   },
