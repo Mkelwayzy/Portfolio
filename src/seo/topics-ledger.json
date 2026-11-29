@@ -65,6 +65,12 @@
    "topic": "Tendrel (ex Vattenfall Heat UK) identity by Designhouse",
    "date": "2026-11-29",
    "status": "published"
+  },
+  {
+   "slug": "byron-burgers-rebrand-interstate-blackletter-2026",
+   "topic": "Byron burgers identity by Interstate",
+   "date": "2026-11-29",
+   "status": "published"
   }
  ],
  "queue": [
@@ -87,7 +93,6 @@
    "topic": "Subway maps and signs as graphic design icons",
    "angle": "Designboom 24 Nov",
    "found": "2026-11-28"
-  },
-  "Byron burgers rebrand by Interstate"
+  }
  ]
 }
