@@ -4,6 +4,7 @@
   function en() { var t = lb ? lb.textContent.trim() : ""; return /^AR/i.test(t); }
   var items = [
     ["/portfolio-ranker/", "ترتيب البورتفوليو", "/en/portfolio-ranker/", "Portfolio ranker"],
+    ["/quote-link/", "رابط عرض سعر", "/en/quote-link/", "Quote link"],
     ["/pricing/", "حاسبة التسعير", "/en/pricing/", "Pricing calculator"],
     ["/feedback-board/", "لوحة الملاحظات", "/en/feedback-board/", "Feedback board"],
     ["/cv-builder/", "منشئ السيرة الذاتية", "/en/cv-builder/", "CV builder"]

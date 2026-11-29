@@ -17,7 +17,7 @@ const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wri
 const img = (u, wd) => `/_vercel/image?url=${encodeURIComponent(u)}&w=${wd}&q=70`;
 const sets = (u) => `${img(u, 320)} 320w, ${img(u, 480)} 480w, ${img(u, 640)} 640w, ${img(u, 828)} 828w`;
 const plain = (s) => String(s || "").replace(/#\S+/g, "").replace(/\\n|\n/g, " ").replace(/\s+/g, " ").trim();
-for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder", "pricing", "feedback-board", "portfolio-ranker"]) fs.rmSync(d, { recursive: true, force: true });
+for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder", "pricing", "feedback-board", "portfolio-ranker", "quote-link"]) fs.rmSync(d, { recursive: true, force: true });
 const urls = []; // {loc, lastmod, images[], alt[]}
 const add = (loc, lastmod, images) => urls.push({ loc, lastmod, images: images || [] });
 const today = new Date().toISOString().slice(0, 10);
@@ -371,6 +371,29 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
         qh: "FAQ",
         faq: [["Is the tool free?", "Yes, completely free, with no signup."], ["Why strongest first and second strongest last?", "People remember the start and the end more than the middle, so those spots get your two best projects."], ["How many projects should I show?", "Six strong projects beat twenty uneven ones. The tool picks your best six."], ["Is the rating a final verdict?", "No. It is a quick way to think it through. The final call is yours."]],
         ch: "Want a review of your work or a new design?", cp: "Message me on WhatsApp and I will tell you what I think.", wa: "WhatsApp me", app: "Portfolio ranker"
+      }
+    },
+    "quote-link": {
+      path: { ar: "/quote-link/", en: "/en/quote-link/" }, js: "quote-link.js", mount: (lang) => `<div id="ql" class="pc" data-ui="${lang}"><noscript><p>${lang === "ar" ? "تحتاج الأداة إلى JavaScript." : "The quote link tool needs JavaScript."}</p></noscript></div>`,
+      ar: {
+        title: "رابط عرض سعر: أنشئ عرضاً ثابتاً بتاريخه وزر موافقة", crumb: "رابط عرض سعر",
+        desc: "أداة مجانية للمستقلين: اكتب البنود والأسعار واحصل على رابط واحد يعرض عرض السعر بتاريخه وإجماليه مع زر موافقة يجهّز رد العميل بالبريد.",
+        h1: "رابط عرض سعر: عرض ثابت وموثّق في رابط واحد", lead: "اكتب بنود العمل وأسعارها واحصل على رابط تُرسله لعميلك. يفتح الرابط عرض السعر بتاريخه وإجماليه، ويضغط العميل موافقة ليجهّز رداً بالبريد يرسله بنفسه.",
+        hh: "كيف تستخدمها", hl: ["اكتب اسمك وبنود العمل والأسعار.", "اضغط إنشاء رابط عرض السعر وانسخ الرابط.", "أرسل الرابط لعميلك بأي وسيلة تفضلها.", "يفتح العميل الرابط ويرى العرض ويضغط موافقة ليُرسل لك رداً بالبريد."],
+        pv: "الخصوصية وحدود الأداة", pt: "العرض مخزَّن داخل الرابط نفسه، ولا يُحفظ أي شيء على الموقع. لذلك لا يوجد سجل مركزي للردود: تصلك الموافقة بالبريد الذي يرسله العميل. ومن يملك الرابط يستطيع تعديل نسخته، فاحتفظ بنسخة من الرابط الذي أرسلته.",
+        qh: "أسئلة شائعة",
+        faq: [["هل الأداة مجانية؟", "نعم، مجانية بالكامل بلا تسجيل."], ["هل تُسجَّل موافقة العميل على الموقع؟", "لا. الزر يفتح رسالة بريد جاهزة يرسلها العميل بنفسه أو ينسخ نص الموافقة. لا يُرسل الموقع أي شيء."], ["هل يمكن تغيير العرض بعد إرساله؟", "الرابط ثابت: تغيير أي بند ينتج رابطاً جديداً. الرابط القديم يبقى كما أُرسل."], ["هل تدعم عملات متعددة؟", "اكتب رمز العملة الذي تريده وسيظهر بجانب الإجمالي."]],
+        ch: "تحتاج تصميماً؟", cp: "راسلني على واتساب بفكرتك وأرد عليك.", wa: "راسلني على واتساب", app: "رابط عرض سعر"
+      },
+      en: {
+        title: "Quote Link: Create a Fixed Quote With a Date and an Approve Button", crumb: "Quote link",
+        desc: "A free tool for freelancers: enter line items and prices and get one link that shows the quote with its date and total, plus an approve button that prepares the client's email reply.",
+        h1: "Quote link: a fixed, dated quote in one link", lead: "Enter your line items and prices and get a link to send to your client. The link opens the quote with its date and total, and the client taps approve to prepare a reply email they send themselves.",
+        hh: "How to use it", hl: ["Enter your name, the line items and prices.", "Tap create quote link and copy the link.", "Send the link to your client any way you like.", "The client opens it, reviews the quote and taps approve to email you a reply."],
+        pv: "Privacy and limits", pt: "The quote is stored inside the link itself and nothing is saved on the site. That means there is no central record of replies: the approval reaches you by the email the client sends. Anyone holding a link can edit their own copy, so keep a copy of the link you sent.",
+        qh: "FAQ",
+        faq: [["Is the tool free?", "Yes, completely free, with no signup."], ["Is the client's approval recorded on the site?", "No. The button opens a ready email that the client sends, or copies the approval text. The site sends nothing."], ["Can I change a quote after sending it?", "The link is fixed: changing any item makes a new link. The old link stays as you sent it."], ["Does it support other currencies?", "Type any currency code and it appears next to the total."]],
+        ch: "Need a design?", cp: "Message me on WhatsApp with your idea and I will reply.", wa: "WhatsApp me", app: "Quote link"
       }
     }
   };
