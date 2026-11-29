@@ -1,5 +1,25 @@
 window.BLOG_POSTS = [
   {
+    "id": "c121",
+    "series": "basics",
+    "titleAr": "حرارة اللون: دافئ وبارد",
+    "titleEn": "Color Temperature",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgVLXnZlgA6/",
+    "comingSoon": false,
+    "captionAr": "حرارة اللون: دافئ وبارد.المصدر: Color temperature - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#حرارة_اللون #ألوان #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c121/s-1.jpg",
+      "assets/blog/c121/s-2.jpg",
+      "assets/blog/c121/s-3.jpg",
+      "assets/blog/c121/s-4.jpg",
+      "assets/blog/c121/s-5.jpg",
+      "assets/blog/c121/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
     "id": "r9",
     "type": "reel",
     "series": "reels",
