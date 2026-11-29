@@ -1,5 +1,21 @@
 window.BLOG_POSTS = [
   {
+    "id": "r6",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: النسبة الذهبية في التصميم",
+    "titleEn": "Reel: The Golden Ratio",
+    "date": "2026-11-29",
+    "slides": [
+      "assets/blog/r6/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgUeZ3RudPT/",
+    "captionAr": "النسبة الذهبية: رقم حوالي 1.618، والمستطيل الذهبي بيتقطع لمربع ومستطيل أصغر بنفس النسبة. المصدر: Wikipedia.\nموضوع الريل: Golden ratio في التصميم.\nللتواصل: @beigestudio.eg\n#النسبة_الذهبية #تصميم #تصميم_جرافيك #graphicdesign",
+    "captionEn": "النسبة الذهبية: رقم حوالي 1.618، والمستطيل الذهبي بيتقطع لمربع ومستطيل أصغر بنفس النسبة. المصدر: Wikipedia.\nموضوع الريل: Golden ratio في التصميم.\nللتواصل: @beigestudio.eg\n#النسبة_الذهبية #تصميم #تصميم_جرافيك #graphicdesign"
+  },
+  {
     "id": "r5",
     "type": "reel",
     "series": "reels",
