@@ -109,14 +109,14 @@ for (const p of posts) {
   const slides = p.slides.map((s) => `${ORIGIN}/${s}`), cap = plain(p.captionAr || p.captionEn);
   const isReel = p.type === "reel";
   const body = `${bcHtml([[L.ar.home, "/ar/"], [L.ar.blog, "/blog/"], [p.titleAr, ""]])}<h1>${esc(p.titleAr)}</h1><p class="meta">${esc(p.date)} · ${esc(p.seriesAr || "")}</p>
-${isReel ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
+${isReel && p.video ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
 <p class="lead">${esc(cap)}</p>
 ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel ? 1778 : 1250}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(p.titleAr)} - ${i + 1}/${p.slides.length}"><figcaption>${i + 1}/${p.slides.length}</figcaption></figure>`).join("")}
 <div class="row"><a class="btn" href="/#blog/${p.id}">${A_open()}</a>${p.link ? `<a class="btn o" href="${esc(p.link)}" rel="noopener">Instagram</a>` : ""}${pinBtn(url, slides[0], p.titleAr, "ar")}</div>
 <p><a href="/blog/">${L.ar.blog}</a> · <a href="/ar/services/${services[0].slug}/">${services[0].nameAr}</a> · <a href="/articles/">${L.ar.art}</a></p>`;
   function A_open() { return "افتح في معرض الأعمال"; }
   w(`p/${p.id}.html`, shell({ lang: "ar", other: `/en/p/${p.id}.html`, alts: [["ar", url], ["en", `${ORIGIN}/en/p/${p.id}.html`], ["x-default", url]], title: `${p.titleAr} | مصطفى خالد`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleAr, body,
-    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleAr, alternativeHeadline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "ar", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url, isPartOf: { "@type": "Blog", "@id": ORIGIN + "/blog/", name: "مدونة مصطفى خالد" }, ...(isReel ? { video: { "@type": "VideoObject", name: p.titleAr, description: desc, thumbnailUrl: slides[0], uploadDate: p.date, contentUrl: `${ORIGIN}/${p.video}` } } : {}) }, PERSON, ORG, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, ORIGIN + "/blog/"], [p.titleAr, url]])] }] }));
+    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleAr, alternativeHeadline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "ar", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url, isPartOf: { "@type": "Blog", "@id": ORIGIN + "/blog/", name: "مدونة مصطفى خالد" }, ...(isReel && p.video ? { video: { "@type": "VideoObject", name: p.titleAr, description: desc, thumbnailUrl: slides[0], uploadDate: p.date, contentUrl: `${ORIGIN}/${p.video}` } } : {}) }, PERSON, ORG, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, ORIGIN + "/blog/"], [p.titleAr, url]])] }] }));
   add(url, p.date, slides.slice(0, 5));
 }
 // ---------- blog archive ----------
@@ -135,7 +135,7 @@ for (const p of posts) {
   const url = `${ORIGIN}/en/p/${p.id}.html`, arUrl = `${ORIGIN}/p/${p.id}.html`, cap = plain(BEN[p.id] || p.captionEn || ""), desc = (cap || p.titleEn).slice(0, 170);
   const slides = p.slides.map((s) => `${ORIGIN}/${s}`), isReel = p.type === "reel";
   const body = `${bcHtml([[L.en.home, "/en/"], [L.en.blog, "/en/blog/"], [p.titleEn, ""]])}<h1>${esc(p.titleEn)}</h1><p class="meta">${esc(p.date)} · ${esc(p.seriesEn || "")}</p>
-${isReel ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
+${isReel && p.video ? `<figure><video controls preload="none" playsinline poster="/${p.slides[0]}" style="width:100%;max-height:80vh;border-radius:14px;background:#000"><source src="/${p.video}" type="video/mp4"></video></figure>` : ""}
 <p class="lead">${esc(cap)}</p>
 ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel ? 1778 : 1250}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" alt="${esc(p.titleEn)} - ${i + 1}/${p.slides.length}"><figcaption>${i + 1}/${p.slides.length}</figcaption></figure>`).join("")}
 <div class="row"><a class="btn" href="/?lang=en#blog/${p.id}">Open in the interactive portfolio</a>${p.link ? `<a class="btn o" href="${esc(p.link)}" rel="noopener">Instagram</a>` : ""}${pinBtn(url, slides[0], p.titleEn, "en")}</div>
