@@ -1,5 +1,6 @@
 import json,subprocess,sys,os
 ART={
+'spotify-sessions-identity-human-after-all-2026':'<g><circle cx="130" cy="150" r="70" fill="#1ed760"/><rect x="190" y="110" width="150" height="150" rx="40" fill="#ff5fa2" transform="rotate(12 265 185)"/><circle cx="260" cy="320" r="55" fill="#ffd23f"/><path d="M60 300h90m-30-30l30 30-30 30M60 360h90m-30-30l30 30-30 30" fill="none" stroke="#f4f4f1" stroke-width="12" stroke-linecap="round" transform="translate(0,20)"/></g>',
 'byron-burgers-rebrand-interstate-blackletter-2026':'<g><path d="M110 70V390M110 70H210Q290 70 290 140Q290 205 210 205H110M210 205Q310 205 310 290Q310 390 210 390H110" fill="none" stroke="#2f6bff" stroke-width="40" stroke-linejoin="miter"/><rect x="80" y="40" width="50" height="50" fill="#2f6bff" transform="rotate(45 105 65)"/></g>',
 'tendrel-heat-networks-identity-designhouse-2026':'<g fill="none" stroke="#ff6037" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M40 90H360M200 90V360"/><path d="M40 200H120L160 250H200M360 200H280L240 250H200"/><path d="M40 330H110L160 300M360 330H290L240 300"/></g>',
 'denver-design-district-identity-wunder-werkz-2026':'<g fill="#c4573a"><rect x="30" y="110" width="150" height="180" rx="60"/><rect x="195" y="110" width="100" height="180" rx="40" opacity=".8"/><rect x="310" y="110" width="60" height="180" rx="25" opacity=".6"/></g>',

@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Spotify Sessions Identity: How a Dull Ad Webinar Became a Visual Carnival on One Typeface](https://mkelwayzy.vercel.app/en/articles/spotify-sessions-identity-human-after-all-2026.html): Human After All redesigns Spotify Sessions with a maximalist identity held together by one type family and 3D icons drawn from streaming dat
 - [Byron's New Identity: Blackletter and One Blue for Restaurants With Many Identities](https://mkelwayzy.vercel.app/en/articles/byron-burgers-rebrand-interstate-blackletter-2026.html): Interstate redesigns UK burger chain Byron with a Blackletter-inspired wordmark and a black, white and blue palette. A design reading of the
 - [Tendrel Identity: A Map Becomes a T, and Amber Stands Out in a Sea of Blue](https://mkelwayzy.vercel.app/en/articles/tendrel-heat-networks-identity-designhouse-2026.html): Designhouse launches Tendrel, a new name and identity for UK heat networks, with a simplified map and a T in its negative space. A design re
 - [Denver Design District Identity: Three Ds, Each Compressed, Tell a District's Story](https://mkelwayzy.vercel.app/en/articles/denver-design-district-identity-wunder-werkz-2026.html): Studio Wunder Werkz redesigned the Denver Design District identity with a three-D mark, a custom typeface and colour-coded buildings. A desi
@@ -67,6 +68,7 @@
 - [Ge'ez Script](https://mkelwayzy.vercel.app/en/p/c6.html): Ge'ez script (Fidel): 26 letters, each with 7 forms, more than 200 symbols. Part 6 of the series "Design and African Civilization". Follow u
 
 ## Arabic articles and posts
+- [هوية Spotify Sessions: كيف تحوّل ندوة إعلانية مملة إلى كرنفال بصري بخط واحد](https://mkelwayzy.vercel.app/articles/spotify-sessions-identity-human-after-all-2026.html): استوديو Human After All يعيد تصميم Spotify Sessions بهوية مكتظة مبنية على عائلة خط واحدة وأيقونات ثلاثية الأبعاد من بيانات البث. قراءة تصميم
 - [هوية Byron الجديدة: خط Blackletter وأزرق واحد لسبعة مطاعم بسبع هويات](https://mkelwayzy.vercel.app/articles/byron-burgers-rebrand-interstate-blackletter-2026.html): استوديو Interstate يعيد تصميم هوية سلسلة برجر Byron البريطانية بشعار مستوحى من خط Blackletter وألوان الأسود والأبيض والأزرق. قراءة تصميمية ف
 - [هوية Tendrel: خريطة تتحول إلى حرف T وبرتقالي وسط بحر من الأزرق](https://mkelwayzy.vercel.app/articles/tendrel-heat-networks-identity-designhouse-2026.html): استوديو Designhouse يطلق اسماً وهوية جديدة لشبكات التدفئة البريطانية Tendrel، رمزه خريطة مبسطة وحرف T في المساحة السلبية. قراءة تصميمية في ا
 - [هوية Denver Design District: ثلاثة حروف D تنضغط لتروي قصة حي](https://mkelwayzy.vercel.app/articles/denver-design-district-identity-wunder-werkz-2026.html): استوديو Wunder Werkz يعيد تصميم هوية حي التصميم في دنفر بشعار من ثلاثة حروف D وخط مخصص وألوان للمباني. قراءة تصميمية في القرارات المعلنة.
