@@ -85,3 +85,25 @@ html[dir=rtl] .pill{padding:6px 18px 6px 8px}
 @media(max-width:560px){.cvb-g .cvb-f:not(.short){grid-column:1/-1}.cvb-top{padding:12px}.cvb-l{min-width:100%}.cvb-btn{flex:1}}
 .cvb-priv{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,#0e7a5a 12%,var(--card));border:1px solid color-mix(in srgb,#0e7a5a 40%,var(--line));border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.8;margin:14px 0}
 .cvb-cta{margin:6px 0 18px}
+.pc{margin:18px 0 8px}.pc button,.pc input,.pc textarea,.fb button,.fb textarea{font-family:inherit}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.pc-c,.pc-sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px 18px;margin-bottom:12px}
+.pc-c h2,.pc-sum h2,.fb-right h2{font-size:17px;margin:14px 0 10px}
+.pc-types{display:flex;flex-wrap:wrap;gap:8px}.pc-t,.pc-seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;font-size:15px;cursor:pointer}
+.pc-t[aria-pressed=true],.pc-seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pc-seg{display:flex;flex-wrap:wrap;gap:8px}
+.pc-q{display:flex;align-items:center;gap:14px}.pc-qb{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:22px;cursor:pointer}.pc-qb:disabled{opacity:.35}.pc-qv{min-width:110px;text-align:center;font-weight:700;font-size:18px}
+.pc-ads{display:grid;gap:8px}.pc-ad{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.pc-ad input{width:22px;height:22px;accent-color:var(--fg)}
+.pc-sum{position:sticky;top:14px}.pc-pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.9;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.pc-price{margin:0 0 10px}.pc-pl{font-size:13px;color:var(--mut)}.pc-pv{font-size:24px;font-weight:800;line-height:1.5}
+.pc-pn{font-size:14px;color:var(--mut);line-height:1.7;margin:0 0 12px}
+.pc-cta{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:#0e7a5a;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;width:100%}
+.pc-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}.pc-lnk{background:none;border:0;color:var(--fg);text-decoration:underline;font-size:15px;min-height:40px;cursor:pointer;padding:0}
+.fb{margin:18px 0 8px}.fb-drop{border:2px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;background:var(--card)}.fb-drop.on{border-color:var(--fg)}.fb-dt{font-size:18px;font-weight:600;margin-bottom:14px}.fb-drop .pc-cta{max-width:260px;margin:0 auto 12px}
+.fb-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.fb-h{font-size:14px;color:var(--mut);margin:0 0 10px}.fb-stage{position:relative;line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:crosshair;touch-action:manipulation}.fb-stage img{width:100%;height:auto;display:block;user-select:none}
+.fb-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#e5322d;color:#fff;border:2px solid #fff;font-weight:700;font-size:15px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:grab;touch-action:none;padding:0}.fb-pin.on{outline:3px solid #111;outline-offset:1px}
+.fb-note{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;align-items:start;margin-bottom:12px}.fb-b{width:34px;height:34px;border-radius:50%;background:#e5322d;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.fb-note textarea{width:100%;min-height:62px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px;line-height:1.6;resize:vertical}.fb-note .pc-lnk{grid-column:2;justify-self:start;min-height:30px;font-size:13px}
+.fb-acts{display:grid;gap:8px;margin-top:8px}
+@media(max-width:760px){.pc-grid,.fb-grid{grid-template-columns:1fr}.pc-sum{position:static}.pc-t{flex:1 1 calc(50% - 8px)}}

@@ -93,3 +93,7 @@ https://mkelwayzy.vercel.app/cv-templates/
 https://mkelwayzy.vercel.app/en/cv-templates/
 https://mkelwayzy.vercel.app/cv-builder/
 https://mkelwayzy.vercel.app/en/cv-builder/
+https://mkelwayzy.vercel.app/pricing/
+https://mkelwayzy.vercel.app/en/pricing/
+https://mkelwayzy.vercel.app/feedback-board/
+https://mkelwayzy.vercel.app/en/feedback-board/

@@ -17,7 +17,7 @@ const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wri
 const img = (u, wd) => `/_vercel/image?url=${encodeURIComponent(u)}&w=${wd}&q=70`;
 const sets = (u) => `${img(u, 320)} 320w, ${img(u, 480)} 480w, ${img(u, 640)} 640w, ${img(u, 828)} 828w`;
 const plain = (s) => String(s || "").replace(/#\S+/g, "").replace(/\\n|\n/g, " ").replace(/\s+/g, " ").trim();
-for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder"]) fs.rmSync(d, { recursive: true, force: true });
+for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder", "pricing", "feedback-board"]) fs.rmSync(d, { recursive: true, force: true });
 const urls = []; // {loc, lastmod, images[], alt[]}
 const add = (loc, lastmod, images) => urls.push({ loc, lastmod, images: images || [] });
 const today = new Date().toISOString().slice(0, 10);
@@ -56,7 +56,7 @@ ${(o.ld || []).map(J).join("")}</head><body>
 <main id="main" class="w${o.wide ? " wide" : ""}${o.wide === "x" ? " xw" : ""}">${o.body}</main>
 <footer class="f" aria-label="${lang === "ar" ? "تذييل الموقع" : "Site footer"}"><div class="w wide"><div class="fg">
 <div class="fb"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><p>${lang === "ar" ? "مصمم جرافيك أول 2D و3D. هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات وحملات سوشيال ميديا لعلامات في مصر والسعودية وسلطنة عُمان." : "Senior 2D & 3D graphic designer. Brand identities, 3D product visuals, packaging and social media campaigns for brands in Egypt, Saudi Arabia and Oman."}</p><a class="fcta" href="${WA}" rel="noopener">${t.wa}</a></div>
-<nav class="fc" aria-label="${lang === "ar" ? "روابط سريعة" : "Quick links"}"><h2>${lang === "ar" ? "روابط سريعة" : "Quick links"}</h2><a href="/?lang=${lang}#portfolio">${t.port}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a></nav>
+<nav class="fc" aria-label="${lang === "ar" ? "روابط سريعة" : "Quick links"}"><h2>${lang === "ar" ? "روابط سريعة" : "Quick links"}</h2><a href="/?lang=${lang}#portfolio">${t.port}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a><a href="${lang === "ar" ? "/cv-builder/" : "/en/cv-builder/"}">${lang === "ar" ? "منشئ السيرة الذاتية" : "CV builder"}</a><a href="${lang === "ar" ? "/pricing/" : "/en/pricing/"}">${lang === "ar" ? "حاسبة التسعير" : "Pricing calculator"}</a><a href="${lang === "ar" ? "/feedback-board/" : "/en/feedback-board/"}">${lang === "ar" ? "لوحة الملاحظات" : "Feedback board"}</a></nav>
 <nav class="fc" aria-label="${t.svc}"><h2>${t.svc}</h2>${sh()}</nav>
 <div class="fc"><h2>${lang === "ar" ? "تواصل" : "Contact"}</h2><a href="${WA}" rel="noopener">WhatsApp</a><a href="mailto:mkelwayzy@gmail.com">mkelwayzy@gmail.com</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${BEH}" rel="me noopener">Behance</a><a href="https://www.linkedin.com/company/beigestudio-eg/" rel="me noopener">LinkedIn</a></div>
 </div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer>${fabHtml(lang)}${o.tail || ""}</body></html>`;
@@ -294,6 +294,80 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       crumbs([[t.home, ORIGIN + home], [d.crumb, url]])] }];
     w(lang === "ar" ? "cv-builder/index.html" : "en/cv-builder/index.html", shell({ lang, title: d.title + " | " + (lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: "x", og: ORIGIN + "/assets/cv/og-cv-templates.jpg", ogw: 1200, ogh: 630, ogAlt: d.crumb, body, ld, other: lang === "ar" ? "/en/cv-builder/" : "/cv-builder/", alts: [["ar", BU.ar], ["en", BU.en], ["x-default", BU.ar]], tail: `<script src="/assets/js/cv-builder.js?v=${V}" defer></script>` }));
     add(url, today, [ORIGIN + "/assets/cv/og-cv-templates.jpg"]);
+  }
+}
+
+// ---------- pricing calculator + feedback board ----------
+{
+  const PRC = JSON.parse(fs.readFileSync("src/seo/pricing.json", "utf8"));
+  const pubCfg = { currency: PRC.currency, turnaround: PRC.turnaround, addons: PRC.addons, types: PRC.types };
+  const MAIL = "mkelwayzy@gmail.com", OGI = ORIGIN + "/assets/og-cover.jpg";
+  const PG = {
+    pricing: {
+      path: { ar: "/pricing/", en: "/en/pricing/" }, js: "pricing.js", mount: (lang) => `<div id="pc" class="pc" data-ui="${lang}" data-wa="${WA}" data-mail="${MAIL}"><noscript><p>${lang === "ar" ? "تحتاج الحاسبة إلى JavaScript. يمكنك مراسلتي مباشرة على واتساب." : "The calculator needs JavaScript. You can message me directly on WhatsApp."}</p></noscript></div><script type="application/json" id="pc-cfg">${JSON.stringify(pubCfg)}</script>`,
+      ar: {
+        title: "حاسبة تسعير التصميم: اختر مشروعك واطلب عرض سعر", crumb: "حاسبة التسعير",
+        desc: "اختر نوع العمل والكمية وسرعة التسليم، واحصل على ملخص جاهز لمشروعك ثم اطلب عرض سعر مباشرة على واتساب من مصطفى خالد.",
+        h1: "حاسبة التسعير: ابنِ ملخص مشروعك واطلب عرض سعر", lead: "اختر نوع العمل والكمية وسرعة التسليم، وسيتكوّن ملخص جاهز لمشروعك. أرسله لي بضغطة واحدة وأرد عليك بعرض سعر يناسب حجم العمل.",
+        hh: "ما الذي يحدد السعر؟", hl: ["عدد العناصر المطلوبة وتنوعها: تصميم واحد يختلف عن سلسلة كاملة.", "تعقيد العمل: هوية كاملة أو تصوير ثلاثي الأبعاد يحتاج وقتاً أطول من تصميم بسيط.", "سرعة التسليم: المواعيد العاجلة تعني إعادة ترتيب الجدول.", "الملفات المطلوبة: الملفات المفتوحة وملفات الطباعة تحتاج تجهيزاً إضافياً.", "عدد جولات التعديل المتفق عليها."],
+        pre: "ماذا أجهّز قبل الطلب؟", pl: ["الشعار أو الملفات الحالية إن وجدت.", "أمثلة أعمال تعجبك لتحديد الاتجاه.", "النصوص والمقاسات وأماكن الاستخدام.", "الموعد المطلوب للتسليم."],
+        qh: "أسئلة شائعة",
+        faq: [["هل الرقم الظاهر هو السعر النهائي؟", "لا. أي رقم يظهر هنا تقدير استرشادي فقط. السعر النهائي يُتفق عليه بعد قراءة التفاصيل وقبل بدء العمل."], ["هل إرسال الملخص يلزمني بشيء؟", "لا. الإرسال مجرد بداية حوار، ولا التزام عليك قبل أن توافق على العرض."], ["هل بياناتي تُحفظ على الموقع؟", "لا. الحاسبة تعمل داخل متصفحك، ولا يُرسل شيء إلا حين تضغط زر واتساب أو البريد بنفسك."], ["هل أستطيع طلب عمل غير مذكور في القائمة؟", "نعم. اختر عمل آخر وأرسل الملخص، ثم اشرح الفكرة في الرسالة."]],
+        ch: "تفضّل تتواصل مباشرة؟", cp: "راسلني على واتساب بفكرتك وموعدك وأرد عليك.", wa: "راسلني على واتساب", app: "حاسبة التسعير"
+      },
+      en: {
+        title: "Design Pricing Calculator: Pick Your Project and Request a Quote", crumb: "Pricing calculator",
+        desc: "Choose the type of work, quantity and turnaround, get a ready project brief, then request a quote on WhatsApp from Mostafa Khaled.",
+        h1: "Pricing calculator: build your project brief and request a quote", lead: "Choose the type of work, quantity and turnaround, and a ready brief forms for your project. Send it to me in one tap and I will reply with a quote that fits the size of the work.",
+        hh: "What sets the price?", hl: ["How many items you need and how varied they are: one design is not a full series.", "Complexity: a full identity or 3D visualization takes longer than a simple layout.", "Turnaround: urgent dates mean reshuffling the schedule.", "Files you need: source and print-ready files take extra preparation.", "The number of revision rounds agreed."],
+        pre: "What should I prepare before asking?", pl: ["Your logo or current files, if you have them.", "Examples of work you like, to set the direction.", "Texts, sizes and where the design will be used.", "The delivery date you need."],
+        qh: "FAQ",
+        faq: [["Is the number shown the final price?", "No. Any number shown here is an indicative estimate only. The final price is agreed after I read the details and before work starts."], ["Does sending the brief commit me to anything?", "No. Sending it only starts the conversation, and you owe nothing until you accept a quote."], ["Is my data stored on the site?", "No. The calculator runs inside your browser, and nothing is sent unless you tap the WhatsApp or email button yourself."], ["Can I ask for work that is not in the list?", "Yes. Choose something else, send the brief, and describe the idea in your message."]],
+        ch: "Prefer to talk directly?", cp: "Message me on WhatsApp with your idea and your date and I will reply.", wa: "WhatsApp me", app: "Pricing calculator"
+      }
+    },
+    "feedback-board": {
+      path: { ar: "/feedback-board/", en: "/en/feedback-board/" }, js: "feedback-board.js", mount: (lang) => `<div id="fb" class="fb" data-ui="${lang}"><noscript><p>${lang === "ar" ? "تحتاج لوحة الملاحظات إلى JavaScript." : "The feedback board needs JavaScript."}</p></noscript></div>`,
+      ar: {
+        title: "لوحة ملاحظات على الصور: ضع دبابيس مرقّمة وصدّرها مجاناً", crumb: "لوحة الملاحظات",
+        desc: "أداة مجانية لمراجعة التصميم: ارفع صورة، اضغط لوضع دبابيس مرقّمة واكتب ملاحظة لكل نقطة، ثم احفظ النتيجة كصورة أو انسخها كنص وأرسلها للمصمم.",
+        h1: "لوحة ملاحظات التصميم: ضع دبابيس على الصورة وأرسل مراجعتك", lead: "ارفع تصميماً أو لقطة شاشة، واضغط على أي نقطة لتضع دبوساً مرقّماً وتكتب ما تريد تغييره. ثم احفظ المراجعة كصورة واحدة أو انسخ الملاحظات كنص وأرسلها لمن يصمم لك.",
+        hh: "كيف تستخدمها", hl: ["ارفع الصورة أو الصقها أو اسحبها إلى المربع.", "اضغط على المكان المقصود لتضع دبوساً مرقّماً.", "اكتب الملاحظة في القائمة بجانب الصورة. اسحب الدبوس إن أخطأت موضعه.", "اضغط حفظ كصورة، أو شارك الصورة، أو انسخ الملاحظات كنص."],
+        pv: "الخصوصية", pt: "كل شيء يعمل داخل متصفحك. صورتك وملاحظاتك لا تُرفع إلى أي خادم، وتختفي عند إغلاق الصفحة أو الضغط على ابدأ من جديد.",
+        qh: "أسئلة شائعة",
+        faq: [["هل الأداة مجانية؟", "نعم، مجانية بالكامل بلا تسجيل ولا علامة مائية."], ["هل يُرفع تصميمي إلى الموقع؟", "لا. الصورة تُقرأ داخل المتصفح فقط ولا تغادر جهازك."], ["بأي صيغة أحفظ المراجعة؟", "صورة PNG واحدة تحوي التصميم والدبابيس وقائمة الملاحظات تحته، إضافة إلى خيار نسخ الملاحظات كنص."], ["هل تعمل على الهاتف؟", "نعم. اضغط على الصورة لوضع دبوس واسحبه بإصبعك لتحريكه."]],
+        ch: "تحتاج تصميماً أو تعديلاً؟", cp: "أرسل لي المراجعة على واتساب وأبدأ التعديل.", wa: "راسلني على واتساب", app: "لوحة ملاحظات التصميم"
+      },
+      en: {
+        title: "Image Feedback Board: Drop Numbered Pins and Export for Free", crumb: "Feedback board",
+        desc: "A free design review tool: upload an image, click to drop numbered pins with a note for each spot, then save the result as an image or copy it as text and send it to your designer.",
+        h1: "Design feedback board: pin notes on an image and send your review", lead: "Upload a design or a screenshot, click anywhere to drop a numbered pin and write what should change. Then save the review as one image or copy the notes as text and send it to whoever designs for you.",
+        hh: "How to use it", hl: ["Upload the image, paste it, or drag it into the box.", "Click the spot you mean to drop a numbered pin.", "Write the note in the list beside the image. Drag the pin if you missed the spot.", "Save as image, share the image, or copy the notes as text."],
+        pv: "Privacy", pt: "Everything runs inside your browser. Your image and notes are not uploaded to any server, and they disappear when you close the page or press start over.",
+        qh: "FAQ",
+        faq: [["Is the tool free?", "Yes, completely free, with no signup and no watermark."], ["Is my design uploaded to the site?", "No. The image is read inside your browser only and never leaves your device."], ["What format is the review saved in?", "One PNG with the design, the pins and the list of notes under it, plus an option to copy the notes as text."], ["Does it work on a phone?", "Yes. Tap the image to drop a pin and drag it with your finger to move it."]],
+        ch: "Need a design or a revision?", cp: "Send me the review on WhatsApp and I will start the changes.", wa: "WhatsApp me", app: "Design feedback board"
+      }
+    }
+  };
+  for (const key of Object.keys(PG)) {
+    const P = PG[key], U = { ar: ORIGIN + P.path.ar, en: ORIGIN + P.path.en };
+    for (const lang of ["ar", "en"]) {
+      const d = P[lang], url = U[lang], t = L[lang], home = `/${lang}/`;
+      const sect = key === "pricing"
+        ? `<h2>${d.hh}</h2><ul>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ul><h2>${d.pre}</h2><ul>${d.pl.map((x) => `<li>${x}</li>`).join("")}</ul>`
+        : `<h2>${d.hh}</h2><ol>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ol><h2>${d.pv}</h2><p>${d.pt}</p>`;
+      const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>${P.mount(lang)}${sect}
+<h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+<h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>`;
+      const ld = [{ "@context": "https://schema.org", "@graph": [
+        { "@type": "WebPage", "@id": url, url, name: d.title, description: d.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
+        { "@type": "WebApplication", name: d.app, url, applicationCategory: "DesignApplication", operatingSystem: "Any (web browser)", inLanguage: lang, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, author: { "@id": ORIGIN + "/#person" } },
+        { "@type": "FAQPage", mainEntity: d.faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) },
+        crumbs([[t.home, ORIGIN + home], [d.crumb, url]])] }];
+      w((lang === "ar" ? "" : "en/") + key + "/index.html", shell({ lang, title: d.title + " | " + (lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: "x", og: OGI, other: U[lang === "ar" ? "en" : "ar"], alts: [["ar", U.ar], ["en", U.en], ["x-default", U.ar]], ld, body, tail: `<script src="/assets/js/${P.js}?v=${V}" defer></script>` }));
+      add(url, today, [OGI]);
+    }
   }
 }
 // ---------- sitemap / robots / indexnow ----------

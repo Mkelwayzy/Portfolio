@@ -1,0 +1,15 @@
+{
+  "_note": "Edit min/max (price per unit, in the currency below) to show an indicative range on /pricing/ and /en/pricing/. Leave null to hide the range: the calculator then only builds the brief and the quote request. Then run: sh build.sh and push.",
+  "currency": { "ar": "جنيه مصري", "en": "EGP" },
+  "turnaround": { "standard": 1, "fast": 1.3, "urgent": 1.6 },
+  "addons": { "source": 0.15, "print": 0.1, "revisions": 0.1 },
+  "types": {
+    "brand": { "min": null, "max": null },
+    "social": { "min": null, "max": null },
+    "packaging": { "min": null, "max": null },
+    "menu": { "min": null, "max": null },
+    "render3d": { "min": null, "max": null },
+    "cv": { "min": null, "max": null },
+    "other": { "min": null, "max": null }
+  }
+}
