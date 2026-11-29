@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Hyperallergic Redesign: From Screaming Cyan to a Classic Wordmark and a Custom Typeface](https://mkelwayzy.vercel.app/en/articles/hyperallergic-redesign-partner-and-partners-commercial-type-2026.html): The art publication Hyperallergic launches a new look from Partner & Partners with two Commercial Type typefaces: a lowercase wordmark and a
 - [Subway Maps, Signs and Fonts: How Underground Transit Became Icons of Graphic Design](https://mkelwayzy.vercel.app/en/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): From Guimard's Paris entrances to Johnston in London and Vignelli's New York map: a reading of underground network design history and what a
 - [Le Murmure Typeface: An Open-Source Display Font That Won the Red Dot Grand Prix](https://mkelwayzy.vercel.app/en/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): A look at Le Murmure by Jérémy Landes, made for the Murmure agency identity: doubled letters, random alternates and the SIL OFL licence. Wha
 - [105 Victoria Street Identity: How an Office Building Became a Members' Club With a Quiet Mark](https://mkelwayzy.vercel.app/en/articles/105-victoria-street-identity-without-membership-2026.html): Without builds a London office identity on membership instead of a loud logo: a hidden 105 in the lettering, Lock Serif, and motion that fol
@@ -65,9 +66,9 @@
 - [Negative Space](https://mkelwayzy.vercel.app/en/p/c107.html): Negative space: emptiness is part of the design. Source: Negative space - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
 - [Raster vs Vector](https://mkelwayzy.vercel.app/en/p/c108.html): Raster and vector: pixels or equations? Source: Vector graphics - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
 - [Text Contrast](https://mkelwayzy.vercel.app/en/p/c109.html): Text contrast: can the text be read or not? Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more graphic design basics ➡️ Conta
-- [Text on Images](https://mkelwayzy.vercel.app/en/p/c110.html): Problem: the text is hard to see on the image. The problem and the fix. Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more gr
 
 ## Arabic articles and posts
+- [إعادة تصميم Hyperallergic: من السيان الصارخ إلى علامة نصية كلاسيكية وخط مخصص](https://mkelwayzy.vercel.app/articles/hyperallergic-redesign-partner-and-partners-commercial-type-2026.html): موقع Hyperallergic الفني يطلق شكلاً جديداً من Partner & Partners بخطين من Commercial Type: علامة نصية بحروف صغيرة وخط نص بسيريف. قراءة تصميم
 - [خرائط المترو واللافتات والخطوط: كيف صارت المواصلات تحت الأرض أيقونات للجرافيك](https://mkelwayzy.vercel.app/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): من مداخل غيمار في باريس إلى خط Johnston في لندن وخريطة فينيلي في نيويورك: قراءة في تاريخ تصميم شبكات المترو، وما يتعلمه المصمم العربي منه في
 - [خط Le Murmure: خط عناوين مفتوح المصدر فاز بالجائزة الكبرى في Red Dot](https://mkelwayzy.vercel.app/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): قراءة في خط Le Murmure الذي صممه Jérémy Landes لهوية وكالة Murmure: أحرف مزدوجة وبدائل عشوائية وترخيص SIL OFL. ماذا نتعلم منه كمصممين، ومتى 
 - [هوية 105 Victoria Street: كيف تتحول بناية مكاتب إلى نادٍ للأعضاء بعلامة هادئة](https://mkelwayzy.vercel.app/articles/105-victoria-street-identity-without-membership-2026.html): استوديو Without يبني هوية مبنى مكاتب في لندن على فكرة العضوية بدل الشعار الصاخب: كلمة 105 مخبأة في الحروف وخط Lock Serif وحركة تحاكي الشمس. 
@@ -107,4 +108,3 @@
 - [المساحة السلبية](https://mkelwayzy.vercel.app/p/c107.html): المساحة السلبية: الفراغ جزء من التصميم.المصدر: Negative space - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [الراستر مقابل الفكتور](https://mkelwayzy.vercel.app/p/c108.html): الراستر والفكتور: بكسلات ولا معادلات؟.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [التباين في النص](https://mkelwayzy.vercel.app/p/c109.html): التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
-- [النص على الصور: المشكلة والحل](https://mkelwayzy.vercel.app/p/c110.html): مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البي
