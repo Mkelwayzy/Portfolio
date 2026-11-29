@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r8",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: الهاف تون في الطباعة",
+    "titleEn": "Reel: Halftone",
+    "date": "2026-11-29",
+    "slides": [
+      "assets/blog/r8/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgVHwpNujCp/",
+    "captionAr": "الهاف تون: الطابعة بتغيّر حجم وتباعد نقط الحبر عشان تطلّع درجات لون متصلة. المصدر: Wikipedia.\nموضوع الريل: Halftoning (CMYK color model) في التصميم.\nللتواصل: @beigestudio.eg\n#هاف_تون #طباعة #تصميم_جرافيك #graphicdesign",
+    "captionEn": "الهاف تون: الطابعة بتغيّر حجم وتباعد نقط الحبر عشان تطلّع درجات لون متصلة. المصدر: Wikipedia.\nموضوع الريل: Halftoning (CMYK color model) في التصميم.\nللتواصل: @beigestudio.eg\n#هاف_تون #طباعة #تصميم_جرافيك #graphicdesign",
+    "video": "assets/blog/r8/video.mp4"
+  },
+  {
     "id": "c120",
     "series": "basics",
     "titleAr": "الهاف تون: إزاي الطباعة بتطلّع درجات اللون",

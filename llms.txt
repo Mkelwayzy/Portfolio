@@ -35,6 +35,7 @@
 - [Denver Design District Identity: Three Ds, Each Compressed, Tell a District's Story](https://mkelwayzy.vercel.app/en/articles/denver-design-district-identity-wunder-werkz-2026.html): Studio Wunder Werkz redesigned the Denver Design District identity with a three-D mark, a custom typeface and colour-coded buildings. A desi
 - [Sainsbury Museum's New Identity: When a Building Plan Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/sainsbury-museum-identity-north-design-2026.html): Studio North Design built the Sainsbury Museum and Art Centre identity from an early Norman Foster sketch and a uniwidth typeface. A design 
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
+- [Reel: Halftone](https://mkelwayzy.vercel.app/en/p/r8.html): Halftone: the printer changes the size and spacing of ink dots to produce continuous tones of color. Source: Wikipedia. Reel topic: halftoni
 - [Halftone](https://mkelwayzy.vercel.app/en/p/c120.html): Halftone: how printing creates tones of color. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
 - [Kerning](https://mkelwayzy.vercel.app/en/p/c119.html): Kerning: the space between two letters. Source: Kerning - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
 - [Monochrome](https://mkelwayzy.vercel.app/en/p/c118.html): Monochrome: one color in its shades. Source: Monochrome - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
@@ -65,7 +66,6 @@
 - [Raster vs Vector](https://mkelwayzy.vercel.app/en/p/c108.html): Raster and vector: pixels or equations? Source: Vector graphics - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
 - [Text Contrast](https://mkelwayzy.vercel.app/en/p/c109.html): Text contrast: can the text be read or not? Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more graphic design basics ➡️ Conta
 - [Text on Images](https://mkelwayzy.vercel.app/en/p/c110.html): Problem: the text is hard to see on the image. The problem and the fix. Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more gr
-- [Too Many Typefaces](https://mkelwayzy.vercel.app/en/p/c111.html): Problem: too many typefaces. The problem and the fix. Source: Typeface - Wikipedia. Follow us for more graphic design basics ➡️ Contact: det
 
 ## Arabic articles and posts
 - [خرائط المترو واللافتات والخطوط: كيف صارت المواصلات تحت الأرض أيقونات للجرافيك](https://mkelwayzy.vercel.app/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): من مداخل غيمار في باريس إلى خط Johnston في لندن وخريطة فينيلي في نيويورك: قراءة في تاريخ تصميم شبكات المترو، وما يتعلمه المصمم العربي منه في
@@ -77,6 +77,7 @@
 - [هوية Denver Design District: ثلاثة حروف D تنضغط لتروي قصة حي](https://mkelwayzy.vercel.app/articles/denver-design-district-identity-wunder-werkz-2026.html): استوديو Wunder Werkz يعيد تصميم هوية حي التصميم في دنفر بشعار من ثلاثة حروف D وخط مخصص وألوان للمباني. قراءة تصميمية في القرارات المعلنة.
 - [هوية Sainsbury Museum الجديدة: حين يصبح مخطط المبنى شعاراً](https://mkelwayzy.vercel.app/articles/sainsbury-museum-identity-north-design-2026.html): استوديو North Design يصمم هوية متحف Sainsbury في نورويتش انطلاقاً من رسم أولي لنورمان فوستر وخط أحادي العرض. قراءة تصميمية في القرارات المعل
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.
+- [ريل: الهاف تون في الطباعة](https://mkelwayzy.vercel.app/p/r8.html): الهاف تون: الطابعة بتغيّر حجم وتباعد نقط الحبر عشان تطلّع درجات لون متصلة. المصدر: Wikipedia. موضوع الريل: Halftoning (CMYK color model) في 
 - [الهاف تون: إزاي الطباعة بتطلّع درجات اللون](https://mkelwayzy.vercel.app/p/c120.html): الهاف تون: إزاي الطباعة بتطلّع درجات اللون.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
 - [الكيرنج: المسافة بين حرفين](https://mkelwayzy.vercel.app/p/c119.html): الكيرنج: المسافة بين حرفين.المصدر: Kerning - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [الأحادي اللون: لون واحد بدرجاته](https://mkelwayzy.vercel.app/p/c118.html): الأحادي اللون: لون واحد بدرجاته.المصدر: Monochrome - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
@@ -107,4 +108,3 @@
 - [الراستر مقابل الفكتور](https://mkelwayzy.vercel.app/p/c108.html): الراستر والفكتور: بكسلات ولا معادلات؟.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [التباين في النص](https://mkelwayzy.vercel.app/p/c109.html): التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
 - [النص على الصور: المشكلة والحل](https://mkelwayzy.vercel.app/p/c110.html): مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البي
-- [مشكلة: خطوط كتير](https://mkelwayzy.vercel.app/p/c111.html): مشكلة: خطوط كتير: المشكلة والحل.المصدر: Typeface - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
