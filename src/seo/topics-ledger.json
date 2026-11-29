@@ -89,6 +89,12 @@
    "topic": "Le Murmure open-source typeface (evergreen, Red Dot 2018)",
    "date": "2026-11-29",
    "status": "published"
+  },
+  {
+   "slug": "subway-maps-signs-fonts-icons-of-graphic-design-2026",
+   "topic": "Subway maps and signs as graphic design icons (Designboom 24 Nov)",
+   "date": "2026-11-29",
+   "status": "published"
   }
  ],
  "queue": [
@@ -105,11 +111,6 @@
   {
    "topic": "Visa refresh critique, Creative Bloq take (simple design)",
    "angle": "skip unless new angle",
-   "found": "2026-11-28"
-  },
-  {
-   "topic": "Subway maps and signs as graphic design icons",
-   "angle": "Designboom 24 Nov",
    "found": "2026-11-28"
   }
  ]
