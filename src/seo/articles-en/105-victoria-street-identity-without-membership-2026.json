@@ -1,0 +1,85 @@
+{
+ "slug": "105-victoria-street-identity-without-membership-2026",
+ "title": "105 Victoria Street Identity: How an Office Building Became a Members' Club With a Quiet Mark",
+ "desc": "Without builds a London office identity on membership instead of a loud logo: a hidden 105 in the lettering, Lock Serif, and motion that follows the sun. A design reading.",
+ "kw": "building identity, placemaking, brand identity, wordmark, Lock Serif, Without",
+ "imgAlt": "Article cover: the number 105 inside a thin building outline in terracotta tones",
+ "cat": "Identity analysis",
+ "lead": "On 25 November 2026 Design Week published the identity for 105 Victoria Street in central London, created by Without. What stands out is that the developer skipped traditional property marketing firms and hired an agency known for hospitality and luxury health clubs. Below I set out what the sources announced, then give a designer's reading.",
+ "sections": [
+  {
+   "h": "What was announced",
+   "p": [
+    "According to Design Week, BGO appointed Without, an independent agency better known for hospitality, luxury health clubs and lifestyle work, to brand an office development it describes as Westminster's largest all-electric. BGO's own announcement, published on e-architect, calls it the UK's largest net zero in operation office building, with amenities such as The Village Square, a multipurpose venue called The Arena, a 200-metre walk-and-talk track and a rooftop urban farm.",
+    "The two sources differ slightly on size. Design Week gives 430,000 sq ft of workspace and 89,000 sq ft of amenities, while BGO's release describes about 500,000 sq ft in total with 90,000 sq ft of amenities. I treat the figures as approximate. According to Without's project page, 60% of the offices were let or under offer at completion."
+   ]
+  },
+  {
+   "h": "The idea: membership instead of tenancy",
+   "p": [
+    "Design Week says the brief was to challenge conventional expectations of the workplace and build one identity across offices, hospitality, wellbeing and community spaces. Without used everyday moments, such as arriving by bicycle, picking up coffee, exercising or hosting clients at lunch, to build the brand around membership. The studio's own page frames the question simply: why brand a building when you could brand a lifestyle?",
+    "Analysis: this moves the brand from describing a place to describing how it feels to use. After the pandemic an office has to earn the commute, and membership gives people a sense of belonging rather than renting. But it is a promise of service. The identity cannot deliver it alone, so success depends on how the building is run day to day."
+   ]
+  },
+  {
+   "h": "A wordmark that hides a number",
+   "p": [
+    "According to Design Week, Without chose a discreet identity that rewards closer attention instead of a loud corporate badge. At its core is a typographic wordmark that conceals the number 105 inside the Victoria Street lettering, in the manner of the subtle systems found in boutique hospitality. It sits alongside a consistent typographic voice using Lock Serif and Lock Serif Stencil.",
+    "Analysis: hiding the number in the letters is a brave choice because it bets on the audience paying attention, and it suits a building that wants to feel like a private club. The practical risk is that a hidden detail disappears at distance and at small sizes, so the system probably needs a simplified version for digital use. That last point is my assumption and not from the sources."
+   ]
+  },
+  {
+   "h": "Palette and heritage",
+   "p": [
+    "Design Week reports a palette anchored in crisp black and white with terracotta accents that complement the architecture, while khaki appears in the uniform concepts as a reference to the site's former occupant, the Army & Navy Co-operative Society. The article adds that Without calls its internal brand platform 105%: the belief that the more people put into work, leisure and life, the more they get out.",
+    "Analysis: tying colour to local history is a cheap and smart way to give a new identity roots. The 105% line is a playful use of the number, but slogans like this only work if they show up in daily experience and not just in internal decks."
+   ]
+  },
+  {
+   "h": "From screen to signage",
+   "p": [
+    "According to Design Week, Without worked with wayfinding specialists Endpoint to translate the flat branding into environmental graphics and signage, and the digital motion mimics sunlight and shadow moving across the building's facade, echoing the rhythm of the day from morning commute to evening socialising.",
+    "Analysis: linking motion to the sun's path on the real facade is rare in building identities because it ties digital content to the physical place. Bringing in a wayfinding specialist early also avoids a common failure: a beautiful identity on paper that is hard to read on a wall."
+   ]
+  },
+  {
+   "h": "The Arabic angle",
+   "p": [
+    "The lesson for an Arab designer working on a complex or building identity: start from daily user behaviour, not from the logo. If you want a wordmark that hides an element such as a number or letter, test it in Arabic too, because letter joining makes hiding harder than in Latin. And choose a matched Latin and Arabic type pair for signage from the start, instead of leaving Arabic for a later phase."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the 105 Victoria Street identity?",
+   "Without, commissioned by BGO, according to Design Week and the studio's project page."
+  ],
+  [
+   "What is the core idea?",
+   "Membership and belonging, influenced by private members' clubs, according to Design Week."
+  ],
+  [
+   "Which typefaces does it use?",
+   "Lock Serif and Lock Serif Stencil, according to Design Week."
+  ],
+  [
+   "Do the sources agree on the building's size?",
+   "Not exactly. Design Week gives 430,000 sq ft of workspace plus 89,000 of amenities; BGO's release says about 500,000 sq ft with 90,000 of amenities."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Design Week: How Without brought boutique hospitality to a £1bn corporate monolith (25 November 2026)",
+   "u": "https://www.designweek.co.uk/how-without-brought-boutique-hospitality-to-a-1bn-corporate-monolith/"
+  },
+  {
+   "t": "Without: 105 Victoria Street (project page)",
+   "u": "https://without.studio/work/105-victoria-street"
+  },
+  {
+   "t": "e-architect: 105 Victoria Street London net zero office building (BGO release, 24 November 2026)",
+   "u": "https://www.e-architect.com/london/105-victoria-street-london-net-zero-office-building"
+  }
+ ],
+ "words": 723
+}
