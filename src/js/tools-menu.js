@@ -7,6 +7,7 @@
     ["/portfolio-ranker/", "ترتيب البورتفوليو", "/en/portfolio-ranker/", "Portfolio ranker"],
     ["/quote-link/", "رابط عرض سعر", "/en/quote-link/", "Quote link"],
     ["/pricing/", "حاسبة التسعير", "/en/pricing/", "Pricing calculator"],
+    ["/installments-tracker/", "متابعة الأقساط", "/en/installments-tracker/", "Installment tracker"],
     ["/feedback-board/", "لوحة الملاحظات", "/en/feedback-board/", "Feedback board"],
     ["/cv-builder/", "منشئ السيرة الذاتية", "/en/cv-builder/", "CV builder"]
   ];
