@@ -17,7 +17,7 @@ const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wri
 const img = (u, wd) => `/_vercel/image?url=${encodeURIComponent(u)}&w=${wd}&q=70`;
 const sets = (u) => `${img(u, 320)} 320w, ${img(u, 480)} 480w, ${img(u, 640)} 640w, ${img(u, 828)} 828w`;
 const plain = (s) => String(s || "").replace(/#\S+/g, "").replace(/\\n|\n/g, " ").replace(/\s+/g, " ").trim();
-for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates"]) fs.rmSync(d, { recursive: true, force: true });
+for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder"]) fs.rmSync(d, { recursive: true, force: true });
 const urls = []; // {loc, lastmod, images[], alt[]}
 const add = (loc, lastmod, images) => urls.push({ loc, lastmod, images: images || [] });
 const today = new Date().toISOString().slice(0, 10);
@@ -53,13 +53,13 @@ ${o.type === "article" ? `<meta property="article:published_time" content="${o.d
 ${(o.ld || []).map(J).join("")}</head><body>
 <a class="skip" href="#main">${lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
 <header class="top"><div class="w wide"><div class="pill"><a class="logo" href="/${lang}/" aria-label="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><img src="/assets/marketing-logo.svg" alt="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}" width="120" height="40"></a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="${lang === "ar" ? "/blog/" : "/en/blog/"}">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a></nav><span class="tools"><button type="button" id="mkTheme" class="tbtn" aria-label="${lang === "ar" ? "تبديل الوضع الداكن" : "Toggle dark mode"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>${o.other ? `<a class="tbtn tl" href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "EN" : "AR"}</a>` : ""}</span></div></div></header>
-<main id="main" class="w${o.wide ? " wide" : ""}">${o.body}</main>
+<main id="main" class="w${o.wide ? " wide" : ""}${o.wide === "x" ? " xw" : ""}">${o.body}</main>
 <footer class="f" aria-label="${lang === "ar" ? "تذييل الموقع" : "Site footer"}"><div class="w wide"><div class="fg">
 <div class="fb"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><p>${lang === "ar" ? "مصمم جرافيك أول 2D و3D. هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات وحملات سوشيال ميديا لعلامات في مصر والسعودية وسلطنة عُمان." : "Senior 2D & 3D graphic designer. Brand identities, 3D product visuals, packaging and social media campaigns for brands in Egypt, Saudi Arabia and Oman."}</p><a class="fcta" href="${WA}" rel="noopener">${t.wa}</a></div>
 <nav class="fc" aria-label="${lang === "ar" ? "روابط سريعة" : "Quick links"}"><h2>${lang === "ar" ? "روابط سريعة" : "Quick links"}</h2><a href="/?lang=${lang}#portfolio">${t.port}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="/blog/">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة الذاتية" : "CV templates"}</a></nav>
 <nav class="fc" aria-label="${t.svc}"><h2>${t.svc}</h2>${sh()}</nav>
 <div class="fc"><h2>${lang === "ar" ? "تواصل" : "Contact"}</h2><a href="${WA}" rel="noopener">WhatsApp</a><a href="mailto:mkelwayzy@gmail.com">mkelwayzy@gmail.com</a><a href="${IG}" rel="me noopener">Instagram</a><a href="${BEH}" rel="me noopener">Behance</a><a href="https://www.linkedin.com/company/beigestudio-eg/" rel="me noopener">LinkedIn</a></div>
-</div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer>${fabHtml(lang)}</body></html>`;
+</div><p class="fr">© ${new Date().getFullYear()} ${t.rights}${o.other ? ` · <a href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${t.other}</a>` : ""}</p></div></footer>${fabHtml(lang)}${o.tail || ""}</body></html>`;
 }
 const pinBtn = (url, media, desc, lang) => `<a class="pin" href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(media)}&description=${encodeURIComponent(desc)}" target="_blank" rel="noopener" data-pin-do="buttonPin" data-pin-custom="true">📌 ${lang === "ar" ? "احفظ على Pinterest" : "Save on Pinterest"}</a>`;
 const projFor = (s) => cms.projects.filter((p) => new RegExp(s.match, "i").test([p.categoryEn, p.titleEn].join(" "))).slice(0, 4);
@@ -227,7 +227,7 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
   for (const lang of ["ar", "en"]) {
     const d = D[lang], url = CVU[lang], t = L[lang], home = `/${lang}/`;
     const card = (x) => `<article class="cvc"><h3>${x[1]}</h3><p>${x[2]}</p><div class="cvp"><a href="/assets/cv/cv-template-${x[0]}-ar.pdf"><img src="/assets/cv/preview-${x[0]}-ar.webp" width="520" height="590" decoding="async" alt="${esc(d.altP(x[1]))}"></a><a href="/assets/cv/cv-template-${x[0]}-en.pdf"><img src="/assets/cv/preview-${x[0]}-en.webp" width="520" height="590" decoding="async" alt="${esc(d.altE(x[1]))}"></a></div><div class="row"><a class="btn" href="/assets/cv/cv-template-${x[0]}-ar.docx" download>${d.btn[0]}</a><a class="btn o" href="/assets/cv/cv-template-${x[0]}-ar.pdf" download>${d.btn[1]}</a><a class="btn" href="/assets/cv/cv-template-${x[0]}-en.docx" download>${d.btn[2]}</a><a class="btn o" href="/assets/cv/cv-template-${x[0]}-en.pdf" download>${d.btn[3]}</a></div></article>`;
-    const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p><div class="cvg">${d.T.map(card).join("")}</div>
+    const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p><p><a class="btn" href="${lang === "ar" ? "/cv-builder/" : "/en/cv-builder/"}">${lang === "ar" ? "أنشئ سيرتك الآن بالمنشئ المجاني" : "Build your CV with the free builder"}</a></p><div class="cvg">${d.T.map(card).join("")}</div>
 <h2>${d.fh}</h2><p>${d.fp}</p><div class="row"><a class="btn" href="/assets/cv/IBM-Plex-Sans-Arabic-OFL.zip" download>${d.fz}</a><a class="btn o" href="https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic" rel="noopener">${d.fg}</a></div>
 <h2>${d.ah}</h2><ul>${d.al.map((x) => `<li>${x}</li>`).join("")}</ul><h2>${d.sh}</h2><ol>${d.sl.map((x) => `<li>${x}</li>`).join("")}</ol><h2>${d.dh}</h2><p>${d.dp}</p>
 <h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
@@ -238,6 +238,61 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       { "@type": "FAQPage", mainEntity: d.faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) },
       crumbs([[t.home, ORIGIN + home], [d.crumb, url]])] }];
     w(lang === "ar" ? "cv-templates/index.html" : "en/cv-templates/index.html", shell({ lang, title: d.title + " | " + (lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: true, og: ORIGIN + "/assets/cv/og-cv-templates.jpg", ogw: 1200, ogh: 630, ogAlt: d.ogAlt, body, ld, other: lang === "ar" ? "/en/cv-templates/" : "/cv-templates/", alts: [["ar", CVU.ar], ["en", CVU.en], ["x-default", CVU.ar]] }));
+    add(url, today, [ORIGIN + "/assets/cv/og-cv-templates.jpg"]);
+  }
+}
+// ---------- CV builder pages ----------
+{
+  const BU = { ar: ORIGIN + "/cv-builder/", en: ORIGIN + "/en/cv-builder/" };
+  const D = {
+    ar: {
+      title: "منشئ السيرة الذاتية مجاناً: اكتب بياناتك وحمّل PDF وWord", crumb: "منشئ السيرة الذاتية",
+      desc: "أنشئ سيرتك الذاتية بالعربية أو الإنجليزية مجاناً: املأ النموذج، شاهد المعاينة مباشرة، اختر من ثلاثة قوالب، وحمّلها بصيغة PDF أو Word. كل شيء يعمل في متصفحك ولا تُرسل بياناتك إلى أي خادم.",
+      h1: "منشئ السيرة الذاتية: املأ بياناتك وحمّلها PDF أو Word",
+      lead: "اكتب بياناتك في النموذج وشاهد سيرتك تتشكل أمامك على صفحة A4 واحدة. اختر من ثلاثة قوالب، بالعربية من اليمين إلى اليسار أو بالإنجليزية من اليسار إلى اليمين، ثم حمّل ملف PDF بخط IBM Plex Sans Arabic أو ملف Word بعمود واحد يقرؤه نظام ATS.",
+      priv: "<b>بياناتك تبقى على جهازك.</b> الصفحة تبني الملف داخل متصفحك، ولا يُرسل اسمك ولا هاتفك ولا أي حقل آخر إلى أي خادم. الحفظ في المتصفح اختياري، وزر مسح البيانات يزيل كل شيء.",
+      ready: "تفضّل قوالب جاهزة لتعدّل عليها في Word؟", readyBtn: "قوالب السيرة الذاتية الجاهزة",
+      nj: "يحتاج منشئ السيرة الذاتية إلى تفعيل JavaScript في المتصفح. يمكنك بدلاً من ذلك تحميل القوالب الجاهزة من صفحة القوالب.",
+      hh: "كيف يعمل المنشئ", hl: ["املأ الأقسام: البيانات الشخصية، الملخص، الخبرة، التعليم، المهارات، اللغات والدورات. كل قسم فارغ يُحذف من السيرة تلقائياً.", "اختر القالب ولغة السيرة واللون. تتغير المعاينة فوراً، ويضبط المنشئ حجم الخط ليتسع النص في صفحة واحدة ما أمكن.", "حمّل ملف PDF للإرسال المباشر، أو ملف Word إن أردت تعديله لاحقاً أو رفعه على موقع توظيف."],
+      th: "القوالب الثلاثة", tl: [["كلاسيك", "عنوان في الوسط وخطوط رفيعة بين الأقسام، بعمود واحد. أهدأ القوالب وأنسبها للوظائف الإدارية والمالية والحكومية."], ["مودرن", "عمودان: شريط جانبي ملوّن للتواصل والمهارات واللغات، وعمود رئيسي للخبرة والتعليم. يعطي السيرة هوية واضحة."], ["مضغوط", "عمود واحد بخط أصغر وعناوين بشريط لوني، لمن عنده خبرة طويلة ويريد إبقاءها في صفحة واحدة."]],
+      ah: "ملاحظة عن ATS والخطوط", ap: "ملف Word يخرج دائماً بعمود واحد دون جداول أو صناديق نصية، ولذلك يناسب أنظمة تتبع المتقدمين مهما كان القالب المختار. ملف PDF يحمل تصميم القالب كما تراه في المعاينة، وقالبا كلاسيك ومضغوط بعمود واحد أيضاً. ملف PDF يضمّن خط IBM Plex Sans Arabic، أما ملف Word فيستخدم خط Arial الموجود في كل جهاز حتى يفتح بشكل سليم في أي مكان.",
+      qh: "أسئلة شائعة",
+      faq: [["هل المنشئ مجاني؟", "نعم، مجاني بالكامل، بلا تسجيل ولا بريد إلكتروني ولا علامة مائية على الملف."], ["هل تُرسل بياناتي إلى خادم؟", "لا. كل شيء يعمل داخل متصفحك. الاسم والهاتف والخبرات لا تغادر جهازك، والحفظ في المتصفح اختياري ويمكن مسحه بزر واحد."], ["هل أستطيع كتابة السيرة بالعربية والإنجليزية؟", "نعم. اختر لغة السيرة: العربية تُكتب من اليمين إلى اليسار بتشكيل الحروف الصحيح، والإنجليزية من اليسار إلى اليمين. أنشئ نسخة لكل لغة إن احتجت الاثنتين."], ["هل تتسع السيرة في صفحة واحدة؟", "المنشئ يصغّر الخط تدريجياً حتى تتسع في صفحة A4 واحدة. إن كان النص أطول من ذلك ينبّهك ويضيف صفحة ثانية، والأفضل حينها اختصار الخبرات الأقدم."], ["أي ملف أرسل لجهة التوظيف؟", "PDF للإرسال بالبريد أو لمن يطلب سيرة بتصميمها كاملاً، وWord حين يطلب موقع التوظيف رفع ملف قابل للقراءة الآلية أو حين تريد التعديل لاحقاً."]],
+      ch: "تحتاج سيرة ذاتية مصممة لك؟", cp: "إن أردت سيرة مصممة على خبرتك ومجالك، أو هوية كاملة لحضورك المهني، راسلني على واتساب.", wa: "راسلني على واتساب", app: "منشئ السيرة الذاتية"
+    },
+    en: {
+      title: "Free CV Builder: Fill In Your Details and Download PDF and Word", crumb: "CV builder",
+      desc: "Build your CV in Arabic or English for free: fill in the form, see a live preview, pick one of three templates and download it as PDF or Word. Everything runs in your browser and your data is never sent to a server.",
+      h1: "CV builder: fill in your details, download PDF or Word",
+      lead: "Type your details into the form and watch your CV take shape on a single A4 page. Pick one of three templates, in Arabic right to left or English left to right, then download a PDF set in IBM Plex Sans Arabic or a single-column Word file that ATS software can read.",
+      priv: "<b>Your data stays on your device.</b> The page builds the file inside your browser. Your name, phone and every other field are never sent to a server. Saving in the browser is optional, and the clear button removes everything.",
+      ready: "Prefer ready-made templates to edit in Word?", readyBtn: "Ready-made CV templates",
+      nj: "The CV builder needs JavaScript enabled in your browser. You can download the ready-made templates from the templates page instead.",
+      hh: "How the builder works", hl: ["Fill in the sections: personal details, summary, experience, education, skills, languages and courses. Any empty section is dropped from the CV automatically.", "Choose the template, the CV language and the color. The preview updates at once, and the builder tunes the font size so the text fits one page when it can.", "Download the PDF to send directly, or the Word file if you want to edit it later or upload it to a job site."],
+      th: "The three templates", tl: [["Classic", "Centered header and thin rules between sections, one column. The calmest template, suited to admin, finance and government roles."], ["Modern", "Two columns: a colored side bar for contact, skills and languages, and a main column for experience and education. It gives the CV a clear identity."], ["Compact", "One column with smaller type and headings marked by a color bar, for people with a long record who want to keep it on one page."]],
+      ah: "A note on ATS and fonts", ap: "The Word file is always a single column with no tables or text boxes, so it suits applicant tracking systems whichever template you pick. The PDF carries the template design as you see it in the preview, and Classic and Compact are single column too. The PDF embeds IBM Plex Sans Arabic. The Word file uses Arial, which every computer has, so it opens correctly anywhere.",
+      qh: "FAQ",
+      faq: [["Is the builder free?", "Yes, completely free, with no signup, no email and no watermark on the file."], ["Is my data sent to a server?", "No. Everything runs inside your browser. Your name, phone and experience never leave your device. Saving in the browser is optional and one button clears it."], ["Can I write the CV in Arabic and English?", "Yes. Pick the CV language: Arabic is set right to left with correct letter shaping, and English left to right. Build one version for each language if you need both."], ["Will it fit one page?", "The builder shrinks the font gradually until the CV fits one A4 page. If the text is longer than that it warns you and adds a second page, and the better fix is to shorten older roles."], ["Which file should I send an employer?", "PDF for email or when the employer wants your full design, and Word when a job site asks for a machine-readable file or when you want to edit it later."]],
+      ch: "Need a CV designed for you?", cp: "If you want a CV designed around your experience and field, or a full identity for your professional presence, message me on WhatsApp.", wa: "WhatsApp me", app: "CV builder"
+    }
+  };
+  for (const lang of ["ar", "en"]) {
+    const d = D[lang], url = BU[lang], t = L[lang], home = `/${lang}/`, tpl = lang === "ar" ? "/cv-templates/" : "/en/cv-templates/";
+    const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>
+<div class="cvb-priv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0e7a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 22px;margin-top:5px"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div>${d.priv}</div></div>
+<div id="cvb" class="cvb" data-ui="${lang}"><noscript><p>${d.nj}</p></noscript></div>
+<p class="cvb-cta">${d.ready} <a href="${tpl}">${d.readyBtn}</a></p>
+<h2>${d.hh}</h2><ol>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ol>
+<h2>${d.th}</h2><ul>${d.tl.map((x) => `<li><b>${x[0]}:</b> ${x[1]}</li>`).join("")}</ul>
+<h2>${d.ah}</h2><p>${d.ap}</p>
+<h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+<h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>`;
+    const ld = [{ "@context": "https://schema.org", "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: d.title, description: d.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" }, primaryImageOfPage: ORIGIN + "/assets/cv/og-cv-templates.jpg" },
+      { "@type": "WebApplication", name: d.app, url, applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", inLanguage: ["ar", "en"], isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, author: { "@id": ORIGIN + "/#person" }, description: d.desc },
+      { "@type": "FAQPage", mainEntity: d.faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) },
+      crumbs([[t.home, ORIGIN + home], [d.crumb, url]])] }];
+    w(lang === "ar" ? "cv-builder/index.html" : "en/cv-builder/index.html", shell({ lang, title: d.title + " | " + (lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: "x", og: ORIGIN + "/assets/cv/og-cv-templates.jpg", ogw: 1200, ogh: 630, ogAlt: d.crumb, body, ld, other: lang === "ar" ? "/en/cv-builder/" : "/cv-builder/", alts: [["ar", BU.ar], ["en", BU.en], ["x-default", BU.ar]], tail: `<script src="/assets/js/cv-builder.js?v=${V}" defer></script>` }));
     add(url, today, [ORIGIN + "/assets/cv/og-cv-templates.jpg"]);
   }
 }

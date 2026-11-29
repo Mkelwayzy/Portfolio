@@ -91,3 +91,5 @@ https://mkelwayzy.vercel.app/articles/
 https://mkelwayzy.vercel.app/en/articles/
 https://mkelwayzy.vercel.app/cv-templates/
 https://mkelwayzy.vercel.app/en/cv-templates/
+https://mkelwayzy.vercel.app/cv-builder/
+https://mkelwayzy.vercel.app/en/cv-builder/
