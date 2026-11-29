@@ -5978,6 +5978,45 @@
       const closeAdminLoginBtn = document.getElementById("closeAdminLoginBtn");
       if (closeAdminLoginBtn) closeAdminLoginBtn.addEventListener("click", closeAdminLoginModal);
 
+      const finishAdminLogin = async (user, errEl) => {
+          try {
+            if (!await isSupabaseAdmin(user.id)) {
+              const { error: signOutError } = await supabaseClient.auth.signOut();
+              if (signOutError) console.error("Unable to clear a non-admin Supabase session.", signOutError);
+              if (errEl) {
+                errEl.textContent = "This account is not authorized to manage the portfolio.";
+                errEl.classList.remove("hidden");
+              }
+              return;
+            }
+            isAdminAuthenticated = true;
+            if (errEl) errEl.classList.add("hidden");
+            const remoteContentLoaded = await loadCmsState();
+            if (remoteContentLoaded && !cmsRemoteStateExists && await saveCmsState()) {
+              showCmsToast("Your current portfolio content was published to Supabase.");
+            }
+            applyCmsThemeAndContact();
+            closeAdminLoginModal();
+            if (adminLoginForm) adminLoginForm.reset();
+            switchPage("admin");
+          } catch (verificationError) {
+            console.error("Unable to verify Supabase administrator access.", verificationError);
+            try {
+              const { error: signOutError } = await supabaseClient.auth.signOut();
+              if (signOutError) console.error("Unable to clear an unverified Supabase session.", signOutError);
+            } catch (signOutError) {
+              console.error("Unable to clear an unverified Supabase session.", signOutError);
+            }
+            if (errEl) {
+              errEl.textContent = verificationError?.code === "PGRST205"
+                ? "Supabase tables are missing. Run supabase/setup.sql in this project's SQL Editor, then add your account to portfolio_admins."
+                : `Admin access could not be verified: ${verificationError?.message || "Check the Supabase database setup."}`;
+              errEl.classList.remove("hidden");
+            }
+          }
+      };
+      window.__mkAdminHooks = { client: () => supabaseClient, init: () => initializeSupabaseClient(), finish: finishAdminLogin, isAdmin: () => isAdminAuthenticated };
+
       const adminLoginForm = document.getElementById("adminLoginForm");
       if (adminLoginForm) {
         adminLoginForm.addEventListener("submit", async (e) => {
@@ -6017,41 +6056,7 @@
             }
             return;
           }
-          try {
-            if (!await isSupabaseAdmin(data.user.id)) {
-              const { error: signOutError } = await supabaseClient.auth.signOut();
-              if (signOutError) console.error("Unable to clear a non-admin Supabase session.", signOutError);
-              if (errEl) {
-                errEl.textContent = "This account is not authorized to manage the portfolio.";
-                errEl.classList.remove("hidden");
-              }
-              return;
-            }
-            isAdminAuthenticated = true;
-            if (errEl) errEl.classList.add("hidden");
-            const remoteContentLoaded = await loadCmsState();
-            if (remoteContentLoaded && !cmsRemoteStateExists && await saveCmsState()) {
-              showCmsToast("Your current portfolio content was published to Supabase.");
-            }
-            applyCmsThemeAndContact();
-            closeAdminLoginModal();
-            adminLoginForm.reset();
-            switchPage("admin");
-          } catch (verificationError) {
-            console.error("Unable to verify Supabase administrator access.", verificationError);
-            try {
-              const { error: signOutError } = await supabaseClient.auth.signOut();
-              if (signOutError) console.error("Unable to clear an unverified Supabase session.", signOutError);
-            } catch (signOutError) {
-              console.error("Unable to clear an unverified Supabase session.", signOutError);
-            }
-            if (errEl) {
-              errEl.textContent = verificationError?.code === "PGRST205"
-                ? "Supabase tables are missing. Run supabase/setup.sql in this project's SQL Editor, then add your account to portfolio_admins."
-                : `Admin access could not be verified: ${verificationError?.message || "Check the Supabase database setup."}`;
-              errEl.classList.remove("hidden");
-            }
-          }
+          await finishAdminLogin(data.user, errEl);
         });
       }
 
