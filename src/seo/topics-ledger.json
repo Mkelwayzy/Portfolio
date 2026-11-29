@@ -135,8 +135,9 @@
    "found": "2026-11-29"
   },
   {
-   "topic": "TOOL ARTICLE: real hourly rate tool - NOT FOUND on live site or repo as of 29 Nov 22:26 (no URL). Do not write until parent gives URL",
-   "found": "2026-11-29"
+   "topic": "TOOL ARTICLE (priority): /hourly-rate/ - real hourly rate tool, live 29 Nov",
+   "found": "2026-11-29",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/hourly-rate/ (en: /en/hourly-rate/). Read live page and its JS first, invent nothing"
   },
   {
    "topic": "Arabic fonts series: next candidates must be well-documented with clear license (e.g. Noto Naskh/Kufi, IBM Plex Arabic, Cairo, Tajawal on Google Fonts OFL) - fetch official pages first",
