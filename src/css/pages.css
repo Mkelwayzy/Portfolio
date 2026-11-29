@@ -97,7 +97,7 @@ html[dir=rtl] .pill{padding:6px 18px 6px 8px}
 .pc-sum{position:sticky;top:14px}.pc-pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.9;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
 .pc-price{margin:0 0 10px}.pc-pl{font-size:13px;color:var(--mut)}.pc-pv{font-size:24px;font-weight:800;line-height:1.5}
 .pc-pn{font-size:14px;color:var(--mut);line-height:1.7;margin:0 0 12px}
-.pc-cta{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:#0e7a5a;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;width:100%}
+.pc-cta{text-align:center;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:#0e7a5a;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;width:100%}
 .pc-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}.pc-lnk{background:none;border:0;color:var(--fg);text-decoration:underline;font-size:15px;min-height:40px;cursor:pointer;padding:0}
 .fb{margin:18px 0 8px}.fb-drop{border:2px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;background:var(--card)}.fb-drop.on{border-color:var(--fg)}.fb-dt{font-size:18px;font-weight:600;margin-bottom:14px}.fb-drop .pc-cta{max-width:260px;margin:0 auto 12px}
 .fb-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
