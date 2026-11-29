@@ -145,6 +145,8 @@ https://mkelwayzy.vercel.app/quote-link/
 https://mkelwayzy.vercel.app/en/quote-link/
 https://mkelwayzy.vercel.app/installments-tracker/
 https://mkelwayzy.vercel.app/en/installments-tracker/
+https://mkelwayzy.vercel.app/margin-calculator/
+https://mkelwayzy.vercel.app/en/margin-calculator/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
 https://mkelwayzy.vercel.app/tools/
