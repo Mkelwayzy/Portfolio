@@ -1,0 +1,96 @@
+{
+ "slug": "tendrel-heat-networks-identity-designhouse-2026",
+ "title": "Tendrel Identity: A Map Becomes a T, and Amber Stands Out in a Sea of Blue",
+ "desc": "Designhouse launches Tendrel, a new name and identity for UK heat networks, with a simplified map and a T in its negative space. A design reading of the announced decisions.",
+ "kw": "brand identity, company renaming, map symbol, amber colour, Designhouse, Tendrel",
+ "imgAlt": "Article cover: simplified map lines forming a T in negative space on a dark background",
+ "cat": "Identity analysis",
+ "lead": "On 24 November 2026 the UK heat network business formerly known as Vattenfall Heat UK launched its new name and identity: Tendrel, designed by London agency Designhouse. The project shows what a spin-out needs: a new name that carries trust, a symbol that explains the work, and a colour that stands apart in a sector where most brands look alike. Below I set out what the two sources announced, then give my opinion on the decisions.",
+ "sections": [
+  {
+   "h": "What was announced",
+   "p": [
+    "According to Designhouse, Tendrel launched as a standalone company after Swedish owner Vattenfall began an ownership assessment of its heat businesses in 2025 and decided to sell its UK division. The company runs heat networks in Bristol, Brent Cross Town in north London and Midlothian, supplying the equivalent of more than 15,000 households.",
+    "According to Heating and Ventilating News, the rename follows the company's acquisition by investment firm Reinova Partners, and Tendrel plans to serve 100,000 customers by 2035. Chief executive Jenny Curtis said the name, brand and ownership have changed, while the experience and the commitment to reliable heating remain at the core.",
+    "Designhouse says it led the programme from November 2025, covering naming, brand strategy, brand architecture, visual identity, tone of voice and launch rollout. That is a summary of what was published. The assessments that follow are my opinion."
+   ]
+  },
+  {
+   "h": "The name: tend, energy and tendril",
+   "p": [
+    "Designhouse says it developed more than 30 names, shortlisted six and took two forward for legal clearance. Tendrel combines tend, energy and tendril. The agency explains that, like a tendril, a heat network reaches out and supports growth across a city.",
+    "Analysis: the name is short, easy to say and does not tie the company to heating alone, so it would still work if it expanded into cooling. The tendril gives an organic image to a sector that is usually cold and technical. The usual risk with a coined name is that it needs a story at the start, and the tendril is the right tool for that."
+   ]
+  },
+  {
+   "h": "The symbol: a map with a T in the negative space",
+   "p": [
+    "According to Designhouse, the identity draws on maps, because heat pipes, roads and networks share one structure. A simplified map forms the brand device, and a T in its negative space creates the symbol.",
+    "Analysis: this is a strong idea because the symbol explains the business without a literal picture of pipes, and it carries the first letter of the name. Negative space means the viewer discovers the letter alone, which helps recall. The test is small size. A simplified map still loses detail at 24 pixels, so I expect the system to lean on the T alone for app icons and profile pictures."
+   ]
+  },
+  {
+   "h": "The colour: amber in a sector of blues and greens",
+   "p": [
+    "Designhouse says amber (HEX #FF6037) leads a six-colour palette with Bark, Ground, Haze, Stone and River. It says amber signals warmth, which roots the brand in the heat category, and gives it standout in a sector clustered around blues and greens.",
+    "Analysis: the decision works on two levels, meaning (warmth) and differentiation (not like competitors). The supporting colour names point to earth and nature, which softens the amber and keeps the identity from feeling like advertising. A general tip for designers: before choosing a brand colour, put the competitors' logos on one page and see which colour is empty."
+   ]
+  },
+  {
+   "h": "Typefaces, tone of voice and the partner system",
+   "p": [
+    "According to Designhouse, headlines are set in PP Frama Black and Open Sans keeps body copy legible. The tone of voice flexes by audience: authority for councils, developers and investors, warmth and clarity for customers.",
+    "A co-branding system places council and partner logos beside Tendrel, divided by a slash set at the symbol's angle. Analysis: a good detail, because the smaller brand in a partnership is often lost, and here the divider itself became an identity element."
+   ]
+  },
+  {
+   "h": "Rollout and regulatory context",
+   "p": [
+    "Designhouse lists a new website, corporate video, PowerPoint and email templates, construction hoardings, events, social media and customer bills, supported by a 28-page customer handbook and extended brand guidelines. It also notes that Ofgem has regulated the heat network sector since January 2026, which raises expectations of clarity and trust.",
+    "Analysis: the mention of bills and the customer handbook matters, because trust in this sector is built on the paper that reaches the home every month more than on the logo."
+   ]
+  },
+  {
+   "h": "What I want to see and the risks",
+   "p": [
+    "What I want to see: how the symbol reads on construction hoardings from a distance, and how amber works with white text on printed bills. Designhouse says every colour pairing meets WCAG 2.1 contrast standards. That is the agency's claim, not an independent test.",
+    "Risks: a simplified map may resemble the marks of mapping or transport companies, and amber is used by others in the energy sector outside the UK. This is my opinion and is not drawn from either source."
+   ]
+  },
+  {
+   "h": "The Arabic angle",
+   "p": [
+    "The lesson carries over: names that carry an image, like the tendril here, are easier to design for than abstract names. In Arabic logos negative space can work the same way, so a single letter such as haa, meem or seen can be drawn out of an abstract shape, as long as it stays readable at small size. And when choosing a colour for an Arabic brand, collect local competitors' colours first, as Designhouse did, because colour differentiation works in every language."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Tendrel?",
+   "A UK heat network developer and operator, formerly Vattenfall Heat UK, working in Bristol, north London and Midlothian, according to Designhouse."
+  ],
+  [
+   "Who designed the Tendrel identity?",
+   "London agency Designhouse, according to its own site."
+  ],
+  [
+   "What does the name Tendrel mean?",
+   "It combines tend, energy and tendril, according to Designhouse."
+  ],
+  [
+   "What is the main brand colour?",
+   "Amber, HEX #FF6037, in a six-colour palette, according to Designhouse."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Designhouse: Designhouse creates Tendrel, a new brand for UK heat networks (24 November 2026)",
+   "u": "https://designhouse.co.uk/news/designhouse-creates-tendrel-a-new-brand-for-uk-heat-networks"
+  },
+  {
+   "t": "Heating and Ventilating News: Tendrel launches as the new identity for Vattenfall Heat UK (24 November 2026)",
+   "u": "https://www.heatingandventilating.net/tendrel-launches-as-the-new-identity-for-vattenfall-heat-uk"
+  }
+ ],
+ "words": 850
+}

@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Tendrel Identity: A Map Becomes a T, and Amber Stands Out in a Sea of Blue](https://mkelwayzy.vercel.app/en/articles/tendrel-heat-networks-identity-designhouse-2026.html): Designhouse launches Tendrel, a new name and identity for UK heat networks, with a simplified map and a T in its negative space. A design re
 - [Denver Design District Identity: Three Ds, Each Compressed, Tell a District's Story](https://mkelwayzy.vercel.app/en/articles/denver-design-district-identity-wunder-werkz-2026.html): Studio Wunder Werkz redesigned the Denver Design District identity with a three-D mark, a custom typeface and colour-coded buildings. A desi
 - [Sainsbury Museum's New Identity: When a Building Plan Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/sainsbury-museum-identity-north-design-2026.html): Studio North Design built the Sainsbury Museum and Art Centre identity from an early Norman Foster sketch and a uniwidth typeface. A design 
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
@@ -65,6 +66,7 @@
 - [Ge'ez Script](https://mkelwayzy.vercel.app/en/p/c6.html): Ge'ez script (Fidel): 26 letters, each with 7 forms, more than 200 symbols. Part 6 of the series "Design and African Civilization". Follow u
 
 ## Arabic articles and posts
+- [هوية Tendrel: خريطة تتحول إلى حرف T وبرتقالي وسط بحر من الأزرق](https://mkelwayzy.vercel.app/articles/tendrel-heat-networks-identity-designhouse-2026.html): استوديو Designhouse يطلق اسماً وهوية جديدة لشبكات التدفئة البريطانية Tendrel، رمزه خريطة مبسطة وحرف T في المساحة السلبية. قراءة تصميمية في ا
 - [هوية Denver Design District: ثلاثة حروف D تنضغط لتروي قصة حي](https://mkelwayzy.vercel.app/articles/denver-design-district-identity-wunder-werkz-2026.html): استوديو Wunder Werkz يعيد تصميم هوية حي التصميم في دنفر بشعار من ثلاثة حروف D وخط مخصص وألوان للمباني. قراءة تصميمية في القرارات المعلنة.
 - [هوية Sainsbury Museum الجديدة: حين يصبح مخطط المبنى شعاراً](https://mkelwayzy.vercel.app/articles/sainsbury-museum-identity-north-design-2026.html): استوديو North Design يصمم هوية متحف Sainsbury في نورويتش انطلاقاً من رسم أولي لنورمان فوستر وخط أحادي العرض. قراءة تصميمية في القرارات المعل
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.

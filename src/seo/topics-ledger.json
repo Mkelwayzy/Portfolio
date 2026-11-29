@@ -59,6 +59,12 @@
    "topic": "Denver Design District identity by Wunder Werkz",
    "date": "2026-11-29",
    "status": "published"
+  },
+  {
+   "slug": "tendrel-heat-networks-identity-designhouse-2026",
+   "topic": "Tendrel (ex Vattenfall Heat UK) identity by Designhouse",
+   "date": "2026-11-29",
+   "status": "published"
   }
  ],
  "queue": [
@@ -82,7 +88,6 @@
    "angle": "Designboom 24 Nov",
    "found": "2026-11-28"
   },
-  "Tendrel heat networks brand by Designhouse",
   "Byron burgers rebrand by Interstate"
  ]
 }
