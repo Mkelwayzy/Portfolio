@@ -1,0 +1,1779 @@
+{
+ "aboutPillars": [
+  {
+   "descAr": "تصميم شعارات وأنظمة هوية بصرية متكاملة وتغليف احترافي يمنح العلامات التجارية حضوراً قوياً ومتميزاً في الأسواق التنافسية.",
+   "descEn": "Crafting memorable logos, packaging, and cohesive visual systems tailored to position brands distinctly in competitive markets.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 19l7-7 3 3-7 7-3-3z\"/><path d=\"M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"/><path d=\"M2 2l7.586 7.586\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/></svg>",
+   "titleAr": "بناء الهويات البصرية الاستراتيجية",
+   "titleEn": "Strategic Brand Identity"
+  },
+  {
+   "descAr": "التخصص في نمذجة المنتجات ثلاثية الأبعاد وإضاءة الاستوديو ودمج إعلانات الشوارع بتقنية CGI باستخدام Blender و Substance.",
+   "descEn": "Specializing in 3D product modeling, studio lighting, architectural visualization, and outdoor CGI billboard integration using Blender & Substance.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"/><line x1=\"12\" y1=\"22.08\" x2=\"12\" y2=\"12\"/></svg>",
+   "titleAr": "الواقعية الفائقة في الـ 3D والـ CGI",
+   "titleEn": "Photorealistic 3D & CGI"
+  },
+  {
+   "descAr": "دمج قواعد التصميم الأكاديمية مع أدوات الذكاء الاصطناعي التوليدي والموشن جرافيك لتقديم حلول بصرية مبتكرة وسريعة التنفيذ.",
+   "descEn": "Combining traditional design principles with modern AI generative tools, Runway, and motion graphics to accelerate visual storytelling.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/></svg>",
+   "titleAr": "التكامل التقني والذكاء الاصطناعي",
+   "titleEn": "AI-Enhanced Creative Workflow"
+  }
+ ],
+ "aboutStats": [
+  {
+   "labelAr": "سنوات من الإبداع",
+   "labelEn": "Years of Craft",
+   "subAr": "خبرة متواصلة في السوق",
+   "subEn": "Continuous Market Mastery",
+   "value": "+06"
+  },
+  {
+   "labelAr": "تخصص مزدوج متكامل",
+   "labelEn": "Dual Specialization",
+   "subAr": "هويات بصرية ونمذجة 3D",
+   "subEn": "Brand Systems & 3D CGI",
+   "value": "2D+3D"
+  },
+  {
+   "labelAr": "أسواق إقليمية رئيسية",
+   "labelEn": "Regional Markets",
+   "subAr": "السعودية ومصر",
+   "subEn": "Saudi Arabia & Egypt",
+   "value": "02"
+  },
+  {
+   "labelAr": "التزام بالجودة والتسليم",
+   "labelEn": "Delivery Commitment",
+   "subAr": "دقة التفاصيل والابتكار",
+   "subEn": "Attention to Detail",
+   "value": "100%"
+  }
+ ],
+ "aboutTags": [
+  {
+   "value": "BRANDING"
+  },
+  {
+   "value": "3D_DESIGN"
+  },
+  {
+   "value": "3D_PRODUCT"
+  },
+  {
+   "value": "PRINT_DESIGN"
+  },
+  {
+   "value": "MOTION_GRAPHIC"
+  }
+ ],
+ "config": {
+  "aboutBioAr": "مصمم جرافيك أول ثنائي وثلاثي الأبعاد (Senior 2D & 3D Graphic Designer) بخبرة واسعة في السوق المصري والسعودي. أتخصص حالياً في التصميم ثلاثي الأبعاد والـ CGI وبناء الهويات البصرية، وأجمع بين الرؤية الفنية والخبرة التقنية في كل مشروع أعمل عليه.",
+  "aboutBioEn": "Senior 2D & 3D Graphic Designer with extensive experience across the Egyptian and Saudi markets. Currently specializing as a 3D Designer, bringing strong creative vision and technical expertise to every brand and visual project.",
+  "aboutStatusAr": "MK STUDIO • متاح للمشاريع والاستشارات الإبداعية",
+  "aboutStatusEn": "MK STUDIO • Available for Projects & Creative Direction",
+  "aboutTitleAr": "مرحباً، أنا مصطفى خالد",
+  "aboutTitleEn": "Hello, I'm Mostafa Khaled",
+  "behanceUrl": "https://www.behance.net/Mkelwayzy",
+  "bgColor": "#D9DADB",
+  "customLogoDataUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fe2ecb39-433b-4043-b1af-a0bf58eba0b7.svg",
+  "customLogoText": "",
+  "email": "Mkalwayzy@gmail.com",
+  "heroSubAr": "أبرز هوية مشروعك بأنظمة بصرية متكاملة وتصميمات منتجات ثلاثية الأبعاد عالية الواقعية.",
+  "heroSubEn": "Showcase your identity with strategic brand systems and photorealistic 3D product visuals crafted for impact.",
+  "heroTitleAr": "عبّر عن علامتك التجارية\nبإبداع بصري متقن",
+  "heroTitleEn": "Express Your Brand with\nOur Visual Craft",
+  "mutedColor": "#5A5C60",
+  "partnersTitleAr": "علامات تجارية وثقت برؤيتنا الإبداعية",
+  "partnersTitleEn": "Brands That Trusted Our Visual Craft",
+  "primaryColor": "#111214",
+  "resumeIntroAr": "خبرة واسعة في بناء الهويات البصرية وتصميم المنتجات ثلاثية الأبعاد والـ CGI للوكالات والشركات في المملكة العربية السعودية ومصر.",
+  "resumeIntroEn": "Extensive creative leadership in brand identity systems, 3D product visualization, and photorealistic CGI across Saudi Arabia and Egypt.",
+  "resumeTitleAr": "مصطفى خالد — مصمم جرافيك أول ومصمم 3D",
+  "resumeTitleEn": "Mostafa Khaled — Senior 2D & 3D Designer",
+  "socialHandle": "Behance & Socials (@MKELWAYZY)",
+  "studioTagAr": "استوديو مصطفى خالد",
+  "studioTagEn": "Mostafa Khaled Studio",
+  "waDisplay": "+20 100 277 9252",
+  "waNumber": "201002779252"
+ },
+ "education": {
+  "degreeAr": "بكالوريوس التربية النوعية — قسم التربية الفنية والتصميم",
+  "degreeEn": "Bachelor's Degree in Specific Education — Art & Design",
+  "period": "2016 – 2020",
+  "universityAr": "جامعة المنصورة، جمهورية مصر العربية",
+  "universityEn": "Mansoura University, Egypt"
+ },
+ "experience": [
+  {
+   "company": "P.Team & To Vision",
+   "countryCode": "KSA",
+   "locationAr": "المملكة العربية السعودية",
+   "locationEn": "Saudi Arabia",
+   "period": "2024 – 2026",
+   "roleAr": "مصمم معارض ومنتجات 3D أول",
+   "roleEn": "Senior 3D & Exhibition Designer",
+   "summaryAr": "قيادة نمذجة المنتجات ثلاثية الأبعاد وتوزيعات يوم التأسيس السعودي وتصاميم اللوحات الإرشادية الرمضانية لشركة كدانة.",
+   "summaryEn": "Leading 3D product modeling, Saudi Founding Day corporate gifts, and modular Ramadan wayfinding structures for Kidana."
+  },
+  {
+   "company": "Silvage Medical Co.",
+   "countryCode": "KSA",
+   "locationAr": "الرياض، السعودية",
+   "locationEn": "Riyadh, KSA",
+   "period": "2024 – 2025",
+   "roleAr": "مصمم هوية بصرية رئيسي",
+   "roleEn": "Lead Brand Identity Designer",
+   "summaryAr": "بناء نظام الهوية البصرية الكامل وأدلة التغليف والهوية الرقمية لقطاع الرعاية الصحية في المملكة العربية السعودية.",
+   "summaryEn": "Architected the complete clinical brand system, packaging guidelines, and digital identity for the Saudi healthcare sector."
+  },
+  {
+   "company": "Al Hazmi Real Estate",
+   "countryCode": "KSA",
+   "locationAr": "المملكة العربية السعودية",
+   "locationEn": "Saudi Arabia",
+   "period": "2023 – 2024",
+   "roleAr": "مصمم هوية وإظهار معماري 3D",
+   "roleEn": "3D Architectural & Brand Visualizer",
+   "summaryAr": "تصميم الهوية المؤسسية والريندر المعماري ثلاثي الأبعاد الواقعي للمشاريع السكنية والتطوير العقاري.",
+   "summaryEn": "Created corporate monogram branding and photorealistic 3D exterior architectural renders for residential developments."
+  },
+  {
+   "company": "Hempel Paints (Obhour)",
+   "countryCode": "KSA",
+   "locationAr": "جدة، السعودية",
+   "locationEn": "Jeddah, KSA",
+   "period": "2023",
+   "roleAr": "مصمم منتجات 3D وحملات إعلانية",
+   "roleEn": "3D Product & Campaign Designer",
+   "summaryAr": "إنتاج ريندر ثلاثي الأبعاد لعبوات الدهانات وحملات ترويجية رقمية لمنتجات كونتكس وكازا رستيكا.",
+   "summaryEn": "Produced PBR 3D paint product renders and digital promotional campaigns for Contex and Casa Rustica coatings."
+  },
+  {
+   "company": "Al-Riyadh Creative Hub",
+   "countryCode": "KSA",
+   "locationAr": "الرياض، السعودية",
+   "locationEn": "Riyadh, KSA",
+   "period": "2022 – 2023",
+   "roleAr": "مصمم بصري وسوشيال ميديا أول",
+   "roleEn": "Senior Visual & Social Designer",
+   "summaryAr": "إدارة الحملات البصرية وأنظمة الخطوط وهويات التواصل الاجتماعي لشركات الأغذية والتجزئة في الخليج.",
+   "summaryEn": "Directed visual campaigns, typography systems, and social media branding for Gulf F&B and retail enterprises."
+  },
+  {
+   "company": "Gulf Vision Advertising",
+   "countryCode": "KSA",
+   "locationAr": "الدمام، السعودية",
+   "locationEn": "Dammam, KSA",
+   "period": "2021 – 2022",
+   "roleAr": "مصمم CGI وإعلانات خارجية",
+   "roleEn": "Outdoor CGI & Print Designer",
+   "summaryAr": "تصميم لوحات الطرق الإعلانية الضخمة وأجنحة المعارض والنماذج ثلاثية الأبعاد للإطلاقات التجارية.",
+   "summaryEn": "Designed large-format outdoor billboards, exhibition booths, and 3D mockups for commercial launches."
+  },
+  {
+   "company": "Mansoura Downtown & Eskan",
+   "countryCode": "Egypt",
+   "locationAr": "المنصورة، مصر",
+   "locationEn": "Mansoura, Egypt",
+   "period": "2023 – 2025",
+   "roleAr": "مصمم هويات ودمج CGI أول",
+   "roleEn": "Senior Brand & CGI Designer",
+   "summaryAr": "تطوير الهوية البصرية وحملات إطلاق الأكوا بارك ودمج إعلانات الأبراج بتقنية 3D CGI لسيتي سنتر وأبراج البدري.",
+   "summaryEn": "Developed brand identity, aqua park launch campaigns, and photorealistic 3D CGI tower wraps for City Center & Al Badry Towers."
+  },
+  {
+   "company": "Al Amal Real Estate & Medical Clinics",
+   "countryCode": "Egypt",
+   "locationAr": "مصر",
+   "locationEn": "Egypt",
+   "period": "2022 – 2024",
+   "roleAr": "مصمم واجهات UI وحملات طبية",
+   "roleEn": "UI & Healthcare Campaign Designer",
+   "summaryAr": "تصميم واجهات تطبيقات العقارات والحملات الطبية التوعوية المتخصصة لعيادة د. محمود للحقن المجهري.",
+   "summaryEn": "Designed mobile real estate app interfaces and specialized medical awareness campaigns for Dr. Mahmoud Fertility Clinic."
+  },
+  {
+   "company": "Perfect Sport Club",
+   "countryCode": "Egypt",
+   "locationAr": "طلخا، مصر",
+   "locationEn": "Talkha, Egypt",
+   "period": "2020 – 2022",
+   "roleAr": "مصمم هويات وحملات رياضية",
+   "roleEn": "Brand Identity & Sports Designer",
+   "summaryAr": "قيادة إعادة بناء الهوية البصرية للنادي وتصميم الحملات الترويجية لأكاديميات الجمباز والجودو والسكواش.",
+   "summaryEn": "Led full club rebranding and dynamic promotional campaigns across gymnastics, judo, and squash academies."
+  }
+ ],
+ "expertise": [
+  {
+   "ar": "أنظمة الهوية البصرية",
+   "en": "Brand Identity Systems"
+  },
+  {
+   "ar": "نمذجة المنتجات 3D",
+   "en": "3D Product Modeling"
+  },
+  {
+   "ar": "دمج إعلانات الشوارع CGI",
+   "en": "Outdoor CGI & VFX"
+  },
+  {
+   "ar": "تصميم العبوات والتغليف",
+   "en": "Packaging & Mockups"
+  },
+  {
+   "ar": "تصميم المعارض والبوثات",
+   "en": "Exhibition & Booth 3D"
+  },
+  {
+   "ar": "حملات السوشيال ميديا",
+   "en": "Social Media Campaigns"
+  },
+  {
+   "ar": "تصميم واجهات المستخدم",
+   "en": "UI/UX Visual Design"
+  },
+  {
+   "ar": "التايبوجرافي والمطبوعات",
+   "en": "Typography & Print"
+  }
+ ],
+ "partnerSectors": [
+  {
+   "ar": "المؤسسات والصناعة",
+   "en": "Enterprise & Industry",
+   "key": "enterprise"
+  },
+  {
+   "ar": "الأغذية والضيافة",
+   "en": "Food & Hospitality",
+   "key": "fnb"
+  },
+  {
+   "ar": "الجمال والعناية",
+   "en": "Beauty & Wellness",
+   "key": "wellness"
+  },
+  {
+   "ar": "التوصيل واللوجستيات",
+   "en": "Logistics & Delivery",
+   "key": "logistics"
+  },
+  {
+   "ar": "الدعاية والمعارض",
+   "en": "Advertising & Events",
+   "key": "advertising"
+  }
+ ],
+ "partnerStats": [
+  {
+   "labelAr": "شركاء نجاح استراتيجيين",
+   "labelEn": "Strategic Success Partners",
+   "subAr": "علامات تجارية رائدة",
+   "subEn": "Leading Regional Brands",
+   "value": "+09"
+  },
+  {
+   "labelAr": "قطاعات اقتصادية متنوعة",
+   "labelEn": "Diverse Industry Sectors",
+   "subAr": "صناعي، غذائي، لوجستي، عناية",
+   "subEn": "Industrial, F&B, Logistics, Spa",
+   "value": "05"
+  },
+  {
+   "labelAr": "عاماً من عراقة الشركاء",
+   "labelEn": "Years Partner Heritage",
+   "subAr": "مؤسسات راسخة في الخليج",
+   "subEn": "Established Gulf Enterprises",
+   "value": "+25"
+  },
+  {
+   "labelAr": "تطابق الهوية البصرية",
+   "labelEn": "Brand Consistency",
+   "subAr": "حلول مصممة خصيصاً",
+   "subEn": "Tailored Visual Systems",
+   "value": "100%"
+  }
+ ],
+ "partners": [
+  {
+   "badgeAr": "مؤسسة سعودية",
+   "badgeEn": "KSA Enterprise",
+   "countryAr": "مكة المكرمة، السعودية",
+   "countryEn": "Makkah, Saudi Arabia",
+   "descAr": "تصميم قوالب اللوحات الإرشادية الرمضانية والهوية البيئية ثلاثية الأبعاد.",
+   "descEn": "Designed modular Ramadan wayfinding structures and 3D environmental signage concepts.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 21h18\"/><path d=\"M5 21V7l8-4v18\"/><path d=\"M19 21V11l-6-4\"/></svg>",
+   "name": "Kidana Development",
+   "sectorKey": "enterprise",
+   "sectorLabelAr": "التطوير الحضري والمشاعر المقدسة",
+   "sectorLabelEn": "Urban & Holy Sites Development"
+  },
+  {
+   "badgeAr": "علامة عالمية",
+   "badgeEn": "Global Brand",
+   "countryAr": "جدة، السعودية",
+   "countryEn": "Jeddah, Saudi Arabia",
+   "descAr": "إظهار ثلاثي الأبعاد لعبوات الدهانات وحملات رقمية لخطوط الحماية والديكور.",
+   "descEn": "3D product packaging visualization and digital campaigns for protective and decorative lines.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>",
+   "name": "Hempel Coatings",
+   "sectorKey": "enterprise",
+   "sectorLabelAr": "الدهانات الصناعية والديكورية",
+   "sectorLabelEn": "Industrial & Decorative Paints"
+  },
+  {
+   "badgeAr": "قطاع طبي",
+   "badgeEn": "Healthcare",
+   "countryAr": "الرياض، السعودية",
+   "countryEn": "Riyadh, Saudi Arabia",
+   "descAr": "تصميم الهوية البصرية الكاملة والمطبوعات الطبية ودليل استخدام العلامة.",
+   "descEn": "Full corporate visual identity, clinical stationery, and product branding guidelines.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>",
+   "name": "Silvage Medical",
+   "sectorKey": "wellness",
+   "sectorLabelAr": "المستلزمات الطبية والرعاية الصحية",
+   "sectorLabelEn": "Medical & Healthcare Supplies"
+  },
+  {
+   "badgeAr": "تطوير عقاري",
+   "badgeEn": "Real Estate",
+   "countryAr": "المملكة العربية السعودية",
+   "countryEn": "Saudi Arabia",
+   "descAr": "تصميم الهوية المؤسسية والإظهار المعماري الخارجي ثلاثي الأبعاد.",
+   "descEn": "Corporate brand identity and photorealistic 3D architectural exterior visualizations.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\"/><line x1=\"8\" y1=\"6\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"10\" x2=\"16\" y2=\"10\"/><line x1=\"8\" y1=\"14\" x2=\"16\" y2=\"14\"/></svg>",
+   "name": "Al Hazmi Real Estate",
+   "sectorKey": "enterprise",
+   "sectorLabelAr": "التطوير والاستثمار العقاري",
+   "sectorLabelEn": "Real Estate & Property Development"
+  },
+  {
+   "badgeAr": "وكالة إبداعية",
+   "badgeEn": "Agency Partner",
+   "countryAr": "المملكة العربية السعودية",
+   "countryEn": "Saudi Arabia",
+   "descAr": "شراكة إبداعية لتنفيذ توزيعات يوم التأسيس ثلاثية الأبعاد وأجنحة المعارض.",
+   "descEn": "Strategic creative collaboration on Saudi Founding Day 3D gifts and exhibition booths.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/></svg>",
+   "name": "P.Team & To Vision",
+   "sectorKey": "advertising",
+   "sectorLabelAr": "المعارض والفعاليات والهويات",
+   "sectorLabelEn": "Events, Exhibitions & Branding"
+  },
+  {
+   "badgeAr": "أغذية وضيافة",
+   "badgeEn": "F&B Sector",
+   "countryAr": "الرياض، السعودية",
+   "countryEn": "Riyadh, Saudi Arabia",
+   "descAr": "تصميم وريندر عبوات القهوة ثلاثية الأبعاد وقوائم الضيافة الموسمية.",
+   "descEn": "3D coffee pouch packaging renders, seasonal menus, and brand visual storytelling.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M18 8h1a4 4 0 0 1 0 8h-1\"/><path d=\"M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z\"/></svg>",
+   "name": "Al-Mazaq Roastery & Hospitality",
+   "sectorKey": "fnb",
+   "sectorLabelAr": "القهوة المختصة والضيافة",
+   "sectorLabelEn": "Specialty Coffee & Hospitality"
+  },
+  {
+   "badgeAr": "جمال وعناية",
+   "badgeEn": "Beauty & Care",
+   "countryAr": "جدة، السعودية",
+   "countryEn": "Jeddah, Saudi Arabia",
+   "descAr": "ريندر استوديو ثلاثي الأبعاد لعبوات التجميل وإدارة فنية لحملات التواصل.",
+   "descEn": "3D cosmetic bottle studio renders and minimalist luxury social media art direction.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>",
+   "name": "Veloura Beauty & Spa",
+   "sectorKey": "wellness",
+   "sectorLabelAr": "مستحضرات التجميل والعناية",
+   "sectorLabelEn": "Luxury Cosmetics & Wellness"
+  },
+  {
+   "badgeAr": "خدمات لوجستية",
+   "badgeEn": "Logistics",
+   "countryAr": "الرياض، السعودية",
+   "countryEn": "Riyadh, Saudi Arabia",
+   "descAr": "تصميم هوية أسطول المركبات وصناديق التوصيل ثلاثية الأبعاد والحملات الترويجية.",
+   "descEn": "Fleet branding wraps, 3D delivery box visuals, and fast-commerce promotional graphics.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/></svg>",
+   "name": "Barq Express Logistics",
+   "sectorKey": "logistics",
+   "sectorLabelAr": "حلول التوصيل الذكي والأساطيل",
+   "sectorLabelEn": "Smart Delivery & Fleet Solutions"
+  },
+  {
+   "badgeAr": "مشروع رائد",
+   "badgeEn": "Landmark",
+   "countryAr": "المنصورة، مصر",
+   "countryEn": "Mansoura, Egypt",
+   "descAr": "الهوية البصرية وحملات الأكوا بارك وإعلانات الأبراج المدمجة بتقنية 3D CGI.",
+   "descEn": "Brand identity, aqua park launch visuals, and large-scale 3D CGI outdoor building wraps.",
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>",
+   "name": "Mansoura Downtown & Eskan",
+   "sectorKey": "enterprise",
+   "sectorLabelAr": "المجمعات السكنية والتجارية",
+   "sectorLabelEn": "Integrated Residential & Commercial"
+  }
+ ],
+ "projectCoverAspectVersion": 1,
+ "projects": [
+  {
+   "categoryAr": "تصميم المنتجات ثلاثية الأبعاد والتصميم الصناعي",
+   "categoryEn": "3D Product Design & Industrial Visualization",
+   "challengeAr": "تطلب المشروع إنشاء تصورات ثلاثية الأبعاد واقعية ودقيقة لعدد من منتجات همبل للدهانات المنزلية والحماية في جدة. تمثل التحدي في تمثيل اللمسات النهائية للدهانات المقاومة للصدأ وعبوات الدهانات المنزلية بواقعية عالية ثلاثية الأبعاد مع الالتزام بمعايير العلامة العالمية.",
+   "challengeEn": "The project required creating realistic and precise 3D visualizations for multiple Hempel coating and home paint products in Jeddah. The challenge was to accurately represent industrial anti-corrosion finishes and decorative home paint packaging in 3D while maintaining global brand standards.",
+   "client": "Hempel (Obhur, Jeddah)",
+   "clientAr": "شركة همبل (أبحر، جدة)",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "نمذجة منتجات ثلاثية الأبعاد، رندرة واقعية، وتصاميم بصرية لمنتجات الدهانات.",
+   "deliverablesEn": "3D Product Modeling, 3D Renders, Coating & Paint Product Visuals.",
+   "descriptionAr": "مشروع تصميم ونمذجة ثلاثية الأبعاد لصالح «شركة همبل» في أبحر بجدة، الرائدة عالمياً في الدهانات المقاومة للصدأ ودهانات المنازل. تم تصميم وتنفيذ مجسمات ورندرة ثلاثية الأبعاد لعدد من منتجات الشركة لإبراز جودتها ومتانتها وجاذبيتها البصرية.",
+   "descriptionEn": "A specialized 3D product design and visualization project for 'Hempel' in Obhur, Jeddah, a global leader in protective anti-corrosion coatings and home paints. Created 3D models and renders for a wide range of the brand's products to highlight their quality, durability, and visual appeal.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/842b65f7-a143-41ef-a297-7b39c87eede3.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/58b41c45-cdb4-43ce-90e2-943ea409f2eb.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ed51e274-28bb-4f0d-97fe-f71d331b9844.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d7c01a5c-f184-4d5c-85f3-0784f9b09057.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/22aed4e8-5854-4678-b789-22d404afb191.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/a47c58a3-48fd-4b71-8fe5-0ded22934e66.png"
+   ],
+   "galleryLayout": "grid",
+   "id": 11,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/19d4d966-fcbc-4d28-8b35-ae707f81a757.png",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_tax02p8",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/842b65f7-a143-41ef-a297-7b39c87eede3.png",
+     "width": 6,
+     "x": 6,
+     "y": 12
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_xtvj1vq",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/58b41c45-cdb4-43ce-90e2-943ea409f2eb.png",
+     "width": 6,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_0yp8sqs",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ed51e274-28bb-4f0d-97fe-f71d331b9844.png",
+     "width": 6,
+     "x": 6,
+     "y": 0
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_v0j5qv1",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d7c01a5c-f184-4d5c-85f3-0784f9b09057.png",
+     "width": 6,
+     "x": 0,
+     "y": 6
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_b9cn9eq",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/22aed4e8-5854-4678-b789-22d404afb191.png",
+     "width": 6,
+     "x": 0,
+     "y": 12
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "name": "",
+     "type": "image",
+     "uid": "blk_pllwrv4",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/a47c58a3-48fd-4b71-8fe5-0ded22934e66.png",
+     "width": 6,
+     "x": 6,
+     "y": 6
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تقديم تصاميم ثلاثية الأبعاد عالية الجودة تدعم عرض منتجات همبل وتسويقها في سوق جدة.",
+   "outcomeEn": "Successfully delivered high-quality 3D product visuals supporting Hempel's presentation and marketing across the Jeddah market.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم ثلاثي الأبعاد",
+   "roleEn": "3D Designer",
+   "solutionAr": "تنفيذ تصاميم ثلاثية الأبعاد دقيقة وإعدادات إضاءة مخصصة لمنتجات همبل، مع التركيز على واقعية الخامات والأسطح، وضوح العبوات، وتقديم بصري نظيف يلائم قطاعي الدهانات المنزلية والمقاومة للصدأ.",
+   "solutionEn": "Executed detailed 3D product designs and lighting setups tailored for Hempel's product line, emphasizing surface realism, packaging clarity, and clean presentation suited for both industrial and home paint segments.",
+   "titleAr": "شركة همبل – تصميم منتجات الدهانات ثلاثية الأبعاد",
+   "titleEn": "Hempel – 3D Product Design & Coatings Visualization",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "year": "2022"
+  },
+  {
+   "categoryAr": "تصميم مناسبات وطنية وملكية",
+   "categoryEn": "Royal & National Commemorative Design",
+   "challengeAr": "تطلب المشروع ابتكار تصميمين رصينين يحملان دلالات تاريخية عميقة لمحطات بارزة في مسيرة العائلة البوسعيدية بعمان. تمثل التحدي في تحقيق التوازن بين الهيبة الملكية، مفردات التراث العماني الأصيل، والوقار الوطني في كل من تصميم تولي السلطان هيثم وتصميم يوم التأسيس.",
+   "challengeEn": "The project required creating two dignified, historically resonant visuals representing key milestones of the Al Busaidi family in Oman. The challenge was to balance royal prestige, authentic Omani heritage elements, and emotional reverence across both the accession tribute and the founding day artwork.",
+   "client": "Al Busaidi Royal Family / Omani Heritage",
+   "clientAr": "العائلة البوسعيدية / التراث العماني",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "تصميم ذكرى تولي السلطان هيثم، تصميم يوم تأسيس العائلة البوسعيدية، وتصاميم تذكارية رقمية.",
+   "deliverablesEn": "Sultan Haitham Accession Design, Al Busaidi Founding Day Design, Commemorative Social Visuals.",
+   "descriptionAr": "مشروع تصميم بصري تذكاري يتكون من عملين فنيين مميزين للاحتفاء بالعائلة الحاكمة في سلطنة عمان (العائلة البوسعيدية): الأول يوثق ذكرى تولي السلطان هيثم بن طارق مقاليد الحكم، والثاني يحتفي بيوم تأسيس الدولة العمانية على يد العائلة البوسعيدية.",
+   "descriptionEn": "A commemorative visual design project consisting of two distinct artworks honoring the Al Busaidi ruling family in Oman: the first celebrating the accession of Sultan Haitham bin Tariq, and the second commemorating the founding of Oman by the Al Busaidi dynasty.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0964ad20-7bc7-4987-aaa8-5d2de29f0f7a.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5b43dfbc-46d5-4b90-ad4f-7703992ad985.png"
+   ],
+   "galleryLayout": "grid",
+   "id": 10,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ae7095a1-8299-4fff-92cc-25926218b5b4.png",
+   "location": "Oman",
+   "locationAr": "عُمان",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "type": "image",
+     "uid": "blk_y8xupl3",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0964ad20-7bc7-4987-aaa8-5d2de29f0f7a.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "type": "image",
+     "uid": "blk_shfpo5n",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5b43dfbc-46d5-4b90-ad4f-7703992ad985.png"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تقديم عملين تذكاريين راقيين يحتفيان بالتراث الملكي العماني والمحطات الوطنية البارزة.",
+   "outcomeEn": "Successfully delivered two dignified commemorative artworks celebrating Omani royal heritage and national milestones.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "صياغة عملين بصريين متناغمين ومتمايزين يجمعان بين الطابع الملكي الوقور، الزخارف والمفردات العمانية الأصيلة، والتنسيق الطباعي الراقي لتكريم القيادة والجذور التاريخية للأسرة البوسعيدية بوضوح واحترام.",
+   "solutionEn": "Crafted two cohesive yet distinct visual pieces combining regal aesthetics, traditional Omani motifs, and refined typography to honor the leadership and historical roots of the Al Busaidi dynasty with respect and clarity.",
+   "titleAr": "العائلة البوسعيدية – تصاميم تولي السلطان هيثم ويوم التأسيس",
+   "titleEn": "Al Busaidi Royal Family – Accession & Founding Day Visuals",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "التسويق عبر السوشيال ميديا وإعلانات قطاع السيارات",
+   "categoryEn": "Social Media Marketing & Automotive Advertising",
+   "challengeAr": "هدف المشروع إلى تعزيز الظهور الرقمي لشركة الفرسان العرب والترويج لأسطول سياراتهم المتنوع من خلال حملات رقمية جذابة. تمثل التحدي في إنشاء بانرات ترويجية عالية التحويل ومنشورات تفاعلية توضح الأسعار وتفاصيل الباقات وموثوقية البراند للجمهور السعودي بصورة متسقة.",
+   "challengeEn": "The project aimed to boost Al Fursan Al Arab's market visibility and promote their diverse car fleet through compelling digital campaigns. The challenge was to create consistent, high-conversion promotional banners and interactive social media posts that clearly communicate pricing, package details, and brand reliability to the Saudi audience.",
+   "client": "Al Fursan Al Arab Car Rental",
+   "clientAr": "شركة الفرسان العرب لتأجير السيارات",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "تصاميم حملات السوشيال ميديا، بانرات الأسعار الترويجية، تصاميم المنشورات التفاعلية، عروض أسطول السيارات، وقوالب القصص.",
+   "deliverablesEn": "Social Media Campaign Creatives, Pricing Promotional Banners, Interactive Post Designs, Fleet Showcase Visuals, Story Templates.",
+   "descriptionAr": "حملة إعلانية وتسويقية متكاملة عبر منصات التواصل الاجتماعي لصالح «شركة الفرسان العرب» لتأجير السيارات في المملكة العربية السعودية. تم تصميم مجموعة غنية من التصاميم الترويجية، عروض الأسعار اليومية (بيجاس، إم جي، توسان، يارس)، عروض مشاوير المطار، والمنشورات التفاعلية لجذب العملاء.",
+   "descriptionEn": "A comprehensive social media advertising and marketing campaign for 'Al Fursan Al Arab', a prominent car rental company in Saudi Arabia. Designed a rich series of promotional creatives, daily rental offers (Pegas, MG, Tucson, Yaris), airport trip specials, and engaging community posts to drive customer acquisition.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/6ff7014b-5ea9-4cbe-9913-71432c7cecbf.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d0e39a36-9628-45da-851d-bd3bbc87f944.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/913014c0-73f9-45d6-abbb-72ffe3c17765.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2a14cca7-1fc5-45ff-a5f0-65afbfc7eee9.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/14fe4d3c-9c1f-4d28-8a55-902ed2bc55a9.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/09dc6d6d-4f77-47e2-8790-a97d1ac6c7b0.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d05eba13-bcee-490a-85f5-37034fab8b5e.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fd76747c-772f-428f-925c-ddec8383f0d5.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ee412204-f4ea-496d-9f4d-b7e0d4e2d04f.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5b24fa6b-250a-4094-9b57-989f8fde2cca.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c0604f0c-16fa-45d7-b16e-e805bc4ebb97.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/926d1aa6-aaf1-4e9f-8ae0-2118d1fefb5f.png"
+   ],
+   "id": 8,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c600adda-c64f-4eb5-842c-500e518ae340.png",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_49or7ij",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/6ff7014b-5ea9-4cbe-9913-71432c7cecbf.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_3jl08cu",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d0e39a36-9628-45da-851d-bd3bbc87f944.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_zsfuqly",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/913014c0-73f9-45d6-abbb-72ffe3c17765.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_73n5czx",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2a14cca7-1fc5-45ff-a5f0-65afbfc7eee9.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_9y3i8jb",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/14fe4d3c-9c1f-4d28-8a55-902ed2bc55a9.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_h2forzf",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/09dc6d6d-4f77-47e2-8790-a97d1ac6c7b0.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_6eiy1v0",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d05eba13-bcee-490a-85f5-37034fab8b5e.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_qm4e6y8",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fd76747c-772f-428f-925c-ddec8383f0d5.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_m8f4mq9",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ee412204-f4ea-496d-9f4d-b7e0d4e2d04f.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_y708adk",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5b24fa6b-250a-4094-9b57-989f8fde2cca.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_bm41ltf",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c0604f0c-16fa-45d7-b16e-e805bc4ebb97.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_urwfqrt",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/926d1aa6-aaf1-4e9f-8ae0-2118d1fefb5f.png"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تعزيز الحضور الرقمي للعلامة التجارية، وتحقيق تفاعل جماهيري عالٍ عبر قنوات التواصل الاجتماعي، والترويج الفعّال لعروض التأجير اليومية.",
+   "outcomeEn": "Successfully enhanced the brand's digital presence, drove high customer engagement across social media channels, and effectively promoted daily rental offers.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "تطوير هوية بصرية ديناميكية واحترافية عبر عدة ألواح فنية، مسلطة الضوء على موديلات السيارات المختلفة (هيونداي توسان، كيا بيجاس، إم جي، تويوتا يارس). تم دمج الأسعار الواضحة، لافتات شامل الضريبة، أرقام التواصل، وعبارات التفاعل التحفيزية لتعظيم تفاعل الجمهور.",
+   "solutionEn": "Developed a dynamic and professional visual identity across multiple artboards, highlighting various car models (Hyundai Tucson, Kia Pegas, MG, Toyota Yaris). Integrated clear pricing, tax-inclusive labels, contact numbers, and engaging engagement prompts ('mention your friend', 'share your destination') to maximize audience interaction.",
+   "titleAr": "شركة الفرسان العرب – حملة تسويق وتصاميم تأجير السيارات",
+   "titleEn": "Al Fursan Al Arab – Car Rental Marketing Campaign & Visuals",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "تصميم المنيو والهوية البصرية",
+   "categoryEn": "Menu Design & Graphic Identity",
+   "challengeAr": "تطلب المشروع تصميم منيو شهي وسهل التصفح لـ ركن القهوة سلطان. تمثل التحدي في تنظيم قائمة متنوعة تشمل المشروبات الساخنة، القهوة، العصائر الطازجة، السموذي، المايلك شيك، الآيس كريم، البان كيك، والوافل، في قالب نظيف وجذاب يعكس أجواء الكافيه الترحيبية وعروضه الترويجية.",
+   "challengeEn": "The project required designing an appetizing and easy-to-navigate menu for Sultan Coffee Corner. The challenge was to organize a diverse range of items—including hot drinks, coffee varieties, fresh juices, smoothies, milkshakes, ice cream, pancakes, and waffles—into a clean, visually appealing layout that reflects the café's welcoming atmosphere and promotional offers.",
+   "client": "Sultan Coffee Corner",
+   "clientAr": "ركن القهوة سلطان",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "تصميم منيو متعدد الصفحات، تخطيط منيو الباركود (QR)، بانرات ترويجية، وتنسيق أقسام المنتجات.",
+   "deliverablesEn": "Multi-page Menu Design, QR Code Menu Layout, Promotional Banners, Item Category Layouts.",
+   "descriptionAr": "مشروع تصميم منيو شامل والهوية البصرية لـ «ركن القهوة سلطان»، الواقع في شارع أحمد ماهر أمام قصر البارون بجوار هايبر ماركت السلطان. تم تصميم منيو تفصيلي ومتعدد الصفحات يضم العصائر الطازجة، المايلك شيك، المشروبات الساخنة والباردة، البان كيك، الوافل، والعروض الخاصة بطريقة جذابة ومنظمة.",
+   "descriptionEn": "A comprehensive menu design and visual identity project for 'Sultan Coffee Corner', located in Ahmed Maher facing the Baron Palace next to Sultan Hypermarket. Created an engaging, well-structured multi-page menu featuring fresh juices, milkshakes, hot & cold coffees, pancakes, waffles, and special offers.",
+   "freeformGallery": true,
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/288bc9a9-346a-4c90-9eff-5045abaefa51.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/47027d5f-8cf1-4d66-bb77-38ecf41f64db.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ed3e020a-1ff0-4df4-8102-65ec5ef7ecb0.png"
+   ],
+   "id": 7,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9baae9ca-ad0b-46a5-8994-40497bed757b.png",
+   "location": "Egypt",
+   "locationAr": "مصر",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "contain",
+     "height": 8.946043165467625,
+     "uid": "blk_zqka24z",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/288bc9a9-346a-4c90-9eff-5045abaefa51.jpg",
+     "width": 12,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "contain",
+     "height": 8.789398402366148,
+     "uid": "blk_ft01gb7",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/47027d5f-8cf1-4d66-bb77-38ecf41f64db.jpg",
+     "width": 12,
+     "x": 0,
+     "y": 8.961534149303933
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "uid": "blk_su5z5d6",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ed3e020a-1ff0-4df4-8102-65ec5ef7ecb0.png",
+     "width": 6,
+     "x": 3.1480519480519478,
+     "y": 17.788107663508992
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تقديم منيو احترافي ومنظم يعزز تجربة طلب العملاء ويسلط الضوء على عروض الافتتاح والأصناف المميزة للبراند.",
+   "outcomeEn": "Successfully delivered a professional, structured menu that enhances customer ordering experience and highlights the brand's signature offerings and opening discounts.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك وتصميم المنيو",
+   "roleEn": "Graphic & Menu Designer",
+   "solutionAr": "تطوير أسلوب بصري حيوي ومنعش يعتمد على اللون التركواز ولمسات دافئة تتماشى مع طبيعة المشروبات والحلويات المقدمة. تم تنسيق جداول الأسعار والأقسام بوضوح تام لجميع أصناف القهوة، العصائر، السموذي، المايلك شيك، الصودا، البان كيك، والوافل لضمان أعلى مقروزية.",
+   "solutionEn": "Developed a vibrant and refreshing visual style utilizing turquoise and warm accents, perfectly matching the café's refreshing beverage and dessert offerings. Structured clear pricing tables and categories for coffee, fresh juices, smoothies, milkshakes, soda, pancakes, and waffles with high readability.",
+   "titleAr": "ركن القهوة «سلطان» – تصميم المنيو والهوية البصرية",
+   "titleEn": "Sultan Coffee Corner – Menu Design & Brand Visuals",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2024"
+  },
+  {
+   "categoryAr": "تصميم المنتجات ثلاثية الأبعاد والتصميم الصناعي",
+   "categoryEn": "3D Product Design & Industrial Visualization",
+   "challengeAr": "هدف المشروع إلى تصميم منتج أمان مبتكر لطرق المملكة لتعزيز معايير سلامة الطرق التي تأسست عليها مجموعة شواهد منذ عام 1432 هـ. تمثل التحدي في هندسة مجسمات ثلاثية الأبعاد دقيقة للحواجز الأسطوانية والهياكل المعدنية تجمع بين المتانة العالية، امتصاص الصدمات، والتخيل البصري الصناعي.",
+   "challengeEn": "The project aimed to design an innovative safety product for Saudi roads to enhance overall road safety standards established since 1432 AH. The challenge was to engineer precise 3D models of rolling safety barriers and metal frames that combine high structural durability, impact absorption, and aesthetic industrial visualization.",
+   "client": "Shawhid Industrial Roads Co.",
+   "clientAr": "شركة شواهد للطرق الصناعية",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "نمذجة المنتجات ثلاثية الأبعاد، رندرة صناعية، تصميم نظام الحواجز الأسطوانية، وتصاميم التجميع الهيكلي.",
+   "deliverablesEn": "3D Product Modeling, Industrial Renderings, Roller Barrier System Design, Structural Assembly Visualization.",
+   "descriptionAr": "مشروع تصميم صناعي ثلاثي الأبعاد لصالح «شركة شواهد للطرق الصناعية» في المملكة العربية السعودية. تركز المشروع على ابتكار وتصميم حواجز الطرق الأسطوانية الماصة للصدمات، والتي تعمل على إعادة المركبات المنحرفة إلى داخل الطريق بأقل قدر ممكن من الأضرار على السائق والمركبة والحاجز نفسه.",
+   "descriptionEn": "A specialized 3D industrial product design project for 'Shawhid Industrial Roads Co.' in Saudi Arabia. Focused on creating innovative rolling safety barriers designed to safely redirect stray vehicles back onto the road, minimizing impact damage for drivers, vehicles, and the barrier structure itself.",
+   "freeformGallery": true,
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/908e7f59-2277-4b23-b1cc-26ea06437b2b.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8c5256fe-12ea-4a11-9858-908ba4c3892e.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c1d03bef-e30f-4279-a651-b552ffd57b3d.png"
+   ],
+   "id": 6,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8c5256fe-12ea-4a11-9858-908ba4c3892e.jpg",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "uid": "blk_vdsfa0i",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/908e7f59-2277-4b23-b1cc-26ea06437b2b.jpg",
+     "width": 6,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "cover",
+     "height": 6,
+     "uid": "blk_pqmxl77",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8c5256fe-12ea-4a11-9858-908ba4c3892e.jpg",
+     "width": 6,
+     "x": 6,
+     "y": 0.015584415584415368
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "cropX": 50,
+     "cropY": 50,
+     "cropZoom": 1,
+     "fit": "contain",
+     "height": 5.594658818399825,
+     "uid": "blk_77js27n",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c1d03bef-e30f-4279-a651-b552ffd57b3d.png",
+     "width": 12,
+     "x": 0,
+     "y": 6
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تقديم تصاميم صناعية ثلاثية الأبعاد احترافية تعرض بفعالية نظاماً مبتكراً لحواجز أمان الطرق الحامية للأرواح في السوق السعودي.",
+   "outcomeEn": "Successfully delivered professional 3D industrial product designs that effectively showcase an innovative, life-saving road safety barrier system for the Saudi market.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم منتجات وتصميم ثلاثي الأبعاد",
+   "roleEn": "3D Product & Industrial Designer",
+   "solutionAr": "تنفيذ نمذجة منتجات ثلاثية الأبعاد عالية التفصيل ورندرة صناعية واقعية لنظام حواجز الأسطوانات الماصة للصدمات (R1 و R2). أبرز العرض البصري البنية الميكانيكية، تفاصيل الملمس، دمج العلامة التجارية، والمكونات الهيكلية لإظهار الكفاءة الوظيفية والهندسة الحديثة.",
+   "solutionEn": "Executed high-detail 3D product modeling and realistic industrial rendering for the rolling safety barrier system (R1 & R2). The visual representation highlighted the mechanical structure, texture details, branding integration, and structural components to demonstrate functional efficiency and modern engineering.",
+   "titleAr": "شركة شواهد للطرق الصناعية – تصميم ونمذجة منتج حواجز الطرق ثلاثية الأبعاد",
+   "titleEn": "Shawhid Industrial Roads – 3D Product Design & Visualization",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "تصميم التغليف والعبوات ثلاثية الأبعاد",
+   "categoryEn": "Product Packaging & 3D Design",
+   "challengeAr": "تمثل الهدف في تحديث وارتقاء المظهر الخارجي والتغليف لمنتجات العناية الشخصية الخاصة بمتجر عشبة وزيت. تطلب التحدي إعادة صياغة الهوية البصرية للمنتج من خلال تخطيطات تصميمية ثنائية الأبعاد دقيقة ونماذج عبوات ثلاثية الأبعاد واقعية تعكس النقاء الطبيعي والجذب العصري.",
+   "challengeEn": "The project addressed the need to refresh and upgrade the exterior branding and packaging of personal care products for Herbal & Oil Products. The challenge was to transform the product's visual identity through meticulous 2D design layouts and realistic 3D packaging models that communicate natural purity and modern appeal.",
+   "client": "Herbal & Oil Products",
+   "clientAr": "عشبة وزيت",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "إعادة تصميم المظهر الخارجي للمنتج، تخطيطات جرافيكية ثنائية الأبعاد، مجسمات عبوات ثلاثية الأبعاد (Renderings)، وتصميم الملصقات.",
+   "deliverablesEn": "Product Exterior Redesign, 2D Graphic Layouts, 3D Packaging Renderings, Label Design.",
+   "descriptionAr": "مشروع شامل لإعادة تصميم المنتج والتغليف لمتجر «عشبة وزيت»، المتخصص في منتجات العناية الشخصية والعضوية في المملكة العربية السعودية. تركز العمل على إعادة تصميم المظهر الخارجي للمنتج وتطوير تصاميم عبوات ثلاثية الأبعاد واقعية لترقية العرض البصري للعلامة التجارية.",
+   "descriptionEn": "A comprehensive product redesign and packaging project for 'Herbal & Oil Products', a specialized wellness and personal care store in Saudi Arabia. Focused on redesigning the exterior product look and developing realistic 3D packaging visualizations to elevate the brand's visual presentation.",
+   "freeformGallery": true,
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/cc096485-ca80-4ffa-ba8e-de1058e5c9c1.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/de96995c-cf68-4fa9-9ec3-32f2edd85c03.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8f7a67c6-d6ee-4ea6-b7b3-93d38b34a390.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9339b921-5eb5-4aeb-9716-8958353f0ad7.png"
+   ],
+   "id": 5,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/4406d1f8-09db-4167-895a-3f67f317603b.jpg",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "fit": "contain",
+     "height": 5.395222448234498,
+     "uid": "blk_bsynpsx",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/cc096485-ca80-4ffa-ba8e-de1058e5c9c1.png",
+     "width": 5.423376623376623,
+     "x": 6.405194805194805,
+     "y": 0.12449799196787148
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "fit": "contain",
+     "height": 5.3958047144500405,
+     "uid": "blk_ujm0clu",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/de96995c-cf68-4fa9-9ec3-32f2edd85c03.png",
+     "width": 6.109090909090909,
+     "x": 0.187012987012987,
+     "y": 0.11967498150874631
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "fit": "cover",
+     "height": 5.548553023132872,
+     "uid": "blk_yif7o5v",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8f7a67c6-d6ee-4ea6-b7b3-93d38b34a390.png",
+     "width": 11.75064935064935,
+     "x": 0.10909090909090892,
+     "y": 5.663388054743279
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "fit": "cover",
+     "height": 5.875622617258275,
+     "uid": "blk_7xcg62x",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9339b921-5eb5-4aeb-9716-8958353f0ad7.png",
+     "width": 11.71948051948052,
+     "x": 0.15584415584415545,
+     "y": 11.426690772471051
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تجديد المظهر المادي للمنتج من خلال نظام تغليف محسن ثنائي وثلاثي الأبعاد يعزز من جاذبية المنتج وموثوقية العلامة التجارية.",
+   "outcomeEn": "Successfully revitalized the product's physical appearance with an upgraded 2D/3D packaging system that enhances shelf appeal and brand credibility.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك وتصميم ثلاثي الأبعاد",
+   "roleEn": "Graphic & 3D Designer",
+   "solutionAr": "تنفيذ تصاميم ثنائية الأبعاد احترافية للجمالية الخارجية للمنتج وتطوير مجسمات عبوات ثلاثية الأبعاد واقعية. ركز التوجه البصري على إبراز الجودة العضوية، النقاء، والموقع التنافسي المتميز، بما يضمن تميز العرض المادي والرقمي في سوق العناية السعودي.",
+   "solutionEn": "Executed professional 2D designs for the product's exterior aesthetics and developed immersive 3D packaging models. The visual approach emphasized organic quality, cleanliness, and premium positioning, ensuring the physical and digital presentation stands out in the Saudi care market.",
+   "titleAr": "منتجات عشبة وزيت – إعادة تصميم المنتج والعبوة ثلاثية الأبعاد",
+   "titleEn": "Herbal & Oil Products – Product Redesign & 3D Packaging",
+   "tools": [
+    "Photoshop",
+    "Illustrator",
+    "Blender"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "حملة تسويق عبر منصات التواصل الاجتماعي",
+   "categoryEn": "Social Media Marketing Campaign",
+   "challengeAr": "ركز المشروع على الارتقاء بحضور براند «ريم كوكيز» والتفاعل مع عشاق المخبوزات عبر القنوات الرقمية. بالتعاون مع فريق تسويق سعودي، تمثل التحدي في تصميم محتوى بصري جذاب وشهي لمنصات التواصل الاجتماعي يبرز جودة المنتجات، يخطف الأنظار، ويدفع نحو زيادة المبيعات.",
+   "challengeEn": "The project focused on elevating Reem Cookies' brand presence and engaging food lovers across digital channels. Collaborating with a Saudi marketing team, the challenge was to design mouth-watering and visually appealing social media creatives that highlight product quality, capture attention, and drive sales.",
+   "client": "Reem Cookies",
+   "clientAr": "ريم كوكيز",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "منشورات منصات التواصل الاجتماعي، تصاميم ترويجية، بانرات عرض المنتجات، وقوالب القصص (Stories).",
+   "deliverablesEn": "Social Media Posts, Promotional Creatives, Product Showcase Banners, Story Templates.",
+   "descriptionAr": "حملة تصميم وبصريات لمبرات التواصل الاجتماعي لبراند «ريم كوكيز»، أحد مشاريع الأسر المنتجة المميزة في المملكة العربية السعودية. تم تنفيذ العمل بالتعاون مع فريق تسويق سعودي لإبراز المخبوزات المصنوعة منزلياً، تعزيز تفاعل الجمهور، ورفع مستوى الوصول للعملاء عبر المنصات الرقمية.",
+   "descriptionEn": "A dedicated social media and visual design campaign for 'Reem Cookies', a popular productive family brand in Saudi Arabia. Developed in collaboration with a Saudi marketing team to showcase artisanal baked goods, enhance brand engagement, and drive customer reach across digital platforms.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ea17feae-ca67-4f5f-afc5-b74e457f248e.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/61fde392-8f33-4655-9b1e-4dddb3943cf4.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9f8fab33-c715-4bb5-9236-37a1b5170a91.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9a026dec-7554-49fa-8aeb-92620406550a.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2d03863e-f11c-4803-87e2-68d78165acec.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/997e8d89-6971-4a9a-b563-1504c8b618a9.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8f82c527-306a-41c3-b068-495298488b4f.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/4d55eccb-f0ed-47d9-bde5-242e98b254c3.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/248dae2c-9e3f-4a8e-83c1-742f951486cb.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c6c7eeed-9cff-4fb9-8f0c-251a21f23a8b.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/aaf1b832-ff14-4f86-9cc0-965224025b9e.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/20ee6b80-2499-4cfd-b6ea-bb5d1bffe9d9.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/50997159-b57d-4dfb-93ee-646d5625009e.png"
+   ],
+   "id": 4,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/50b3733f-0fb5-4f92-8a3a-044d5106ee28.png",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_ikhy1rj",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ea17feae-ca67-4f5f-afc5-b74e457f248e.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_kb68zqq",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/61fde392-8f33-4655-9b1e-4dddb3943cf4.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_m692fhc",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9f8fab33-c715-4bb5-9236-37a1b5170a91.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_n5jbwbe",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9a026dec-7554-49fa-8aeb-92620406550a.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_deu05up",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2d03863e-f11c-4803-87e2-68d78165acec.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_82bfmtn",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/997e8d89-6971-4a9a-b563-1504c8b618a9.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_m1nc117",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/8f82c527-306a-41c3-b068-495298488b4f.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_6v9zryi",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/4d55eccb-f0ed-47d9-bde5-242e98b254c3.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_gp2bgrz",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/248dae2c-9e3f-4a8e-83c1-742f951486cb.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_06nsogt",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c6c7eeed-9cff-4fb9-8f0c-251a21f23a8b.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_hmrv40f",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/aaf1b832-ff14-4f86-9cc0-965224025b9e.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_6szpbh0",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/20ee6b80-2499-4cfd-b6ea-bb5d1bffe9d9.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_9wi9ndy",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/50997159-b57d-4dfb-93ee-646d5625009e.png"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تعزيز الحضور الرقمي للعلامة التجارية وزيادة تفاعل الجمهور والطلبات من خلال تصاميم وسائل التواصل الاجتماعي المستهدفة.",
+   "outcomeEn": "Successfully strengthened the brand's digital presence and increased audience interaction and orders through targeted social media visuals.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "تصميم محتوى بصري شهي وحيوي مخصص لحملات السوشيال ميديا. ركز الأسلوب التصميمي على الدفء، الجودة، وجذب شهية المتابعين، مع ضمان الاتساق عبر كافة نقاط التواصل الرقمية لجذب العملاء المحليين ودعم الاستراتيجية التسويقية.",
+   "solutionEn": "Created appetizing and vibrant visual assets tailored for social media campaigns. The design style focused on warmth, quality, and craving appeal, ensuring consistency across all digital touchpoints to attract local customers and support the marketing strategy.",
+   "titleAr": "ريم كوكيز – حملة السوشيال ميديا والتسويق",
+   "titleEn": "Reem Cookies – Social Media & Marketing Campaign",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "حملة تسويقية بمناسبة اليوم الوطني",
+   "categoryEn": "National Day Marketing Campaign",
+   "challengeAr": "تطلب المشروع تصميم حملة وطنية متناغمة بمناسبة اليوم الوطني السعودي. تمثل التحدي في دمج هوية الاحتفال الوطني («عزنا بطبعنا») بسلاسة مع العناصر الترويجية لتأجير السيارات، باستخدام الأنماط التراثية المستوحاة من الثقافة السعودية، والألوان الاحتفالية، وتصاميم جذابة تلامس مشاعر الفخر الوطني لدى الجمهور.",
+   "challengeEn": "The project required designing a cohesive patriotic campaign for Saudi National Day. The challenge was to integrate the national identity theme ('عزنا بطبعنا') seamlessly with car rental promotional elements, utilizing rich Saudi-inspired patterns, festive colors, and engaging creatives that resonate deeply with the national pride of the audience.",
+   "client": "Al Fursan Al Arab Car Rental",
+   "clientAr": "شركة الفرسان العرب لتأجير السيارات",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "منشورات اليوم الوطني للسوشيال ميديا، بانرات الحملة الاحتفالية، تصاميم ترويجية ذات طابع وطني، وقوالب القصص.",
+   "deliverablesEn": "National Day Social Media Posts, Festive Campaign Banners, Themed Promotional Creatives, Story Templates.",
+   "descriptionAr": "هوية بصرية وتصاميم سوشيال ميديا خاصة لحملة وطنية لـ «شركة الفرسان العرب» احتفاءً باليوم الوطني السعودي (اليوم الوطني السعودي 95 / شعار «عزنا بطبعنا»). تركز العمل على دمج الطابع الوطني، الزخارف التراثية، والعروض الاحتفالية الخاصة بتأجير السيارات لمشاركة المجتمع هذه المناسبة.",
+   "descriptionEn": "A special national campaign visual identity and social media creatives for 'Al Fursan Al Arab' celebrating the Saudi National Day (Saudi National Day 95 / 'عزنا بطبعنا'). Focused on creating patriotic themes, national motifs, and special festive car rental offers to engage the local community.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/6927d43a-d5fe-44e1-b287-c32c8062b4d6.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/dedb2fd7-88a3-4ad1-8671-888cdbce6d05.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/808f5365-f142-4ba3-97b0-5e7798dcb51b.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/13e62eca-f4df-41a0-892f-b6b4bf4bf0b0.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/11139034-6b8b-4106-9989-f7a27ad23aa2.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fa3de14a-1546-4e00-ac32-b93148f79ebb.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/895572c2-1669-455f-8902-b8077b67fe86.png"
+   ],
+   "id": 9,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ef4e9a4a-7c86-4b1f-b0f6-747ef2d8c837.png",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_2bqeecd",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/6927d43a-d5fe-44e1-b287-c32c8062b4d6.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_p4872yk",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/dedb2fd7-88a3-4ad1-8671-888cdbce6d05.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_itxha10",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/808f5365-f142-4ba3-97b0-5e7798dcb51b.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_23bjj98",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/13e62eca-f4df-41a0-892f-b6b4bf4bf0b0.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_46vhnxp",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/11139034-6b8b-4106-9989-f7a27ad23aa2.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_4l0r1b3",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/fa3de14a-1546-4e00-ac32-b93148f79ebb.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_met8ref",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/895572c2-1669-455f-8902-b8077b67fe86.png"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تجسيد روح اليوم الوطني، مع تحقيق طفرة كبيرة في تفاعل الجمهور، الولاء للعلامة التجارية، والحجوزات الاحتفالية عبر القنوات الرقمية.",
+   "outcomeEn": "Successfully captured the spirit of the National Day, significantly boosting audience engagement, brand loyalty, and festive bookings across digital channels.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "تصميم محتوى وطني نابض بالحياة يدمج الشعار الرسمي «عزنا بطبعنا» مع الأنماط التراثية السعودية، اللمسات الخضراء والبيضاء، والزخارف الاحتفالية. تم المزج بين البصريات الوطنية والأسعار الترويجية الواضحة لسيارات الأسطول، مع الحفاظ على هيبة ورقي العلامة التجارية خلال الاحتفال.",
+   "solutionEn": "Created vibrant national day designs incorporating the official slogan 'عزنا بطبعنا' alongside traditional Saudi patterns, green and white accents, and celebratory motifs. Blended patriotic visuals with clear promotional pricing for fleet rentals, maintaining brand prestige while celebrating the occasion.",
+   "titleAr": "شركة الفرسان العرب – حملة اليوم الوطني السعودي",
+   "titleEn": "Al Fursan Al Arab – Saudi National Day Campaign",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "هوية علامة تجارية وتسويق عبر منصات التواصل الاجتماعي",
+   "categoryEn": "Brand Identity & Social Media Marketing",
+   "challengeAr": "تضمن المشروع إطلاق خدمة إسبا منزلي جديدة كلياً في السعودية. تمثل التحدي في ابتكار هوية بصرية مميزة ونظام بصري متناسق من نقطة الصفر، مع تنفيذ حملات تسويقية جذابة عبر السوشيال ميديا لترسيخ مكانة لومينا كخيار رائد للعناية الشخصية في المنزل وبناء حضور قوي بالسوق.",
+   "challengeEn": "The project involved launching a brand-new home spa service in Saudi Arabia. The challenge was to create a distinct brand identity and structured visual system from inception, while executing engaging social media marketing campaigns to position Lumina as a premier at-home wellness choice and build a strong initial market presence.",
+   "client": "Lumina At-Home Spa",
+   "clientAr": "لومينا سبا المنزلي",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "هوية العلامة التجارية، الدليل البصري، تصاميم حملات منصات التواصل الاجتماعي، البانرات الترويجية، وتصاميم الخدمات.",
+   "deliverablesEn": "Brand Identity, Visual Guidelines, Social Media Campaign Designs, Promotional Banners, Service Creatives.",
+   "descriptionAr": "هوية بصرية متكاملة وحملة تسويق رقمي لبراند «لومينا سبا»، المزود الجديد لخدمات الإسبا المنزلي في المملكة العربية السعودية. تم بناء العلامة التجارية من الصفر، وتأسيس هويتها البصرية، وتنفيذ حملات مستهدفة عبر منصات التواصل الاجتماعي بالتعاون مع فريق تسويق سعودي لتحقيق النمو وتعزيز الحضور في السوق.",
+   "descriptionEn": "A comprehensive brand identity and digital marketing campaign for 'Lumina At-Home Spa', a newly launched home spa service provider in Saudi Arabia. Built the brand from scratch, establishing its visual identity and executing targeted social media campaigns in collaboration with a Saudi marketing team to drive growth and market presence.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9cd50147-3d9d-4d9c-b20b-995880fe0eed.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0b19ead2-9014-4a62-8aff-a0014bcd74c8.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/63672c31-d279-4e49-b9be-718050fa1a6e.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ba84799a-a286-42ab-a5e6-74f01d5971e8.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/59764449-176f-48ab-9c68-7fd1d0f1a22b.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/1d06b137-4239-44a5-aa2e-8def303acdf9.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/09b9fd86-a28f-4af0-be55-bf02d94402df.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/050305ca-6538-4404-88cb-7cbb846da788.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d322f0e5-d906-4662-902c-a1a56abc8955.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/73e22a66-076f-4740-b741-b4591fd8b02f.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b8794cfb-a208-4755-a09a-afa2b9f7f299.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/398c66f4-b797-47be-adb5-90c7f5fce984.jpg"
+   ],
+   "id": 3,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/5d6e12e3-0892-44a2-9382-32744ecf8882.png",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_xy1td58",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/9cd50147-3d9d-4d9c-b20b-995880fe0eed.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_wlnz2tl",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0b19ead2-9014-4a62-8aff-a0014bcd74c8.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_uhc6zfc",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/63672c31-d279-4e49-b9be-718050fa1a6e.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_j5w5mc7",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ba84799a-a286-42ab-a5e6-74f01d5971e8.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_f1gobkz",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/59764449-176f-48ab-9c68-7fd1d0f1a22b.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_sv6qyhl",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/1d06b137-4239-44a5-aa2e-8def303acdf9.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_m252154",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/09b9fd86-a28f-4af0-be55-bf02d94402df.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_jv7g07f",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/050305ca-6538-4404-88cb-7cbb846da788.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_0wigiq3",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d322f0e5-d906-4662-902c-a1a56abc8955.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_mqymri6",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/73e22a66-076f-4740-b741-b4591fd8b02f.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_e95lkfo",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b8794cfb-a208-4755-a09a-afa2b9f7f299.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_l0vsl87",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/398c66f4-b797-47be-adb5-90c7f5fce984.jpg"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في إطلاق العلامة التجارية من البداية، وتأسيس هوية بصرية معترف بها، وتحقيق تفاعل قوي في السوق من خلال الحملات الرقمية المستهدفة.",
+   "outcomeEn": "Successfully launched the brand from the ground up, establishing a recognized visual identity and driving strong market engagement through targeted digital campaigns.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم الهوية البصرية والجرافيك",
+   "roleEn": "Brand Identity & Graphic Designer",
+   "solutionAr": "ابتكار هوية بصرية هادئة وأنيقة تعكس الاسترخاء، العناية الذاتية، واحترافية جلسات الإسبا المنزلي. تم تطوير قوالب متناسقة لمنصات التواصل الاجتماعي وتصاميم ترويجية تبرز خدمات العناية بالبشرة، الحمام المغربي، وجلسات العافية، مع ضمان صورة بصرية موحدة للبراند.",
+   "solutionEn": "Created a soothing and elegant visual identity that reflects relaxation, self-care, and professional at-home spa treatments. Developed cohesive social media templates and promotional creatives that communicate high-end skincare, Moroccan bath, and wellness services, ensuring a unified brand image.",
+   "titleAr": "لومينا سبا المنزلي – الهوية البصرية والحملة التسويقية",
+   "titleEn": "Lumina At-Home Spa – Brand Identity & Marketing Campaign",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "حملة تسويق إلكتروني",
+   "categoryEn": "Digital Marketing Campaign",
+   "challengeAr": "هدف المشروع إلى رفع مستوى انتشار براند «سمسو» في السوق وزيادة المبيعات عبر الإنترنت من خلال استراتيجيات تسويق إلكتروني فعالة. بالتعاون مع فريق تسويق سعودي، تمثل التحدي في تصميم محتوى بصري جذاب يلامس احتياجات الجمهور المحلي، يبرز جودة المنتجات، ويحول التفاعل على وسائل التواصل الاجتماعي إلى نمو ملموس في المبيعات.",
+   "challengeEn": "The project aimed to elevate Samsu's market reach and drive online sales through effective digital marketing strategies. Collaborating with a Saudi marketing team, the challenge was to design engaging visual content that resonates with the local audience, highlights product quality, and converts social media interaction into tangible sales growth.",
+   "client": "Samsu",
+   "clientAr": "سمسو",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "تصاميم منصات التواصل الاجتماعي، تصاميم الحملات الترويجية، صور المنتجات البصرية، وبانرات تسويقية.",
+   "deliverablesEn": "Social Media Designs, Promotional Campaign Creatives, Product Visuals, Marketing Banners.",
+   "descriptionAr": "حملة تسويق إلكتروني وتصميم بصرية لبراند «سمسو»، أحد مشاريع الأسر المنتجة البارزة في المملكة العربية السعودية. تم تنفيذ المشروع بالتعاون مع فريق تسويق سعودي بهدف زيادة المبيعات عبر الإنترنت، تعزيز حضور العلامة التجارية، والتفاعل مع الجمهور من خلال تصاميم مستهدفة لمنصات التواصل الاجتماعي.",
+   "descriptionEn": "A specialized digital marketing and visual design campaign for 'Samsu', a prominent productive family brand in Saudi Arabia. Developed in collaboration with a Saudi marketing team to boost online sales, enhance brand presence, and engage audiences through targeted social media creatives.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/f0dc26ac-9c98-422d-9a8b-134a232a1b52.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2afae50c-e301-4ade-ba6f-17291ad407d7.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/abd38ecb-12f8-41c0-984b-7feaaabbf07f.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/524fbb1c-e153-4f44-aa7f-033b9d4c4853.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0fd869ca-e623-400c-9124-451203c4ca61.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/e6252d2b-019c-43b6-8674-815a761ca337.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ac503ea2-ac15-49c1-af3c-05eccf5d9c99.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/a43f064b-7dec-43f5-8068-fa722ef2cbb6.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0fd21b2e-f964-4e76-8301-fd79c3e4384b.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/79806dc6-617b-4110-a42a-b6d8ebe2237a.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c4e637d8-0d75-4e8c-96ee-e1673d52ef18.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c7f20ea4-b2e8-40ce-9155-4d40ff460290.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/22ee6967-148c-4bf4-9174-4c6b85fed576.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d11761cc-65cb-4750-b741-fad4c0a64dc3.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b44e4840-e6d2-432c-aa7c-c0a8e9afbba7.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ab9244f0-4f7f-4fc8-9819-0fdd1c327e09.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/7feb9b5b-42b2-40de-b4d3-c31a1a4fca0b.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c096f5c8-cf67-43be-b125-fdf94edb6244.jpg",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/1f9aa792-1a0d-4279-be3b-bbff8271c226.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/02c1c070-9760-4090-814c-51b82e632831.jpg"
+   ],
+   "id": 2,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/452fc637-63b0-4f0b-a216-0bd63cc752e3.jpg",
+   "location": "Saudi Arabia",
+   "locationAr": "السعودية",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_q5hnk2n",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/f0dc26ac-9c98-422d-9a8b-134a232a1b52.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_j117iia",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/2afae50c-e301-4ade-ba6f-17291ad407d7.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_vbqsfyb",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/abd38ecb-12f8-41c0-984b-7feaaabbf07f.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_juiygm4",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/524fbb1c-e153-4f44-aa7f-033b9d4c4853.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_hv4kkme",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0fd869ca-e623-400c-9124-451203c4ca61.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_ujjcs2n",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/e6252d2b-019c-43b6-8674-815a761ca337.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_zuphp2d",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ac503ea2-ac15-49c1-af3c-05eccf5d9c99.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_7lh2uyv",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/a43f064b-7dec-43f5-8068-fa722ef2cbb6.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_daz20ah",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0fd21b2e-f964-4e76-8301-fd79c3e4384b.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_cb28c2e",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/79806dc6-617b-4110-a42a-b6d8ebe2237a.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_bq9iqy2",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c4e637d8-0d75-4e8c-96ee-e1673d52ef18.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_hllve8m",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c7f20ea4-b2e8-40ce-9155-4d40ff460290.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_lil0iwu",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/22ee6967-148c-4bf4-9174-4c6b85fed576.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_o4vms6f",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d11761cc-65cb-4750-b741-fad4c0a64dc3.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_90hagnr",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b44e4840-e6d2-432c-aa7c-c0a8e9afbba7.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_71zn0lj",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ab9244f0-4f7f-4fc8-9819-0fdd1c327e09.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_zqv2j3x",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/7feb9b5b-42b2-40de-b4d3-c31a1a4fca0b.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_0q3vdky",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/c096f5c8-cf67-43be-b125-fdf94edb6244.jpg"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_l4hbvor",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/1f9aa792-1a0d-4279-be3b-bbff8271c226.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_lna36zx",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/02c1c070-9760-4090-814c-51b82e632831.jpg"
+    }
+   ],
+   "outcomeAr": "نجح المشروع في تحقيق زيادة ملحوظة في المبيعات عبر الإنترنت، مع تعزيز كبير لتفاعل الجمهور والاهتمام بالعلامة التجارية عبر القنوات الرقمية.",
+   "outcomeEn": "Successfully increased online sales and significantly boosted audience engagement and brand interest across digital channels.",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "تصميم محتوى بصري حيوي وجذاب مخصص للمنصات الرقمية والحملات الترويجية. نجحت التصاميم في جذب انتباه الجمهور، تعزيز التفاعل الرقمي، والمساهمة المباشرة في زيادة معدلات المبيعات بما يتوافق مع استراتيجية فريق التسويق.",
+   "solutionEn": "Created vibrant and engaging visual assets tailored for digital platforms and promotional campaigns. The designs successfully captured audience attention, drove digital engagement, and directly contributed to increased sales performance in alignment with the marketing team's strategy.",
+   "titleAr": "براند سمسو – حملة تسويق إلكتروني",
+   "titleEn": "Samsu Brand – E-Commerce Marketing Campaign",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  },
+  {
+   "categoryAr": "حملة تسويقية متكاملة",
+   "categoryEn": "Integrated Marketing Campaign",
+   "challengeAr": "تمثل التحدي في تعزيز حضور داشميد داخل السوق العماني وتطوير أساليب التواصل مع جمهورها المستهدف عبر القنوات الرقمية والميدانية. تطلب ذلك تحويل الأهداف التسويقية للشركة إلى منظومة اتصالية بصرية متناسقة تدعم التعرف على العلامة التجارية وتقدم تنوع منتجاتها الصحية والطبية بصورة موحدة.",
+   "challengeEn": "The project addressed the need to strengthen Dashmed's market presence and establish more effective communication with its target audience across digital and physical channels. The challenge was to translate the company's marketing objectives into a cohesive visual communication system that supports brand recognition and presents its diverse healthcare product portfolio consistently.",
+   "client": "Dashmed",
+   "clientAr": "داشميد",
+   "coverAspect": "aspect-[3/4]",
+   "deliverablesAr": "تصاميم منصات التواصل الاجتماعي، كتالوجات تسويقية، فلايرات ترويجية، شنط ورقية تحمل العلامة التجارية، عبوات المنتجات، ومختلف المواد التسويقية المطبوعة.",
+   "deliverablesEn": "Social Media Designs, Marketing Catalogs, Promotional Flyers, Branded Paper Bags, Product Packaging, Printed Marketing Materials.",
+   "descriptionAr": "حملة اتصالية وتسويقية متكاملة لشركة داشميد، المتخصصة في المنتجات الدوائية والرعاية الصحية بمسقط، سلطنة عمان. استهدف المشروع تعزيز الحضور الرقمي للعلامة التجارية وتوسيع نطاق انتشارها المجتمعي من خلال تصاميم منصات التواصل الاجتماعي ومجموعة متنوعة من المواد التسويقية المطبوعة.",
+   "descriptionEn": "An integrated visual communication campaign for Dashmed, an Omani pharmaceutical and healthcare company based in Muscat. The project focused on strengthening the brand's digital presence and expanding its community reach through social media designs and a comprehensive range of printed marketing materials.",
+   "gallery": [
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ad61a061-e3ab-4d03-bd71-8598869e7c8e.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/70b105aa-4075-4f49-bb03-d5517b78a728.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/f883ff5b-f0ba-45b3-b8e0-9c8ddbbe70fe.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/881d6279-40c7-4fbf-9d08-6d9d7d6394b8.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b24891d2-9f03-4a1d-9d13-b52d10ec104f.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/48c33cd6-b20e-473e-864b-915d9f390ab0.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/7989c91e-fbf9-430d-bcb8-48aff7aacddc.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/affce5d2-1d5a-4081-96f7-6ed0d5dbbbf8.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0cf86500-56d8-48d1-938a-51c733e369d3.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d6262a57-0579-4f23-af77-bc33995b12dd.png",
+    "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/850b9226-71ad-4481-9945-ef9ae78ee948.png"
+   ],
+   "id": 1,
+   "imageUrl": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/03cb8d41-86ea-452e-9378-55ffb5f07637.png",
+   "location": "Oman",
+   "locationAr": "عُمان",
+   "mediaBlocks": [
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_ervu7a2",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/ad61a061-e3ab-4d03-bd71-8598869e7c8e.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_dfrdlxl",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/70b105aa-4075-4f49-bb03-d5517b78a728.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_rrwd622",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/f883ff5b-f0ba-45b3-b8e0-9c8ddbbe70fe.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_atmzqq8",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/881d6279-40c7-4fbf-9d08-6d9d7d6394b8.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_k4c6sxq",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/b24891d2-9f03-4a1d-9d13-b52d10ec104f.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_dimogis",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/48c33cd6-b20e-473e-864b-915d9f390ab0.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_xkbtz9e",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/7989c91e-fbf9-430d-bcb8-48aff7aacddc.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_i8eeomr",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/affce5d2-1d5a-4081-96f7-6ed0d5dbbbf8.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_pt5s84u",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/0cf86500-56d8-48d1-938a-51c733e369d3.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_06my4b9",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/d6262a57-0579-4f23-af77-bc33995b12dd.png"
+    },
+    {
+     "aspect": "aspect-auto",
+     "captionAr": "",
+     "captionEn": "",
+     "uid": "blk_f3u2ggo",
+     "url": "https://anvadgrhanqewgxygisg.supabase.co/storage/v1/object/public/portfolio-assets/850b9226-71ad-4481-9945-ef9ae78ee948.png"
+    }
+   ],
+   "outcomeAr": "",
+   "outcomeEn": "",
+   "pdfFiles": [],
+   "pdfUrl": "",
+   "roleAr": "مصمم جرافيك",
+   "roleEn": "Graphic Designer",
+   "solutionAr": "تطوير مجموعة متكاملة من التطبيقات البصرية الرقمية والمطبوعة، بما يحول الأهداف الاتصالية للحملة إلى مخرجات تصميمية عملية. شمل التنفيذ مختلف نقاط التواصل مع الجمهور، مع مراعاة الاتساق البصري بين محتوى منصات التواصل الاجتماعي والكتالوجات والفلايرات والشنط الورقية وعبوات المنتجات.",
+   "solutionEn": "Developed a coordinated collection of digital and print marketing assets, translating the campaign's communication objectives into practical visual applications. The execution covered multiple brand touchpoints, maintaining consistency across social media content, catalogs, flyers, paper bags, and product packaging.",
+   "titleAr": "داشميد – حملة تسويقية متكاملة",
+   "titleEn": "Dashmed – Integrated Marketing Campaign",
+   "tools": [
+    "Photoshop",
+    "Illustrator"
+   ],
+   "year": "2026"
+  }
+ ],
+ "resumeStats": [
+  {
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+   "labelAr": "سنوات الخبرة العملية",
+   "labelEn": "Years of Experience",
+   "subAr": "السوق السعودي والمصري",
+   "subEn": "KSA & Egypt Markets",
+   "value": "+06"
+  },
+  {
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/></svg>",
+   "labelAr": "مشروع وهوية بصرية",
+   "labelEn": "Projects & Identities",
+   "subAr": "تصميم 2D و 3D و CGI",
+   "subEn": "2D, 3D & CGI Visuals",
+   "value": "+180"
+  },
+  {
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/></svg>",
+   "labelAr": "شركات ووكالات كبرى",
+   "labelEn": "Agencies & Brands",
+   "subAr": "قيادة وتنفيذ إبداعي",
+   "subEn": "Creative Direction",
+   "value": "+09"
+  },
+  {
+   "icon": "<svg class=\"w-5 h-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>",
+   "labelAr": "دقة الإخراج البصري",
+   "labelEn": "Visual Craft Precision",
+   "subAr": "إتقان Photoshop و Blender",
+   "subEn": "Photoshop & Blender Mastery",
+   "value": "95%"
+  }
+ ],
+ "software": [
+  {
+   "code": "Ps",
+   "level": 96,
+   "name": "Adobe Photoshop",
+   "roleAr": "الدمج الاحترافي والمعالجة البصرية",
+   "roleEn": "Compositing, Retouching & Key Visuals"
+  },
+  {
+   "code": "Ai",
+   "level": 95,
+   "name": "Adobe Illustrator",
+   "roleAr": "الهويات البصرية والشعارات والفيكتور",
+   "roleEn": "Brand Identity, Logos & Vector Systems"
+  },
+  {
+   "code": "Bl",
+   "level": 92,
+   "name": "Blender 3D",
+   "roleAr": "النمذجة ثلاثية الأبعاد والريندر والـ CGI",
+   "roleEn": "3D Modeling, Product Renders & CGI"
+  },
+  {
+   "code": "Sp",
+   "level": 88,
+   "name": "Adobe Substance 3D",
+   "roleAr": "الخامات الواقعية والتغليف ثلاثي الأبعاد",
+   "roleEn": "PBR Materials, Textures & Packaging"
+  },
+  {
+   "code": "Ae",
+   "level": 85,
+   "name": "Adobe After Effects",
+   "roleAr": "الموشن جرافيك وتتبع الكاميرا",
+   "roleEn": "Motion Graphics & CGI Tracking"
+  },
+  {
+   "code": "Fg",
+   "level": 86,
+   "name": "Figma & AI Tools",
+   "roleAr": "تصميم الواجهات وأدوات الذكاء الاصطناعي",
+   "roleEn": "UI Design & Generative Workflows"
+  }
+ ]
+}
