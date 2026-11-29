@@ -1,5 +1,65 @@
 window.BLOG_POSTS = [
   {
+    "id": "c120",
+    "series": "basics",
+    "titleAr": "الهاف تون: إزاي الطباعة بتطلّع درجات اللون",
+    "titleEn": "Halftone",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgVEUGrloEC/",
+    "comingSoon": false,
+    "captionAr": "الهاف تون: إزاي الطباعة بتطلّع درجات اللون.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#هاف_تون #طباعة #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c120/s-1.jpg",
+      "assets/blog/c120/s-2.jpg",
+      "assets/blog/c120/s-3.jpg",
+      "assets/blog/c120/s-4.jpg",
+      "assets/blog/c120/s-5.jpg",
+      "assets/blog/c120/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c119",
+    "series": "basics",
+    "titleAr": "الكيرنج: المسافة بين حرفين",
+    "titleEn": "Kerning",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgU-e-nllyd/",
+    "comingSoon": false,
+    "captionAr": "الكيرنج: المسافة بين حرفين.المصدر: Kerning - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#كيرنج #تايبوغرافي #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c119/s-1.jpg",
+      "assets/blog/c119/s-2.jpg",
+      "assets/blog/c119/s-3.jpg",
+      "assets/blog/c119/s-4.jpg",
+      "assets/blog/c119/s-5.jpg",
+      "assets/blog/c119/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c118",
+    "series": "basics",
+    "titleAr": "الأحادي اللون: لون واحد بدرجاته",
+    "titleEn": "Monochrome",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgU2P4SlhGn/",
+    "comingSoon": false,
+    "captionAr": "الأحادي اللون: لون واحد بدرجاته.المصدر: Monochrome - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#أحادي_اللون #ألوان #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c118/s-1.jpg",
+      "assets/blog/c118/s-2.jpg",
+      "assets/blog/c118/s-3.jpg",
+      "assets/blog/c118/s-4.jpg",
+      "assets/blog/c118/s-5.jpg",
+      "assets/blog/c118/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
     "id": "r7",
     "type": "reel",
     "series": "reels",

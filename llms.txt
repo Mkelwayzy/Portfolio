@@ -35,6 +35,9 @@
 - [Denver Design District Identity: Three Ds, Each Compressed, Tell a District's Story](https://mkelwayzy.vercel.app/en/articles/denver-design-district-identity-wunder-werkz-2026.html): Studio Wunder Werkz redesigned the Denver Design District identity with a three-D mark, a custom typeface and colour-coded buildings. A desi
 - [Sainsbury Museum's New Identity: When a Building Plan Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/sainsbury-museum-identity-north-design-2026.html): Studio North Design built the Sainsbury Museum and Art Centre identity from an early Norman Foster sketch and a uniwidth typeface. A design 
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
+- [Halftone](https://mkelwayzy.vercel.app/en/p/c120.html): Halftone: how printing creates tones of color. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
+- [Kerning](https://mkelwayzy.vercel.app/en/p/c119.html): Kerning: the space between two letters. Source: Kerning - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
+- [Monochrome](https://mkelwayzy.vercel.app/en/p/c118.html): Monochrome: one color in its shades. Source: Monochrome - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
 - [Reel: Kerning](https://mkelwayzy.vercel.app/en/p/r7.html): Kerning: adjusting the space between two specific letters. Bad kerning can make a reader see a different word than the one you meant. Source
 - [History of the Modern Grid](https://mkelwayzy.vercel.app/en/p/c117.html): The history of the modern grid: from after World War II. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics
 - [Grid in Design](https://mkelwayzy.vercel.app/en/p/c116.html): Grid in design: a framework that organizes content. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics ➡️ C
@@ -63,9 +66,6 @@
 - [Text Contrast](https://mkelwayzy.vercel.app/en/p/c109.html): Text contrast: can the text be read or not? Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more graphic design basics ➡️ Conta
 - [Text on Images](https://mkelwayzy.vercel.app/en/p/c110.html): Problem: the text is hard to see on the image. The problem and the fix. Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more gr
 - [Too Many Typefaces](https://mkelwayzy.vercel.app/en/p/c111.html): Problem: too many typefaces. The problem and the fix. Source: Typeface - Wikipedia. Follow us for more graphic design basics ➡️ Contact: det
-- [Why Logos Need Vector](https://mkelwayzy.vercel.app/en/p/c112.html): Problem: the logo falls apart when it is enlarged. The problem and the fix. Source: Vector graphics - Wikipedia. Follow us for more graphic 
-- [The Bauhaus](https://mkelwayzy.vercel.app/en/p/c7.html): The Bauhaus: a German school that joined handcraft and fine arts from 1919 to 1933. Today's topic: design history, the Bauhaus. Follow us fo
-- [Typography Basics](https://mkelwayzy.vercel.app/en/p/c8.html): Kerning, leading, x-height and serifs: typography basics in 5 slides. Today's topic: typography basics. Follow us for more graphic design ba
 
 ## Arabic articles and posts
 - [خرائط المترو واللافتات والخطوط: كيف صارت المواصلات تحت الأرض أيقونات للجرافيك](https://mkelwayzy.vercel.app/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): من مداخل غيمار في باريس إلى خط Johnston في لندن وخريطة فينيلي في نيويورك: قراءة في تاريخ تصميم شبكات المترو، وما يتعلمه المصمم العربي منه في
@@ -77,6 +77,9 @@
 - [هوية Denver Design District: ثلاثة حروف D تنضغط لتروي قصة حي](https://mkelwayzy.vercel.app/articles/denver-design-district-identity-wunder-werkz-2026.html): استوديو Wunder Werkz يعيد تصميم هوية حي التصميم في دنفر بشعار من ثلاثة حروف D وخط مخصص وألوان للمباني. قراءة تصميمية في القرارات المعلنة.
 - [هوية Sainsbury Museum الجديدة: حين يصبح مخطط المبنى شعاراً](https://mkelwayzy.vercel.app/articles/sainsbury-museum-identity-north-design-2026.html): استوديو North Design يصمم هوية متحف Sainsbury في نورويتش انطلاقاً من رسم أولي لنورمان فوستر وخط أحادي العرض. قراءة تصميمية في القرارات المعل
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.
+- [الهاف تون: إزاي الطباعة بتطلّع درجات اللون](https://mkelwayzy.vercel.app/p/c120.html): الهاف تون: إزاي الطباعة بتطلّع درجات اللون.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
+- [الكيرنج: المسافة بين حرفين](https://mkelwayzy.vercel.app/p/c119.html): الكيرنج: المسافة بين حرفين.المصدر: Kerning - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [الأحادي اللون: لون واحد بدرجاته](https://mkelwayzy.vercel.app/p/c118.html): الأحادي اللون: لون واحد بدرجاته.المصدر: Monochrome - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [ريل: الكيرنج في التصميم](https://mkelwayzy.vercel.app/p/r7.html): الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia. موضوع الريل: Kerning في ال
 - [تاريخ الجريد الحديث: من بعد الحرب العالمية التانية](https://mkelwayzy.vercel.app/p/c117.html): تاريخ الجريد الحديث: من بعد الحرب العالمية التانية.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: الب
 - [الجريد في التصميم: شبكة بتنظّم المحتوى](https://mkelwayzy.vercel.app/p/c116.html): الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
@@ -105,6 +108,3 @@
 - [التباين في النص](https://mkelwayzy.vercel.app/p/c109.html): التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
 - [النص على الصور: المشكلة والحل](https://mkelwayzy.vercel.app/p/c110.html): مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البي
 - [مشكلة: خطوط كتير](https://mkelwayzy.vercel.app/p/c111.html): مشكلة: خطوط كتير: المشكلة والحل.المصدر: Typeface - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [مشكلة: اللوجو بيبوظ لما يكبر](https://mkelwayzy.vercel.app/p/c112.html): مشكلة: اللوجو بيبوّظ لما يكبر: المشكلة والحل.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
-- [الباوهاوس](https://mkelwayzy.vercel.app/p/c7.html): الباوهاوس: مدرسة ألمانية جمعت الحرف اليدوية بالفنون الجميلة من 1919 لـ 1933. موضوع النهارده: تاريخ التصميم، الباوهاوس. تابعنا لمزيد من أساسي
-- [أساسيات التايبوغرافي](https://mkelwayzy.vercel.app/p/c8.html): الكيرنج والليدينج وارتفاع x والسيريف: أساسيات التايبوغرافي في 5 سلايدات. موضوع النهارده: أساسيات التايبوغرافي. تابعنا لمزيد من أساسيات الجرا
