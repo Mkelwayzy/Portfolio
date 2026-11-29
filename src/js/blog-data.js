@@ -1,5 +1,65 @@
 window.BLOG_POSTS = [
   {
+    "id": "c124",
+    "series": "basics",
+    "titleAr": "مشكلة: الأسطر لازقة في بعض",
+    "titleEn": "Problem: Lines Too Tight",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgVfTLdmgr0/",
+    "comingSoon": false,
+    "captionAr": "مشكلة: الأسطر لازقة في بعض: المشكلة والحل.المصدر: Leading - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #ليدنج #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c124/s-1.jpg",
+      "assets/blog/c124/s-2.jpg",
+      "assets/blog/c124/s-3.jpg",
+      "assets/blog/c124/s-4.jpg",
+      "assets/blog/c124/s-5.jpg",
+      "assets/blog/c124/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c123",
+    "series": "basics",
+    "titleAr": "مشكلة: الألوان بتتغير في الطباعة",
+    "titleEn": "Problem: Colors Change in Print",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgVYM0Mmk4i/",
+    "comingSoon": false,
+    "captionAr": "مشكلة: الألوان بتتغير في الطباعة: المشكلة والحل.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #CMYK #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c123/s-1.jpg",
+      "assets/blog/c123/s-2.jpg",
+      "assets/blog/c123/s-3.jpg",
+      "assets/blog/c123/s-4.jpg",
+      "assets/blog/c123/s-5.jpg",
+      "assets/blog/c123/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c122",
+    "series": "basics",
+    "titleAr": "مشكلة: صورة مبكسلة في الطباعة",
+    "titleEn": "Problem: Pixelated Print",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgVSFAJmldb/",
+    "comingSoon": false,
+    "captionAr": "مشكلة: صورة مبكسلة في الطباعة: المشكلة والحل.المصدر: Dots per inch - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#مشكلة_وحل #طباعة #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c122/s-1.jpg",
+      "assets/blog/c122/s-2.jpg",
+      "assets/blog/c122/s-3.jpg",
+      "assets/blog/c122/s-4.jpg",
+      "assets/blog/c122/s-5.jpg",
+      "assets/blog/c122/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
     "id": "c121",
     "series": "basics",
     "titleAr": "حرارة اللون: دافئ وبارد",
