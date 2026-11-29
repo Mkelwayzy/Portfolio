@@ -3,6 +3,7 @@
   var lb = document.getElementById("langToggleBtn");
   function en() { var t = lb ? lb.textContent.trim() : ""; return /^AR/i.test(t); }
   var items = [
+    ["/tools/", "أدواتي (تثبيت على الهاتف)", "/en/tools/", "My tools (install on phone)"],
     ["/portfolio-ranker/", "ترتيب البورتفوليو", "/en/portfolio-ranker/", "Portfolio ranker"],
     ["/quote-link/", "رابط عرض سعر", "/en/quote-link/", "Quote link"],
     ["/pricing/", "حاسبة التسعير", "/en/pricing/", "Pricing calculator"],

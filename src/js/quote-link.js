@@ -70,7 +70,7 @@
     var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) { return [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])]; });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
     var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), d: new Date().toISOString().slice(0, 10), i: items };
-    var url = location.origin + location.pathname + "#q=" + enc(o);
+    var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
     box.appendChild(copyBtn(url, T.copy, T.copied));

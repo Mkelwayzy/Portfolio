@@ -17,7 +17,7 @@ const w = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.wri
 const img = (u, wd) => `/_vercel/image?url=${encodeURIComponent(u)}&w=${wd}&q=70`;
 const sets = (u) => `${img(u, 320)} 320w, ${img(u, 480)} 480w, ${img(u, 640)} 640w, ${img(u, 828)} 828w`;
 const plain = (s) => String(s || "").replace(/#\S+/g, "").replace(/\\n|\n/g, " ").replace(/\s+/g, " ").trim();
-for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder", "pricing", "feedback-board", "portfolio-ranker", "quote-link"]) fs.rmSync(d, { recursive: true, force: true });
+for (const d of ["p", "ar", "en", "blog", "articles", "services", "cv-templates", "cv-builder", "pricing", "feedback-board", "portfolio-ranker", "quote-link", "tools"]) fs.rmSync(d, { recursive: true, force: true });
 const urls = []; // {loc, lastmod, images[], alt[]}
 const add = (loc, lastmod, images) => urls.push({ loc, lastmod, images: images || [] });
 const today = new Date().toISOString().slice(0, 10);
@@ -48,11 +48,11 @@ function shell(o) {
 <meta property="og:type" content="${o.type || "website"}"><meta property="og:site_name" content="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><meta property="og:locale" content="${lang === "ar" ? "ar_EG" : "en_US"}"><meta property="og:url" content="${o.url}"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:alt" content="${esc(o.ogAlt || o.title)}">${o.ogw ? `<meta property="og:image:width" content="${o.ogw}"><meta property="og:image:height" content="${o.ogh}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
 ${o.type === "article" ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}"><meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
-<meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="${o.manifest || "/manifest.webmanifest"}">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}">
 ${(o.ld || []).map(J).join("")}</head><body>
 <a class="skip" href="#main">${lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
-<header class="top"><div class="w wide"><div class="pill"><a class="logo" href="/${lang}/" aria-label="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><img src="/assets/marketing-logo.svg" alt="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}" width="120" height="40"></a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="${lang === "ar" ? "/blog/" : "/en/blog/"}">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a></nav><span class="tools"><button type="button" id="mkTheme" class="tbtn" aria-label="${lang === "ar" ? "تبديل الوضع الداكن" : "Toggle dark mode"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>${o.other ? `<a class="tbtn tl" href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "EN" : "AR"}</a>` : ""}<button type="button" id="mkTools" class="tbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mkToolsPop" aria-label="${lang === "ar" ? "أدوات مجانية" : "Free tools"}" title="${lang === "ar" ? "أدوات مجانية" : "Free tools"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><div id="mkToolsPop" class="tpop" role="menu" hidden><div class="tph">${lang === "ar" ? "أدوات مجانية" : "Free tools"}</div>${(lang === "ar" ? [["/portfolio-ranker/", "ترتيب البورتفوليو"], ["/quote-link/", "رابط عرض سعر"], ["/pricing/", "حاسبة التسعير"], ["/feedback-board/", "لوحة الملاحظات"], ["/cv-builder/", "منشئ السيرة الذاتية"]] : [["/en/portfolio-ranker/", "Portfolio ranker"], ["/en/quote-link/", "Quote link"], ["/en/pricing/", "Pricing calculator"], ["/en/feedback-board/", "Feedback board"], ["/en/cv-builder/", "CV builder"]]).map((x) => `<a role="menuitem" href="${x[0]}">${x[1]}</a>`).join("")}</div></span></div></div></header>
+<header class="top"><div class="w wide"><div class="pill"><a class="logo" href="/${lang}/" aria-label="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><img src="/assets/marketing-logo.svg" alt="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}" width="120" height="40"></a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a><a href="${lang === "ar" ? "/blog/" : "/en/blog/"}">${t.blog}</a><a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a></nav><span class="tools"><button type="button" id="mkTheme" class="tbtn" aria-label="${lang === "ar" ? "تبديل الوضع الداكن" : "Toggle dark mode"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>${o.other ? `<a class="tbtn tl" href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "EN" : "AR"}</a>` : ""}<button type="button" id="mkTools" class="tbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mkToolsPop" aria-label="${lang === "ar" ? "أدوات مجانية" : "Free tools"}" title="${lang === "ar" ? "أدوات مجانية" : "Free tools"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button><div id="mkToolsPop" class="tpop" role="menu" hidden><div class="tph">${lang === "ar" ? "أدوات مجانية" : "Free tools"}</div>${(lang === "ar" ? [["/tools/", "أدواتي (تثبيت على الهاتف)"], ["/portfolio-ranker/", "ترتيب البورتفوليو"], ["/quote-link/", "رابط عرض سعر"], ["/pricing/", "حاسبة التسعير"], ["/feedback-board/", "لوحة الملاحظات"], ["/cv-builder/", "منشئ السيرة الذاتية"]] : [["/en/tools/", "My tools (install on phone)"], ["/en/portfolio-ranker/", "Portfolio ranker"], ["/en/quote-link/", "Quote link"], ["/en/pricing/", "Pricing calculator"], ["/en/feedback-board/", "Feedback board"], ["/en/cv-builder/", "CV builder"]]).map((x) => `<a role="menuitem" href="${x[0]}">${x[1]}</a>`).join("")}</div></span></div></div></header>
 <main id="main" class="w${o.wide ? " wide" : ""}${o.wide === "x" ? " xw" : ""}">${o.body}</main>
 <footer class="f" aria-label="${lang === "ar" ? "تذييل الموقع" : "Site footer"}"><div class="w wide"><div class="fg">
 <div class="fb"><a class="logo" href="/${lang}/">MK · ${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}</a><p>${lang === "ar" ? "مصمم جرافيك أول 2D و3D. هويات بصرية ومنتجات ثلاثية الأبعاد وعبوات وحملات سوشيال ميديا لعلامات في مصر والسعودية وسلطنة عُمان." : "Senior 2D & 3D graphic designer. Brand identities, 3D product visuals, packaging and social media campaigns for brands in Egypt, Saudi Arabia and Oman."}</p><a class="fcta" href="${WA}" rel="noopener">${t.wa}</a></div>
@@ -414,6 +414,74 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       w((lang === "ar" ? "" : "en/") + key + "/index.html", shell({ lang, title: d.title + " | " + (lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: "x", og: OGI, other: U[lang === "ar" ? "en" : "ar"], alts: [["ar", U.ar], ["en", U.en], ["x-default", U.ar]], ld, body, tail: `<script src="/assets/js/${P.js}?v=${V}" defer></script>` }));
       add(url, today, [OGI]);
     }
+  }
+}
+
+// ---------- installable tools hub (PWA) ----------
+{
+  const PRC = JSON.parse(fs.readFileSync("src/seo/pricing.json", "utf8"));
+  const pubCfg = { currency: PRC.currency, turnaround: PRC.turnaround, addons: PRC.addons, types: PRC.types };
+  const MAIL = "mkelwayzy@gmail.com", OGI = ORIGIN + "/assets/og-cover.jpg";
+  const TL = [["ranker", "ar", "ترتيب البورتفوليو", "en", "Portfolio ranker", "portfolio-ranker.js"], ["quote", "ar", "رابط عرض سعر", "en", "Quote link", "quote-link.js"], ["focus", "ar", "جلسة تركيز", "en", "Focus session", "focus-timer.js"], ["pricing", "ar", "حاسبة التسعير", "en", "Pricing calculator", "pricing.js"], ["feedback", "ar", "لوحة الملاحظات", "en", "Feedback board", "feedback-board.js"], ["cv", "ar", "منشئ السيرة", "en", "CV builder", "cv-builder.js"]];
+  const H = {
+    ar: {
+      title: "أدواتي: أدوات تصميم مجانية تعمل على الهاتف وبدون إنترنت", crumb: "أدواتي", app: "أدواتي",
+      desc: "مجموعة أدوات مجانية في صفحة واحدة تُثبَّت على شاشة الهاتف وتعمل بدون إنترنت: ترتيب البورتفوليو، رابط عرض سعر، جلسة تركيز، حاسبة التسعير، لوحة الملاحظات ومنشئ السيرة الذاتية.",
+      h1: "أدواتي: كل الأدوات المجانية في تطبيق واحد على هاتفك", lead: "ثبّتها على شاشة هاتفك مثل أي تطبيق، وتعمل بعد ذلك بدون إنترنت. لا تسجيل ولا حساب، وبياناتك تبقى على جهازك.",
+      inst: "تثبيت على الهاتف", ih: "طريقة التثبيت على أندرويد (كروم)", il: ["افتح هذه الصفحة في متصفح كروم.", "اضغط زر تثبيت على الهاتف فوق، أو اضغط النقاط الثلاث في أعلى المتصفح.", "اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية، ثم تثبيت.", "ستجد أيقونة أدواتي بين تطبيقاتك. افتحها مرة واحدة وأنت متصل ثم تعمل بدون إنترنت."], ih2: "على آيفون: افتح الصفحة في سفاري، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.",
+      qh: "أسئلة شائعة", faq: [["هل هي مجانية؟", "نعم، مجانية بالكامل بلا إعلانات ولا تسجيل."], ["هل تعمل بدون إنترنت؟", "نعم بعد فتحها مرة واحدة متصلاً. أما إرسال البريد أو واتساب فيحتاج إنترنت."], ["أين تُحفظ بياناتي؟", "على هاتفك فقط. لا نرسل شيئاً إلى أي خادم."], ["كيف أحذفها؟", "اضغط مطولاً على الأيقونة واختر إلغاء التثبيت."]],
+      ch: "تحتاج تصميماً؟", cp: "راسلني على واتساب بفكرتك وأرد عليك.", wa: "راسلني على واتساب", man: "أدواتي | مصطفى خالد", short: "أدواتي", ld: "جارٍ التحميل..."
+    },
+    en: {
+      title: "My tools: Free Design Tools That Work on Your Phone, Even Offline", crumb: "My tools", app: "My tools",
+      desc: "A set of free tools on one page that installs on your phone's home screen and works offline: portfolio ranker, quote link, focus session, pricing calculator, feedback board and CV builder.",
+      h1: "My tools: all the free tools as one app on your phone", lead: "Add it to your home screen like any app and it keeps working offline. No signup, no account, and your data stays on your device.",
+      inst: "Install on phone", ih: "How to install on Android (Chrome)", il: ["Open this page in Chrome.", "Tap the Install on phone button above, or tap the three dots at the top of the browser.", "Choose Install app or Add to Home screen, then Install.", "Find the My tools icon among your apps. Open it once while online and it then works offline."], ih2: "On iPhone: open the page in Safari, tap Share, then Add to Home Screen.",
+      qh: "FAQ", faq: [["Is it free?", "Yes, completely free, with no ads and no signup."], ["Does it work offline?", "Yes, after you open it once while online. Sending email or WhatsApp needs internet."], ["Where is my data stored?", "On your phone only. Nothing is sent to a server."], ["How do I remove it?", "Long-press the icon and choose Uninstall."]],
+      ch: "Need a design?", cp: "Message me on WhatsApp with your idea and I will reply.", wa: "WhatsApp me", man: "My tools | Mostafa Khaled", short: "My tools", ld: "Loading..."
+    }
+  };
+  const P = { ar: "/tools/", en: "/en/tools/" };
+  const files = ["assets/css/pages.css?v=" + V, "assets/favicon.svg", "assets/marketing-logo.svg", "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png", "assets/vendor/pdf-lib.min.js", "assets/vendor/fontkit.umd.min.js", "assets/cv/fonts/IBMPlexSansArabic-Regular.ttf", "assets/cv/fonts/IBMPlexSansArabic-Bold.ttf", ...["tools-hub", ...TL.map((x) => x[5].replace(".js", ""))].map((n) => `assets/js/${n}.js?v=${V}`)].map((f) => "/" + f).filter((f) => fs.existsSync(f.replace(/^\//, "").split("?")[0]));
+  for (const lang of ["ar", "en"]) {
+    const d = H[lang], url = ORIGIN + P[lang], t = L[lang], home = `/${lang}/`, base = P[lang], A = lang === "ar";
+    const mounts = {
+      ranker: `<div id="pr" class="pc" data-ui="${lang}"></div>`,
+      quote: `<div id="ql" class="pc" data-ui="${lang}" data-base="${A ? "/quote-link/" : "/en/quote-link/"}"></div>`,
+      focus: `<div id="fs" class="fs" data-ui="${lang}"></div>`,
+      pricing: `<div id="pc" class="pc" data-ui="${lang}" data-wa="${WA}" data-mail="${MAIL}"></div><script type="application/json" id="pc-cfg">${JSON.stringify(pubCfg)}</script>`,
+      feedback: `<div id="fb" class="fb" data-ui="${lang}"></div>`,
+      cv: `<div id="cvb" class="cvb" data-ui="${lang}"></div>`
+    };
+    const tabsH = `<div class="hub-tabs" role="tablist" aria-label="${d.crumb}">${TL.map((x) => `<button type="button" role="tab" data-t="${x[0]}" aria-selected="false" aria-controls="hp-${x[0]}">${A ? x[2] : x[4]}</button>`).join("")}</div>`;
+    const panels = TL.map((x) => `<section class="hub-panel" id="hp-${x[0]}" role="tabpanel" data-js="/assets/js/${x[5]}" hidden>${mounts[x[0]]}</section>`).join("");
+    const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>
+<div class="hub-inst"><button type="button" id="hubInstall" class="pc-t" hidden>${d.inst}</button></div>
+<div id="hub" data-base="${base}" data-v="${V}" data-ui="${lang}">${tabsH}${panels}</div>
+<h2>${d.ih}</h2><ol>${d.il.map((x) => `<li>${x}</li>`).join("")}</ol><p>${d.ih2}</p>
+<h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+<h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>`;
+    const ld = [{ "@context": "https://schema.org", "@graph": [
+      { "@type": "WebPage", "@id": url, url, name: d.title, description: d.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
+      { "@type": "WebApplication", name: d.app, url, applicationCategory: "DesignApplication", operatingSystem: "Android, iOS, Any (web browser)", inLanguage: lang, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, author: { "@id": ORIGIN + "/#person" } },
+      { "@type": "FAQPage", mainEntity: d.faq.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) },
+      crumbs([[t.home, ORIGIN + home], [d.crumb, url]])] }];
+    w((A ? "" : "en/") + "tools/index.html", shell({ lang, title: d.title + " | " + (A ? "مصطفى خالد" : "Mostafa Khaled"), desc: d.desc, url, wide: "x", og: OGI, other: ORIGIN + P[A ? "en" : "ar"], alts: [["ar", ORIGIN + P.ar], ["en", ORIGIN + P.en], ["x-default", ORIGIN + P.ar]], ld, body, manifest: base + "manifest.webmanifest", tail: `<script src="/assets/js/tools-hub.js?v=${V}" defer></script>` }));
+    add(url, today, [OGI]);
+    const icons = [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "/assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }, { src: "/assets/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }];
+    w((A ? "" : "en/") + "tools/manifest.webmanifest", JSON.stringify({ id: base, name: d.man, short_name: d.short, description: d.desc, lang, dir: A ? "rtl" : "ltr", start_url: base + "?source=pwa", scope: base, display: "standalone", orientation: "portrait", background_color: "#ececee", theme_color: "#111214", categories: ["productivity", "design"], icons }, null, 1));
+    const sw = `/* Tools hub service worker. Scope ${base} only. Cache ${V}. */
+const CACHE = "mk-tools-${lang}-${V}";
+const PRE = ${JSON.stringify([base, base + "manifest.webmanifest", ...files])};
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("mk-tools-${lang}-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", (e) => {
+  const r = e.request; if (r.method !== "GET") return; const u = new URL(r.url); if (u.origin !== location.origin) return;
+  if (r.mode === "navigate") { e.respondWith(fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put("${base}", c)); } return res; }).catch(() => caches.match("${base}").then((m) => m || Response.error()))); return; }
+  if (u.pathname.startsWith("/assets/") || u.pathname.startsWith("${base}")) e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put(r, c)); } return res; })));
+});
+`;
+    w((A ? "" : "en/") + "tools/sw.js", sw);
   }
 }
 // ---------- sitemap / robots / indexnow ----------

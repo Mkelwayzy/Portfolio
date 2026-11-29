@@ -125,3 +125,5 @@ https://mkelwayzy.vercel.app/portfolio-ranker/
 https://mkelwayzy.vercel.app/en/portfolio-ranker/
 https://mkelwayzy.vercel.app/quote-link/
 https://mkelwayzy.vercel.app/en/quote-link/
+https://mkelwayzy.vercel.app/tools/
+https://mkelwayzy.vercel.app/en/tools/
