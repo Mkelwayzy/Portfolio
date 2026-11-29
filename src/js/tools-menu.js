@@ -8,7 +8,7 @@
     ["/quote-link/", "رابط عرض سعر", "/en/quote-link/", "Quote link"],
     ["/pricing/", "حاسبة التسعير", "/en/pricing/", "Pricing calculator"],
     ["/installments-tracker/", "متابعة الأقساط", "/en/installments-tracker/", "Installment tracker"],
-    ["/brand-handover/", "تسليم الهوية البصرية", "/en/brand-handover/", "Brand handover page"],
+    ["/brand-handover/", "دليل الهوية البصرية", "/en/brand-handover/", "Brand guidelines"],
     ["/feedback-board/", "لوحة الملاحظات", "/en/feedback-board/", "Feedback board"],
     ["/cv-builder/", "منشئ السيرة الذاتية", "/en/cv-builder/", "CV builder"]
   ];
