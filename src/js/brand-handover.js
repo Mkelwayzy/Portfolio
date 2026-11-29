@@ -6,7 +6,7 @@
     gen: "Generate handover page", priv: "Your logo never leaves this browser. Nothing is uploaded.", need: "Choose a logo and enter the brand name first.", bad: "This file is not an image.",
     hTitle: "Brand handover", logoUse: "Logo on backgrounds", light: "On light", dark: "On dark (white version)", color: "On brand color (white version)", clear: "Clear space", clearN: "Keep a clear space around the logo equal to X, where X is one quarter of the logo height. Nothing else enters this area.",
     min: "Minimum size", minN: function (a, b) { return "Do not use the logo smaller than " + a + " px wide on screen or " + b + " mm wide in print."; }, palette: "Color palette", dl: "Download logo files", orig: "Original", white: "White", black: "Black", transp: "Transparent",
-    html: "Download handover page (HTML)", print: "Open print view", dont: "Please do not", donts: ["Stretch or squash the logo.", "Change its colors outside this palette.", "Add shadows or effects.", "Place it on busy backgrounds with low contrast."], gen2: "Prepared with the free brand handover tool at mkelwayzy.vercel.app", px: "px", mm: "mm", copy: "Copy", copied: "Copied", note: "Transparent: near-white background removed. White and black: solid versions."
+    html: "Download handover page (HTML)", print: "Open print view", dont: "Please do not", donts: ["Stretch or squash the logo.", "Change its colors outside this palette.", "Add shadows or effects.", "Place it on busy backgrounds with low contrast."], gen2: "Prepared with the free brand handover tool at mkelwayzy.vercel.app", px: "px", mm: "mm", copy: "Copy", copied: "Copied", note: "Transparent: near-white background removed. White and black: solid versions; a filled background is removed so only the mark remains."
   } : {
     name: "اسم العلامة", logo: "ارفع الشعار (PNG أو JPG أو SVG)", choose: "اختر الشعار", cols: "ألوان العلامة", addc: "+ أضف لوناً", rmc: "حذف", ext: "استخرج الألوان من الشعار", minpx: "أصغر حجم على الشاشة (بكسل)", minmm: "أصغر حجم في الطباعة (مم)",
     gen: "أنشئ صفحة التسليم", priv: "شعارك لا يغادر هذا المتصفح. لا يُرفع شيء.", need: "اختر الشعار واكتب اسم العلامة أولاً.", bad: "هذا الملف ليس صورة.",
@@ -28,6 +28,19 @@
     if (opaque > (n / 4) * 0.98) { for (var j = 0; j < n; j += 4) { var m = Math.min(p[j], p[j + 1], p[j + 2]); if (m > 245) p[j + 3] = 0; else if (m > 225) p[j + 3] = Math.round(p[j + 3] * (245 - m) / 20); } x.putImageData(d, 0, 0); }
     return c;
   }
+  function markOf(src) {
+    var w = src.width, h = src.height, x0 = src.getContext("2d"), d = x0.getImageData(0, 0, w, h), p = d.data, X0 = w, Y0 = h, X1 = 0, Y1 = 0, y, x, i;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 128) { if (x < X0) X0 = x; if (x > X1) X1 = x; if (y < Y0) Y0 = y; if (y > Y1) Y1 = y; }
+    if (X1 <= X0 || Y1 <= Y0) return src;
+    var mx = Math.max(2, Math.round((X1 - X0) * 0.06)), my = Math.max(2, Math.round((Y1 - Y0) * 0.06)), b = {}, tot = 0, ring = 0;
+    for (y = Y0; y <= Y1; y++) for (x = X0; x <= X1; x++) { if (x - X0 > mx && X1 - x > mx && y - Y0 > my && Y1 - y > my) continue; ring++; i = (y * w + x) * 4; if (p[i + 3] < 200) continue; var k = (p[i] >> 4) + "," + (p[i + 1] >> 4) + "," + (p[i + 2] >> 4); b[k] = b[k] || { n: 0, r: 0, g: 0, b: 0 }; b[k].n++; b[k].r += p[i]; b[k].g += p[i + 1]; b[k].b += p[i + 2]; tot++; }
+    var best = null; for (var q in b) if (!best || b[q].n > best.n) best = b[q];
+    if (!best || tot < 20 || tot < ring * 0.6 || best.n / tot < 0.6 || S.nobg) return src;
+    var bg = [best.r / best.n, best.g / best.n, best.b / best.n], c = document.createElement("canvas"); c.width = w; c.height = h; var cx = c.getContext("2d"), o = cx.createImageData(w, h), q2 = o.data, keep = 0, all = 0;
+    for (i = 0; i < p.length; i += 4) { q2[i] = p[i]; q2[i + 1] = p[i + 1]; q2[i + 2] = p[i + 2]; var a = p[i + 3]; if (a > 0) { var dd = Math.abs(p[i] - bg[0]) + Math.abs(p[i + 1] - bg[1]) + Math.abs(p[i + 2] - bg[2]); if (dd < 60) a = 0; else if (dd < 130) a = Math.round(a * (dd - 60) / 70); } q2[i + 3] = a; if (p[i + 3] > 128) { all++; if (a > 128) keep++; } }
+    if (keep < all * 0.01) return src;
+    cx.putImageData(o, 0, 0); return c;
+  }
   function solid(src, rgb) { var c = document.createElement("canvas"); c.width = src.width; c.height = src.height; var x = c.getContext("2d"); x.drawImage(src, 0, 0); var d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (var i = 0; i < p.length; i += 4) { p[i] = rgb[0]; p[i + 1] = rgb[1]; p[i + 2] = rgb[2]; } x.putImageData(d, 0, 0); return c; }
   function extract(src, k) {
     var c = document.createElement("canvas"), s = 64, w = src.width, h = src.height, r = Math.min(1, s / Math.max(w, h)); c.width = Math.max(1, Math.round(w * r)); c.height = Math.max(1, Math.round(h * r)); var x = c.getContext("2d"); x.drawImage(src, 0, 0, c.width, c.height);
@@ -45,8 +58,8 @@
   function pngUrl(c) { return c.toDataURL("image/png"); }
   function build() {
     var base = canvasOf(S.img, 2000), tr = transparentOf(base);
-    V = { orig: pngUrl(base), tr: pngUrl(tr), white: pngUrl(solid(tr, [255, 255, 255])), black: pngUrl(solid(tr, [0, 0, 0])), small: pngUrl(transparentOf(canvasOf(S.img, 900))) };
-    V.smallW = pngUrl(solid(transparentOf(canvasOf(S.img, 900)), [255, 255, 255]));
+    V = { orig: pngUrl(base), tr: pngUrl(tr), white: pngUrl(solid(markOf(tr), [255, 255, 255])), black: pngUrl(solid(markOf(tr), [0, 0, 0])), small: pngUrl(transparentOf(canvasOf(S.img, 900))) };
+    V.smallW = pngUrl(solid(markOf(transparentOf(canvasOf(S.img, 900))), [255, 255, 255]));
     return V;
   }
   function docHtml(forPrint) {
@@ -82,6 +95,7 @@
     box.appendChild(el("h2", "", T.dl)); var r = el("div", "pc-row"), s = slug(S.name);
     r.appendChild(dlLink(T.orig + " PNG", V.orig, s + "-logo-original.png")); r.appendChild(dlLink(T.transp + " PNG", V.tr, s + "-logo-transparent.png")); r.appendChild(dlLink(T.white + " PNG", V.white, s + "-logo-white.png")); r.appendChild(dlLink(T.black + " PNG", V.black, s + "-logo-black.png")); box.appendChild(r);
     box.appendChild(el("p", "pc-pn", T.note));
+    var tg = el("label", "pc-pn"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!S.nobg; cb.onchange = function () { S.nobg = cb.checked; build(); showOut(); }; tg.appendChild(cb); tg.appendChild(document.createTextNode(" " + (document.documentElement.lang === "ar" ? "الشعار فيه خلفية ملونة: لا تزيل الخلفية في النسخ البيضاء والسوداء" : "Keep the logo background in white and black versions"))); box.appendChild(tg);
     var r2 = el("div", "bh-acts");
     var h = el("a", "pc-cta", T.html); h.href = URL.createObjectURL(new Blob([docHtml(true)], { type: "text/html" })); h.download = s + "-brand-handover.html"; r2.appendChild(h);
     var p = el("button", "pc-lnk", T.print); p.type = "button"; p.onclick = function () { window.open(URL.createObjectURL(new Blob([docHtml(true)], { type: "text/html" })), "_blank"); }; r2.appendChild(p); box.appendChild(r2); out.appendChild(box);
