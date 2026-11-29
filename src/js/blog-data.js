@@ -1,5 +1,65 @@
 window.BLOG_POSTS = [
   {
+    "id": "c117",
+    "series": "basics",
+    "titleAr": "تاريخ الجريد الحديث: من بعد الحرب العالمية التانية",
+    "titleEn": "History of the Modern Grid",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgUvE_Qlrcx/",
+    "comingSoon": false,
+    "captionAr": "تاريخ الجريد الحديث: من بعد الحرب العالمية التانية.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجريد #تاريخ_التصميم #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c117/s-1.jpg",
+      "assets/blog/c117/s-2.jpg",
+      "assets/blog/c117/s-3.jpg",
+      "assets/blog/c117/s-4.jpg",
+      "assets/blog/c117/s-5.jpg",
+      "assets/blog/c117/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c116",
+    "series": "basics",
+    "titleAr": "الجريد في التصميم: شبكة بتنظّم المحتوى",
+    "titleEn": "Grid in Design",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgUoKFnlrd5/",
+    "comingSoon": false,
+    "captionAr": "الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الجريد #تصميم_جرافيك #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c116/s-1.jpg",
+      "assets/blog/c116/s-2.jpg",
+      "assets/blog/c116/s-3.jpg",
+      "assets/blog/c116/s-4.jpg",
+      "assets/blog/c116/s-5.jpg",
+      "assets/blog/c116/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c115",
+    "series": "basics",
+    "titleAr": "الألوان المتجاورة: ألوان جنب بعض",
+    "titleEn": "Analogous Colors",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgUiGiIlhx_/",
+    "comingSoon": false,
+    "captionAr": "الألوان المتجاورة: ألوان جنب بعض.المصدر: Analogous colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#الألوان_المتجاورة #نظرية_الألوان #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c115/s-1.jpg",
+      "assets/blog/c115/s-2.jpg",
+      "assets/blog/c115/s-3.jpg",
+      "assets/blog/c115/s-4.jpg",
+      "assets/blog/c115/s-5.jpg",
+      "assets/blog/c115/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
     "id": "c114",
     "series": "basics",
     "titleAr": "السيريف والسان سيريف",
