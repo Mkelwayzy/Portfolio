@@ -1,0 +1,92 @@
+# Mostafa Khaled (مصطفى خالد)
+
+> Senior 2D and 3D graphic designer in Cairo, Egypt. Brand identity, Arabic typography, social media design, packaging, 3D product visualization and CV design. The site is fully bilingual: Arabic under /ar/ and English under /en/. Portfolio projects are shown as published.
+
+## Main pages
+- [Home (English)](https://mkelwayzy.vercel.app/en/)
+- [الرئيسية (عربي)](https://mkelwayzy.vercel.app/ar/)
+- [Portfolio app](https://mkelwayzy.vercel.app/)
+- [Free CV builder](https://mkelwayzy.vercel.app/en/cv-builder/)
+- [CV templates](https://mkelwayzy.vercel.app/en/cv-templates/)
+- [Articles (English)](https://mkelwayzy.vercel.app/en/articles/)
+- [المقالات (عربي)](https://mkelwayzy.vercel.app/articles/)
+- [Blog (English)](https://mkelwayzy.vercel.app/en/blog/)
+- [المدونة (عربي)](https://mkelwayzy.vercel.app/blog/)
+
+## Feeds and sitemap
+- [Sitemap](https://mkelwayzy.vercel.app/sitemap.xml)
+- [RSS English](https://mkelwayzy.vercel.app/en/feed.xml)
+- [RSS Arabic](https://mkelwayzy.vercel.app/feed.xml)
+- [Atom English](https://mkelwayzy.vercel.app/en/atom.xml)
+- [Atom Arabic](https://mkelwayzy.vercel.app/atom.xml)
+
+## Contact
+- WhatsApp and Instagram: @beigestudio.eg (https://www.instagram.com/beigestudio.eg/)
+- Behance: https://www.behance.net/Mkelwayzy
+- Email: mkelwayzy@gmail.com
+
+## English articles
+- [Ten Designers, One Poster Each: What the Design Museum's Birthday Posters Say About the Language of Signs and Minimalism](https://mkelwayzy.vercel.app/en/articles/design-museum-10-year-posters-calvert-ive.html): A design reading of the posters for the tenth anniversary of the Design Museum in Kensington, from Margaret Calvert's yellow road sign to th
+- [The Cairo Typeface: A Design Reading of an Open-License Arabic Font from Cairo and What the OFL License Means for Designers](https://mkelwayzy.vercel.app/en/articles/cairo-arabic-typeface-ofl-review.html): Arabic fonts series: a design reading of Mohamed Gaber's Cairo typeface: its Titillium Web origin, its Kufic style and weight axis, and the 
+- [The Thmanyah Typeface: A Design Reading of a Free Arabic Font for Commercial Use, and What Its License Restricts](https://mkelwayzy.vercel.app/en/articles/thmanyah-arabic-typeface-review-2026.html): Arabic fonts series: an analysis of the Thmanyah typeface in terms of idea, its three families, weights and advanced features, with a docume
+- [The Egyptian Museum in Turin Renews Its Identity: What Does It Mean to Rewrite Hieroglyphs by Hand?](https://mkelwayzy.vercel.app/en/articles/egyptian-museum-turin-new-identity-2026.html): A design analysis of the Egyptian Museum in Turin's new identity by Migliore+Servetto: the water symbol inspired by hieroglyphs and the hier
+- [Caixa's New Identity: How Do You Renew a 165-Year-Old Brand Without Losing Its Customers?](https://mkelwayzy.vercel.app/en/articles/caixa-rebrand-tatil-design-2026.html): A design analysis of Tátil Design's renewal of the Brazilian bank Caixa's identity: the X as a symbol of contrast, the mix of capital and lo
+- [Pantone's Color of the Year Is Not a Design Brief: How to Handle the Leaked Aqua Splash](https://mkelwayzy.vercel.app/en/articles/pantone-color-of-the-year-2027-what-we-know.html): Pantone has not officially announced its 2027 color. We separate what is confirmed from what is leaked, then explain as a designer how a col
+- [Visa's 2026 Identity: Why Cropping the V Is a Smarter Move Than Redrawing the Logo](https://mkelwayzy.vercel.app/en/articles/visa-logo-refresh-base-design-2026.html): A design analysis of Visa's identity update by Base Design: the shortened symbol, the Visa Sans typeface and the colored frame element. What
+- [Reel: Negative Space](https://mkelwayzy.vercel.app/en/p/r5.html): Negative space: the empty area around the subject is what makes the main element stand out. Source: Wikipedia. Reel topic: negative space in
+- [Reel: Color Wheel & Complementary Colors](https://mkelwayzy.vercel.app/en/p/r4.html): The color wheel: primary, secondary and tertiary colors, and opposite colors complement each other. Source: Wikipedia. Reel topic: the color
+- [Reel: Rule of Thirds in Composition](https://mkelwayzy.vercel.app/en/p/r3.html): Rule of thirds: split the frame into nine parts and put the key element on an intersection. Source: Wikipedia. Reel topic: the rule of third
+- [Rule of Thirds](https://mkelwayzy.vercel.app/en/p/c101.html): Rule of thirds: how to divide the frame. Source: Rule of thirds - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
+- [The Color Wheel](https://mkelwayzy.vercel.app/en/p/c102.html): The color wheel: from primary to secondary. Source: Color wheel - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
+- [Complementary Colors](https://mkelwayzy.vercel.app/en/p/c103.html): Complementary colors: a color and its opposite. Source: Complementary colors - Wikipedia. Follow us for more graphic design basics ➡️ Contac
+- [Gestalt: Proximity & Similarity](https://mkelwayzy.vercel.app/en/p/c104.html): Gestalt: proximity and similarity. The eye groups things on its own. Source: Gestalt psychology - Wikipedia. Follow us for more graphic desi
+- [Gestalt: Closure & Continuity](https://mkelwayzy.vercel.app/en/p/c105.html): Gestalt: closure and continuity. The eye completes what is missing. Source: Gestalt psychology - Wikipedia. Follow us for more graphic desig
+- [Visual Hierarchy](https://mkelwayzy.vercel.app/en/p/c106.html): Visual hierarchy: what does the eye see first? Source: Visual hierarchy - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
+- [Negative Space](https://mkelwayzy.vercel.app/en/p/c107.html): Negative space: emptiness is part of the design. Source: Negative space - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
+- [Raster vs Vector](https://mkelwayzy.vercel.app/en/p/c108.html): Raster and vector: pixels or equations? Source: Vector graphics - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
+- [Text Contrast](https://mkelwayzy.vercel.app/en/p/c109.html): Text contrast: can the text be read or not? Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more graphic design basics ➡️ Conta
+- [Text on Images](https://mkelwayzy.vercel.app/en/p/c110.html): Problem: the text is hard to see on the image. The problem and the fix. Source: WCAG 2.1 - W3C Understanding SC 1.4.3. Follow us for more gr
+- [Too Many Typefaces](https://mkelwayzy.vercel.app/en/p/c111.html): Problem: too many typefaces. The problem and the fix. Source: Typeface - Wikipedia. Follow us for more graphic design basics ➡️ Contact: det
+- [Why Logos Need Vector](https://mkelwayzy.vercel.app/en/p/c112.html): Problem: the logo falls apart when it is enlarged. The problem and the fix. Source: Vector graphics - Wikipedia. Follow us for more graphic 
+- [The Bauhaus](https://mkelwayzy.vercel.app/en/p/c7.html): The Bauhaus: a German school that joined handcraft and fine arts from 1919 to 1933. Today's topic: design history, the Bauhaus. Follow us fo
+- [Typography Basics](https://mkelwayzy.vercel.app/en/p/c8.html): Kerning, leading, x-height and serifs: typography basics in 5 slides. Today's topic: typography basics. Follow us for more graphic design ba
+- [Color Basics](https://mkelwayzy.vercel.app/en/p/c9.html): RGB and CMYK: screens emit light and print uses ink. Today's topic: color basics. Follow us for more graphic design basics ➡️ The designs we
+- [Adinkra Symbols](https://mkelwayzy.vercel.app/en/p/c1.html): Adinkra symbols from Ghana: a stamp cut from a gourd and ink made from tree bark, and every symbol has a meaning. Part 1 of the series "Desi
+- [Kente Cloth](https://mkelwayzy.vercel.app/en/p/c2.html): Kente: narrow strips 4 inches wide are sewn together, and every pattern has a name. Part 2 of the series "Design and African Civilization". 
+- [Adire Textiles](https://mkelwayzy.vercel.app/en/p/c3.html): Adire from Nigeria: tie and indigo dye, and the white space is part of the design. Part 3 of the series "Design and African Civilization". N
+- [Bogolanfini (Mud Cloth)](https://mkelwayzy.vercel.app/en/p/c4.html): Bogolanfini from Mali: mud cloth, and its symbols tell a proverb or a song. Part 4 of the series "Design and African Civilization". Next: pa
+- [Ndebele House Art](https://mkelwayzy.vercel.app/en/p/c5.html): Ndebele houses in South Africa: thick lines and strong colors that can be read from far away. Part 5 of the series "Design and African Civil
+- [Ge'ez Script](https://mkelwayzy.vercel.app/en/p/c6.html): Ge'ez script (Fidel): 26 letters, each with 7 forms, more than 200 symbols. Part 6 of the series "Design and African Civilization". Follow u
+
+## Arabic articles and posts
+- [عشرة مصممين وملصق واحد لكل منهم: ماذا تقول ملصقات عيد ميلاد متحف التصميم في لندن عن لغة الإشارات والحد الأدنى؟](https://mkelwayzy.vercel.app/articles/design-museum-10-year-posters-calvert-ive.html): قراءة تصميمية في ملصقات الذكرى العاشرة لمتحف التصميم في كنسينغتون، من لافتة مارغريت كالفرت الصفراء إلى ملصق جوني آيف ومصممين آخرين.
+- [خط Cairo: قراءة تصميمية في خط عربي مفتوح الترخيص من القاهرة وما تعنيه رخصة OFL للمصمم](https://mkelwayzy.vercel.app/articles/cairo-arabic-typeface-ofl-review.html): سلسلة خطوط عربية: قراءة تصميمية في خط Cairo لمحمد جابر: أصله من Titillium Web وأسلوبه الكوفي ومحور الوزن، وحدود ترخيص OFL مقابل الخطوط المقي
+- [خط ثمانية: قراءة تصميمية في خط عربي مجاني للاستخدام التجاري وما يقيّده ترخيصه](https://mkelwayzy.vercel.app/articles/thmanyah-arabic-typeface-review-2026.html): سلسلة خطوط عربية: تحليل خط ثمانية من حيث الفكرة والعائلات الثلاث والأوزان والميزات المتقدمة، مع ملخص موثّق لترخيصه وحدود استخدامه في الشعارا
+- [المتحف المصري في تورينو يجدد هويته: ماذا يعني أن تُعاد كتابة الهيروغليفية بخط اليد؟](https://mkelwayzy.vercel.app/articles/egyptian-museum-turin-new-identity-2026.html): تحليل تصميمي لهوية المتحف المصري في تورينو الجديدة من Migliore+Servetto: رمز الماء المستلهم من الهيروغليفية والخط الهيراطيقي، واستبدال Bodon
+- [هوية Caixa الجديدة: كيف تُجدَّد علامة عمرها 165 عاماً دون أن تفقد عملاءها؟](https://mkelwayzy.vercel.app/articles/caixa-rebrand-tatil-design-2026.html): تحليل تصميمي لتجديد هوية بنك Caixa البرازيلي على يد Tátil Design: الحرف X رمزاً للتناقض، وتباين الحروف الكبيرة والصغيرة، والرسوم المستلهمة م
+- [لون العام من بانتون ليس موجزاً تصميمياً: كيف تتعامل مع Aqua Splash المسرّب](https://mkelwayzy.vercel.app/articles/pantone-color-of-the-year-2027-what-we-know.html): بانتون لم تعلن لون 2027 رسمياً. نفرّق بين المؤكد والمسرّب، ثم نشرح بمنطق المصمم كيف يوظَّف لون بهذه الخفة في الهوية والطباعة والنص العربي.
+- [هوية فيزا 2026: لماذا يعدّ قصّ حرف V قراراً أذكى من تغيير الشعار؟](https://mkelwayzy.vercel.app/articles/visa-logo-refresh-base-design-2026.html): تحليل تصميمي لتحديث هوية فيزا على يد Base Design: الرمز المختصر، خط Visa Sans، والعنصر الملوّن. ما القرارات الصائبة، وأين المخاطرة، وماذا نأ
+- [ريل: المساحة السلبية في التصميم](https://mkelwayzy.vercel.app/p/r5.html): المساحة السلبية: الفراغ حوالين الموضوع هو اللي بيخلّي الأساسي يبان. المصدر: Wikipedia. موضوع الريل: المساحة السلبية (Negative space) في التص
+- [ريل: عجلة الألوان والألوان المتكاملة](https://mkelwayzy.vercel.app/p/r4.html): عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia. موضوع الريل: عجلة الألوان والألوان المتكاملة. للتواصل: 
+- [ريل: قاعدة الأثلاث في التكوين](https://mkelwayzy.vercel.app/p/r3.html): قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia. موضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.
+- [قاعدة الأثلاث](https://mkelwayzy.vercel.app/p/c101.html): قاعدة الأثلاث: ازاي تقسّم الكادر.المصدر: Rule of thirds - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [عجلة الألوان](https://mkelwayzy.vercel.app/p/c102.html): عجلة الألوان: من الأساسي للثانوي.المصدر: Color wheel - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [الألوان المتكاملة](https://mkelwayzy.vercel.app/p/c103.html): الألوان المتكاملة: اللون ونقيضه.المصدر: Complementary colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [الجشطالت: القرب والتشابه](https://mkelwayzy.vercel.app/p/c104.html): الجشطالت: القرب والتشابه: العين بتجمّع لوحدها.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في
+- [الجشطالت: الإغلاق والاستمرار](https://mkelwayzy.vercel.app/p/c105.html): الجشطالت: الإغلاق والاستمرار: العين بتكمّل الناقص.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانا
+- [التسلسل البصري](https://mkelwayzy.vercel.app/p/c106.html): التسلسل البصري: إيه أول حاجة العين تشوفها؟.المصدر: Visual hierarchy - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
+- [المساحة السلبية](https://mkelwayzy.vercel.app/p/c107.html): المساحة السلبية: الفراغ جزء من التصميم.المصدر: Negative space - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [الراستر مقابل الفكتور](https://mkelwayzy.vercel.app/p/c108.html): الراستر والفكتور: بكسلات ولا معادلات؟.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [التباين في النص](https://mkelwayzy.vercel.app/p/c109.html): التباين في النص: نص يتقري ولا لأ؟.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
+- [النص على الصور: المشكلة والحل](https://mkelwayzy.vercel.app/p/c110.html): مشكلة: النص مش باين على الصورة: المشكلة والحل.المصدر: WCAG 2.1 - W3C Understanding SC 1.4.3.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البي
+- [مشكلة: خطوط كتير](https://mkelwayzy.vercel.app/p/c111.html): مشكلة: خطوط كتير: المشكلة والحل.المصدر: Typeface - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
+- [مشكلة: اللوجو بيبوظ لما يكبر](https://mkelwayzy.vercel.app/p/c112.html): مشكلة: اللوجو بيبوّظ لما يكبر: المشكلة والحل.المصدر: Vector graphics - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
+- [الباوهاوس](https://mkelwayzy.vercel.app/p/c7.html): الباوهاوس: مدرسة ألمانية جمعت الحرف اليدوية بالفنون الجميلة من 1919 لـ 1933. موضوع النهارده: تاريخ التصميم، الباوهاوس. تابعنا لمزيد من أساسي
+- [أساسيات التايبوغرافي](https://mkelwayzy.vercel.app/p/c8.html): الكيرنج والليدينج وارتفاع x والسيريف: أساسيات التايبوغرافي في 5 سلايدات. موضوع النهارده: أساسيات التايبوغرافي. تابعنا لمزيد من أساسيات الجرا
+- [أساسيات الألوان](https://mkelwayzy.vercel.app/p/c9.html): RGB وCMYK: الشاشة بتطلّع ضوء والطباعة بتستخدم حبر. موضوع النهارده: أساسيات الألوان. تابعنا لمزيد من أساسيات الجرافيك ➡️ التصاميم اتعملت بمسا
+- [رموز الأدينكرا](https://mkelwayzy.vercel.app/p/c1.html): رموز الأدينكرا من غانا: ختم من قرعة وحبر من لحاء شجرة، وكل رمز ليه معنى. الجزء 1 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 2
+- [الكنتي](https://mkelwayzy.vercel.app/p/c2.html): الكنتي: شرايط ضيقة بعرض 4 بوصات بتتخيط مع بعض، وكل نقشة ليها اسم. الجزء 2 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 3: الأدي
+- [الأدير](https://mkelwayzy.vercel.app/p/c3.html): الأدير من نيجيريا: ربط وصبغ بالنيلة، والمساحة البيضا جزء من التصميم. الجزء 3 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 4: ال
+- [البوغولانفيني](https://mkelwayzy.vercel.app/p/c4.html): البوغولانفيني من مالي: قماش الطين، والرموز فيه بتحكي مثل أو أغنية. الجزء 4 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 5: بيوت
+- [بيوت الندبيلي](https://mkelwayzy.vercel.app/p/c5.html): بيوت الندبيلي في جنوب أفريقيا: خطوط سميكة وألوان قوية بتتقري من بعيد. الجزء 5 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 6: ا
+- [الخط الجعزي](https://mkelwayzy.vercel.app/p/c6.html): الخط الجعزي (الفيدل): 26 حرف، كل واحد ليه 7 أشكال، أكتر من 200 رمز. الجزء 6 من سلسلة "التصميم والحضارة الأفريقية". تابعنا بسلسلة جديدة بكرة 

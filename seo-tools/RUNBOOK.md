@@ -28,3 +28,8 @@ Number published, titles and URLs, URLs submitted to IndexNow, what is in the qu
 - PDF: pdf-lib + fontkit (assets/vendor, loaded on download), IBM Plex Sans Arabic embedded (assets/cv/fonts). DOCX: hand-built single column file.
 - Layout and bidi are shared by preview and PDF. After any change to cv-builder.js, test with /tmp/gen.js style script: build all 3 templates x ar/en, check 1 page A4, render PDF and DOCX (soffice) and look at them.
 - New CV page URLs go in the sitemap automatically and need IndexNow.
+
+## Feeds, llms.txt, keyword plan
+- gen-pages.js writes /feed.xml, /atom.xml, /en/feed.xml, /en/atom.xml (latest 60 items per language) and /llms.txt on every build. Nothing to do per article.
+- Keyword plan: seo-tools/KEYWORD_PLAN.md.
+- A news sitemap is not used: Google News needs publisher approval and the content is not news.

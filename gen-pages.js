@@ -44,7 +44,7 @@ function shell(o) {
 <html lang="${lang}" dir="${dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("mk-theme-v1");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}">
-<meta name="google-site-verification" content="9BSYtdAqqqV0vR0udLDIsrIwBrKbiDhrF4oJxQ9mgLw"><link rel="canonical" href="${o.url}">${alts}${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
+<meta name="google-site-verification" content="9BSYtdAqqqV0vR0udLDIsrIwBrKbiDhrF4oJxQ9mgLw"><link rel="canonical" href="${o.url}"><link rel="alternate" type="application/rss+xml" title="${o.lang === "en" ? "Mostafa Khaled - Articles (RSS)" : "مصطفى خالد - المقالات (RSS)"}" href="${o.lang === "en" ? "/en/feed.xml" : "/feed.xml"}"><link rel="alternate" type="application/atom+xml" title="Atom" href="${o.lang === "en" ? "/en/atom.xml" : "/atom.xml"}">${alts}${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 <meta property="og:type" content="${o.type || "website"}"><meta property="og:site_name" content="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><meta property="og:locale" content="${lang === "ar" ? "ar_EG" : "en_US"}"><meta property="og:url" content="${o.url}"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:alt" content="${esc(o.ogAlt || o.title)}">${o.ogw ? `<meta property="og:image:width" content="${o.ogw}"><meta property="og:image:height" content="${o.ogh}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
 ${o.type === "article" ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}"><meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
@@ -307,6 +307,35 @@ const xml = urls.map((u) => {
 }).join("\n");
 w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xml}\n</urlset>\n`);
 w("robots.txt", `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /supabase/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+
+// ---------- feeds (RSS + Atom per language) and llms.txt ----------
+{
+  const X = (t) => String(t == null ? "" : t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const feedItems = (lang) => {
+    const en = lang === "en", it = [];
+    for (const a of articles) {
+      if (en && !ENART[a.slug]) continue;
+      const E = ENART[a.slug];
+      it.push({ url: en ? `${ORIGIN}/en/articles/${a.slug}.html` : `${ORIGIN}/articles/${a.slug}.html`, title: en ? E.title : a.titleAr, desc: en ? E.desc : a.descAr, date: String(a.date).slice(0, 10), cat: en ? E.cat : a.cat, img: `${ORIGIN}/assets/articles/${a.slug}${en ? "-en" : ""}.jpg` });
+    }
+    for (const p of posts) {
+      const cap = en ? plain(BEN[p.id] || p.captionEn || "") : plain(p.captionAr || p.captionEn || "");
+      it.push({ url: en ? `${ORIGIN}/en/p/${p.id}.html` : `${ORIGIN}/p/${p.id}.html`, title: en ? p.titleEn : p.titleAr, desc: (cap || (en ? p.titleEn : p.titleAr)).slice(0, 300), date: String(p.date || "").slice(0, 10), cat: en ? "Instagram" : "إنستجرام", img: `${ORIGIN}/${p.slides[0]}` });
+    }
+    return it.filter((x) => x.title && /^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60);
+  };
+  for (const lang of ["ar", "en"]) {
+    const en = lang === "en", it = feedItems(lang), base = en ? "/en" : "", self = `${ORIGIN}${base}/feed.xml`, atomSelf = `${ORIGIN}${base}/atom.xml`;
+    const title = en ? "Mostafa Khaled - Graphic design articles and work" : "مصطفى خالد - مقالات وأعمال جرافيك ديزاين";
+    const sub = en ? "Practical graphic design articles, Arabic typography and branding notes by Mostafa Khaled, Cairo." : "مقالات جرافيك ديزاين عملية وملاحظات عن الخط العربي والهوية البصرية بقلم مصطفى خالد، القاهرة.";
+    const home = `${ORIGIN}/${lang}/`, rfc = (d) => new Date(d + "T09:00:00Z").toUTCString(), iso = (d) => d + "T09:00:00Z";
+    const last = it.length ? it[0].date : today;
+    w(`${base ? "en/" : ""}feed.xml`.replace(/^\//, ""), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>${X(title)}</title><link>${home}</link><description>${X(sub)}</description><language>${lang}</language><lastBuildDate>${rfc(last)}</lastBuildDate><atom:link href="${self}" rel="self" type="application/rss+xml"/>\n${it.map((x) => `<item><title>${X(x.title)}</title><link>${x.url}</link><guid isPermaLink="true">${x.url}</guid><pubDate>${rfc(x.date)}</pubDate><category>${X(x.cat || "")}</category><description>${X(x.desc)}</description><media:content url="${X(x.img)}" medium="image"/></item>`).join("\n")}\n</channel></rss>\n`);
+    w(`${base ? "en/" : ""}atom.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}"><title>${X(title)}</title><subtitle>${X(sub)}</subtitle><link href="${atomSelf}" rel="self"/><link href="${home}"/><id>${home}</id><updated>${iso(last)}</updated><author><name>${en ? "Mostafa Khaled" : "مصطفى خالد"}</name><uri>${ORIGIN}/</uri></author>\n${it.map((x) => `<entry><title>${X(x.title)}</title><link href="${x.url}"/><id>${x.url}</id><updated>${iso(x.date)}</updated><summary>${X(x.desc)}</summary></entry>`).join("\n")}\n</feed>\n`);
+  }
+  const lst = (lang) => feedItems(lang).slice(0, 40).map((x) => `- [${x.title}](${x.url}): ${String(x.desc).replace(/\s+/g, " ").slice(0, 140)}`).join("\n");
+  w("llms.txt", `# Mostafa Khaled (مصطفى خالد)\n\n> Senior 2D and 3D graphic designer in Cairo, Egypt. Brand identity, Arabic typography, social media design, packaging, 3D product visualization and CV design. The site is fully bilingual: Arabic under /ar/ and English under /en/. Portfolio projects are shown as published.\n\n## Main pages\n- [Home (English)](${ORIGIN}/en/)\n- [الرئيسية (عربي)](${ORIGIN}/ar/)\n- [Portfolio app](${ORIGIN}/)\n- [Free CV builder](${ORIGIN}/en/cv-builder/)\n- [CV templates](${ORIGIN}/en/cv-templates/)\n- [Articles (English)](${ORIGIN}/en/articles/)\n- [المقالات (عربي)](${ORIGIN}/articles/)\n- [Blog (English)](${ORIGIN}/en/blog/)\n- [المدونة (عربي)](${ORIGIN}/blog/)\n\n## Feeds and sitemap\n- [Sitemap](${ORIGIN}/sitemap.xml)\n- [RSS English](${ORIGIN}/en/feed.xml)\n- [RSS Arabic](${ORIGIN}/feed.xml)\n- [Atom English](${ORIGIN}/en/atom.xml)\n- [Atom Arabic](${ORIGIN}/atom.xml)\n\n## Contact\n- WhatsApp and Instagram: @beigestudio.eg (${IG})\n- Behance: ${BEH}\n- Email: mkelwayzy@gmail.com\n\n## English articles\n${lst("en")}\n\n## Arabic articles and posts\n${lst("ar")}\n`);
+}
 fs.writeFileSync("urls.txt", urls.map((u) => u.loc).join("\n") + "\n");
 { let h = fs.readFileSync("Portfolio.html", "utf8"); h = h.replace(/\/\*CDNMAP\*\/[\s\S]*?\/\*END\*\//, "/*CDNMAP*/" + JSON.stringify(CDN) + "/*END*/"); fs.writeFileSync("Portfolio.html", h); fs.writeFileSync("index.html", h); }
 console.log("pages", urls.length, "posts", posts.length, "articles", articles.length, "key", !!KEY);
