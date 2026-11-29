@@ -3,7 +3,7 @@
   "use strict";
   var EP = window.__PK_ENDPOINT || "https://anvadgrhanqewgxygisg.supabase.co/functions/v1/admin-passkey";
   var APIKEY = (window.PORTFOLIO_SUPABASE_CONFIG || {}).publishableKey || "";
-  var HINT = "mk-pk-hint-v1";
+  var HINT = "mk-pk-hint-v1", CRED = "mk-pk-cred-v1", lastCred = "";
   var L = function (en, ar) { return window.__L ? window.__L(en, ar) : en; };
   var $ = function (id) { return document.getElementById(id); };
   function b64u(buf) { var u = new Uint8Array(buf), s = ""; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -35,7 +35,7 @@
     return (H.client() ? Promise.resolve() : H.init()).then(function () {
       return call("auth-options");
     }).then(function (o) {
-      return navigator.credentials.get({ publicKey: { challenge: unb64u(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: "required", allowCredentials: [] } });
+      return navigator.credentials.get({ publicKey: { challenge: unb64u(o.challenge), rpId: o.rpId, timeout: o.timeout, userVerification: "required", allowCredentials: (function () { try { var id = localStorage.getItem(CRED); return id ? [{ type: "public-key", id: unb64u(id), transports: ["internal"] }] : []; } catch (e) { return []; } })() } });
     }).then(function (c) {
       if (!c) throw new Error("none");
       var r = c.response;
@@ -76,12 +76,27 @@
     return token().then(function (t) {
       if (!t) throw new Error("auth");
       return call("reg-options", {}, t).then(function (o) {
-        return navigator.credentials.create({ publicKey: { challenge: unb64u(o.challenge), rp: o.rp, user: { id: unb64u(o.user.id), name: o.user.name, displayName: o.user.displayName }, pubKeyCredParams: o.pubKeyCredParams, timeout: o.timeout, attestation: "none", excludeCredentials: (o.excludeCredentials || []).map(function (x) { return { type: "public-key", id: unb64u(x.id) }; }), authenticatorSelection: o.authenticatorSelection } });
+        var base = { challenge: unb64u(o.challenge), rp: o.rp, user: { id: unb64u(o.user.id), name: o.user.name, displayName: o.user.displayName }, timeout: o.timeout, attestation: "none" };
+        var ex = (o.excludeCredentials || []).map(function (x) { return { type: "public-key", id: unb64u(x.id) }; });
+        var attempts = [
+          Object.assign({}, base, { pubKeyCredParams: o.pubKeyCredParams, excludeCredentials: ex, authenticatorSelection: o.authenticatorSelection }),
+          Object.assign({}, base, { pubKeyCredParams: [{ type: "public-key", alg: -7 }], authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "discouraged", requireResidentKey: false, userVerification: "required" } }),
+          Object.assign({}, base, { pubKeyCredParams: [{ type: "public-key", alg: -7 }], authenticatorSelection: { residentKey: "discouraged", requireResidentKey: false, userVerification: "required" } })
+        ];
+        var tried = 0;
+        function go() {
+          return navigator.credentials.create({ publicKey: attempts[tried] }).catch(function (e) {
+            var n = e && e.name;
+            if (tried < attempts.length - 1 && (n === "NotReadableError" || n === "UnknownError" || n === "NotSupportedError" || n === "ConstraintError" || n === "DataError")) { tried++; return go(); }
+            throw e;
+          });
+        }
+        return go();
       }).then(function (c) {
-        var r = c.response;
+        var r = c.response; lastCred = b64u(c.rawId);
         return call("reg-verify", { label: L("Phone", "الهاتف") + " " + new Date().toISOString().slice(0, 10), credential: { id: c.id, rawId: b64u(c.rawId), type: c.type, response: { clientDataJSON: b64u(r.clientDataJSON), attestationObject: b64u(r.attestationObject), transports: r.getTransports ? r.getTransports() : [] } } }, t);
       });
-    }).then(function () { try { localStorage.setItem(HINT, "1"); } catch (e) {} status(L("Fingerprint enabled on this phone.", "تم تفعيل البصمة على هذا الهاتف.")); showLoginBtn(); return refresh(); })
+    }).then(function () { try { localStorage.setItem(HINT, "1"); } catch (e) {} try { localStorage.setItem(CRED, lastCred); } catch (e) {} status(L("Fingerprint enabled on this phone.", "تم تفعيل البصمة على هذا الهاتف.")); showLoginBtn(); return refresh(); })
       .catch(function (e) { status(msg(e)); }).then(function () { btn.disabled = false; });
   }
   function showLoginBtn() {
