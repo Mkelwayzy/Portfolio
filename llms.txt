@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Le Murmure Typeface: An Open-Source Display Font That Won the Red Dot Grand Prix](https://mkelwayzy.vercel.app/en/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): A look at Le Murmure by Jérémy Landes, made for the Murmure agency identity: doubled letters, random alternates and the SIL OFL licence. Wha
 - [105 Victoria Street Identity: How an Office Building Became a Members' Club With a Quiet Mark](https://mkelwayzy.vercel.app/en/articles/105-victoria-street-identity-without-membership-2026.html): Without builds a London office identity on membership instead of a loud logo: a hidden 105 in the lettering, Lock Serif, and motion that fol
 - [Spotify Sessions Identity: How a Dull Ad Webinar Became a Visual Carnival on One Typeface](https://mkelwayzy.vercel.app/en/articles/spotify-sessions-identity-human-after-all-2026.html): Human After All redesigns Spotify Sessions with a maximalist identity held together by one type family and 3D icons drawn from streaming dat
 - [Byron's New Identity: Blackletter and One Blue for Restaurants With Many Identities](https://mkelwayzy.vercel.app/en/articles/byron-burgers-rebrand-interstate-blackletter-2026.html): Interstate redesigns UK burger chain Byron with a Blackletter-inspired wordmark and a black, white and blue palette. A design reading of the
@@ -65,9 +66,9 @@
 - [The Bauhaus](https://mkelwayzy.vercel.app/en/p/c7.html): The Bauhaus: a German school that joined handcraft and fine arts from 1919 to 1933. Today's topic: design history, the Bauhaus. Follow us fo
 - [Typography Basics](https://mkelwayzy.vercel.app/en/p/c8.html): Kerning, leading, x-height and serifs: typography basics in 5 slides. Today's topic: typography basics. Follow us for more graphic design ba
 - [Color Basics](https://mkelwayzy.vercel.app/en/p/c9.html): RGB and CMYK: screens emit light and print uses ink. Today's topic: color basics. Follow us for more graphic design basics ➡️ The designs we
-- [Adinkra Symbols](https://mkelwayzy.vercel.app/en/p/c1.html): Adinkra symbols from Ghana: a stamp cut from a gourd and ink made from tree bark, and every symbol has a meaning. Part 1 of the series "Desi
 
 ## Arabic articles and posts
+- [خط Le Murmure: خط عناوين مفتوح المصدر فاز بالجائزة الكبرى في Red Dot](https://mkelwayzy.vercel.app/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): قراءة في خط Le Murmure الذي صممه Jérémy Landes لهوية وكالة Murmure: أحرف مزدوجة وبدائل عشوائية وترخيص SIL OFL. ماذا نتعلم منه كمصممين، ومتى 
 - [هوية 105 Victoria Street: كيف تتحول بناية مكاتب إلى نادٍ للأعضاء بعلامة هادئة](https://mkelwayzy.vercel.app/articles/105-victoria-street-identity-without-membership-2026.html): استوديو Without يبني هوية مبنى مكاتب في لندن على فكرة العضوية بدل الشعار الصاخب: كلمة 105 مخبأة في الحروف وخط Lock Serif وحركة تحاكي الشمس. 
 - [هوية Spotify Sessions: كيف تحوّل ندوة إعلانية مملة إلى كرنفال بصري بخط واحد](https://mkelwayzy.vercel.app/articles/spotify-sessions-identity-human-after-all-2026.html): استوديو Human After All يعيد تصميم Spotify Sessions بهوية مكتظة مبنية على عائلة خط واحدة وأيقونات ثلاثية الأبعاد من بيانات البث. قراءة تصميم
 - [هوية Byron الجديدة: خط Blackletter وأزرق واحد لسبعة مطاعم بسبع هويات](https://mkelwayzy.vercel.app/articles/byron-burgers-rebrand-interstate-blackletter-2026.html): استوديو Interstate يعيد تصميم هوية سلسلة برجر Byron البريطانية بشعار مستوحى من خط Blackletter وألوان الأسود والأبيض والأزرق. قراءة تصميمية ف
@@ -107,4 +108,3 @@
 - [الباوهاوس](https://mkelwayzy.vercel.app/p/c7.html): الباوهاوس: مدرسة ألمانية جمعت الحرف اليدوية بالفنون الجميلة من 1919 لـ 1933. موضوع النهارده: تاريخ التصميم، الباوهاوس. تابعنا لمزيد من أساسي
 - [أساسيات التايبوغرافي](https://mkelwayzy.vercel.app/p/c8.html): الكيرنج والليدينج وارتفاع x والسيريف: أساسيات التايبوغرافي في 5 سلايدات. موضوع النهارده: أساسيات التايبوغرافي. تابعنا لمزيد من أساسيات الجرا
 - [أساسيات الألوان](https://mkelwayzy.vercel.app/p/c9.html): RGB وCMYK: الشاشة بتطلّع ضوء والطباعة بتستخدم حبر. موضوع النهارده: أساسيات الألوان. تابعنا لمزيد من أساسيات الجرافيك ➡️ التصاميم اتعملت بمسا
-- [رموز الأدينكرا](https://mkelwayzy.vercel.app/p/c1.html): رموز الأدينكرا من غانا: ختم من قرعة وحبر من لحاء شجرة، وكل رمز ليه معنى. الجزء 1 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 2

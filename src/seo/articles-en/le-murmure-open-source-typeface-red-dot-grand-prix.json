@@ -1,0 +1,95 @@
+{
+ "slug": "le-murmure-open-source-typeface-red-dot-grand-prix",
+ "title": "Le Murmure Typeface: An Open-Source Display Font That Won the Red Dot Grand Prix",
+ "desc": "A look at Le Murmure by Jérémy Landes, made for the Murmure agency identity: doubled letters, random alternates and the SIL OFL licence. What designers can learn, and when it does not fit.",
+ "kw": "display typeface, open source font, SIL OFL, Velvetyne, Le Murmure, typography",
+ "imgAlt": "Article cover: doubled-stroke M and N in a condensed style on a dark background",
+ "cat": "Typeface review",
+ "lead": "Le Murmure is a condensed Latin display typeface designed by Jérémy Landes of Studio Triple for the identity of the French agency Murmure, then released as open source through Velvetyne. It won the Red Dot Grand Prix in typography in 2018. This is not news, but it is a strong example of how one typeface can carry a whole identity, and where that stops working. I separate what the sources say from my own analysis.",
+ "sections": [
+  {
+   "h": "What the typeface is and who made it",
+   "p": [
+    "According to Studio Triple and the Velvetyne repository, Le Murmure is an open-source sans serif designed by Jérémy Landes for Murmure when the agency renewed its brand image, and released by Velvetyne Type Foundry. Alex Slobzheninov later added Cyrillic and George Triantafyllakos added Greek.",
+    "According to Beautiful Web Type, the family has one style (Regular 400) and about 655 glyphs."
+   ]
+  },
+  {
+   "h": "The design: tight compression and deliberate mismatch",
+   "p": [
+    "Studio Triple describes an editorial, elegant face that plays on a skilful mismatch between characters to create a unique rhythm. Its highly condensed proportions draw on magazine titling fonts, and details inspired by calligraphy and technique add character. It names Inga Plönig's Magnet as a major influence.",
+    "According to Red Dot, doubled letters such as M and N make the typography stand out. Beautiful Web Type adds doubled strokes, asymmetrical junctions and calligraphic gestures built into a rigid sans-serif skeleton."
+   ]
+  },
+  {
+   "h": "Random alternates",
+   "p": [
+    "The typeface includes many alternate glyphs triggered by a random OpenType function, according to Studio Triple. Beautiful Web Type says the feature makes adjacent or recurring letters shift in posture instead of locking into a predictable pattern.",
+    "Analysis: this is the closest a digital font gets to the feel of hand lettering. Randomness keeps a short headline from feeling mechanical, but the same text set twice can come out differently, so lock the final version before delivery."
+   ]
+  },
+  {
+   "h": "Why it won",
+   "p": [
+    "According to Red Dot, the jury found a brand image built entirely on a newly developed typeface courageous in the truest sense: it breaks with the idea of reading friendliness and demands a close look, and the playful, modern use of letter doubling and unusual ligatures is fun. Studio Triple also lists a Type Directors Club Certificate of Excellence and Gold at Club des DA 2019.",
+    "Analysis: the prize depends on context. This is a typeface that expresses the personality of a creative agency. The same choice could fail in a bank identity."
+   ]
+  },
+  {
+   "h": "The licence",
+   "p": [
+    "According to the Velvetyne repository, Le Murmure is licensed under the SIL Open Font License, Version 1.1. The repository history notes extended Latin support and a return to SIL OFL. In general that allows commercial use and modification under the licence terms. I recommend reading the full licence text before use."
+   ]
+  },
+  {
+   "h": "When it fits and when it does not",
+   "p": [
+    "According to Beautiful Web Type, the unusual proportions suit exhibition identities, editorial mastheads, book jackets and posters, where words can be staged as graphic events. It is not for long text: the same source classes it as display, and Studio Triple says it is used as a titling font.",
+    "Analysis: use it for short words at large sizes with strong contrast, next to a calm text face. Avoid the random alternates in tables or signage that need consistency."
+   ]
+  },
+  {
+   "h": "The Arabic angle",
+   "p": [
+    "The typeface does not cover Arabic. According to the sources its character sets are Latin, Cyrillic and Greek. The lesson for an Arab designer is not to use it in an Arabic headline, but the idea of one characterful headline face that gives an identity a personality. For a bilingual identity, pick a distinctive Latin face like this for English headlines and pair it with an Arabic face of similar weight and height, ideally open-licensed such as Google Fonts families under OFL, and test the pairing before approving it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed Le Murmure?",
+   "Jérémy Landes of Studio Triple, for the agency Murmure, according to Studio Triple and Velvetyne."
+  ],
+  [
+   "What is its licence?",
+   "SIL Open Font License 1.1, according to the Velvetyne GitLab repository."
+  ],
+  [
+   "Does it support Arabic?",
+   "No. The sources list Latin, Cyrillic and Greek."
+  ],
+  [
+   "What award did it win?",
+   "The Red Dot Grand Prix in typography, 2018, according to Red Dot."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Studio Triple: Le Murmure",
+   "u": "https://studiotriple.fr/travaux/typefaces/le-murmure/"
+  },
+  {
+   "t": "Velvetyne Type Foundry on GitLab: Le Murmure",
+   "u": "https://gitlab.com/velvetyne/murmure"
+  },
+  {
+   "t": "Red Dot: Le Murmure, Grand Prix 2018",
+   "u": "https://www.red-dot.org/magazine/le-murmure-award-winning-typeface-for-french-creative-studio"
+  },
+  {
+   "t": "Beautiful Web Type: Le Murmure",
+   "u": "https://www.beautifulwebtype.com/le-murmure/"
+  }
+ ],
+ "words": 603
+}
