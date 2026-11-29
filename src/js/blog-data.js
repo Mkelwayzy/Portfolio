@@ -1,5 +1,45 @@
 window.BLOG_POSTS = [
   {
+    "id": "c114",
+    "series": "basics",
+    "titleAr": "السيريف والسان سيريف",
+    "titleEn": "Serif and Sans-serif",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgUa8j6FnsD/",
+    "comingSoon": false,
+    "captionAr": "السيريف والسان سيريف: فرق صغير في نهاية الحرف.المصدر: Serif - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#سيريف #تايبوغرافي #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c114/s-1.jpg",
+      "assets/blog/c114/s-2.jpg",
+      "assets/blog/c114/s-3.jpg",
+      "assets/blog/c114/s-4.jpg",
+      "assets/blog/c114/s-5.jpg",
+      "assets/blog/c114/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
+    "id": "c113",
+    "series": "basics",
+    "titleAr": "النسبة الذهبية: رقم 1.618",
+    "titleEn": "The Golden Ratio: 1.618",
+    "date": "2026-11-29",
+    "link": "https://www.instagram.com/beigestudio.eg/p/DgUUDgDFvYb/",
+    "comingSoon": false,
+    "captionAr": "النسبة الذهبية: رقم 1.618.المصدر: Golden ratio - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.#النسبة_الذهبية #تصميم #تصميم #تصميم_جرافيك #graphicdesign",
+    "slides": [
+      "assets/blog/c113/s-1.jpg",
+      "assets/blog/c113/s-2.jpg",
+      "assets/blog/c113/s-3.jpg",
+      "assets/blog/c113/s-4.jpg",
+      "assets/blog/c113/s-5.jpg",
+      "assets/blog/c113/s-6.jpg"
+    ],
+    "seriesAr": "أساسيات الجرافيك",
+    "seriesEn": "Graphic Design Basics"
+  },
+  {
     "id": "r6",
     "type": "reel",
     "series": "reels",
@@ -13,7 +53,8 @@ window.BLOG_POSTS = [
     ],
     "link": "https://www.instagram.com/beigestudio.eg/reel/DgUeZ3RudPT/",
     "captionAr": "النسبة الذهبية: رقم حوالي 1.618، والمستطيل الذهبي بيتقطع لمربع ومستطيل أصغر بنفس النسبة. المصدر: Wikipedia.\nموضوع الريل: Golden ratio في التصميم.\nللتواصل: @beigestudio.eg\n#النسبة_الذهبية #تصميم #تصميم_جرافيك #graphicdesign",
-    "captionEn": "النسبة الذهبية: رقم حوالي 1.618، والمستطيل الذهبي بيتقطع لمربع ومستطيل أصغر بنفس النسبة. المصدر: Wikipedia.\nموضوع الريل: Golden ratio في التصميم.\nللتواصل: @beigestudio.eg\n#النسبة_الذهبية #تصميم #تصميم_جرافيك #graphicdesign"
+    "captionEn": "النسبة الذهبية: رقم حوالي 1.618، والمستطيل الذهبي بيتقطع لمربع ومستطيل أصغر بنفس النسبة. المصدر: Wikipedia.\nموضوع الريل: Golden ratio في التصميم.\nللتواصل: @beigestudio.eg\n#النسبة_الذهبية #تصميم #تصميم_جرافيك #graphicdesign",
+    "video": "assets/blog/r6/video.mp4"
   },
   {
     "id": "r5",
