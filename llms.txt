@@ -32,6 +32,7 @@
 - [Denver Design District Identity: Three Ds, Each Compressed, Tell a District's Story](https://mkelwayzy.vercel.app/en/articles/denver-design-district-identity-wunder-werkz-2026.html): Studio Wunder Werkz redesigned the Denver Design District identity with a three-D mark, a custom typeface and colour-coded buildings. A desi
 - [Sainsbury Museum's New Identity: When a Building Plan Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/sainsbury-museum-identity-north-design-2026.html): Studio North Design built the Sainsbury Museum and Art Centre identity from an early Norman Foster sketch and a uniwidth typeface. A design 
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
+- [Reel: Kerning](https://mkelwayzy.vercel.app/en/p/r7.html): Kerning: adjusting the space between two specific letters. Bad kerning can make a reader see a different word than the one you meant. Source
 - [History of the Modern Grid](https://mkelwayzy.vercel.app/en/p/c117.html): The history of the modern grid: from after World War II. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics
 - [Grid in Design](https://mkelwayzy.vercel.app/en/p/c116.html): Grid in design: a framework that organizes content. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics ➡️ C
 - [Analogous Colors](https://mkelwayzy.vercel.app/en/p/c115.html): Analogous colors: colors next to each other. Source: Analogous colors - Wikipedia. Follow us for more graphic design basics ➡️ Contact: deta
@@ -65,7 +66,6 @@
 - [Color Basics](https://mkelwayzy.vercel.app/en/p/c9.html): RGB and CMYK: screens emit light and print uses ink. Today's topic: color basics. Follow us for more graphic design basics ➡️ The designs we
 - [Adinkra Symbols](https://mkelwayzy.vercel.app/en/p/c1.html): Adinkra symbols from Ghana: a stamp cut from a gourd and ink made from tree bark, and every symbol has a meaning. Part 1 of the series "Desi
 - [Kente Cloth](https://mkelwayzy.vercel.app/en/p/c2.html): Kente: narrow strips 4 inches wide are sewn together, and every pattern has a name. Part 2 of the series "Design and African Civilization". 
-- [Adire Textiles](https://mkelwayzy.vercel.app/en/p/c3.html): Adire from Nigeria: tie and indigo dye, and the white space is part of the design. Part 3 of the series "Design and African Civilization". N
 
 ## Arabic articles and posts
 - [هوية Spotify Sessions: كيف تحوّل ندوة إعلانية مملة إلى كرنفال بصري بخط واحد](https://mkelwayzy.vercel.app/articles/spotify-sessions-identity-human-after-all-2026.html): استوديو Human After All يعيد تصميم Spotify Sessions بهوية مكتظة مبنية على عائلة خط واحدة وأيقونات ثلاثية الأبعاد من بيانات البث. قراءة تصميم
@@ -74,6 +74,7 @@
 - [هوية Denver Design District: ثلاثة حروف D تنضغط لتروي قصة حي](https://mkelwayzy.vercel.app/articles/denver-design-district-identity-wunder-werkz-2026.html): استوديو Wunder Werkz يعيد تصميم هوية حي التصميم في دنفر بشعار من ثلاثة حروف D وخط مخصص وألوان للمباني. قراءة تصميمية في القرارات المعلنة.
 - [هوية Sainsbury Museum الجديدة: حين يصبح مخطط المبنى شعاراً](https://mkelwayzy.vercel.app/articles/sainsbury-museum-identity-north-design-2026.html): استوديو North Design يصمم هوية متحف Sainsbury في نورويتش انطلاقاً من رسم أولي لنورمان فوستر وخط أحادي العرض. قراءة تصميمية في القرارات المعل
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.
+- [ريل: الكيرنج في التصميم](https://mkelwayzy.vercel.app/p/r7.html): الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia. موضوع الريل: Kerning في ال
 - [تاريخ الجريد الحديث: من بعد الحرب العالمية التانية](https://mkelwayzy.vercel.app/p/c117.html): تاريخ الجريد الحديث: من بعد الحرب العالمية التانية.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: الب
 - [الجريد في التصميم: شبكة بتنظّم المحتوى](https://mkelwayzy.vercel.app/p/c116.html): الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
 - [الألوان المتجاورة: ألوان جنب بعض](https://mkelwayzy.vercel.app/p/c115.html): الألوان المتجاورة: ألوان جنب بعض.المصدر: Analogous colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
@@ -107,4 +108,3 @@
 - [أساسيات الألوان](https://mkelwayzy.vercel.app/p/c9.html): RGB وCMYK: الشاشة بتطلّع ضوء والطباعة بتستخدم حبر. موضوع النهارده: أساسيات الألوان. تابعنا لمزيد من أساسيات الجرافيك ➡️ التصاميم اتعملت بمسا
 - [رموز الأدينكرا](https://mkelwayzy.vercel.app/p/c1.html): رموز الأدينكرا من غانا: ختم من قرعة وحبر من لحاء شجرة، وكل رمز ليه معنى. الجزء 1 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 2
 - [الكنتي](https://mkelwayzy.vercel.app/p/c2.html): الكنتي: شرايط ضيقة بعرض 4 بوصات بتتخيط مع بعض، وكل نقشة ليها اسم. الجزء 2 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 3: الأدي
-- [الأدير](https://mkelwayzy.vercel.app/p/c3.html): الأدير من نيجيريا: ربط وصبغ بالنيلة، والمساحة البيضا جزء من التصميم. الجزء 3 من سلسلة "التصميم والحضارة الأفريقية". الجزء الجاي: الجزء 4: ال

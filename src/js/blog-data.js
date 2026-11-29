@@ -1,5 +1,22 @@
 window.BLOG_POSTS = [
   {
+    "id": "r7",
+    "type": "reel",
+    "series": "reels",
+    "seriesAr": "الريلز",
+    "seriesEn": "Reels",
+    "titleAr": "ريل: الكيرنج في التصميم",
+    "titleEn": "Reel: Kerning",
+    "date": "2026-11-29",
+    "slides": [
+      "assets/blog/r7/s-1.jpg"
+    ],
+    "link": "https://www.instagram.com/beigestudio.eg/reel/DgUzBbfuCHe/",
+    "captionAr": "الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia.\nموضوع الريل: Kerning في التصميم.\nللتواصل: @beigestudio.eg\n#كيرنج #تايبوغرافي #تصميم_جرافيك #graphicdesign",
+    "captionEn": "الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia.\nموضوع الريل: Kerning في التصميم.\nللتواصل: @beigestudio.eg\n#كيرنج #تايبوغرافي #تصميم_جرافيك #graphicdesign",
+    "video": "assets/blog/r7/video.mp4"
+  },
+  {
     "id": "c117",
     "series": "basics",
     "titleAr": "تاريخ الجريد الحديث: من بعد الحرب العالمية التانية",
