@@ -107,3 +107,7 @@ html[dir=rtl] .pill{padding:6px 18px 6px 8px}
 .fb-note textarea{width:100%;min-height:62px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px;line-height:1.6;resize:vertical}.fb-note .pc-lnk{grid-column:2;justify-self:start;min-height:30px;font-size:13px}
 .fb-acts{display:grid;gap:8px;margin-top:8px}
 @media(max-width:760px){.pc-grid,.fb-grid{grid-template-columns:1fr}.pc-sum{position:static}.pc-t{flex:1 1 calc(50% - 8px)}}
+.pr-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg)}.pr-top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.pr-name{flex:1;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px;font-family:inherit}
+.pr-crit{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:6px 0}.pr-cl{font-size:14px;font-weight:600;min-width:84px}.pr-crit .pc-seg{gap:6px;flex-wrap:nowrap}.pr-crit .pc-seg button{min-width:40px;padding:0;min-height:40px}
+.pr-list{margin:0 0 12px;padding:0 20px}.pr-item{margin-bottom:12px}.pr-h{display:flex;justify-content:space-between;gap:10px}.pr-sc{font-weight:700}.pr-role{font-size:13px;color:var(--mut)}.pr-tips{margin:4px 0 0;padding:0 18px;font-size:14px;line-height:1.7;color:var(--mut)}
