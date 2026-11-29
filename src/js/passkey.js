@@ -21,7 +21,8 @@
     if (e && e.name === "InvalidStateError") return L("This phone is already registered.", "هذا الهاتف مسجل بالفعل.");
     if (e && e.message === "limit") return L("Maximum number of passkeys reached. Remove one first.", "وصلت للحد الأقصى من البصمات. احذف واحدة أولاً.");
     if (e && (e.status === 404 || e instanceof TypeError)) return L("Fingerprint service is not available yet.", "خدمة البصمة غير متاحة بعد.");
-    return L("Fingerprint sign-in failed. Use your password.", "فشل الدخول بالبصمة. استخدم كلمة المرور.");
+    var d = ""; try { d = [e && e.name, e && e.status, e && e.message].filter(function (x) { return x && x !== "Error"; }).join(" / ").slice(0, 120); } catch (x) {}
+    return L("Fingerprint sign-in failed. Use your password.", "فشل الدخول بالبصمة. استخدم كلمة المرور.") + (d ? " [" + d + "]" : "");
   }
 
   /* ----- sign in ----- */
