@@ -176,6 +176,11 @@
    "topic": "Visa refresh critique, Creative Bloq take (simple design)",
    "angle": "skip unless new angle",
    "found": "2026-11-28"
+  },
+  {
+   "topic": "TOOL ARTICLE (LAST, hold numbers): /send-size/ - send-size tool, live 30 Nov",
+   "angle": "link https://mkelwayzy.vercel.app/send-size/ (en: /en/send-size/). Parent: wait until its size limits are re-verified before stating any numbers; ask parent for the go-ahead, or describe the tool without limits. Read live page and src/js first, invent nothing",
+   "found": "2026-11-30"
   }
  ]
 }
