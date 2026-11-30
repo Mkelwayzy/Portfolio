@@ -1,0 +1,48 @@
+(function () {
+  var root = document.getElementById("fu"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied",
+    days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there"
+  } : {
+    client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ",
+    days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: ""
+  };
+  var S = { client: "", me: "", project: "", price: "", cur: "USD", tone: 0 };
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function f(x) { var v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : ""; }
+  function msgs() {
+    var c = S.client.trim(), me = S.me.trim(), p = S.project.trim(), pr = f(S.price), cur = (S.cur || "").trim(), money = pr ? pr + " " + cur : "";
+    var pj = p || T.sample, F = S.tone === 1, sign = me ? "\n" + me : "";
+    if (en) {
+      var hi = F ? "Hi " + (c || "there") + "," : "Dear " + (c || "Sir/Madam") + ",", q = money ? " (" + money + ")" : "";
+      return [
+        hi + "\n\nI hope you're doing well. I wanted to follow up on the quote I sent for " + pj + q + ". Did you get a chance to look at it? I'm happy to answer any question." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nJust a gentle reminder about the quote for " + pj + q + ". If something needs adjusting, such as scope, timing or budget, tell me and I'll see what I can do. If it's easier, we can talk for 10 minutes." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nI'm checking in one more time on " + pj + q + ". I'm planning my schedule for the coming weeks and want to know if I should keep a slot for you. A quick yes, no or not now helps a lot." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nI haven't heard back, so I'll assume the timing isn't right for " + pj + " and I'll close the quote for now. If things change, message me anytime and we'll pick it up. Wishing you all the best with it." + (F ? "\n\nTake care!" : "\n\nKind regards,") + sign
+      ];
+    }
+    var h2 = F ? "أهلاً " + (c || "") + "،" : "السلام عليكم " + (c ? "أستاذ/ة " + c : "") + "،", q2 = money ? " (" + money + ")" : "", end = F ? "\n\nتسلم!" : "\n\nمع خالص التحية،";
+    h2 = h2.replace(/\s+،/, "،");
+    return [
+      h2 + "\n\nأتمنى تكون بخير. حبيت أتابع معاك بخصوص عرض السعر اللي بعتهولك عن " + pj + q2 + ". هل قدرت تشوفه؟ وأنا جاهز لأي سؤال." + end + (me ? "\n" + me : ""),
+      h2 + "\n\nتذكير بسيط بعرض سعر " + pj + q2 + ". لو في أي حاجة محتاجة تتعدل، زي النطاق أو الموعد أو الميزانية، قولّي وأشوف إيه الممكن. ولو أسهل نتكلم عشر دقايق، أنا موجود." + end + (me ? "\n" + me : ""),
+      h2 + "\n\nباطمّن عليك مرة أخيرة بخصوص " + pj + q2 + ". بنظّم جدولي للأسابيع الجاية وعايز أعرف لو أحجز لك مكان. كلمة سريعة، آه أو لأ أو مش دلوقتي، هتفيدني جداً." + end + (me ? "\n" + me : ""),
+      h2 + "\n\nلسه ماوصلنيش رد، فهفترض إن التوقيت مش مناسب بخصوص " + pj + " وهقفل العرض مؤقتاً. لو الظروف اتغيرت كلمني في أي وقت ونكمل من عند ما وقفنا. بتمنالك التوفيق." + (F ? "\n\nتسلم!" : "\n\nمع خالص التقدير،") + (me ? "\n" + me : "")
+    ];
+  }
+  var box = el("div", "pc-c"), res = el("div");
+  function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } i.value = S[key]; i.maxLength = 60; i.oninput = function () { S[key] = i.value; update(); }; w.appendChild(i); return w; }
+  function cp(t, b) { var done = function () { b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } }
+  function update() {
+    res.textContent = ""; msgs().forEach(function (m, i) {
+      var w = el("div", "fu-m"); w.appendChild(el("h3", "", T.days[i])); var pre = el("pre", "", m); pre.setAttribute("dir", "auto"); w.appendChild(pre);
+      var b = el("button", "pc-t", T.copy); b.type = "button"; b.onclick = function () { cp(pre.textContent, b); }; w.appendChild(b); res.appendChild(w);
+    });
+  }
+  var g = el("div", "mg-in"); [["client", "text"], ["me", "text"], ["project", "text"], ["price", "number"], ["cur", "text"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
+  box.appendChild(g); box.appendChild(el("h2", "", T.tone));
+  var seg = el("div", "pc-seg"); T.tones.forEach(function (t, i) { var b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === S.tone ? "true" : "false"); b.onclick = function () { S.tone = i; [].forEach.call(seg.children, function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); }); update(); }; seg.appendChild(b); });
+  box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
+})();
