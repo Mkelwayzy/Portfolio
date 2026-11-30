@@ -171,6 +171,8 @@ https://mkelwayzy.vercel.app/payment-schedule/
 https://mkelwayzy.vercel.app/en/payment-schedule/
 https://mkelwayzy.vercel.app/quote-followup/
 https://mkelwayzy.vercel.app/en/quote-followup/
+https://mkelwayzy.vercel.app/project-timer/
+https://mkelwayzy.vercel.app/en/project-timer/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
 https://mkelwayzy.vercel.app/tools/
