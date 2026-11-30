@@ -26,6 +26,8 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Quote Link Tool: A Fixed, Dated Quote in One Link](https://mkelwayzy.vercel.app/en/articles/quote-link-tool-fixed-dated-quote-one-link.html): The problem of quotes lost in chat threads and a fix: a free tool that turns line items into a fixed link with a date, a total and an approv
+- [Portfolio Ranker Tool: Pick Your Best 6 Projects and Put Them in Order](https://mkelwayzy.vercel.app/en/articles/portfolio-ranker-tool-best-6-projects-order.html): The cluttered portfolio problem and a fix: a free tool that rates your projects on four criteria and suggests your best six, strongest first
 - [Hyperallergic Redesign: From Screaming Cyan to a Classic Wordmark and a Custom Typeface](https://mkelwayzy.vercel.app/en/articles/hyperallergic-redesign-partner-and-partners-commercial-type-2026.html): The art publication Hyperallergic launches a new look from Partner & Partners with two Commercial Type typefaces: a lowercase wordmark and a
 - [Subway Maps, Signs and Fonts: How Underground Transit Became Icons of Graphic Design](https://mkelwayzy.vercel.app/en/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): From Guimard's Paris entrances to Johnston in London and Vignelli's New York map: a reading of underground network design history and what a
 - [Le Murmure Typeface: An Open-Source Display Font That Won the Red Dot Grand Prix](https://mkelwayzy.vercel.app/en/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): A look at Le Murmure by Jérémy Landes, made for the Murmure agency identity: doubled letters, random alternates and the SIL OFL licence. Wha
@@ -64,10 +66,10 @@
 - [Reel: Rule of Thirds in Composition](https://mkelwayzy.vercel.app/en/p/r3.html): Rule of thirds: split the frame into nine parts and put the key element on an intersection. Source: Wikipedia. Reel topic: the rule of third
 - [Rule of Thirds](https://mkelwayzy.vercel.app/en/p/c101.html): Rule of thirds: how to divide the frame. Source: Rule of thirds - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
 - [The Color Wheel](https://mkelwayzy.vercel.app/en/p/c102.html): The color wheel: from primary to secondary. Source: Color wheel - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
-- [Complementary Colors](https://mkelwayzy.vercel.app/en/p/c103.html): Complementary colors: a color and its opposite. Source: Complementary colors - Wikipedia. Follow us for more graphic design basics ➡️ Contac
-- [Gestalt: Proximity & Similarity](https://mkelwayzy.vercel.app/en/p/c104.html): Gestalt: proximity and similarity. The eye groups things on its own. Source: Gestalt psychology - Wikipedia. Follow us for more graphic desi
 
 ## Arabic articles and posts
+- [أداة رابط عرض السعر: عرض ثابت بتاريخه وإجماليه في رابط واحد](https://mkelwayzy.vercel.app/articles/quote-link-tool-fixed-dated-quote-one-link.html): مشكلة عروض الأسعار الضائعة في المحادثات وحلها: أداة مجانية تحوّل بنود العمل إلى رابط ثابت بتاريخ وإجمالي وزر موافقة يجهّز رد العميل. الشرح و
+- [أداة ترتيب البورتفوليو: كيف تختار أقوى 6 مشاريع وتضعها في الترتيب الصحيح](https://mkelwayzy.vercel.app/articles/portfolio-ranker-tool-best-6-projects-order.html): مشكلة البورتفوليو المزدحم وحلها: أداة مجانية تقيّم مشاريعك بأربعة معايير وتقترح أقوى ستة بترتيب يبدأ بالأقوى وينتهي بالثاني. شرح الاستخدام خ
 - [إعادة تصميم Hyperallergic: من السيان الصارخ إلى علامة نصية كلاسيكية وخط مخصص](https://mkelwayzy.vercel.app/articles/hyperallergic-redesign-partner-and-partners-commercial-type-2026.html): موقع Hyperallergic الفني يطلق شكلاً جديداً من Partner & Partners بخطين من Commercial Type: علامة نصية بحروف صغيرة وخط نص بسيريف. قراءة تصميم
 - [خرائط المترو واللافتات والخطوط: كيف صارت المواصلات تحت الأرض أيقونات للجرافيك](https://mkelwayzy.vercel.app/articles/subway-maps-signs-fonts-icons-of-graphic-design-2026.html): من مداخل غيمار في باريس إلى خط Johnston في لندن وخريطة فينيلي في نيويورك: قراءة في تاريخ تصميم شبكات المترو، وما يتعلمه المصمم العربي منه في
 - [خط Le Murmure: خط عناوين مفتوح المصدر فاز بالجائزة الكبرى في Red Dot](https://mkelwayzy.vercel.app/articles/le-murmure-open-source-typeface-red-dot-grand-prix.html): قراءة في خط Le Murmure الذي صممه Jérémy Landes لهوية وكالة Murmure: أحرف مزدوجة وبدائل عشوائية وترخيص SIL OFL. ماذا نتعلم منه كمصممين، ومتى 
@@ -106,5 +108,3 @@
 - [ريل: قاعدة الأثلاث في التكوين](https://mkelwayzy.vercel.app/p/r3.html): قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia. موضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.
 - [قاعدة الأثلاث](https://mkelwayzy.vercel.app/p/c101.html): قاعدة الأثلاث: ازاي تقسّم الكادر.المصدر: Rule of thirds - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [عجلة الألوان](https://mkelwayzy.vercel.app/p/c102.html): عجلة الألوان: من الأساسي للثانوي.المصدر: Color wheel - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [الألوان المتكاملة](https://mkelwayzy.vercel.app/p/c103.html): الألوان المتكاملة: اللون ونقيضه.المصدر: Complementary colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [الجشطالت: القرب والتشابه](https://mkelwayzy.vercel.app/p/c104.html): الجشطالت: القرب والتشابه: العين بتجمّع لوحدها.المصدر: Gestalt psychology - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في

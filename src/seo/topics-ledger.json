@@ -101,19 +101,21 @@
    "topic": "Hyperallergic redesign by Partner & Partners with Commercial Type",
    "date": "2026-11-29",
    "status": "published"
+  },
+  {
+   "slug": "portfolio-ranker-tool-best-6-projects-order",
+   "topic": "Tool article: portfolio ranker",
+   "date": "2026-11-30",
+   "status": "published"
+  },
+  {
+   "slug": "quote-link-tool-fixed-dated-quote-one-link",
+   "topic": "Tool article: quote link",
+   "date": "2026-11-30",
+   "status": "published"
   }
  ],
  "queue": [
-  {
-   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /portfolio-ranker/ - Portfolio ranker: best 6 projects and their order. Rate idea, execution, story, client type 1-5; strongest first, second strongest last; copy as text",
-   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/portfolio-ranker/ (en: /en/portfolio-ranker/). Read the live page and its src/js first, invent nothing",
-   "found": "2026-11-29"
-  },
-  {
-   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /quote-link/ - Quote link: fixed dated quote in one link with approve button that prepares client's email reply",
-   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/quote-link/ (en: /en/quote-link/). Read the live page and its src/js first, invent nothing",
-   "found": "2026-11-29"
-  },
   {
    "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /pricing/ - Pricing calculator: pick work type, quantity, turnaround, get a project brief, request quote on WhatsApp",
    "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/pricing/ (en: /en/pricing/). Read the live page and its src/js first, invent nothing",

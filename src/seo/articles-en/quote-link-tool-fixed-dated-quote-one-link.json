@@ -1,0 +1,100 @@
+{
+ "slug": "quote-link-tool-fixed-dated-quote-one-link",
+ "title": "Quote Link Tool: A Fixed, Dated Quote in One Link",
+ "desc": "The problem of quotes lost in chat threads and a fix: a free tool that turns line items into a fixed link with a date, a total and an approve button that prepares the client's reply. Use and limits.",
+ "kw": "quote link, client quote, freelance quote, free tool for freelancers, designer pricing",
+ "imgAlt": "Article cover: a quote sheet with a table of items, a total, an approve button and a chain link",
+ "cat": "Tools",
+ "lead": "Most freelance designers have been here: the quote went out inside a chat message, and two weeks later the client remembers a different number. It is rarely bad faith. The message thread is long and the figure got buried in replies. This article explains the free Quote Link tool on this site: what it does, how to use it and where its limits are, as stated by the tool page and its code.",
+ "sections": [
+  {
+   "h": "The problem: a quote with no fixed form",
+   "p": [
+    "Many freelancers send the price as a line inside a conversation. After several messages about changes and dates it is hard to find the original wording, and hard for both sides to agree on what was promised and when. A missing date is a problem on its own: a quote with no date does not say whether it is still valid.",
+    "Analysis: a good quote answers four questions in one place: who is offering, what is included, what it costs and when it was written. Everything else is detail."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "The tool page introduces itself like this: enter your line items and prices and get a link to send to your client. The link opens the quote with its date and total, and the client taps approve to prepare a reply email they send themselves.",
+    "The tool asks for your name or studio, your email so the client's reply reaches you, the client's name, the currency and an optional note or terms. Then you enter line items: description, quantity and unit price. It accepts up to 30 items, and it computes the total by multiplying quantity by unit price for each item and adding the results."
+   ]
+  },
+  {
+   "h": "How the quote stays fixed inside the link",
+   "p": [
+    "When you tap create quote link, the tool stamps today's date on the quote, encodes all of its data as text and appends it to the end of the link after #q=. According to the tool page, the quote is stored inside the link itself and nothing is saved on the site.",
+    "Analysis: data placed after the # in a URL is normally not sent to the server with the request, which fits the page's claim that it saves nothing. But the encoding is not secrecy: anyone with the link can read what is in it, so keep out of the quote anything you would not want the link's holder to see."
+   ]
+  },
+  {
+   "h": "What the client sees and does",
+   "p": [
+    "The client opens the link and sees a table of items, quantities and prices, a total in your currency, your note if you wrote one, and an approve button. If you entered a valid email address, an approve by email button opens a ready message to you, with the studio name and quote date in the subject and a body saying the client approves the quote with its date and total and asks you to go ahead. A second button copies the approval text so the client can paste it into WhatsApp or anywhere else.",
+    "The key point is that the site sends nothing and records no approval. The client sends a message themselves, as the page states clearly. The approval reaches your inbox like any other email, and that is where you keep it."
+   ]
+  },
+  {
+   "h": "How to use it",
+   "ol": [
+    "Open the Quote Link page on the site.",
+    "Enter your name or studio, your email and the client's name, and pick the currency.",
+    "Add items with description, quantity and unit price, plus a note or terms if you want.",
+    "Tap create quote link, then copy the link or open it in a ready email.",
+    "Send the link to the client. If you change any item, create a new link instead of relying on the old one."
+   ]
+  },
+  {
+   "h": "Limits you should know",
+   "p": [
+    "The tool page lists them plainly. There is no central record of replies, so the approval reaches you only by the email the client sends. Anyone holding the link can edit their own copy, because the data is in the link, so keep a copy of the link you sent. And the link is fixed: changing any item makes a new link, while the old one stays as you sent it.",
+    "Analysis: this gives you a tidy page and a clear date, but it is not a contract or an e-signature. For larger projects a written contract is still necessary, and this tool works as a clearer step than a line in a chat."
+   ]
+  },
+  {
+   "h": "Writing line items that protect you",
+   "p": [
+    "The tool does the arithmetic but does not write the items for you. Describe each item in a way that can be checked: a logo with three proposals and two revision rounds is clearer than the word identity. Put what is included apart from what is extra, such as source files or rush delivery, as separate items so the client sees what they pay for what.",
+    "Analysis: a client who sees a price on every item asks about the item rather than the grand total, which moves the talk from haggling over the total to discussing scope, and that is the easier conversation for a designer. The less vague the description, the fewer revisions after approval."
+   ]
+  },
+  {
+   "h": "When it helps and when it does not",
+   "p": [
+    "It helps when the project has clear items: a logo, a business card and three social designs, for example. The client sees the price of each item and can say yes to some and postpone others, and you create a new link with what you agreed. It does not help when the scope is open or the items change every day, because the fixed link will multiply without end.",
+    "For regional work where currencies vary between pound, riyal and dollar, the tool lets you type any currency code and it appears next to the total. By default it is EGP on the Arabic page and USD on the English page, and you can change it.",
+    "One practical last note: use the note field for what protects you, such as the number of revision rounds included, how long the quote stays valid and what the price does not cover. The field is optional in the tool, but it is the most important field in a quote, because most disputes begin with what was never written down."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the tool free?",
+   "Yes, free with no signup, according to the tool page."
+  ],
+  [
+   "Is the client's approval recorded on the site?",
+   "No. The button opens a ready email that the client sends, or copies the approval text. The site sends nothing."
+  ],
+  [
+   "Can I change a quote after sending it?",
+   "The link is fixed: changing any item makes a new link, and the old link stays as you sent it."
+  ],
+  [
+   "Does it support other currencies?",
+   "Type any currency code and it appears next to the total."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Quote link tool page on this site",
+   "u": "https://mkelwayzy.vercel.app/en/quote-link/"
+  },
+  {
+   "t": "Quote link tool page (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/quote-link/"
+  }
+ ],
+ "words": 996
+}

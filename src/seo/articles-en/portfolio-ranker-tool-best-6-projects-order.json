@@ -1,0 +1,100 @@
+{
+ "slug": "portfolio-ranker-tool-best-6-projects-order",
+ "title": "Portfolio Ranker Tool: Pick Your Best 6 Projects and Put Them in Order",
+ "desc": "The cluttered portfolio problem and a fix: a free tool that rates your projects on four criteria and suggests your best six, strongest first and second strongest last. Step-by-step use.",
+ "kw": "portfolio order, portfolio ranking, designer portfolio, free tool for designers, best 6 projects",
+ "imgAlt": "Article cover: six project cards of different heights with a star on the first",
+ "cat": "Tools",
+ "lead": "The most common mistake in a new designer's portfolio is not weak work. It is too much work. Twenty uneven projects bury the strongest one, and a client or hiring manager has no time to dig for it. This article explains the ordering problem, how the free Portfolio Ranker on this site handles it, and what the tool does and does not do.",
+ "sections": [
+  {
+   "h": "The problem: everything goes in",
+   "p": [
+    "Early in a career a designer tends to show everything, because dropping a project feels like dropping effort. But a reader judges a portfolio by its weakest piece as much as by its strongest. An average project between two excellent ones lowers the overall impression, and an excellent one on page ten may never be seen.",
+    "Analysis: the hard decision is selection, not design. It is hard to do alone because every project has a personal story that makes it feel more important than it looks on screen. You need a fixed yardstick to step out of that bias."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "The ranker is a page on this site that runs in your browser. You type each project's name and rate it from 1 to 5 on four criteria: idea, execution, story and client type. For each criterion it asks a short question: how fresh and clever is the concept, how polished is the final work, can you tell the problem and the result, and how strong is the client for the work you are targeting.",
+    "The four ratings add up to a score out of 20 per project. It accepts up to 12 projects, names can be 60 characters long, and it needs at least two projects to show a ranking. Every rating starts at 3, so you begin mid-scale and move only what deserves it."
+   ]
+  },
+  {
+   "h": "How it orders the projects",
+   "p": [
+    "The tool takes the six highest scores. If two projects tie, the one you entered first stays higher. It then puts the strongest first, moves the second strongest to the end, and leaves the other four in the middle. Anything beyond six is labeled leave out for now.",
+    "The reason is psychological. The Wikipedia article on the serial-position effect says people recall the first and last items of a list best and the middle items worst. A portfolio is a list the reader goes through in order, so your two best projects take the two most memorable places.",
+    "Analysis: this applies that effect to a portfolio. It is a sensible default, not a proven rule for portfolios. Change the order if your story needs a different sequence."
+   ]
+  },
+  {
+   "h": "The notes: what each project lacks",
+   "p": [
+    "Under each project the tool shows a note based on its weakest criterion, when that score is 3 or lower. If the idea is weak it suggests writing two lines on the problem and why your idea solved it, or replacing the project. If execution needs polish it suggests fixing alignment, spacing and image quality, or showing fewer images. If the story is missing it suggests a short before and after, the brief and the result. If the client type is weak for your target it suggests showing the project as a side project or moving it lower. If nothing is weak it says the project is strong and to keep it as is.",
+    "The practical value is that the note turns the ranking into a to-do list: a strong project with a thin story needs half an hour of writing, not a redesign."
+   ]
+  },
+  {
+   "h": "How to use it",
+   "ol": [
+    "Open the Portfolio Ranker page on the site. No account is needed.",
+    "Type each project name on its own row and add rows up to 12.",
+    "Rate the four criteria from 1 to 5 honestly. Do not give everything a 5.",
+    "Read the suggested order: which project opens, which closes, and what each lacks.",
+    "Tap copy ranking as text to keep it, then reorder your portfolio file or Behance page to match."
+   ]
+  },
+  {
+   "h": "Common rating mistakes",
+   "p": [
+    "The first mistake is rating a project by how much effort it took rather than what the reader sees. A project that took two months and ended up ordinary does not deserve the opening spot. The second is raising the story score without writing the story. If the before and after are missing from your presentation page, your story score is 1, however good the story is in your head.",
+    "The third mistake is nudging the numbers until a favorite order appears. The tool only adds up the numbers you give it, so if you move ratings to protect a project you love, you lose the value. If your judgment disagrees with the order, ask why: there may be information you did not enter, or your fondness for the project may be doing the talking.",
+    "Analysis: the 12-project cap helps here. It stops you from entering everything you ever designed and forces a first cut before you start."
+   ]
+  },
+  {
+   "h": "Privacy and limits",
+   "p": [
+    "According to the tool page, everything runs inside your browser and nothing is saved or sent to any server. That also means closing the page loses your input, so copy the text before you leave.",
+    "The tool does not see your images. It adds up numbers you enter, so its output is only as good as your honesty. The page itself says the rating is a quick way to think and the final call is yours."
+   ]
+  },
+  {
+   "h": "An angle for Arabic-market designers",
+   "p": [
+    "Many designers in the region work for a mix of local clients, which makes it hard to choose between a well-known client and a stronger idea for a small one. The client-type criterion answers this clearly: it carries one weight out of four, so it cannot overrule idea and execution. Try it once with your own ratings and once after a designer friend rates the same projects, then compare the two orders."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the tool free?",
+   "Yes, free with no signup, according to the tool page."
+  ],
+  [
+   "How many projects should I show?",
+   "The tool suggests your best six. Its page says six strong projects beat twenty uneven ones."
+  ],
+  [
+   "Why strongest first and second strongest last?",
+   "People remember the start and the end more than the middle, as the Wikipedia article on the serial-position effect describes."
+  ],
+  [
+   "Is my data stored?",
+   "No. Everything runs in the browser and nothing is sent to a server, according to the tool page."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Portfolio ranker tool page on this site",
+   "u": "https://mkelwayzy.vercel.app/en/portfolio-ranker/"
+  },
+  {
+   "t": "Serial-position effect - Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Serial-position_effect"
+  }
+ ],
+ "words": 937
+}
