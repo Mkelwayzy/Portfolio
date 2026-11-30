@@ -123,6 +123,16 @@
  ],
  "queue": [
   {
+   "topic": "TOOL ARTICLE (priority): /three-task-day/ - three-task day tool, live 30 Nov",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/three-task-day/ (en: /en/three-task-day/). Read live page and src/js first, invent nothing",
+   "found": "2026-11-30"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority): /revision-counter/ - revision counter tool, live 30 Nov",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/revision-counter/ (en: /en/revision-counter/). Read live page and src/js first, invent nothing",
+   "found": "2026-11-30"
+  },
+  {
    "topic": "TOOL ARTICLE (priority): /project-timer/ - project timer tool, live 30 Nov",
    "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/project-timer/ (en: /en/project-timer/). Read live page and src/js first, invent nothing",
    "found": "2026-11-30"
