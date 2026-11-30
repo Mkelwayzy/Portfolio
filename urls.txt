@@ -173,6 +173,8 @@ https://mkelwayzy.vercel.app/quote-followup/
 https://mkelwayzy.vercel.app/en/quote-followup/
 https://mkelwayzy.vercel.app/project-timer/
 https://mkelwayzy.vercel.app/en/project-timer/
+https://mkelwayzy.vercel.app/send-size/
+https://mkelwayzy.vercel.app/en/send-size/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
 https://mkelwayzy.vercel.app/tools/
