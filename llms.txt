@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Pricing Calculator: Build Your Project Brief and Request a Quote Instead of Asking How Much](https://mkelwayzy.vercel.app/en/articles/pricing-calculator-tool-project-brief-quote-request.html): The problem of asking how much a design costs without details, and a fix: a free calculator that gathers work type, quantity, turnaround and
 - [Midi's Identity by Play: A Healthcare Brand That Borrows a Protest Sign's Scale and Bluntness](https://mkelwayzy.vercel.app/en/articles/midi-health-identity-play-studio-protest-type-2026.html): Play designs the identity for Midi, a midlife women's healthcare provider: a custom variable typeface built on Repro by Dinamo, protest-sign
 - [Quote Link Tool: A Fixed, Dated Quote in One Link](https://mkelwayzy.vercel.app/en/articles/quote-link-tool-fixed-dated-quote-one-link.html): The problem of quotes lost in chat threads and a fix: a free tool that turns line items into a fixed link with a date, a total and an approv
 - [Portfolio Ranker Tool: Pick Your Best 6 Projects and Put Them in Order](https://mkelwayzy.vercel.app/en/articles/portfolio-ranker-tool-best-6-projects-order.html): The cluttered portfolio problem and a fix: a free tool that rates your projects on four criteria and suggests your best six, strongest first
@@ -65,9 +66,9 @@
 - [Reel: Negative Space](https://mkelwayzy.vercel.app/en/p/r5.html): Negative space: the empty area around the subject is what makes the main element stand out. Source: Wikipedia. Reel topic: negative space in
 - [Reel: Color Wheel & Complementary Colors](https://mkelwayzy.vercel.app/en/p/r4.html): The color wheel: primary, secondary and tertiary colors, and opposite colors complement each other. Source: Wikipedia. Reel topic: the color
 - [Reel: Rule of Thirds in Composition](https://mkelwayzy.vercel.app/en/p/r3.html): Rule of thirds: split the frame into nine parts and put the key element on an intersection. Source: Wikipedia. Reel topic: the rule of third
-- [Rule of Thirds](https://mkelwayzy.vercel.app/en/p/c101.html): Rule of thirds: how to divide the frame. Source: Rule of thirds - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details ar
 
 ## Arabic articles and posts
+- [حاسبة التسعير: كيف تبني ملخص مشروعك وتطلب عرض سعر بدل أن تسأل كم السعر؟](https://mkelwayzy.vercel.app/articles/pricing-calculator-tool-project-brief-quote-request.html): مشكلة سؤال كم سعر التصميم بلا تفاصيل وحلها: حاسبة مجانية تجمع نوع العمل والكمية والتسليم والإضافات في ملخص جاهز وتقدير استرشادي. الشرح والحد
 - [هوية Midi من Play: حين يستعير مزود رعاية صحية حجم لافتة الاحتجاج وصراحتها](https://mkelwayzy.vercel.app/articles/midi-health-identity-play-studio-protest-type-2026.html): استوديو Play يصمم هوية Midi، مزود رعاية صحية لنساء منتصف العمر: خط متغير مخصص مبني على Repro من Dinamo وحروف لافتات احتجاج وأسود ضخم على ورد
 - [أداة رابط عرض السعر: عرض ثابت بتاريخه وإجماليه في رابط واحد](https://mkelwayzy.vercel.app/articles/quote-link-tool-fixed-dated-quote-one-link.html): مشكلة عروض الأسعار الضائعة في المحادثات وحلها: أداة مجانية تحوّل بنود العمل إلى رابط ثابت بتاريخ وإجمالي وزر موافقة يجهّز رد العميل. الشرح و
 - [أداة ترتيب البورتفوليو: كيف تختار أقوى 6 مشاريع وتضعها في الترتيب الصحيح](https://mkelwayzy.vercel.app/articles/portfolio-ranker-tool-best-6-projects-order.html): مشكلة البورتفوليو المزدحم وحلها: أداة مجانية تقيّم مشاريعك بأربعة معايير وتقترح أقوى ستة بترتيب يبدأ بالأقوى وينتهي بالثاني. شرح الاستخدام خ
@@ -107,4 +108,3 @@
 - [ريل: المساحة السلبية في التصميم](https://mkelwayzy.vercel.app/p/r5.html): المساحة السلبية: الفراغ حوالين الموضوع هو اللي بيخلّي الأساسي يبان. المصدر: Wikipedia. موضوع الريل: المساحة السلبية (Negative space) في التص
 - [ريل: عجلة الألوان والألوان المتكاملة](https://mkelwayzy.vercel.app/p/r4.html): عجلة الألوان: أساسية وثانوية وثالثية، والألوان المتقابلة متكاملة. المصدر: Wikipedia. موضوع الريل: عجلة الألوان والألوان المتكاملة. للتواصل: 
 - [ريل: قاعدة الأثلاث في التكوين](https://mkelwayzy.vercel.app/p/r3.html): قاعدة الأثلاث: قسّم الكادر لتسع أجزاء وحط العنصر المهم على تقاطع. المصدر: Wikipedia. موضوع الريل: قاعدة الأثلاث (Rule of thirds) في التكوين.
-- [قاعدة الأثلاث](https://mkelwayzy.vercel.app/p/c101.html): قاعدة الأثلاث: ازاي تقسّم الكادر.المصدر: Rule of thirds - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
