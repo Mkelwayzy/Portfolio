@@ -188,8 +188,8 @@
    "found": "2026-11-28"
   },
   {
-   "topic": "TOOL ARTICLE (LAST, hold numbers): /send-size/ - send-size tool, live 30 Nov",
-   "angle": "link https://mkelwayzy.vercel.app/send-size/ (en: /en/send-size/). Parent: wait until its size limits are re-verified before stating any numbers; ask parent for the go-ahead, or describe the tool without limits. Read live page and src/js first, invent nothing",
+   "topic": "TOOL ARTICLE: /send-size/ - send-size tool",
+   "angle": "Parent 30 Nov 10:22: limits re-verified vs official pages (commit ad92113): Outlook.com 25 MB, Discord free 20 MB, Gmail 25 MB, Telegram 2 GB (4 GB Premium), WhatsApp documents 2 GB, no WhatsApp photo/video row. Use only those, re-read src/js to confirm. Link https://mkelwayzy.vercel.app/send-size/",
    "found": "2026-11-30"
   }
  ]
