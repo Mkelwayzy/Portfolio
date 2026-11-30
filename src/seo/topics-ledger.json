@@ -129,6 +129,11 @@
  ],
  "queue": [
   {
+   "topic": "TOOL ARTICLE (priority): /client-time-zones/ - client time zones tool, live 30 Nov",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/client-time-zones/ (en: /en/client-time-zones/). Read live page and src/js first, invent nothing",
+   "found": "2026-11-30"
+  },
+  {
    "topic": "TOOL ARTICLE (priority): /file-requirements/ - file requirements tool, live 30 Nov",
    "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/file-requirements/ (en: /en/file-requirements/). Read live page and src/js first, invent nothing",
    "found": "2026-11-30"
