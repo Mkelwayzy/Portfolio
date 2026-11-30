@@ -1,0 +1,95 @@
+{
+ "slug": "swiss-post-sans-swiss-typefaces-frutiger-replacement-2026",
+ "title": "Swiss Post Sans: The New Swiss Post Typeface That Was Asked Not to Be Noticed",
+ "desc": "Swiss Post replaced Frutiger after 25 years with Swiss Post Sans by Swiss Typefaces: the same typographic volume for a simple swap, tabular numerals, round dots and a calligraphic italic. A design reading.",
+ "kw": "custom typeface, Swiss Post Sans, Swiss Typefaces, font replacement, italic, type design, post identity",
+ "imgAlt": "Article cover: an upright letter a beside a calligraphic italic a on a yellow ground",
+ "cat": "Identity analysis",
+ "lead": "Most custom typefaces are commissioned to make a splash: something distinctive, ownable and noticeable. For Swiss Post the brief was the opposite: a new font nobody would notice. This is a design reading of Swiss Post Sans as reported by the Swiss newspaper Le Temps and by Creative Boom, with decisions that matter to any type or identity designer, including those working in Arabic. Facts are attributed to their sources and analysis is marked as analysis.",
+ "sections": [
+  {
+   "h": "What happened",
+   "p": [
+    "According to Le Temps, Swiss Post has discreetly adopted a new typeface, Swiss Post Sans, developed over three years by the Vevey-based Swiss Typefaces foundry. It replaces Frutiger after 25 years of service and gives the company independence from an external supplier and savings on licence fees: it can be used without restriction by Swiss Post, its group companies and its agencies, with no additional fees, according to spokesperson Patrick Stöpper.",
+    "Quentin Schmerber, head of type design at Swiss Typefaces, says their work almost has to be invisible, not as striking as a change of logo or colours. Le Temps adds that the foundry also designed the typefaces for the new Swiss passports and identity cards."
+   ]
+  },
+  {
+   "h": "Constraint one: a swap with no layout changes",
+   "p": [
+    "According to Creative Boom, the project had two phases: upright styles first, then italics. The uprights had to let the previous typeface be replaced by a simple swap of font files, without any adjustment to designs or layouts. To do that the foundry strictly maintained the original font's overall typographic volume. Le Temps confirms the typeface was designed to fit the templates of the old font for a simple, smooth and rapid switch.",
+    "Analysis: this constraint looks technical but it is strategic. An institution this size produces print, signage, trucks and apps, and a font with changed metrics would mean resetting thousands of templates. The only way the change could succeed was for the new typeface to respect the old one's metrics."
+   ]
+  },
+  {
+   "h": "Four languages and tabular numerals",
+   "p": [
+    "Creative Boom notes that communications are produced in all four official languages of Switzerland, German, French, Italian and Romansh, so every accent and less common glyph had to behave. Because so much of what Swiss Post publishes is prices and timetables, the numerals are tabular by default so figures line up in columns. Swiss Post got beta files unusually early and tested them in real conditions with a group of experts.",
+    "Analysis: this point speaks to Arabic designers in particular. A good typeface is tested on real text, not a specimen sheet. In Arabic that means diacritics, Eastern and Western numerals and connected letters in the longest words. Anyone designing a typeface for an Arabic institution should test it on its invoices and tables before the specimen."
+   ]
+  },
+  {
+   "h": "Softening: humanist without quirk",
+   "p": [
+    "According to Creative Boom, because the typeface is expected to last decades rather than years, Swiss Post used the opportunity to soften its tone, adding humanist characteristics to make it warmer and more inviting than its predecessor while steering clear of anything quirky. The most noticeable change came at the client's request: the square dots on letters like i and j became round. Le Temps also names the switch from a square to a round dot as one of the most recognisable changes.",
+    "Analysis: the dot is a small decision with big weight. A square dot says industrial precision and a round one says warmth. Changing one element shifts the overall feeling without the reader noticing why."
+   ]
+  },
+  {
+   "h": "The italic: where freedom was given",
+   "p": [
+    "Creative Boom says the italics were the opposite of the uprights: they did not have to match anything from the old typeface, which gave the studio creative freedom. Both sources recall that the old logo was set in uppercase italics suggesting movement and speed, and that with the logo now redesigned around a steady, bold, upright P, the italics can take on a new role in the identity.",
+    "Rather than slanting the uprights, the studio took a hybrid approach with cursive qualities in letters such as a, b, e and g. The italic a is not a slanted version of the roman one, and the ampersand changes completely. Schmerber tells Le Temps that with serif typefaces the italic is very different from the roman 98 percent of the time, but for sans serifs it is much rarer, and that this brings back a more humanist touch because the shapes come from calligraphy. In the italic, the lowercase f drops below the baseline like calligraphy but ends in a crisp cut rather than a traditional return stroke, according to Creative Boom."
+   ]
+  },
+  {
+   "h": "The italic as a signature",
+   "p": [
+    "According to Creative Boom, the italics now work as a signature element in their own right, appearing at headline and XXL signage sizes as well as in running text. Because italics are largely absent from web design, that gives Swiss Post a distinctive typographic voice. Emmanuel Rey, creative director at the foundry, tells Le Temps that Swiss Post wanted to communicate differently at times, an expressive dimension already present in its art direction, advertising images and slogans, but not in its lettering.",
+    "Analysis: this is what separates an identity typeface from a text typeface. The upright serves steadiness and the italic serves expression, both in one family, so Swiss Post does not need a second, costly and clashing typeface."
+   ]
+  },
+  {
+   "h": "What I want to see and the risk",
+   "p": [
+    "I want to see the typeface on a real sign from a distance and in a small timetable. Neither article reports a legibility test, so I do not judge clarity. Nor do they state the actual licence savings; Swiss Post says it expects to save money in the medium and long term.",
+    "The risk of any invisible change is that its value disappears: if nobody notices the change, who will appreciate three years of work? The answer, as Schmerber puts it, is that in a few years people will conclude the new one is much more modern than the old. That is a slow success that does not show in a launch screenshot."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "The lesson for someone designing an Arabic typeface or identity: when you work for a large institution, ask first what must not change. Line metrics, spacing and numerals may matter more than letter shapes. And if the request is for a warmer typeface, look for the small points that change the tone without changing the skeleton."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed Swiss Post Sans?",
+   "The Swiss Typefaces foundry in Vevey, Switzerland, according to Le Temps and Creative Boom."
+  ],
+  [
+   "What does it replace?",
+   "Frutiger, after 25 years of service, according to Le Temps."
+  ],
+  [
+   "Why keep the old typeface's typographic volume?",
+   "So a simple swap of font files would work without changing designs or layouts, according to Creative Boom."
+  ],
+  [
+   "What are the most visible changes?",
+   "Round dots instead of square ones and the return of italics with calligraphic shapes, according to both sources."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Le Temps: With its new typeface, Swiss Post makes sure its communications are no dead letter (29 November 2026)",
+   "u": "https://www.letemps.ch/en/switzerland/with-its-new-typeface-swiss-post-makes-sure-its-communications-are-no-dead-letter"
+  },
+  {
+   "t": "Creative Boom: Swiss Typefaces crafts a warmer, friendlier custom font for Swiss Post (2 November 2026)",
+   "u": "https://www.creativeboom.com/inspiration/swiss-typefaces-crafts-a-warmer-friendlier-custom-font-for-swiss-post/"
+  }
+ ],
+ "words": 1026
+}
