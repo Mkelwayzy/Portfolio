@@ -185,6 +185,8 @@ https://mkelwayzy.vercel.app/file-namer/
 https://mkelwayzy.vercel.app/en/file-namer/
 https://mkelwayzy.vercel.app/payment-schedule/
 https://mkelwayzy.vercel.app/en/payment-schedule/
+https://mkelwayzy.vercel.app/income-tracker/
+https://mkelwayzy.vercel.app/en/income-tracker/
 https://mkelwayzy.vercel.app/quote-followup/
 https://mkelwayzy.vercel.app/en/quote-followup/
 https://mkelwayzy.vercel.app/project-timer/

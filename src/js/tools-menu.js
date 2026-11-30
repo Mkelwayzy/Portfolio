@@ -14,6 +14,7 @@
     ["/client-time-zones/", "مناطق عملائك الزمنية", "/en/client-time-zones/", "Client time zones"],
     ["/file-requirements/", "متطلبات ملفات العميل", "/en/file-requirements/", "Client file requirements"],
     ["/three-task-day/", "يوم بثلاث مهام", "/en/three-task-day/", "3-task day"],
+    ["/income-tracker/", "كشف الدخل", "/en/income-tracker/", "Income tracker"],
     ["/revision-counter/", "عدّاد جولات التعديل", "/en/revision-counter/", "Revision counter"],
     ["/send-size/", "فاحص حجم الإرسال", "/en/send-size/", "Send size checker"],
     ["/project-timer/", "مؤقت المشروع", "/en/project-timer/", "Project timer"],
