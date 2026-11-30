@@ -125,6 +125,12 @@
    "topic": "Tool article: pricing calculator",
    "date": "2026-11-30",
    "status": "published"
+  },
+  {
+   "slug": "pg-tips-refresh-boundless-welcome-home-packaging-2026",
+   "topic": "PG Tips refresh by Boundless",
+   "date": "2026-11-30",
+   "status": "published"
   }
  ],
  "queue": [
@@ -201,6 +207,11 @@
   {
    "topic": "TOOL ARTICLE: /send-size/ - send-size tool",
    "angle": "Parent 30 Nov 10:22: limits re-verified vs official pages (commit ad92113): Outlook.com 25 MB, Discord free 20 MB, Gmail 25 MB, Telegram 2 GB (4 GB Premium), WhatsApp documents 2 GB, no WhatsApp photo/video row. Use only those, re-read src/js to confirm. Link https://mkelwayzy.vercel.app/send-size/",
+   "found": "2026-11-30"
+  },
+  {
+   "topic": "Co-op identity by SomeOne (Membershapes, Co-op Headline typeface)",
+   "angle": "SKIPPED 30 Nov: all coverage found derives from one Abduzeedo piece; write only if an independent source (Co-op or SomeOne's own page, Design Week, CR) is found",
    "found": "2026-11-30"
   }
  ]
