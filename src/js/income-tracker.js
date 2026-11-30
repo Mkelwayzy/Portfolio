@@ -16,10 +16,17 @@
     copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات",
     clientCol: "العميل", conf: "حذف هذه الدفعة؟", lc: "ar-EG-u-nu-latn", fromPlan: "أُضيفت من جدول الدفعات"
   };
+  var B = en ? {
+    title: "Backup and restore", download: "Download JSON backup", choose: "Choose JSON backup to preview", hint: "JSON backs up all payments and exchange rates, across all months. CSV is a report only, not a backup. Files stay on your device. Keep backups private.",
+    invalid: "Invalid or unsupported backup. Nothing was changed.", preview: "Preview only. Nothing has changed.", payments: "Payments", rates: "Exchange rates", current: "Currently on this device", replace: "Replace current data", agree: "I understand this replaces ALL current payments and rates, not just this month. Download a backup first.", confirm: "Replace ALL current payments and exchange rates with this backup? This cannot be undone.", done: "Backup restored on this device.", failed: "Could not save the restore. Current data was kept. Check browser storage and try again."
+  } : {
+    title: "النسخ الاحتياطي والاستعادة", download: "تحميل نسخة احتياطية JSON", choose: "اختر نسخة JSON لمعاينتها", hint: "نسخة JSON تشمل كل الدفعات وأسعار التحويل في كل الشهور. ملف CSV تقرير فقط، وليس نسخة للاستعادة. الملفات تبقى على جهازك. احفظ النسخ في مكان خاص.",
+    invalid: "النسخة غير صالحة أو إصدارها غير مدعوم. لم تتغير بياناتك.", preview: "معاينة فقط. لم تتغير بياناتك.", payments: "عدد الدفعات", rates: "عدد أسعار التحويل", current: "المحفوظ حالياً على هذا الجهاز", replace: "استبدال البيانات الحالية", agree: "أفهم أن الاستعادة تستبدل كل الدفعات وأسعار التحويل الحالية، وليس هذا الشهر فقط. حمّل نسخة احتياطية أولاً.", confirm: "هل تريد استبدال كل الدفعات وأسعار التحويل بهذه النسخة؟ لا يمكن التراجع عن هذه الخطوة.", done: "تمت استعادة النسخة على هذا الجهاز.", failed: "تعذّر حفظ الاستعادة. احتُفظ بالبيانات الحالية. راجع مساحة تخزين المتصفح وحاول مجدداً."
+  };
   var CUR0 = ["EGP", "USD", "EUR", "SAR", "AED", "GBP"], CUR = CUR0.slice();
   function ld(k, d) { try { var o = JSON.parse(localStorage.getItem(k)); return o == null ? d : o; } catch (e) { return d; } }
   var P = ld(KEY, []); if (!Array.isArray(P)) P = []; var R = ld(RK, {}); if (!R || typeof R !== "object") R = {};
-  P = P.filter(function (x) { return x && x.c && x.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.d); }).slice(0, 500);
+  P = P.filter(function (x) { return x && x.c && x.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.d); });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); localStorage.setItem(RK, JSON.stringify(R)); } catch (e) {} }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -58,6 +65,71 @@
     return "\ufeff" + ["date,client,amount,currency,status,note"].concat(P.filter(inM).map(function (x) { return [x.d, q(x.c), x.a, x.cur, x.s, q(x.n || "")].join(","); })).join("\n");
   }
   function dl(name, text, type) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); }
+  function backup() {
+    return { format: "mk-income-backup", version: 1, exportedAt: new Date().toISOString(), payments: P, rates: R };
+  }
+  function validateBackup(text) {
+    var o = JSON.parse(text), bad = function () { throw new Error("Invalid backup"); };
+    function obj(x) { return x && typeof x === "object" && !Array.isArray(x); }
+    function safe(k) { return k !== "__proto__" && k !== "constructor" && k !== "prototype"; }
+    function str(x, max) { return typeof x === "string" && x.length <= max; }
+    if (!obj(o) || o.format !== "mk-income-backup" || o.version !== 1 || !Array.isArray(o.payments) || o.payments.length > 10000 || !obj(o.rates)) bad();
+    var ids = Object.create(null);
+    var payments = o.payments.map(function (x) {
+      if (!obj(x) || !str(x.id, 100) || !x.id || ids[x.id] || !str(x.c, 60) || !x.c.trim() || !safe(x.c) || typeof x.a !== "number" || !isFinite(x.a) || x.a <= 0 || !str(x.cur, 8) || !x.cur || !safe(x.cur) || !str(x.d, 10) || !/^\d{4}-\d{2}-\d{2}$/.test(x.d) || (x.s !== "paid" && x.s !== "pending") || (x.n != null && !str(x.n, 80))) bad();
+      var date = new Date(x.d + "T12:00:00Z"); if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== x.d) bad();
+      ids[x.id] = true;
+      return { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" };
+    });
+    var rates = Object.create(null), keys = Object.keys(o.rates); if (keys.length > 100) bad();
+    keys.forEach(function (k) {
+      var v = o.rates[k];
+      if (!safe(k) || !k || k.length > 8 || (typeof v !== "number" && typeof v !== "string")) bad();
+      if (v !== "" && (!/^\d+(?:[.,]\d+)?$/.test(String(v)) || !isFinite(Number(String(v).replace(",", "."))) || Number(String(v).replace(",", ".")) < 0)) bad();
+      rates[k] = v;
+    });
+    return { payments: payments, rates: rates };
+  }
+  function backupUI() {
+    var b = el("section", "pc-c"); b.id = "incomeBackup"; b.appendChild(el("h2", "", B.title)); b.appendChild(el("p", "pc-pn", B.hint));
+    var down = el("button", "pc-t", B.download); down.type = "button"; down.onclick = function () { dl("income-backup-" + iso(new Date()) + ".json", JSON.stringify(backup(), null, 2), "application/json"); }; b.appendChild(down);
+    var label = el("label", "ql-f"); label.style.marginTop = "16px"; label.appendChild(el("span", "", B.choose));
+    var input = el("input"); input.type = "file"; input.accept = ".json,application/json"; input.id = "incomeRestoreFile"; label.appendChild(input); b.appendChild(label);
+    var stage = el("div"), result = el("p", "pc-pn"); result.setAttribute("role", "status"); b.appendChild(stage); b.appendChild(result);
+    var generation = 0;
+    input.onchange = function () {
+      var token = ++generation; stage.textContent = ""; result.textContent = "";
+      var file = input.files[0]; if (!file) return;
+      if (file.size > 5000000) { result.textContent = B.invalid; return; }
+      var reader = new FileReader();
+      reader.onerror = function () { if (token === generation) result.textContent = B.invalid; };
+      reader.onload = function () {
+        if (token !== generation) return;
+        var data; try { data = validateBackup(String(reader.result)); } catch (e) { result.textContent = B.invalid; return; }
+        stage.appendChild(el("p", "", B.preview));
+        stage.appendChild(el("p", "", B.payments + ": " + data.payments.length + " · " + B.rates + ": " + Object.keys(data.rates).length));
+        stage.appendChild(el("p", "pc-pn", B.current + ": " + P.length + " / " + Object.keys(R).length));
+        var lab = el("label"), check = el("input"); check.type = "checkbox"; check.id = "incomeRestoreAgree"; lab.style.cssText = "display:flex;gap:10px;align-items:flex-start;margin:14px 0"; check.style.cssText = "width:20px;height:20px;flex-shrink:0"; lab.appendChild(check); lab.appendChild(el("span", "", B.agree)); stage.appendChild(lab);
+        var replace = el("button", "pc-t", B.replace); replace.type = "button"; replace.id = "incomeRestoreCommit"; replace.disabled = true; check.onchange = function () { replace.disabled = !check.checked; };
+        replace.onclick = function () {
+          if (!check.checked || !confirm(B.confirm)) return;
+          var oldP, oldR;
+          try {
+            oldP = localStorage.getItem(KEY); oldR = localStorage.getItem(RK);
+            localStorage.setItem(KEY, JSON.stringify(data.payments)); localStorage.setItem(RK, JSON.stringify(data.rates));
+          } catch (e) {
+            try { if (oldP != null) localStorage.setItem(KEY, oldP); else localStorage.removeItem(KEY); if (oldR != null) localStorage.setItem(RK, oldR); else localStorage.removeItem(RK); } catch (ignored) {}
+            result.textContent = B.failed; return;
+          }
+          P = data.payments; R = data.rates; CUR = CUR0.slice(); P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
+          render(); var msg = el("p", "pc-pn", B.done); msg.setAttribute("role", "status"); document.getElementById("incomeBackup").appendChild(msg);
+        };
+        stage.appendChild(replace);
+      };
+      reader.readAsText(file);
+    };
+    return b;
+  }
   function render() {
     root.textContent = ""; var box = el("div", "pc-c"), g = el("div", "mg-in");
     [["c", "text", T.client], ["a", "number", T.amount], ["cur", "select", T.cur], ["d", "date", T.date], ["s", "select", T.status], ["n", "text", T.note]].forEach(function (k) { g.appendChild(field(k[2], k[0], k[1])); });
@@ -100,6 +172,7 @@
       bt.appendChild(c); bt.appendChild(d2); out.appendChild(bt);
     }
     upd();
+    root.appendChild(backupUI());
   }
   render();
 })();
