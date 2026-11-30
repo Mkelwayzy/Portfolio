@@ -133,8 +133,8 @@
    "found": "2026-11-29"
   },
   {
-   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /installments-tracker/ - Installment and subscription tracker: payments left, final date, countdown, saved on device",
-   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/installments-tracker/ (en: /en/installments-tracker/). Read the live page and its src/js first, invent nothing",
+   "topic": "TOOL ARTICLE (priority): /payment-schedule/ - payment schedule tool (the installments tracker, per parent 30 Nov)",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/payment-schedule/ (en: /en/payment-schedule/). Read live pages and src/js first (also compare with /installments-tracker/ if it still exists), invent nothing",
    "found": "2026-11-29"
   },
   {
