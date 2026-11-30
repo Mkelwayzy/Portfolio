@@ -11,6 +11,7 @@
     ["/margin-calculator/", "حاسبة خصم وهامش ربح", "/en/margin-calculator/", "Discount & margin calculator"],
     ["/hourly-rate/", "سعر ساعتك الحقيقي", "/en/hourly-rate/", "Real hourly rate"],
     ["/file-namer/", "تسمية ملفات التسليم", "/en/file-namer/", "Delivery file namer"],
+    ["/three-task-day/", "يوم بثلاث مهام", "/en/three-task-day/", "3-task day"],
     ["/revision-counter/", "عدّاد جولات التعديل", "/en/revision-counter/", "Revision counter"],
     ["/send-size/", "فاحص حجم الإرسال", "/en/send-size/", "Send size checker"],
     ["/project-timer/", "مؤقت المشروع", "/en/project-timer/", "Project timer"],
