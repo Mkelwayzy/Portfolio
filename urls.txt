@@ -167,6 +167,8 @@ https://mkelwayzy.vercel.app/hourly-rate/
 https://mkelwayzy.vercel.app/en/hourly-rate/
 https://mkelwayzy.vercel.app/file-namer/
 https://mkelwayzy.vercel.app/en/file-namer/
+https://mkelwayzy.vercel.app/payment-schedule/
+https://mkelwayzy.vercel.app/en/payment-schedule/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
 https://mkelwayzy.vercel.app/tools/
