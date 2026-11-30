@@ -165,6 +165,8 @@ https://mkelwayzy.vercel.app/margin-calculator/
 https://mkelwayzy.vercel.app/en/margin-calculator/
 https://mkelwayzy.vercel.app/hourly-rate/
 https://mkelwayzy.vercel.app/en/hourly-rate/
+https://mkelwayzy.vercel.app/file-namer/
+https://mkelwayzy.vercel.app/en/file-namer/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
 https://mkelwayzy.vercel.app/tools/

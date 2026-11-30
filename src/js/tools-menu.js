@@ -10,6 +10,7 @@
     ["/installments-tracker/", "متابعة الأقساط", "/en/installments-tracker/", "Installment tracker"],
     ["/margin-calculator/", "حاسبة خصم وهامش ربح", "/en/margin-calculator/", "Discount & margin calculator"],
     ["/hourly-rate/", "سعر ساعتك الحقيقي", "/en/hourly-rate/", "Real hourly rate"],
+    ["/file-namer/", "تسمية ملفات التسليم", "/en/file-namer/", "Delivery file namer"],
     ["/brand-handover/", "دليل الهوية البصرية", "/en/brand-handover/", "Brand guidelines"],
     ["/feedback-board/", "لوحة الملاحظات", "/en/feedback-board/", "Feedback board"],
     ["/cv-builder/", "منشئ السيرة الذاتية", "/en/cv-builder/", "CV builder"]
