@@ -1,5 +1,5 @@
 /* HTML: network first with a short timeout, then cache. Versioned assets and images: cache first. */
-const CACHE = "mk-portfolio-v84";
+const CACHE = "mk-portfolio-v85";
 const IMG_CACHE = "mk-portfolio-img-v1";
 const SHELL = ["./Portfolio.html", "./offline.html", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/css/styles.css", "./assets/css/upgrade.css", "./assets/css/tailwind.css"];
 
