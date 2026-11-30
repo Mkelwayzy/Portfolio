@@ -17,12 +17,32 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function part(s) {
     s = String(s || "").normalize("NFKD").replace(/[\u064b-\u065f\u0640]/g, "").replace(/[\u0300-\u036f]/g, "");
-    if (S.tr) s = s.replace(/[\u0600-\u06ff]/g, function (c) { return AR[c] != null ? AR[c] : ""; });
+    if (S.tr) s = tlit(s);
     var sp = [" _-"][0], sepc = ["-", "_", ""][S.sep];
     s = s.replace(/[<>:"\/\\|?*\x00-\x1f]/g, " ").replace(/[^\w\u0600-\u06ff\s.-]/g, " ").trim().replace(/[\s_-]+/g, " ");
     if (S.cs === 0) s = s.toLowerCase(); else if (S.cs === 1) s = s.replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); });
     return s.replace(/\s+/g, sepc === "" ? "" : sepc).replace(/\.+/g, ".");
   }
+  var DICT = { "مكتبة": "maktaba", "الدكتور": "al doctor", "دكتور": "doctor", "حلويات": "halawiyat", "الإسكندرية": "al eskandariya", "الاسكندرية": "al eskandariya", "الأصدقاء": "al asdeqaa", "الاصدقاء": "al asdeqaa", "السعادة": "al saada", "القهوة": "al qahwa", "شركة": "sharkat", "شركه": "sharkat", "هوية": "hawiya", "هويه": "hawiya", "جديدة": "gedida", "جديده": "gedida", "جديد": "gedid", "النور": "al nour", "نور": "nour", "محمد": "mohamed", "احمد": "ahmed", "أحمد": "ahmed", "مصطفى": "mostafa", "مصطفي": "mostafa", "عبد": "abd", "الله": "allah", "مطعم": "mataam", "متجر": "matgar", "موقع": "mawqaa", "تطبيق": "tatbiq", "شعار": "shaar", "لوجو": "logo", "مشروع": "mashroaa", "عيادة": "eyada", "عيادة": "eyada", "مكتب": "maktab", "مؤسسة": "muassasa", "مدرسة": "madrasa", "كافيه": "cafe", "كافي": "cafe", "بيت": "bait", "دار": "dar", "ابن": "ibn", "بن": "bin", "ابو": "abu", "أبو": "abu", "و": "w", "في": "fi", "من": "men", "على": "ala", "عن": "an", "مع": "maa", "تصميم": "tasmim", "هوية بصرية": "hawiya", "بصرية": "basariya", "الجديدة": "al gedida", "الجديد": "al gedid", "القاهرة": "al qahira", "مصر": "masr", "الذهبي": "al dahabi", "الذهبية": "al dahabiya", "الأول": "al awwal", "الاول": "al awwal", "الجديده": "al gedida" };
+  var CM = { "ب": "b", "ت": "t", "ث": "s", "ج": "g", "ح": "h", "خ": "kh", "د": "d", "ذ": "z", "ر": "r", "ز": "z", "س": "s", "ش": "sh", "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q", "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "پ": "p", "چ": "ch", "ڤ": "v", "گ": "g" };
+  function trw(w) {
+    if (DICT[w] != null) return DICT[w];
+    w = w.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/[ؤئء]/g, "");
+    var art = ""; if (/^ال.{2,}/.test(w)) { art = "al "; w = w.slice(2); if (DICT[w] != null) return art + DICT[w]; }
+    var o = "", n = w.length;
+    for (var i = 0; i < n; i++) {
+      var c = w[i], prevC = i > 0 && CM[w[i - 1]] != null, nextC = i + 1 < n && CM[w[i + 1]] != null, last = i === n - 1;
+      if (CM[c] != null) { o += CM[c]; if (nextC && CM[c] !== "a") o += "a"; else if (nextC && i > 0) o += ""; }
+      else if (c === "ا") o += prevC || i === 0 ? "a" : "";
+      else if (c === "و") o += i === 0 ? "w" : (prevC && (nextC || last) ? "o" : "w");
+      else if (c === "ي") o += i === 0 ? "y" : (prevC && (nextC || last) ? "i" : "y");
+      else if (c === "ة") o += "a";
+      else if (/[a-z0-9]/i.test(c)) o += c;
+    }
+    o = o.replace(/aa+/g, "a").replace(/^a(?=[^aeiou])/, function (m) { return m; });
+    return art + o;
+  }
+  function tlit(s) { return s.replace(/[\u0600-\u06ff]+/g, function (w) { return " " + trw(w) + " "; }).replace(/[\u0600-\u06ff]/g, ""); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dstr() { var d = new Date(); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
   function detect(n) { var b = n.replace(/\.[^.]+$/, ""), low = b.toLowerCase(), v = ["dark", "light", "white", "black", "mono", "icon", "primary", "secondary", "horizontal", "vertical", "stacked", "transparent", "cmyk", "rgb", "print", "web", "color", "colour"].filter(function (k) { return low.indexOf(k) >= 0; }); var asset = b.replace(/[-_ ]*(v\d+|final\d*|copy|\(\d+\))/gi, " ").replace(new RegExp(v.join("|") || "$^", "gi"), " ").replace(/[-_ ]+/g, " ").trim(); if (!asset && v.length) return { asset: v.join(" "), variant: "" }; return { asset: asset, variant: v.join(" ") }; }
