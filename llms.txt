@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [MLB x Mother Design: Five Custom Typefaces Reread a Century of Baseball History](https://mkelwayzy.vercel.app/en/articles/mlb-mother-design-five-custom-typefaces-2026.html): Mother Design rebuilt Major League Baseball's brand system around five bespoke typefaces drawn from the sport's history, leaving the 1968 lo
 - [Masani Pizza x Saint-Urbain: A Family Identity Where the Three Kids Stand Beside the Logo](https://mkelwayzy.vercel.app/en/articles/masani-pizza-saint-urbain-family-identity-forest-hills-2026.html): Saint-Urbain designed the identity of New York's Masani Pizza: a name combined from three children, a hand-drawn wordmark, and three creativ
 - [Nubank x Koto: A Global Refresh That Keeps the Purple the Whole Industry Copied](https://mkelwayzy.vercel.app/en/articles/nubank-koto-global-brand-refresh-nu-sans-2026.html): Nubank worked with Koto to rebuild its brand system before its US expansion: the logo stays, the purple is refined, and a new Nu Sans typefa
 - [Crystal Ski x Landor: A Crystal Lens Cut From the Letter y Redefines the Ski Holiday](https://mkelwayzy.vercel.app/en/articles/crystal-ski-landor-crystal-lens-rebrand-2026.html): Landor refreshed UK ski holiday provider Crystal Ski with an Escape to higher ground positioning and a graphic device derived from the lette
@@ -65,9 +66,9 @@
 - [Color Temperature](https://mkelwayzy.vercel.app/en/p/c121.html): Color temperature: warm and cool. Source: Color temperature - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on
 - [Reel: Leading](https://mkelwayzy.vercel.app/en/p/r9.html): Leading: the space between lines. Matthew Butterick recommends leading between 20% and 45% of the font size. Source: Wikipedia. Reel topic: 
 - [Reel: Halftone](https://mkelwayzy.vercel.app/en/p/r8.html): Halftone: the printer changes the size and spacing of ink dots to produce continuous tones of color. Source: Wikipedia. Reel topic: halftoni
-- [Halftone](https://mkelwayzy.vercel.app/en/p/c120.html): Halftone: how printing creates tones of color. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
 
 ## Arabic articles and posts
+- [MLB × Mother Design: خمسة خطوط مخصصة تعيد قراءة قرن من تاريخ البيسبول](https://mkelwayzy.vercel.app/articles/mlb-mother-design-five-custom-typefaces-2026.html): جدّدت Mother Design نظام علامة الدوري الأمريكي للبيسبول بخمسة خطوط مخصصة مستمدة من تاريخ اللعبة، مع بقاء شعار 1968 دون تغيير. قراءة بمصدرين 
 - [Masani Pizza × Saint-Urbain: هوية مطعم عائلي رُسم فيها الأطفال الثلاثة بجانب الشعار](https://mkelwayzy.vercel.app/articles/masani-pizza-saint-urbain-family-identity-forest-hills-2026.html): صممت Saint-Urbain هوية Masani Pizza في نيويورك: اسم من أسماء الأبناء الثلاثة، شعار كتابي مرسوم يدوياً، وثلاثة اتجاهات إبداعية اعتُمدت كلها. 
 - [Nubank × Koto: تحديث عالمي يحافظ على البنفسجي الذي أصبح لون القطاع كله](https://mkelwayzy.vercel.app/articles/nubank-koto-global-brand-refresh-nu-sans-2026.html): تعاونت Nubank مع Koto لتحديث نظام علامتها قبل التوسع الأمريكي: الشعار باقٍ، والبنفسجي مكرّر، وخط Nu Sans جديد. قراءة بمصدرين مستقلين.
 - [Crystal Ski × Landor: عدسة بلورية من حرف y تعيد تعريف عطلة التزلج](https://mkelwayzy.vercel.app/articles/crystal-ski-landor-crystal-lens-rebrand-2026.html): جدّدت Landor هوية Crystal Ski البريطانية بموقع Escape to higher ground وأداة رسومية مستمدة من حرف y تحاكي تناظر بلورة الثلج. قراءة بمصدرين م
@@ -107,4 +108,3 @@
 - [حرارة اللون: دافئ وبارد](https://mkelwayzy.vercel.app/p/c121.html): حرارة اللون: دافئ وبارد.المصدر: Color temperature - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [ريل: الليدنج في التصميم](https://mkelwayzy.vercel.app/p/r9.html): الليدنج: المسافة بين الأسطر: ماثيو بتريك بينصح بـ20% لـ45% من حجم الخط. المصدر: Wikipedia. موضوع الريل: Leading في التصميم. للتواصل: @beiges
 - [ريل: الهاف تون في الطباعة](https://mkelwayzy.vercel.app/p/r8.html): الهاف تون: الطابعة بتغيّر حجم وتباعد نقط الحبر عشان تطلّع درجات لون متصلة. المصدر: Wikipedia. موضوع الريل: Halftoning (CMYK color model) في 
-- [الهاف تون: إزاي الطباعة بتطلّع درجات اللون](https://mkelwayzy.vercel.app/p/c120.html): الهاف تون: إزاي الطباعة بتطلّع درجات اللون.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 

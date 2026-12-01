@@ -1,0 +1,87 @@
+{
+ "slug": "mlb-mother-design-five-custom-typefaces-2026",
+ "title": "MLB x Mother Design: Five Custom Typefaces Reread a Century of Baseball History",
+ "desc": "Mother Design rebuilt Major League Baseball's brand system around five bespoke typefaces drawn from the sport's history, leaving the 1968 logo untouched. A reading with two independent sources.",
+ "kw": "MLB, Mother Design, custom typefaces, sports identity, baseball, MLB Franklin, MLB Clarendon",
+ "imgAlt": "Article cover: a geometric baseball bat and ball on a dark blue ground",
+ "cat": "Identity analysis",
+ "lead": "Some brands own a history too long to need an invented personality; their problem is the opposite: how to organise a whole century of visual heritage into one system. That is what Major League Baseball, the oldest professional sports league in the United States, faced when it decided to modernise its design system for a new generation of fans. Mother Design's answer did not start with the logo but with typography: five bespoke typefaces, each reviving a style that lived in the game. This reading is based on two independent reports in It's Nice That and Fast Company. Facts are attributed to their sources and analysis is marked as analysis.",
+ "sections": [
+  {
+   "h": "A project of years, not weeks",
+   "p": [
+    "According to Fast Company, the league reached out to Mother Design in 2020 after moving its headquarters to New York, looking to expand professional baseball's fandom and talent with a unified visual identity. The studio started building the new brand architecture in late 2022, introduced on a rolling basis from 2024, and the system is now complete. Per It's Nice That, the league realised its design system was not fully leveraging a century's worth of heritage and its world-famous Americanness.",
+    "The project preserved the brand's most precious asset: the famous silhouetted batter logo designed by Jerry Dior in 1968 stayed untouched, per both sources, while the wordmark was updated to fit into the larger visual system."
+   ]
+  },
+  {
+   "h": "An all-star team of type designers",
+   "p": [
+    "According to Fast Company, Mother Design tapped five type designers or foundries, each chosen for their individual specialty, to build a one-of-a-kind font book that appears across the league, from the Ballpark app and venues to social channels and special events. Each font in the brand, per the same source, is a style that was present in baseball in the early 20th century in some form or another.",
+    "Mark Sloan, Mother Design's New York City head of design, explains the idea to Fast Company: it is ensuring we have these visual cues and letterforms that have been part of our visual vernacular for longer than any of us have been alive, carrying that forward and honouring the tradition, but building them in a way prepared for retina screens and extremely small spaces as well as emphatic, large moments."
+   ]
+  },
+  {
+   "h": "The five typefaces",
+   "p": [
+    "According to It's Nice That, Nick Sherman designed MLB Franklin, a reimagining of Franklin Gothic that recalls American design in the 19th century. David Jonathan Ross and Bethany Heck designed MLB Clarendon, derived from the 1845-released Clarendon, condensing slab-serif styles that share a long lineage in baseball. And Skye Dillon developed MLB Block, the octagonal font found everywhere from historic sites such as Ebbets Field to the numerals and names on baseball uniforms, a style that has become synonymous with sports typography, per the studio's press release quoted by the site.",
+    "Fast Company completes the list with five names: MLB Franklin, MLB Clarendon, MLB Flare, MLB Block and MLB Script. It notes MLB Script was designed by Bay Area foundry OH no Type Co, selected for its attention to unexpected quirky details, and that the variable typeface includes flags, the horizontal stripe from a word's final letter that underlines the word and looks quintessentially baseball."
+   ]
+  },
+  {
+   "h": "The system around the typefaces",
+   "p": [
+    "According to It's Nice That, the graphic elements use all-American colour schemes widely recognisable across iconic baseball teams and familiar arena environments, quoting the studio that it referenced the clubs' colours and distilled them into a set of vibrant hues to ensure broad representation of all the league's teams.",
+    "The studio looked to the game and its ephemera to develop graphic tools flexible across platforms: historical and in-stadium imagery, baseball cards and uniforms, pentagonal home plates, base and scoreboard lines, the baseball's beautifully simple circular form and the field of play from a bird's eye view. It's Nice That comments that MLB is not just a game but a visual economy with no fear of crossing into any other sport's core aesthetic."
+   ]
+  },
+  {
+   "h": "Why typography first",
+   "p": [
+    "Analysis: choosing to start from typography rather than the logo is a strategic decision worth attention. The 1968 silhouette needs no proving, but everything around it was unorganised: every channel, venue and product spoke a different typographic dialect. Five custom typefaces mean every touchpoint, from a ticket to a tweet to a jersey number, now issues from one voice without touching the sacred original.",
+    "Analysis: splitting the typefaces across five different makers instead of one studio looks harder to coordinate, but it gives each typeface specialist depth and turns the font book itself into a press story. That is exactly what happened: the coverage focused on the designers' names as much as on the league."
+   ]
+  },
+  {
+   "h": "What I liked and what I question",
+   "p": [
+    "I liked that every typeface has a documented reference from the game's own history, so the typographic decision is archival, not tasteful whim. And I liked Sloan's double test: retina screens and extremely small spaces on one end, emphatic large moments on the other, which is the real exam for a sports typeface.",
+    "My reservation: neither source says anything about measuring the new system's effect on the younger fans who were the project's goal, nor about how it accommodates clubs that own strong identities of their own. The relationship between the league's system and the clubs' systems remains unexplained in the coverage."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "If you work on the identity of an Arabic sports federation or a venerable institution: search your own archive before importing a style. Our old stadium signs, tickets and jerseys carry lettering styles worth rereading. Second lesson: when your visual asset is sacred to your audience, do not touch it; organise everything around it. Third: make your font book a story in itself, because it is the cheapest honest publicity a brand can buy."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed MLB's new identity?",
+   "Mother Design, in a project that began in 2020 whose system is now complete, per Fast Company."
+  ],
+  [
+   "Did the famous MLB logo change?",
+   "No. The 1968 silhouetted batter logo stayed untouched; only the wordmark was updated to fit the system, per both sources."
+  ],
+  [
+   "What are the five new typefaces?",
+   "MLB Franklin, MLB Clarendon, MLB Flare, MLB Block and MLB Script, each derived from a style that lived in the game's history, per both sources."
+  ],
+  [
+   "Why did the project start from typography?",
+   "Because the league's design system was not leveraging its history, so custom typefaces unified every touchpoint without touching the logo, per the sources and our analysis."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "It's Nice That: Mother Design bats Major League Baseball into the future with five bespoke typefaces (16 November 2026)",
+   "u": "https://www.itsnicethat.com/articles/mother-design-major-league-baseball-brand-refresh-graphic-design-project-161126"
+  },
+  {
+   "t": "Fast Company: Major League Baseball's new look pays homage to the sport's history (3 November 2026)",
+   "u": "https://www.fastcompany.com/91632355/major-league-baseballs-new-look-pays-homage-to-the-sports-history"
+  }
+ ]
+}
