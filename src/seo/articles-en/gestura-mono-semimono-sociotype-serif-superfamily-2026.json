@@ -1,0 +1,98 @@
+{
+ "slug": "gestura-mono-semimono-sociotype-serif-superfamily-2026",
+ "title": "Gestura Mono and SemiMono: Sociotype Extends Its First Typeface to 56 Styles in Five Subfamilies",
+ "desc": "Sociotype added monospaced and semi-monospaced subfamilies to Gestura, taking it to 56 styles across five subfamilies. A reading based on two independent sources and the foundry's own page.",
+ "kw": "Gestura Mono, Gestura SemiMono, Sociotype, monospace typeface, serif typeface, Joe Leadbeater, Diana Ovezea",
+ "imgAlt": "Article cover: equal-width cells like a monospace grid on a dark ground",
+ "cat": "Type review",
+ "lead": "When type designers release a monospaced cut of a classical serif, they take on a hard challenge: how do you force letterforms born with free rhythm into one fixed width without killing their personality? That is what Sociotype did with Gestura, the first typeface it designed at launch, adding Mono and SemiMono subfamilies. This reading is based on The Brand Identity's coverage, TypeCache's release announcement and the foundry's official page. Facts are attributed to their sources and analysis is marked as analysis.",
+ "sections": [
+  {
+   "h": "What exactly is new",
+   "p": [
+    "According to The Brand Identity, Sociotype, the type foundry of London-based creative studio Socio, extended Gestura with two subfamilies: Gestura Mono, a classic monospace in which every character takes up the same width, and Gestura SemiMono, which sits between Mono and the Text subfamily. TypeCache's new-font-release announcement confirms the two subfamilies shipped together.",
+    "Per the same source, the two additions take Gestura to 56 styles across five subfamilies: Text, Headline, Display, Mono and SemiMono. Mono and SemiMono each come in seven weights from Thin to Black, plus an additional Book weight. Notably, type designer Joe Leadbeater tells The Brand Identity that both families feature a Black weight, which is very unusual for monospaced type, particularly serif monos."
+   ]
+  },
+  {
+   "h": "The origin: a typeface with 16th-century roots",
+   "p": [
+    "The Brand Identity notes that Gestura is a serif superfamily with roots in the 16th-century old-style tradition of typefaces such as French punchcutter Robert Granjon's Gros Cicero. It was the first typeface Sociotype designed when it launched.",
+    "Leadbeater tells the site that the Text family in particular cropped up in cultural projects and was used in ways the foundry did not anticipate: its rougher, more functional feel worked very well at display sizes, especially in the lighter weights. From that use came the idea: two new families that feel more technical than Gestura Text when small, but are also designed to be used large, where they play up the more rugged aspects of Gestura's personality."
+   ]
+  },
+  {
+   "h": "The design problem: one width for unequal letters",
+   "p": [
+    "According to The Brand Identity, work on Mono and SemiMono began with early tests on a fixed width that showed promise. The fixed width meant condensing some characters and widening others, which gives text an even texture and keeps it legible. Leadbeater says Gestura's calligraphic qualities actually helped when widening some characters, like the lowercase j, r and t.",
+    "The hardest characters were the uppercase M and W, which had to be narrowed drastically, especially in the heaviest weights. Both new families exaggerate features already present in Gestura Text: larger ink traps, the small notches cut into the joins between strokes, and chunkier serifs. Leadbeater notes both families really come into their own in the lighter weights, where the wide serifs on characters such as the lowercase l and i become sharp, in a way that recalls Gestura's Display family.",
+    "Analysis: these details are the difference between a successful monospace and a mechanical one. Fixed width is not just a technical constraint; it is a decision that touches every character individually."
+   ]
+  },
+  {
+   "h": "Continuity of spirit: the original engineer",
+   "p": [
+    "According to The Brand Identity, engineer Diana Ovezea worked on Mono and SemiMono with the Sociotype team overseeing the project. Leadbeater explains that Ovezea originally developed Gestura with them, so her involvement was key to ensuring the original spirit was not lost: for example, the team maintained the proportions of the lowercase a, the very first character drawn, which led to the whole family."
+   ]
+  },
+  {
+   "h": "SemiMono: a rare middle ground",
+   "p": [
+    "According to The Brand Identity, Gestura SemiMono has flexible character widths and kerning pairs, which set the spacing between specific pairs of letters, making it more adaptable for continuous text at smaller sizes. Leadbeater says you do not often see SemiMono families, but they can be so useful and completely change the way a designer can use the Mono. On average, SemiMono is about 60 percent Mono and 40 percent Text, with its Mono parentage showing most in characters such as the lowercase l and i. Its kerning was based on Gestura Text for legibility, then adjusted.",
+    "The foundry's official page documents OpenType features in the two families, including circled numerals in single, double and extendable widths, and lens-shaped black lenticular brackets inspired by the common use of brackets within code, per The Brand Identity, alongside old-style figures, superscript and subscript, an unslashed zero and contextual alternates."
+   ]
+  },
+  {
+   "h": "The launch campaign: the container metaphor",
+   "p": [
+    "According to The Brand Identity, Design Director Nic Carter and Leadbeater based the launch visuals on The Box, Marc Levinson's book on the development of the modern containerised economy, which details how the standardised shipping container let goods made in one part of the world reach consumers in another without being unpacked at each stage. Carter says that just as containerisation shifted shipping from unwieldy break-bulk cargo to a modular system of fixed container sizes, the development of Gestura Mono required the standardisation of a calligraphic-influenced serif type to a fixed width.",
+    "Analysis: the metaphor is more precise than usual in type campaigns. Standardisation in both cases does not kill character; it makes transport possible: the container moves goods, the fixed width moves rhythm."
+   ]
+  },
+  {
+   "h": "What I liked and what I question",
+   "p": [
+    "I liked that the release responds to real usage the foundry observed among designers, not an isolated internal decision. And I liked keeping the proportions of the original lowercase a, an acknowledgement that a typeface has memory.",
+    "My reservation: the sources do not state pricing or supported languages, so its fit for Arabic text or average budgets cannot be judged. And while The Brand Identity mentions UI design and coding as uses the Mono performs well in, no documented real-world projects show it in those settings yet."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "If you design a cultural or editorial Arabic identity: a serif monospace is a distinctive choice for headlines and posters with a technical-heritage feel. The bigger lesson from Sociotype is method: read how people actually use your current typeface before deciding what to add, and involve whoever built the first version in every later extension."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Gestura Mono?",
+   "A monospaced cut of the Gestura serif in which every character takes up the same width, per The Brand Identity."
+  ],
+  [
+   "How many styles does Gestura have now?",
+   "56 styles across five subfamilies: Text, Headline, Display, Mono and SemiMono, per The Brand Identity."
+  ],
+  [
+   "Who designed the two new subfamilies?",
+   "Type designer Joe Leadbeater with engineer Diana Ovezea, overseen by the Sociotype team, per The Brand Identity."
+  ],
+  [
+   "What is the difference between Mono and SemiMono?",
+   "Mono has a fixed width for every character; SemiMono has flexible widths and kerning, making it better for smaller continuous text, per The Brand Identity."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity: Sociotype extends its Gestura serif with Mono and SemiMono subfamilies (30 November 2026)",
+   "u": "https://the-brandidentity.com/typeface/sociotype-extends-its-gestura-serif-with-mono-and-semimono-subfamilies"
+  },
+  {
+   "t": "TypeCache: Sociotype released Gestura Mono and Gestura SemiMono (November 2026)",
+   "u": "https://www.typecache.com/news/7142/"
+  },
+  {
+   "t": "Sociotype: official Gestura Mono page",
+   "u": "https://socio-type.com/demo/gestura-mono"
+  }
+ ]
+}

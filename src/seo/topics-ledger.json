@@ -203,6 +203,12 @@
    "topic": "Visa identity refresh by Base Design",
    "date": "2026-12-01",
    "status": "published"
+  },
+  {
+   "slug": "gestura-mono-semimono-sociotype-serif-superfamily-2026",
+   "topic": "Sociotype Gestura Mono and SemiMono release",
+   "date": "2026-12-01",
+   "status": "published"
   }
  ],
  "queue": [
