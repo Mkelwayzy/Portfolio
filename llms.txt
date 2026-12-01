@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Discount and Margin Calculator: Know Your Lowest Safe Price Before Any Offer](https://mkelwayzy.vercel.app/en/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): A free tool that calculates profit after a discount, profit margin, lowest safe price, break-even price and the maximum discount without a l
 - [Income Tracker: How Much Did You Earn This Month in EGP, and Who Has Not Paid?](https://mkelwayzy.vercel.app/en/articles/income-tracker-tool-monthly-income-egp-who-owes-you.html): A free tool that records client payments in different currencies, shows what you received and what is still owed each month in EGP at the ra
 - [Project Payment Schedule: Set the Deposit, Milestones and Due Dates Before You Start](https://mkelwayzy.vercel.app/en/articles/payment-schedule-tool-deposit-milestones-due-dates-client.html): A free tool that splits a project price into a deposit, milestones and a final payment with clear dates, writes a summary to send the client
 - [Woven: A Women's Triathlon Community Identity That Swaps Cheerleading for Real Talk](https://mkelwayzy.vercel.app/en/articles/woven-ironman-womens-community-essential-viewing-identity.html): IRONMAN launched Woven with Essential Viewing: a symbol of three interlocking chevrons forming a W, a candid tone of voice and 90s UK garage
@@ -65,9 +66,9 @@
 - [Grid in Design](https://mkelwayzy.vercel.app/en/p/c116.html): Grid in design: a framework that organizes content. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics ➡️ C
 - [Analogous Colors](https://mkelwayzy.vercel.app/en/p/c115.html): Analogous colors: colors next to each other. Source: Analogous colors - Wikipedia. Follow us for more graphic design basics ➡️ Contact: deta
 - [Serif and Sans-serif](https://mkelwayzy.vercel.app/en/p/c114.html): Serif and sans-serif: a small difference at the end of the letter. Source: Serif - Wikipedia. Follow us for more graphic design basics ➡️ Co
-- [The Golden Ratio: 1.618](https://mkelwayzy.vercel.app/en/p/c113.html): The golden ratio: the number 1.618. Source: Golden ratio - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on th
 
 ## Arabic articles and posts
+- [حاسبة خصم وهامش ربح: اعرف أقل سعر آمن قبل أن تعلن أي عرض](https://mkelwayzy.vercel.app/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): أداة مجانية تحسب الربح بعد الخصم وهامش الربح وأقل سعر آمن وسعر التعادل وأقصى خصم دون خسارة، ثم تصنع بوستر عرض PNG جاهزاً. الشرح كما تعمل في 
 - [كشف الدخل: كم دخلك هذا الشهر بالجنيه ومن لم يدفع بعد؟](https://mkelwayzy.vercel.app/articles/income-tracker-tool-monthly-income-egp-who-owes-you.html): أداة مجانية تسجل دفعات عملائك بعملات مختلفة، وتحسب المستلم والمتبقي كل شهر بالجنيه بسعر التحويل الذي حصلت عليه أنت، وتعرض من عليه فلوس لك. ا
 - [جدول دفعات المشروع: كيف تحدد العربون والدفعات والمواعيد قبل أن تبدأ؟](https://mkelwayzy.vercel.app/articles/payment-schedule-tool-deposit-milestones-due-dates-client.html): أداة مجانية تقسم سعر المشروع إلى عربون ودفعات ودفعة نهائية بتواريخ واضحة، وتكتب ملخصاً تنسخه للعميل، وتضيف الدفعات إلى كشف الدخل بضغطة. الشر
 - [Woven: هوية مجتمع نسائي للترايثلون تستبدل التشجيع الفارغ بكلام صريح](https://mkelwayzy.vercel.app/articles/woven-ironman-womens-community-essential-viewing-identity.html): أطلق IRONMAN هوية Woven لمجتمع النساء بالتعاون مع استوديو Essential Viewing: رمز من ثلاثة أقواس متداخلة تشكل حرف W، ونبرة صريحة وألوان مستوح
@@ -107,4 +108,3 @@
 - [الجريد في التصميم: شبكة بتنظّم المحتوى](https://mkelwayzy.vercel.app/p/c116.html): الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
 - [الألوان المتجاورة: ألوان جنب بعض](https://mkelwayzy.vercel.app/p/c115.html): الألوان المتجاورة: ألوان جنب بعض.المصدر: Analogous colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [السيريف والسان سيريف](https://mkelwayzy.vercel.app/p/c114.html): السيريف والسان سيريف: فرق صغير في نهاية الحرف.المصدر: Serif - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [النسبة الذهبية: رقم 1.618](https://mkelwayzy.vercel.app/p/c113.html): النسبة الذهبية: رقم 1.618.المصدر: Golden ratio - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.

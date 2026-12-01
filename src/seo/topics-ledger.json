@@ -191,6 +191,12 @@
    "topic": "Tool article: income tracker",
    "date": "2026-12-01",
    "status": "published"
+  },
+  {
+   "slug": "margin-calculator-tool-lowest-safe-price-break-even-offer-poster",
+   "topic": "Tool article: margin calculator",
+   "date": "2026-12-01",
+   "status": "published"
   }
  ],
  "queue": [
@@ -228,11 +234,6 @@
    "topic": "TOOL ARTICLE (priority): /file-namer/ - delivery file namer, live 30 Nov",
    "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/file-namer/ (en: /en/file-namer/). Read live page and src/js first, invent nothing",
    "found": "2026-11-30"
-  },
-  {
-   "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /margin-calculator/ - Discount and profit margin calculator: lowest safe price, break-even, offer poster PNG",
-   "angle": "problem it solves + how to use it, link to https://mkelwayzy.vercel.app/margin-calculator/ (en: /en/margin-calculator/). Read the live page and its src/js first, invent nothing",
-   "found": "2026-11-29"
   },
   {
    "topic": "TOOL ARTICLE (priority, from parent 29 Nov, ~2/day on top of the 10): /brand-handover/ - Brand guidelines generator: logo rules, colors HEX/RGB/CMYK/contrast, fonts, mockups, export HTML/PDF/ZIP",
