@@ -1,0 +1,91 @@
+{
+ "slug": "salinger-type-forward-serif-italic-renaissance-2026",
+ "title": "Salinger by Type Forward: A Text Serif With Renaissance Roots and a Swash-Rich True Italic",
+ "desc": "Type Forward unveiled Salinger, a text serif designed by three type designers starting from the lowercase of 16th-century humanist script. A reading based on two independent sources and the foundry's page.",
+ "kw": "Salinger, Type Forward, serif typeface, text typeface, true italic, swash, type design",
+ "imgAlt": "Article cover: an italic letterform with an extended swash tail on a dark ground",
+ "cat": "Type review",
+ "lead": "Most new serif typefaces are built for headlines, but Salinger from foundry Type Forward chose the harder path: a long-form text face read across many lines, with a true italic inspired by the handwriting of a Renaissance scribe. The difference is not cosmetic: a text face is judged on rhythm over hundreds of pages, not a single shot. This reading is based on Design Compass coverage, the TypeCache release announcement and the foundry's official page. Facts are attributed to their sources and analysis is marked as analysis.",
+ "sections": [
+  {
+   "h": "What Salinger is and who designed it",
+   "p": [
+    "According to Design Compass, Type Forward unveiled Salinger, a serif typeface for body text, designed by Luboslav Boyanov, Stan Partalev and Mirela Belova. In a production note released on November 24, the team cited the lowercase letters of 16th-century humanist script as the starting point, designing a family that combines regular text read across multiple lines with italics used to emphasise specific words within a sentence. TypeCache's new-release announcement confirms the typeface shipped from Type Forward.",
+    "Per the foundry's official page, Salinger includes six weights in the upright and six matching weights in the true italic, offered in standard and variable formats."
+   ]
+  },
+  {
+   "h": "The upright: tuning ornament at paragraph level",
+   "p": [
+    "According to Design Compass, the lowercase letters of the upright have a relatively high body, the difference in thickness between main and thin strokes is gradual, the transition from the vertical stroke to the foot of the character is connected by a curve, and the ends of some strokes are rounded. During production, the lowercase n and a were redrawn repeatedly while varying the angles and thicknesses of the stroke ends.",
+    "The note describes this as adjusting how prominent the ornamentation tried on a single character would be within a multi-line sentence. Analysis: that sentence sums up the whole craft of text type design. A beautiful letter alone is not enough; the real question is how it looks repeated hundreds of times on a page. A display designer can exaggerate each letter's personality, while a text designer tunes ornament until it nearly disappears in reading yet remains felt as warmth."
+   ]
+  },
+  {
+   "h": "The italic: two Renaissance references",
+   "p": [
+    "According to Design Compass, the team referenced the handwriting of Renaissance scribe Giovanni Battista Palatino and the italics of type engraver Francesco Griffo for the italic version. It differs from the upright starting with the direction of the strokes themselves, not merely a slanted upright. In places with ample whitespace, such as titles, you can select the swash feature via OpenType, and decorative strokes extending from the ends of the letters occupy the empty space outside the words.",
+    "The foundry's page adds detail: the swashes include forms for capitals, lowercase letters, ascenders and descenders, as well as swash ligatures, grouped so designers can use a few flourishes or take the lettering in a more decorative direction. Analysis: separating a quiet text italic and a decorated display italic inside the same file is a smart decision, because it gives the editorial designer two levels of emphasis without changing the typeface."
+   ]
+  },
+  {
+   "h": "Scripts and technical features",
+   "p": [
+    "According to Design Compass, Salinger supports Latin, Extended Latin, Cyrillic and Greek. The foundry's page confirms this and adds that the Bulgarian Cyrillic forms bring rounded shapes that suit Salinger's warm character, while the Greek feels at home alongside the other scripts in running text.",
+    "The page documents a wide OpenType set: standard and discretionary ligatures, case-sensitive punctuation, ordinals, localized forms, a stylistic set for oval Cyrillic, the German eszett, fractions, contextual alternates, subscript figures, swashes, old-style figures and tabular figures. Per Design Compass, the site lets you compare upright and italic by typing directly into the official samples."
+   ]
+  },
+  {
+   "h": "Who it is designed for",
+   "p": [
+    "According to Type Forward's page, Salinger was designed first for reading, suiting books and editorial work, while its expressive italic brings character to headlines, branding, packaging and identity. The family thus covers both ends: a quiet text voice and an expressive one when needed, which makes it a candidate for full publishing projects from cover to body.",
+    "Analysis: supporting three scripts in a new text face is not a minor detail. Many recent serifs launch Latin-only and expand later; shipping Cyrillic and Greek together means the team tuned rhythm across systems with different logic from the start, and that raises the typeface's value for multilingual publishers."
+   ]
+  },
+  {
+   "h": "What I liked and what I question",
+   "p": [
+    "I liked that the historical reference is named precisely: Palatino and Griffo, not a vague gesture at heritage. And I liked that the production note admits the n and a needed repeated redrawing, which shows decisions were settled at paragraph level, not on the single letter.",
+    "My reservations: the sources do not mention pricing, and Design Compass shows no reading tests or comparison with competing text faces, so judging its fit for a real book project waits on direct testing. Arabic is also unsupported, which limits its use in our region to Latin or bilingual projects with a separate Arabic face."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "If you design an Arabic book or magazine with accompanying Latin text: Salinger is a strong candidate for the Latin body because it was designed for reading first, and its Cyrillic and Greek support signals engineering seriousness. The methodological lesson from Type Forward's note also works for Arabic type designers: draw just two letters with extreme care and repeat them in test paragraphs before expanding the set, because rhythm problems only appear in repetition."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Salinger?",
+   "A text serif from Type Forward that started from the lowercase of 16th-century humanist script, per Design Compass."
+  ],
+  [
+   "Who designed Salinger?",
+   "Luboslav Boyanov, Stan Partalev and Mirela Belova, per Design Compass."
+  ],
+  [
+   "How many weights does it include?",
+   "Six upright weights and six true-italic weights, in standard and variable formats, per the Type Forward page."
+  ],
+  [
+   "Which scripts are supported?",
+   "Latin, Extended Latin, Cyrillic and Greek; Arabic is not supported, per both sources."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Design Compass: Salinger, Renaissance Humanist Manuscript (30 November 2026)",
+   "u": "https://designcompass.org/en/2026/11/30/salinger-type-forward-serif-italic/"
+  },
+  {
+   "t": "TypeCache: Type Forward released Salinger (November 2026)",
+   "u": "https://www.typecache.com/news/7190/"
+  },
+  {
+   "t": "Type Forward: official Salinger page",
+   "u": "https://typeforward.com/typefaces/salinger/"
+  }
+ ]
+}
