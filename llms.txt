@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [DNEG x DesignStudio: An Identity That Starts With Impossible and Moves Like Its Films](https://mkelwayzy.vercel.app/en/articles/dneg-designstudio-start-with-impossible-refresh-2026.html): DesignStudio refreshed VFX studio DNEG's identity with a Start With Impossible spirit, an animated brand vision and the DNEG Script typeface
 - [Alpha Bank x Pentagram: A 2,500-Year-Old Silver Coin Retunes a 147-Year-Old Bank](https://mkelwayzy.vercel.app/en/articles/alpha-bank-pentagram-silver-stater-aegina-identity-2026.html): Domenic Lippa's Pentagram team redrew Alpha Bank's emblem from the silver stater of Aegina, liberated the symbol from the wordmark, and desi
 - [MLB x Mother Design: Five Custom Typefaces Reread a Century of Baseball History](https://mkelwayzy.vercel.app/en/articles/mlb-mother-design-five-custom-typefaces-2026.html): Mother Design rebuilt Major League Baseball's brand system around five bespoke typefaces drawn from the sport's history, leaving the 1968 lo
 - [Masani Pizza x Saint-Urbain: A Family Identity Where the Three Kids Stand Beside the Logo](https://mkelwayzy.vercel.app/en/articles/masani-pizza-saint-urbain-family-identity-forest-hills-2026.html): Saint-Urbain designed the identity of New York's Masani Pizza: a name combined from three children, a hand-drawn wordmark, and three creativ
@@ -65,9 +66,9 @@
 - [Problem: Colors Change in Print](https://mkelwayzy.vercel.app/en/p/c123.html): Problem: colors change in print: the problem and the fix. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ 
 - [Problem: Pixelated Print](https://mkelwayzy.vercel.app/en/p/c122.html): Problem: a pixelated image in print: the problem and the fix. Source: Dots per inch - Wikipedia. Follow us for more graphic design basics ➡️
 - [Color Temperature](https://mkelwayzy.vercel.app/en/p/c121.html): Color temperature: warm and cool. Source: Color temperature - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on
-- [Reel: Leading](https://mkelwayzy.vercel.app/en/p/r9.html): Leading: the space between lines. Matthew Butterick recommends leading between 20% and 45% of the font size. Source: Wikipedia. Reel topic: 
 
 ## Arabic articles and posts
+- [DNEG × DesignStudio: هوية تبدأ من المستحيل وتتحرك كما تتحرك أفلامها](https://mkelwayzy.vercel.app/articles/dneg-designstudio-start-with-impossible-refresh-2026.html): حدّثت DesignStudio هوية استوديو المؤثرات البصرية DNEG بشعار Start With Impossible ورؤية متحركة وخط DNEG Script مع Lift Type. قراءة بمصدرين م
 - [Alpha Bank × Pentagram: عملة فضية عمرها 2500 عام تعيد ضبط هوية بنك عمره 147 عاماً](https://mkelwayzy.vercel.app/articles/alpha-bank-pentagram-silver-stater-aegina-identity-2026.html): أعاد فريق دومينيك ليبا في Pentagram رسم شعار Alpha Bank المستمد من الستاتر الفضي لجزيرة إيجينا، وحرّر الرمز من الشعار الكتابي، وصمم خط Alpha
 - [MLB × Mother Design: خمسة خطوط مخصصة تعيد قراءة قرن من تاريخ البيسبول](https://mkelwayzy.vercel.app/articles/mlb-mother-design-five-custom-typefaces-2026.html): جدّدت Mother Design نظام علامة الدوري الأمريكي للبيسبول بخمسة خطوط مخصصة مستمدة من تاريخ اللعبة، مع بقاء شعار 1968 دون تغيير. قراءة بمصدرين 
 - [Masani Pizza × Saint-Urbain: هوية مطعم عائلي رُسم فيها الأطفال الثلاثة بجانب الشعار](https://mkelwayzy.vercel.app/articles/masani-pizza-saint-urbain-family-identity-forest-hills-2026.html): صممت Saint-Urbain هوية Masani Pizza في نيويورك: اسم من أسماء الأبناء الثلاثة، شعار كتابي مرسوم يدوياً، وثلاثة اتجاهات إبداعية اعتُمدت كلها. 
@@ -107,4 +108,3 @@
 - [مشكلة: الألوان بتتغير في الطباعة](https://mkelwayzy.vercel.app/p/c123.html): مشكلة: الألوان بتتغير في الطباعة: المشكلة والحل.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في
 - [مشكلة: صورة مبكسلة في الطباعة](https://mkelwayzy.vercel.app/p/c122.html): مشكلة: صورة مبكسلة في الطباعة: المشكلة والحل.المصدر: Dots per inch - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر س
 - [حرارة اللون: دافئ وبارد](https://mkelwayzy.vercel.app/p/c121.html): حرارة اللون: دافئ وبارد.المصدر: Color temperature - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [ريل: الليدنج في التصميم](https://mkelwayzy.vercel.app/p/r9.html): الليدنج: المسافة بين الأسطر: ماثيو بتريك بينصح بـ20% لـ45% من حجم الخط. المصدر: Wikipedia. موضوع الريل: Leading في التصميم. للتواصل: @beiges

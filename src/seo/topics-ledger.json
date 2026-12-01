@@ -251,6 +251,12 @@
    "topic": "Alpha Bank identity refresh by Pentagram (silver stater)",
    "date": "2026-12-01",
    "status": "published"
+  },
+  {
+   "slug": "dneg-designstudio-start-with-impossible-refresh-2026",
+   "topic": "DNEG brand refresh by DesignStudio",
+   "date": "2026-12-01",
+   "status": "published"
   }
  ],
  "queue": [
