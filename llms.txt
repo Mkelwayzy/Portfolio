@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Crystal Ski x Landor: A Crystal Lens Cut From the Letter y Redefines the Ski Holiday](https://mkelwayzy.vercel.app/en/articles/crystal-ski-landor-crystal-lens-rebrand-2026.html): Landor refreshed UK ski holiday provider Crystal Ski with an Escape to higher ground positioning and a graphic device derived from the lette
 - [Salinger by Type Forward: A Text Serif With Renaissance Roots and a Swash-Rich True Italic](https://mkelwayzy.vercel.app/en/articles/salinger-type-forward-serif-italic-renaissance-2026.html): Type Forward unveiled Salinger, a text serif designed by three type designers starting from the lowercase of 16th-century humanist script. A
 - [Scepter by Chill Type: A Flared Serif That Keeps the Spirit of Intaglio Engraving](https://mkelwayzy.vercel.app/en/articles/chill-type-scepter-flared-serif-intaglio-2026.html): Korean foundry Chill Type released Scepter, a flared serif inspired by intaglio typefaces, in a single weight with generous alternates. A re
 - [Gestura Mono and SemiMono: Sociotype Extends Its First Typeface to 56 Styles in Five Subfamilies](https://mkelwayzy.vercel.app/en/articles/gestura-mono-semimono-sociotype-serif-superfamily-2026.html): Sociotype added monospaced and semi-monospaced subfamilies to Gestura, taking it to 56 styles across five subfamilies. A reading based on tw
@@ -65,9 +66,9 @@
 - [Halftone](https://mkelwayzy.vercel.app/en/p/c120.html): Halftone: how printing creates tones of color. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
 - [Kerning](https://mkelwayzy.vercel.app/en/p/c119.html): Kerning: the space between two letters. Source: Kerning - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
 - [Monochrome](https://mkelwayzy.vercel.app/en/p/c118.html): Monochrome: one color in its shades. Source: Monochrome - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
-- [Reel: Kerning](https://mkelwayzy.vercel.app/en/p/r7.html): Kerning: adjusting the space between two specific letters. Bad kerning can make a reader see a different word than the one you meant. Source
 
 ## Arabic articles and posts
+- [Crystal Ski × Landor: عدسة بلورية من حرف y تعيد تعريف عطلة التزلج](https://mkelwayzy.vercel.app/articles/crystal-ski-landor-crystal-lens-rebrand-2026.html): جدّدت Landor هوية Crystal Ski البريطانية بموقع Escape to higher ground وأداة رسومية مستمدة من حرف y تحاكي تناظر بلورة الثلج. قراءة بمصدرين م
 - [Salinger من Type Forward: سيريف للنصوص الطويلة بروح مخطوطات النهضة ومائل بأذيال مزخرفة](https://mkelwayzy.vercel.app/articles/salinger-type-forward-serif-italic-renaissance-2026.html): كشفت Type Forward عن Salinger، خط سيريف للنصوص صممه ثلاثة مصممين انطلاقاً من الحروف الصغيرة للخط الإنساني في القرن السادس عشر. قراءة بمصدرين
 - [Scepter من Chill Type: خط سيريف متوهج الأطراف يحفظ روح الحفر بالتغويط](https://mkelwayzy.vercel.app/articles/chill-type-scepter-flared-serif-intaglio-2026.html): أطلقت مسبكة Chill Type الكورية خط Scepter، سيريف متوهج الأطراف مستوحى من خطوط الحفر بالتغويط، بوزن واحد وبدائل حروف كثيرة. قراءة بمصدرين مست
 - [Gestura Mono وSemiMono: Sociotype توسّع خطها الأول إلى 56 وزناً في خمس عائلات](https://mkelwayzy.vercel.app/articles/gestura-mono-semimono-sociotype-serif-superfamily-2026.html): أضافت مسبكة Sociotype عائلتين أحادية المسافة وشبه أحادية إلى خط Gestura، فيصبح 56 نمطاً في خمس عائلات. قراءة في الخط الجديد بمصدرين مستقلين 
@@ -107,4 +108,3 @@
 - [الهاف تون: إزاي الطباعة بتطلّع درجات اللون](https://mkelwayzy.vercel.app/p/c120.html): الهاف تون: إزاي الطباعة بتطلّع درجات اللون.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر 
 - [الكيرنج: المسافة بين حرفين](https://mkelwayzy.vercel.app/p/c119.html): الكيرنج: المسافة بين حرفين.المصدر: Kerning - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [الأحادي اللون: لون واحد بدرجاته](https://mkelwayzy.vercel.app/p/c118.html): الأحادي اللون: لون واحد بدرجاته.المصدر: Monochrome - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [ريل: الكيرنج في التصميم](https://mkelwayzy.vercel.app/p/r7.html): الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia. موضوع الريل: Kerning في ال
