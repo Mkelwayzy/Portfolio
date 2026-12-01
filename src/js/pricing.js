@@ -6,7 +6,7 @@
   var TX = {
     ar: {
       types: [["brand", "هوية بصرية", 1], ["social", "تصميم سوشيال ميديا", 0], ["packaging", "تصميم عبوات", 0], ["menu", "منيو مطعم", 0], ["render3d", "تصوير ثلاثي الأبعاد للمنتجات", 0], ["cv", "سيرة ذاتية", 0], ["other", "عمل آخر", 0]],
-      units: { brand: ["هوية", "هويات"], social: ["تصميم", "تصاميم"], packaging: ["منتج", "منتجات"], menu: ["صفحة", "صفحات"], render3d: ["مشهد", "مشاهد"], cv: ["سيرة", "سير"], other: ["عنصر", "عناصر"] },
+      units: { brand: ["هوية", "هويتان", "هويات", "هوية"], social: ["تصميم", "تصميمان", "تصاميم", "تصميم"], packaging: ["منتج", "منتجان", "منتجات", "منتج"], menu: ["صفحة", "صفحتان", "صفحات", "صفحة"], render3d: ["مشهد", "مشهدان", "مشاهد", "مشهد"], cv: ["سيرة", "سيرتان", "سير", "سيرة"], other: ["عنصر", "عنصران", "عناصر", "عنصر"] },
       t1: "1. نوع العمل", t2: "2. الكمية", t3: "3. سرعة التسليم", t4: "4. إضافات",
       ta: [["standard", "عادي"], ["fast", "سريع"], ["urgent", "عاجل"]],
       ad: [["source", "ملفات مفتوحة المصدر"], ["print", "ملفات جاهزة للطباعة"], ["revisions", "جولة تعديلات إضافية"]],
@@ -32,14 +32,14 @@
   function seg(items, get, set, cls) {
     var w = el("div", cls || "pc-seg"); items.forEach(function (it) { var b = el("button", "", it[1]); b.type = "button"; b.onclick = function () { set(it[0]); render(); }; b.setAttribute("aria-pressed", get() === it[0] ? "true" : "false"); w.appendChild(b); }); return w;
   }
-  function unit(n) { var u = TX.units[st.type]; return n === 1 ? u[0] : u[1]; }
+  function unit(n) { var u = TX.units[st.type]; if (en) return n + " " + (n === 1 ? u[0] : u[1]); return n === 1 ? "1 " + u[0] : n === 2 ? u[1] : n + " " + (n <= 10 ? u[2] : u[3]); }
   function fmt(n) { return Math.round(n / 10) * 10; }
-  function nf(n) { try { return new Intl.NumberFormat(en ? "en-US" : "ar-EG").format(n); } catch (e) { return String(n); } }
+  function nf(n) { try { return new Intl.NumberFormat(en ? "en-US" : "ar-EG-u-nu-latn").format(n); } catch (e) { return String(n); } }
   function summary() {
     var tn = TX.types.filter(function (x) { return x[0] === st.type; })[0][1];
     var ta = TX.ta.filter(function (x) { return x[0] === st.ta; })[0][1];
     var ad = TX.ad.filter(function (x) { return st.ad[x[0]]; }).map(function (x) { return x[1]; });
-    return [TX.wType + ": " + tn, TX.wQty + ": " + st.qty + " " + unit(st.qty), TX.wTa + ": " + ta, TX.wAd + ": " + (ad.length ? ad.join(en ? ", " : "، ") : TX.none)].join("\n");
+    return [TX.wType + ": " + tn, TX.wQty + ": " + unit(st.qty), TX.wTa + ": " + ta, TX.wAd + ": " + (ad.length ? ad.join(en ? ", " : "، ") : TX.none)].join("\n");
   }
   function estimate() {
     var t = (cfg.types || {})[st.type]; if (!t || typeof t.min !== "number" || typeof t.max !== "number") return null;
@@ -53,7 +53,7 @@
     var c1 = el("section", "pc-c"); c1.appendChild(el("h2", "", TX.t1));
     var tw = el("div", "pc-types"); TX.types.forEach(function (x) { var b = el("button", "pc-t", x[1]); b.type = "button"; b.setAttribute("aria-pressed", st.type === x[0] ? "true" : "false"); b.onclick = function () { st.type = x[0]; if (x[2]) st.qty = 1; render(); }; tw.appendChild(b); }); c1.appendChild(tw);
     var c2 = el("section", "pc-c"); c2.appendChild(el("h2", "", TX.t2));
-    var q = el("div", "pc-q"), mi = el("button", "pc-qb", "-"), pl = el("button", "pc-qb", "+"), v = el("output", "pc-qv", st.qty + " " + unit(st.qty));
+    var q = el("div", "pc-q"), mi = el("button", "pc-qb", "-"), pl = el("button", "pc-qb", "+"), v = el("output", "pc-qv", unit(st.qty));
     mi.type = pl.type = "button"; mi.setAttribute("aria-label", en ? "Less" : "أقل"); pl.setAttribute("aria-label", en ? "More" : "أكثر");
     var fixed = st.type === "brand"; if (fixed) { mi.disabled = pl.disabled = true; }
     mi.onclick = function () { st.qty = Math.max(1, st.qty - 1); render(); }; pl.onclick = function () { st.qty = Math.min(50, st.qty + 1); render(); };

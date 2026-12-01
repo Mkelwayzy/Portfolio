@@ -17,15 +17,17 @@
   function pd(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addM(d, k) { var y = d.getFullYear(), m = d.getMonth() + k, dim = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(d.getDate(), dim)); }
   function days(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
-  function fd(d) { return d.toLocaleDateString(en ? "en-GB" : "ar-EG", { day: "numeric", month: "long", year: "numeric" }); }
-  function num(n) { return n.toLocaleString(en ? "en-US" : "ar-EG", { maximumFractionDigits: 2 }); }
+  function fd(d) { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
+  function num(n) { return n.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }); }
   function calc(x) {
     var s = pd(x.s), now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), paid = 0;
     for (var k = 0; k < x.m; k++) if (addM(s, k) <= t) paid++;
     var fin = addM(s, x.m - 1), left = x.m - paid, next = left > 0 ? addM(s, paid) : null;
     return { paid: paid, left: left, fin: fin, next: next, dfin: days(t, fin), dnext: next ? days(t, next) : 0, rem: x.a ? left * x.a : 0 };
   }
-  function dd(n) { return n === 0 ? T.today : (n === 1 ? T.tomorrow : n + " " + (en ? "days" : "يوماً")); }
+  function dd(n) { if (n === 0) return T.today; if (n === 1) return T.tomorrow; if (en) return n + " days"; return n === 2 ? "يومان" : n <= 10 ? n + " أيام" : n + " يوماً"; }
+  function leftTxt(n) { if (en) return n + (n === 1 ? " payment left" : " payments left"); return n === 1 ? "دفعة واحدة متبقية" : n === 2 ? "دفعتان متبقيتان" : n <= 10 ? n + " دفعات متبقية" : n + " دفعة متبقية"; }
+  function paidTxt(p, m) { return en ? p + " of " + m + " paid" : "مدفوع " + p + " من " + m; }
   var form = { n: "", s: "", m: "", a: "", c: "" }, err = "";
   function field(label, key, type, ph, extra) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; i.value = form[key]; if (ph) i.placeholder = ph; i.maxLength = 40; if (extra) for (var k in extra) i.setAttribute(k, extra[k]); i.oninput = function () { form[key] = i.value; }; w.appendChild(i); return w; }
   function render() {
@@ -45,9 +47,9 @@
         var x = r.x, c = r.c, card = el("div", "it-card" + (c.left === 0 ? " done" : "")), top = el("div", "it-top");
         top.appendChild(el("b", "", x.n)); var rm = el("button", "pc-lnk", T.rm); rm.type = "button"; rm.onclick = function () { items.splice(r.i, 1); save(); render(); }; top.appendChild(rm); card.appendChild(top);
         var bar = el("div", "it-bar"), fill = el("i"); fill.style.width = Math.round(100 * c.paid / x.m) + "%"; bar.appendChild(fill); card.appendChild(bar);
-        card.appendChild(el("div", "it-line", c.paid + " " + T.of + " " + x.m + " " + T.paid + " | " + (c.left === 0 ? T.done : c.left + " " + T.left)));
+        card.appendChild(el("div", "it-line", paidTxt(c.paid, x.m) + " | " + (c.left === 0 ? T.done : leftTxt(c.left))));
         if (c.next) card.appendChild(el("div", "it-line", T.next + ": " + fd(c.next) + " (" + dd(c.dnext) + ")"));
-        card.appendChild(el("div", "it-line", T.final + ": " + fd(c.fin) + (c.left ? " (" + c.dfin + " " + (en ? "days" : "يوماً") + ")" : "")));
+        card.appendChild(el("div", "it-line", T.final + ": " + fd(c.fin) + (c.left ? " (" + dd(c.dfin) + ")" : "")));
         if (x.a && c.left) card.appendChild(el("div", "it-line", T.rem + ": " + num(c.rem) + (x.c ? " " + x.c : "")));
         list.appendChild(card);
       });

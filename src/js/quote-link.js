@@ -21,7 +21,7 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(h) { try { var s = atob(h.replace(/-/g, "+").replace(/_/g, "/")), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); var o = JSON.parse(new TextDecoder().decode(b)); if (!o || !o.f || !Array.isArray(o.i) || !o.i.length || o.i.length > 30) return null; return o; } catch (e) { return null; } }
-  function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
+  function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
   function copyBtn(text, label, done) { var b = el("button", "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
   var q = null, hash = location.hash.replace(/^#q=/, "");
@@ -76,7 +76,17 @@
     box.appendChild(copyBtn(url, T.copy, T.copied));
     var m = el("a", "pc-lnk", T.mail); m.href = "mailto:?subject=" + encodeURIComponent(T.qt + " - " + o.f) + "&body=" + encodeURIComponent(url); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
     box.appendChild(el("p", "pc-pn", T.hint)); out.appendChild(box);
-    var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; box.appendChild(pv);
+    var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
   }
+  window.addEventListener("hashchange", function () {
+    root.textContent = "";
+    var h = location.hash.replace(/^#q=/, "");
+    if (location.hash.indexOf("#q=") === 0) {
+      var v = dec(h);
+      if (!v) { root.appendChild(el("p", "pc-pn", T.bad)); root.appendChild(link()); return; }
+      view(v); return;
+    }
+    build();
+  });
   build();
 })();

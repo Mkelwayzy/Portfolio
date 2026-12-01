@@ -33,7 +33,7 @@
   });
   var h = location.hash.replace("#", ""), last = ""; try { last = localStorage.getItem("mk-hub-tab") || ""; } catch (e) {}
   show(h || last || tabs[0].getAttribute("data-t"), false);
-  window.addEventListener("hashchange", function () { var x = location.hash.replace("#", ""); if (x) show(x, false); });
+  window.addEventListener("hashchange", function () { var x = location.hash.replace("#", ""); if (x && document.getElementById("hp-" + x)) show(x, false); });
   /* offline + install */
   if ("serviceWorker" in navigator) navigator.serviceWorker.register(base + "sw.js", { scope: base }).catch(function () {});
   var ib = document.getElementById("hubInstall"), dp = null;
