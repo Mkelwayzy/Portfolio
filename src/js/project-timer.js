@@ -2,12 +2,13 @@
   var root = document.getElementById("pt"); if (!root) return;
   var en = root.getAttribute("data-ui") === "en", KEY = "mk_ptimer_v1";
   var T = en ? {
-    name: "Project name", rate: "Hourly rate", cur: "Currency", add: "Add project", start: "Start", stop: "Stop", del: "Delete", reset: "Reset", plus: "+15 min", minus: "-15 min", earned: "Earned", total: "Total tracked", tot2: "Total earned",
+    name: "Project name", rate: "Hourly rate", cur: "Currency", add: "Add project", start: "Start", stop: "Stop", del: "Delete", reset: "Reset", plus: "+15 min", minus: "-15 min", earned: "Estimated value", total: "Total tracked", tot2: "Total estimated value",
     none: "No projects yet. Add one above.", conf: "Delete this project?", tip: "Tip: when the project is done, enter its price and these hours in the real hourly rate calculator.", rel: "Check your real hourly rate", href: "/en/hourly-rate/", rl: "Rate", ph: "e.g. Logo for Acme", noname: "Project"
   } : {
-    name: "اسم المشروع", rate: "سعر الساعة", cur: "العملة", add: "أضف مشروعاً", start: "ابدأ", stop: "إيقاف", del: "حذف", reset: "تصفير", plus: "+15 دقيقة", minus: "-15 دقيقة", earned: "المكتسب", total: "إجمالي الوقت", tot2: "إجمالي المكتسب",
+    name: "اسم المشروع", rate: "سعر الساعة", cur: "العملة", add: "أضف مشروعاً", start: "ابدأ", stop: "إيقاف", del: "حذف", reset: "تصفير", plus: "+15 دقيقة", minus: "-15 دقيقة", earned: "القيمة التقديرية", total: "إجمالي الوقت", tot2: "إجمالي القيمة التقديرية",
     none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", conf: "حذف هذا المشروع؟", tip: "نصيحة: بعد انتهاء المشروع أدخل سعره وهذه الساعات في حاسبة سعر الساعة الحقيقي.", rel: "افحص سعر ساعتك الحقيقي", href: "/hourly-rate/", rl: "السعر", ph: "مثال: شعار شركة النور", noname: "مشروع"
   };
+  var X = en ? { reset: "Reset all tracked time for this project? This cannot be undone.", minutes: "Manual adjustment (minutes)", add: "Add time", subtract: "Subtract time", invalid: "Enter a positive number of minutes (up to 100,000).", csv: "Export time report (CSV)", note: "Values are time × hourly rate, not payments received. CSV exports all projects at the moment you download it. Running timers keep running." } : { reset: "هل تريد تصفير كل الوقت المسجل لهذا المشروع؟ لا يمكن التراجع عن هذه الخطوة.", minutes: "تعديل الوقت يدوياً (بالدقائق)", add: "إضافة وقت", subtract: "خصم وقت", invalid: "أدخل عدداً موجباً من الدقائق (حتى 100,000).", csv: "تصدير تقرير الوقت (CSV)", note: "القيم تساوي الوقت × سعر الساعة، وليست دفعات مستلمة. يشمل CSV كل المشاريع لحظة التحميل. المؤقتات الجارية تستمر في العمل." };
   var P = []; try { P = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(P)) P = []; } catch (e) { P = []; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -32,9 +33,13 @@
       bs.appendChild(btn(p.t0 ? T.stop : T.start, "go", function () { if (p.t0) { p.ms = ms(p); p.t0 = 0; } else p.t0 = Date.now(); save(); draw(); }));
       bs.appendChild(btn(T.plus, "", function () { p.ms = ms(p) + 900000; if (p.t0) p.t0 = Date.now(); save(); tick(); }));
       bs.appendChild(btn(T.minus, "", function () { p.ms = Math.max(0, ms(p) - 900000); if (p.t0) p.t0 = Date.now(); save(); tick(); }));
-      bs.appendChild(btn(T.reset, "", function () { p.ms = 0; if (p.t0) p.t0 = Date.now(); save(); tick(); }));
+      bs.appendChild(btn(T.reset, "", function () { if (!confirm(X.reset)) return; p.ms = 0; if (p.t0) p.t0 = Date.now(); save(); tick(); }));
       bs.appendChild(btn(T.del, "", function () { if (confirm(T.conf)) { P = P.filter(function (x) { return x !== p; }); save(); draw(); } }));
-      w.appendChild(bs); list.appendChild(w);
+      w.appendChild(bs);
+      var manual = el("div", "pt-b"), label = el("label", "ql-f"), input = el("input"), error = el("p", "pc-pn");
+      label.appendChild(el("span", "", X.minutes)); input.type = "number"; input.min = "0.01"; input.max = "100000"; input.step = "any"; input.inputMode = "decimal"; input.style.width = "100%"; label.appendChild(input); manual.appendChild(label);
+      function adjust(sign) { var v = Number(input.value.replace(",", ".")); if (!isFinite(v) || v <= 0 || v > 100000) { error.textContent = X.invalid; return; } p.ms = Math.max(0, ms(p) + sign * v * 60000); if (p.t0) p.t0 = Date.now(); save(); input.value = ""; error.textContent = ""; tick(); }
+      manual.appendChild(btn(X.add, "", function () { adjust(1); })); manual.appendChild(btn(X.subtract, "", function () { adjust(-1); })); error.setAttribute("role", "status"); w.appendChild(manual); w.appendChild(error); list.appendChild(w);
     }); tick();
   }
   function tick() {
@@ -43,5 +48,13 @@
     function card(l, v) { var c = el("div", "mg-c"); c.appendChild(el("small", "", l)); c.appendChild(el("b", "", v)); totals.appendChild(c); }
     card(T.total, clock(t)); card(T.tot2, Object.keys(by).map(function (k) { return money(by[k], k); }).join(" + "));
   }
+  var exportButton = btn(X.csv, "pc-t", function () {
+    var at = Date.now();
+    function cell(v) { var t = String(v); if (/^[=+@\-\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; }
+    var rows = [["project", "hours", "hourly_rate", "currency", "estimated_value", "timer_running"]];
+    P.forEach(function (p) { var hours = Math.max(0, (p.ms || 0) + (p.t0 ? at - p.t0 : 0)) / 3600000; rows.push([p.name, hours.toFixed(6), p.rate, p.cur, (hours * p.rate).toFixed(2), p.t0 ? "yes" : "no"]); });
+    var blob = new Blob(["\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = el("a"); a.href = URL.createObjectURL(blob); a.download = "project-time-" + new Date(at).toISOString().slice(0, 10) + ".csv"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }); root.appendChild(exportButton); root.appendChild(el("p", "pc-pn", X.note));
   setInterval(tick, 1000); draw();
 })();
