@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Visa's Refresh by Base Design: A New V Symbol and Visa Sans, With the Logo Untouched](https://mkelwayzy.vercel.app/en/articles/visa-refresh-base-design-v-symbol-visa-sans-displaay.html): Visa refreshed its identity with Base Design without touching the wordmark: a standalone V symbol, a progress bar graphic device and the Vis
 - [Discount and Margin Calculator: Know Your Lowest Safe Price Before Any Offer](https://mkelwayzy.vercel.app/en/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): A free tool that calculates profit after a discount, profit margin, lowest safe price, break-even price and the maximum discount without a l
 - [Income Tracker: How Much Did You Earn This Month in EGP, and Who Has Not Paid?](https://mkelwayzy.vercel.app/en/articles/income-tracker-tool-monthly-income-egp-who-owes-you.html): A free tool that records client payments in different currencies, shows what you received and what is still owed each month in EGP at the ra
 - [Project Payment Schedule: Set the Deposit, Milestones and Due Dates Before You Start](https://mkelwayzy.vercel.app/en/articles/payment-schedule-tool-deposit-milestones-due-dates-client.html): A free tool that splits a project price into a deposit, milestones and a final payment with clear dates, writes a summary to send the client
@@ -65,9 +66,9 @@
 - [History of the Modern Grid](https://mkelwayzy.vercel.app/en/p/c117.html): The history of the modern grid: from after World War II. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics
 - [Grid in Design](https://mkelwayzy.vercel.app/en/p/c116.html): Grid in design: a framework that organizes content. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics ➡️ C
 - [Analogous Colors](https://mkelwayzy.vercel.app/en/p/c115.html): Analogous colors: colors next to each other. Source: Analogous colors - Wikipedia. Follow us for more graphic design basics ➡️ Contact: deta
-- [Serif and Sans-serif](https://mkelwayzy.vercel.app/en/p/c114.html): Serif and sans-serif: a small difference at the end of the letter. Source: Serif - Wikipedia. Follow us for more graphic design basics ➡️ Co
 
 ## Arabic articles and posts
+- [Visa: تحديث الهوية بدون تغيير الشعار، رمز V جديد وخط Visa Sans](https://mkelwayzy.vercel.app/articles/visa-refresh-base-design-v-symbol-visa-sans-displaay.html): حدّثت Visa هويتها مع Base Design دون المساس بالشعار الكتابي: رمز V مستقل، وشريط تقدم رسومي، وخط Visa Sans مع Displaay. قراءة تصميمية بثلاثة 
 - [حاسبة خصم وهامش ربح: اعرف أقل سعر آمن قبل أن تعلن أي عرض](https://mkelwayzy.vercel.app/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): أداة مجانية تحسب الربح بعد الخصم وهامش الربح وأقل سعر آمن وسعر التعادل وأقصى خصم دون خسارة، ثم تصنع بوستر عرض PNG جاهزاً. الشرح كما تعمل في 
 - [كشف الدخل: كم دخلك هذا الشهر بالجنيه ومن لم يدفع بعد؟](https://mkelwayzy.vercel.app/articles/income-tracker-tool-monthly-income-egp-who-owes-you.html): أداة مجانية تسجل دفعات عملائك بعملات مختلفة، وتحسب المستلم والمتبقي كل شهر بالجنيه بسعر التحويل الذي حصلت عليه أنت، وتعرض من عليه فلوس لك. ا
 - [جدول دفعات المشروع: كيف تحدد العربون والدفعات والمواعيد قبل أن تبدأ؟](https://mkelwayzy.vercel.app/articles/payment-schedule-tool-deposit-milestones-due-dates-client.html): أداة مجانية تقسم سعر المشروع إلى عربون ودفعات ودفعة نهائية بتواريخ واضحة، وتكتب ملخصاً تنسخه للعميل، وتضيف الدفعات إلى كشف الدخل بضغطة. الشر
@@ -107,4 +108,3 @@
 - [تاريخ الجريد الحديث: من بعد الحرب العالمية التانية](https://mkelwayzy.vercel.app/p/c117.html): تاريخ الجريد الحديث: من بعد الحرب العالمية التانية.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: الب
 - [الجريد في التصميم: شبكة بتنظّم المحتوى](https://mkelwayzy.vercel.app/p/c116.html): الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
 - [الألوان المتجاورة: ألوان جنب بعض](https://mkelwayzy.vercel.app/p/c115.html): الألوان المتجاورة: ألوان جنب بعض.المصدر: Analogous colors - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
-- [السيريف والسان سيريف](https://mkelwayzy.vercel.app/p/c114.html): السيريف والسان سيريف: فرق صغير في نهاية الحرف.المصدر: Serif - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
