@@ -1,0 +1,125 @@
+{
+ "slug": "income-tracker-tool-monthly-income-egp-who-owes-you",
+ "title": "Income Tracker: How Much Did You Earn This Month in EGP, and Who Has Not Paid?",
+ "desc": "A free tool that records client payments in different currencies, shows what you received and what is still owed each month in EGP at the rate you actually got, and lists who owes you. Explained as its page works.",
+ "kw": "income tracker, freelancer income, client payments, currency to EGP, who has not paid, free tool",
+ "imgAlt": "Article cover: two bars for received and pending and a list of clients",
+ "cat": "Tools",
+ "lead": "When you receive payments from many clients in different currencies, it is hard to know your real income this month. A payment in dollars from one client, another in riyals, and a third in pounds that has not arrived yet. The income tracker on this site gathers it all on one page in Egyptian pounds and shows who owes you. This article explains the problem and how to use the tool as its page and code work, without adding anything it does not do.",
+ "sections": [
+  {
+   "h": "The problem: scattered income in different currencies",
+   "p": [
+    "A freelancer working with clients in Egypt, the Gulf and Europe does not receive income from one source or in one currency. Over time the information scatters across WhatsApp messages, bank notifications and phone notes, and the simple question of how much came in this month becomes hard to answer. The second question is harder: who has not paid yet and how much?",
+    "Analysis: scattered income does not need complex accounting, only one place that records each payment when it happens. Everything beyond that is detail."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "According to the tool page, you record each payment with the client, amount, currency and date, and type the exchange rate you actually got. The tool then shows what you received and what is still owed for each month in Egyptian pounds, plus a list of who owes you. The page also says you can add payments from the payment schedule tool in one click."
+   ]
+  },
+  {
+   "h": "The steps in the tool",
+   "ol": [
+    "Enter the client, amount, currency and date, and choose paid or not paid yet.",
+    "Type the rate of each foreign currency to EGP as you actually got it.",
+    "Pick the month to see received and still owed in EGP.",
+    "Press mark paid when a pending amount arrives, or copy the summary or download a CSV report."
+   ]
+  },
+  {
+   "h": "Recording a payment",
+   "p": [
+    "The tool asks for a client name and an amount above zero, otherwise a message asks for them. The currencies in the list are EGP, USD, EUR, SAR, AED and GBP, and another currency appears if it was recorded in an earlier payment, such as one added from the payment schedule. The date defaults to today and the note is optional. A payment added from the payment schedule carries a note saying it was added from your payment schedule."
+   ]
+  },
+  {
+   "h": "The exchange rate: why you type it",
+   "p": [
+    "The tool asks you to type, for each foreign currency, how many EGP one unit equals, and advises you to type the rate you actually got. The reason, as the page explains, is that the rate you get differs between ways of receiving money, so the number reflects what went into your pocket. EGP is always 1. If you do not enter a rate for a currency, its payments are not counted and a message asks you for the rate.",
+    "Analysis: this is a useful design decision. The tool does not guess a rate from the internet or show a number that looks precise and is not."
+   ]
+  },
+  {
+   "h": "Received, pending and who owes you",
+   "p": [
+    "You choose a month or all months, and the tool shows received this month, meaning payments marked paid, and still owed by clients, meaning payments marked not paid yet, in EGP. Below is a who-owes-you list grouped by client, showing what each owes in the original currencies such as 500 USD or 2000 SAR. A payment stays in this list until you press mark paid, and you can also unmark a payment or delete it after confirming."
+   ]
+  },
+  {
+   "h": "Summary and report",
+   "p": [
+    "You can copy a text summary with the month, received, pending and who owes you, or download a CSV file with the columns date, client, amount, currency, status and note for the selected month's payments. The page notes that the CSV is a separate report and cannot be used to restore data."
+   ]
+  },
+  {
+   "h": "Choosing the month and the limits of the calculation",
+   "p": [
+    "The month list starts with the current month and includes every month in which you recorded a payment, from newest to oldest, with an all months option. Received and still owed are calculated for the chosen month only, while the who-owes-you list includes all pending payments from any month. Only payments with a typed exchange rate enter the EGP figures, so if a message asks for a currency's rate, type it to complete the calculation. Client names are cut at 60 characters and notes at 80, so write a short, clear name."
+   ]
+  },
+  {
+   "h": "Backup and privacy",
+   "p": [
+    "Everything is saved in your browser only. Nothing is sent to a server, no account is needed and the tool never handles money. That means if you clear browser data the payments are lost. So the tool lets you download a JSON backup of all payments and exchange rates across all months. When restoring, you choose the file and the tool shows a preview with the number of payments and rates against what is currently saved, with no change made, and only replaces data after you confirm you understand the replacement covers all payments, not just this month. The page advises downloading a backup first."
+   ]
+  },
+  {
+   "h": "The link with the payment schedule",
+   "p": [
+    "The payment schedule tool has an Add to income tracker button, so a project's payments show up here as not yet paid. Its link: https://mkelwayzy.vercel.app/en/payment-schedule/ and it differs from the installment tracker, which covers what you pay."
+   ]
+  },
+  {
+   "h": "How to use it every week",
+   "ol": [
+    "Record each payment on the day it arrives instead of postponing to the end.",
+    "Type the actual exchange rate when you receive the money.",
+    "Review the who-owes-you list once a week and remind late clients.",
+    "At month end copy the summary or download the CSV.",
+    "Download a JSON backup from time to time."
+   ]
+  },
+  {
+   "h": "For the Arabic-market designer",
+   "p": [
+    "Many designers know their income is uneven but not by exactly how much. Recording payments week by week is the simplest way to know your real income and to price your work knowingly. Try the tool here: https://mkelwayzy.vercel.app/en/income-tracker/ and in Arabic: https://mkelwayzy.vercel.app/income-tracker/"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "How do I calculate monthly income in different currencies?",
+   "Multiply each payment by its rate to EGP and add them up. The tool does it with the rate you type for each currency."
+  ],
+  [
+   "Why do I type the exchange rate myself?",
+   "Because the rate you actually get differs between ways of receiving money, so the number reflects what went into your pocket."
+  ],
+  [
+   "How do I know who has not paid?",
+   "Record the payment as not paid yet and it shows under the client's name in the who-owes-you list until you press mark paid."
+  ],
+  [
+   "Is my data stored on a server?",
+   "No. It stays on your device only, which is why a JSON backup is recommended."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Income tracker tool (page and code)",
+   "u": "https://mkelwayzy.vercel.app/en/income-tracker/"
+  },
+  {
+   "t": "Income tracker tool (Arabic page)",
+   "u": "https://mkelwayzy.vercel.app/income-tracker/"
+  },
+  {
+   "t": "Payment schedule tool",
+   "u": "https://mkelwayzy.vercel.app/en/payment-schedule/"
+  }
+ ],
+ "words": 935
+}
