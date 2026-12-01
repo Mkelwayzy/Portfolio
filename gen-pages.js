@@ -651,8 +651,8 @@ self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("mk-tools-${lang}-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
   const r = e.request; if (r.method !== "GET") return; const u = new URL(r.url); if (u.origin !== location.origin) return;
-  if (r.mode === "navigate") { e.respondWith(fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put("${base}", c)); } return res; }).catch(() => caches.match("${base}").then((m) => m || Response.error()))); return; }
-  if (u.pathname.startsWith("/assets/") || u.pathname.startsWith("${base}")) e.respondWith(caches.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put(r, c)); } return res; })));
+  if (r.mode === "navigate") { e.respondWith(fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put("${base}", c)); } return res; }).catch(() => caches.open(CACHE).then((ch) => ch.match("${base}")).then((m) => m || Response.error()))); return; }
+  if (u.pathname.startsWith("/assets/") || u.pathname.startsWith("${base}")) e.respondWith(caches.open(CACHE).then((ch) => ch.match(r)).then((m) => m || fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((ch) => ch.put(r, c)); } return res; })));
 });
 `;
     w((A ? "" : "en/") + "tools/sw.js", sw);

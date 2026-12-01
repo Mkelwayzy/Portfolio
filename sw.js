@@ -1,5 +1,5 @@
 /* HTML: network first with a short timeout, then cache. Versioned assets and images: cache first. */
-const CACHE = "mk-portfolio-v92";
+const CACHE = "mk-portfolio-v93";
 const IMG_CACHE = "mk-portfolio-img-v1";
 const SHELL = ["./Portfolio.html", "./offline.html", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/css/styles.css", "./assets/css/upgrade.css", "./assets/css/tailwind.css"];
 
@@ -10,7 +10,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== IMG_CACHE).map((key) => caches.delete(key))))
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("mk-portfolio-") && key !== CACHE && key !== IMG_CACHE).map((key) => caches.delete(key))))
   );
   event.waitUntil(self.clients.claim().then(() => self.clients.matchAll({ type: "window" })).then((cs) => cs.forEach((c) => { try { c.navigate(c.url); } catch (e) {} })));
 });
