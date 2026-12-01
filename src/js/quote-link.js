@@ -21,6 +21,7 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(h) { try { var s = atob(h.replace(/-/g, "+").replace(/_/g, "/")), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); var o = JSON.parse(new TextDecoder().decode(b)); if (!o || !o.f || !Array.isArray(o.i) || !o.i.length || o.i.length > 30) return null; return o; } catch (e) { return null; } }
+  function fd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return String(s || ""); var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return String(s); } }
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
   function copyBtn(text, label, done) { var b = el("button", "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
@@ -30,7 +31,7 @@
   function tot(o) { return o.i.reduce(function (a, r) { return a + (Number(r[1]) || 0) * (Number(r[2]) || 0); }, 0); }
   function view(o) {
     var box = el("div", "pc-c ql-doc");
-    var d = el("div", "ql-top"); d.appendChild(el("h2", "", T.qt)); d.appendChild(el("span", "ql-d", T.date + ": " + o.d)); box.appendChild(d);
+    var d = el("div", "ql-top"); d.appendChild(el("h2", "", T.qt)); d.appendChild(el("span", "ql-d", T.date + ": " + fd(o.d))); box.appendChild(d);
     box.appendChild(el("p", "ql-m", T.by + ": " + o.f + (o.c ? "   |   " + T.to + ": " + o.c : "")));
     var tb = el("table", "ql-t"), hd = el("tr"); [T.desc, T.qty, T.price, T.total].forEach(function (h) { hd.appendChild(el("th", "", h)); }); tb.appendChild(hd);
     o.i.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", String(r[0]))); tr.appendChild(el("td", "", String(r[1]))); tr.appendChild(el("td", "", money(Number(r[2]) || 0))); tr.appendChild(el("td", "", money((Number(r[1]) || 0) * (Number(r[2]) || 0)))); tb.appendChild(tr); });
@@ -69,7 +70,7 @@
     out.textContent = "";
     var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) { return [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])]; });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
-    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), d: new Date().toISOString().slice(0, 10), i: items };
+    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
