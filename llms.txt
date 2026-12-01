@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Scepter by Chill Type: A Flared Serif That Keeps the Spirit of Intaglio Engraving](https://mkelwayzy.vercel.app/en/articles/chill-type-scepter-flared-serif-intaglio-2026.html): Korean foundry Chill Type released Scepter, a flared serif inspired by intaglio typefaces, in a single weight with generous alternates. A re
 - [Gestura Mono and SemiMono: Sociotype Extends Its First Typeface to 56 Styles in Five Subfamilies](https://mkelwayzy.vercel.app/en/articles/gestura-mono-semimono-sociotype-serif-superfamily-2026.html): Sociotype added monospaced and semi-monospaced subfamilies to Gestura, taking it to 56 styles across five subfamilies. A reading based on tw
 - [Visa's Refresh by Base Design: A New V Symbol and Visa Sans, With the Logo Untouched](https://mkelwayzy.vercel.app/en/articles/visa-refresh-base-design-v-symbol-visa-sans-displaay.html): Visa refreshed its identity with Base Design without touching the wordmark: a standalone V symbol, a progress bar graphic device and the Vis
 - [Discount and Margin Calculator: Know Your Lowest Safe Price Before Any Offer](https://mkelwayzy.vercel.app/en/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): A free tool that calculates profit after a discount, profit margin, lowest safe price, break-even price and the maximum discount without a l
@@ -65,9 +66,9 @@
 - [Monochrome](https://mkelwayzy.vercel.app/en/p/c118.html): Monochrome: one color in its shades. Source: Monochrome - Wikipedia. Follow us for more graphic design basics ➡️ Contact: details are on the
 - [Reel: Kerning](https://mkelwayzy.vercel.app/en/p/r7.html): Kerning: adjusting the space between two specific letters. Bad kerning can make a reader see a different word than the one you meant. Source
 - [History of the Modern Grid](https://mkelwayzy.vercel.app/en/p/c117.html): The history of the modern grid: from after World War II. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics
-- [Grid in Design](https://mkelwayzy.vercel.app/en/p/c116.html): Grid in design: a framework that organizes content. Source: Grid (graphic design) - Wikipedia. Follow us for more graphic design basics ➡️ C
 
 ## Arabic articles and posts
+- [Scepter من Chill Type: خط سيريف متوهج الأطراف يحفظ روح الحفر بالتغويط](https://mkelwayzy.vercel.app/articles/chill-type-scepter-flared-serif-intaglio-2026.html): أطلقت مسبكة Chill Type الكورية خط Scepter، سيريف متوهج الأطراف مستوحى من خطوط الحفر بالتغويط، بوزن واحد وبدائل حروف كثيرة. قراءة بمصدرين مست
 - [Gestura Mono وSemiMono: Sociotype توسّع خطها الأول إلى 56 وزناً في خمس عائلات](https://mkelwayzy.vercel.app/articles/gestura-mono-semimono-sociotype-serif-superfamily-2026.html): أضافت مسبكة Sociotype عائلتين أحادية المسافة وشبه أحادية إلى خط Gestura، فيصبح 56 نمطاً في خمس عائلات. قراءة في الخط الجديد بمصدرين مستقلين 
 - [Visa: تحديث الهوية بدون تغيير الشعار، رمز V جديد وخط Visa Sans](https://mkelwayzy.vercel.app/articles/visa-refresh-base-design-v-symbol-visa-sans-displaay.html): حدّثت Visa هويتها مع Base Design دون المساس بالشعار الكتابي: رمز V مستقل، وشريط تقدم رسومي، وخط Visa Sans مع Displaay. قراءة تصميمية بثلاثة 
 - [حاسبة خصم وهامش ربح: اعرف أقل سعر آمن قبل أن تعلن أي عرض](https://mkelwayzy.vercel.app/articles/margin-calculator-tool-lowest-safe-price-break-even-offer-poster.html): أداة مجانية تحسب الربح بعد الخصم وهامش الربح وأقل سعر آمن وسعر التعادل وأقصى خصم دون خسارة، ثم تصنع بوستر عرض PNG جاهزاً. الشرح كما تعمل في 
@@ -107,4 +108,3 @@
 - [الأحادي اللون: لون واحد بدرجاته](https://mkelwayzy.vercel.app/p/c118.html): الأحادي اللون: لون واحد بدرجاته.المصدر: Monochrome - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [ريل: الكيرنج في التصميم](https://mkelwayzy.vercel.app/p/r7.html): الكيرنج: ضبط المسافة بين حرفين معينين، وكيرنج وحش ممكن يخلّي القارئ يقرا كلمة غير اللي قصدتها. المصدر: Wikipedia. موضوع الريل: Kerning في ال
 - [تاريخ الجريد الحديث: من بعد الحرب العالمية التانية](https://mkelwayzy.vercel.app/p/c117.html): تاريخ الجريد الحديث: من بعد الحرب العالمية التانية.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: الب
-- [الجريد في التصميم: شبكة بتنظّم المحتوى](https://mkelwayzy.vercel.app/p/c116.html): الجريد في التصميم: شبكة بتنظّم المحتوى.المصدر: Grid (graphic design) - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر
