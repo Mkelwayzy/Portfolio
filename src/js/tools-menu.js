@@ -16,6 +16,7 @@
     ["/three-task-day/", "يوم بثلاث مهام", "/en/three-task-day/", "3-task day"],
     ["/income-tracker/", "كشف الدخل", "/en/income-tracker/", "Income tracker"],
     ["/revision-counter/", "عدّاد جولات التعديل", "/en/revision-counter/", "Revision counter"],
+    ["/late-fee/", "حاسبة غرامة التأخير", "/en/late-fee/", "Late fee calculator"],
     ["/send-size/", "فاحص حجم الإرسال", "/en/send-size/", "Send size checker"],
     ["/project-timer/", "مؤقت المشروع", "/en/project-timer/", "Project timer"],
     ["/quote-followup/", "رسائل متابعة عرض السعر", "/en/quote-followup/", "Quote follow-up messages"],

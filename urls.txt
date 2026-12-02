@@ -251,6 +251,8 @@ https://mkelwayzy.vercel.app/send-size/
 https://mkelwayzy.vercel.app/en/send-size/
 https://mkelwayzy.vercel.app/revision-counter/
 https://mkelwayzy.vercel.app/en/revision-counter/
+https://mkelwayzy.vercel.app/late-fee/
+https://mkelwayzy.vercel.app/en/late-fee/
 https://mkelwayzy.vercel.app/three-task-day/
 https://mkelwayzy.vercel.app/en/three-task-day/
 https://mkelwayzy.vercel.app/file-requirements/

@@ -1,0 +1,52 @@
+(function () {
+  var root = document.getElementById("lf"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    amt: "Invoice amount", cur: "Currency", due: "Due date", chk: "Check date (today by default)", type: "Late fee type", grace: "Grace days", rate: "Rate or fee", client: "Client name (optional)", inv: "Invoice number (optional)",
+    ty: ["Percent per month", "Percent per day", "Flat fee"], late: "Days overdue", fee: "Late fee", total: "Total now due", none: "Enter the invoice amount and the due date.", ontime: "Not overdue yet. No late fee applies.",
+    copy: "Copy reminder", copied: "Copied", tip: "Tip: a late fee only works if it is written in your quote or contract before the project starts. Without that, use the reminder as a polite nudge and keep the fee for the next agreement.", href: "/en/quote-link/", rel: "Create a dated quote link", warn: "Check your local law: some countries cap late fees or require the fee to be agreed in writing.",
+    days: function (n) { return n + (n === 1 ? " day" : " days"); },
+    msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "Hi" + (c ? " " + c : "") + ",\n\nA friendly reminder that invoice" + (inv ? " " + inv : "") + " for " + amt + " was due on " + due + " and is now " + late + " overdue. " + (hasFee ? "As agreed, a late fee of " + fee + " applies, so the total now due is " + tot + ". " : "The total due is " + tot + ". ") + "Please let me know when I can expect the payment, or if anything is blocking it.\n\nThank you."; }
+  } : {
+    amt: "مبلغ الفاتورة", cur: "العملة", due: "تاريخ الاستحقاق", chk: "تاريخ الفحص (اليوم افتراضياً)", type: "نوع غرامة التأخير", grace: "أيام السماح", rate: "النسبة أو المبلغ", client: "اسم العميل (اختياري)", inv: "رقم الفاتورة (اختياري)",
+    ty: ["نسبة في الشهر", "نسبة في اليوم", "مبلغ ثابت"], late: "أيام التأخير", fee: "غرامة التأخير", total: "الإجمالي المستحق الآن", none: "أدخل مبلغ الفاتورة وتاريخ الاستحقاق.", ontime: "لم تتأخر بعد. لا غرامة حالياً.",
+    copy: "انسخ التذكير", copied: "تم النسخ", tip: "نصيحة: غرامة التأخير لا تنفع إلا إذا كانت مكتوبة في عرض السعر أو العقد قبل بدء المشروع. وإلا فاستخدم الرسالة كتذكير مهذب واحتفظ بالغرامة للاتفاق القادم.", href: "/quote-link/", rel: "أنشئ رابط عرض سعر مؤرخ", warn: "راجع القانون في بلدك: بعض الدول تحدد سقفاً للغرامة أو تشترط الاتفاق عليها كتابةً.",
+    days: function (n) { return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; },
+    msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "أهلاً" + (c ? " " + c : "") + "،\n\nتذكير ودّي بأن الفاتورة" + (inv ? " " + inv : "") + " بمبلغ " + amt + " كان موعد استحقاقها " + due + " وقد تأخرت " + late + ". " + (hasFee ? "حسب الاتفاق تُضاف غرامة تأخير قدرها " + fee + "، فيصبح الإجمالي المستحق الآن " + tot + ". " : "الإجمالي المستحق " + tot + ". ") + "أخبرني متى يمكنني توقع الدفع، أو إن كان هناك ما يعطّله.\n\nشكراً لك."; }
+  };
+  var today = new Date(); var iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+  var S = { amt: "", cur: "USD", due: "", chk: iso, type: "0", grace: "0", rate: "", client: "", inv: "" };
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
+  function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function d(s) { var p = String(s).split("-"); if (p.length !== 3) return NaN; return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  var out, box = el("div", "pc-c"), g = el("div", "mg-in");
+  function field(label, key, type) {
+    var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i;
+    if (key === "type") { i = el("select"); T.ty.forEach(function (x, k) { var o = el("option", "", x); o.value = String(k); i.appendChild(o); }); }
+    else { i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.min = "0"; i.step = "any"; } i.maxLength = 40; }
+    i.value = S[key]; i.addEventListener("input", function () { S[key] = i.value; update(); }); i.addEventListener("change", function () { S[key] = i.value; update(); });
+    w.appendChild(i); g.appendChild(w);
+  }
+  [["amt", "number"], ["cur", "text"], ["due", "date"], ["chk", "date"], ["type", "select"], ["rate", "number"], ["grace", "number"], ["client", "text"], ["inv", "text"]].forEach(function (k) { field(T[k[0]], k[0], k[1]); });
+  box.appendChild(g); root.appendChild(box);
+  out = el("div", "pc-c"); out.setAttribute("aria-live", "polite"); root.appendChild(out);
+  var tp = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = T.href; tp.appendChild(a); root.appendChild(tp);
+  root.appendChild(el("p", "pc-pn", T.warn));
+  function update() {
+    out.textContent = "";
+    var amt = n(S.amt), dd = d(S.due), cc = d(S.chk), cur = (S.cur.trim() || "USD").slice(0, 8);
+    if (!(amt > 0) || isNaN(dd) || isNaN(cc)) { out.appendChild(el("p", "pc-pn", T.none)); return; }
+    var late = Math.max(0, Math.round((cc - dd) / 86400000) - Math.round(n(S.grace)));
+    if (late <= 0) { out.appendChild(el("p", "pc-pn", T.ontime)); return; }
+    var r = n(S.rate), fee = S.type === "0" ? amt * r / 100 * (late / 30) : S.type === "1" ? amt * r / 100 * late : r;
+    fee = Math.round(fee * 100) / 100;
+    var rows = [[T.late, T.days(late)], [T.fee, f(fee) + " " + cur], [T.total, f(amt + fee) + " " + cur]];
+    rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.style.fontSize = i === 2 ? "30px" : "20px"; w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
+    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, S.due, T.days(late), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
+    var cb = el("button", "pc-t", T.copy); cb.type = "button";
+    cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); };
+    out.appendChild(cb);
+  }
+  update();
+})();
