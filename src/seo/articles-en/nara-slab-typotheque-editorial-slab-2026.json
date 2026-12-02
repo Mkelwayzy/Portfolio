@@ -1,0 +1,103 @@
+{
+ "slug": "nara-slab-typotheque-editorial-slab-2026",
+ "title": "Nara Slab by Typotheque: An Editorial Serif Built to Survive Ink and Small Sizes",
+ "desc": "Typotheque released Nara Slab, an editorial serif family on Nara's humanist structure with heavy, flat-ended serifs, plus an upright cursive and an angled italic. What the foundry page says and how to use it.",
+ "kw": "Nara Slab, Typotheque, serif typeface, editorial type, 2026 typefaces, typography, variable font, cursive",
+ "imgAlt": "Article cover: columns of text with flat slab serifs on a dark ground",
+ "cat": "Typefaces",
+ "accent": "#3f7f6a",
+ "lead": "The typefaces that work in magazines are not the prettiest ones, they are the toughest. Nara Slab from the foundry Typotheque presents itself as a typeface for editorial design, built on the dynamic humanist structure of Nara but with heavy, flat-ended serifs that hold up in demanding conditions. This reading covers the typeface as its foundry page describes it and as Typecache logged it, with practical notes on use.",
+ "sections": [
+  {
+   "h": "What Nara Slab is",
+   "p": [
+    "According to the typeface page on Typotheque's site, Nara Slab is a typeface for editorial design, built on the same dynamic humanist structure as Nara but with heavy, flat-ended serifs that hold up at small sizes and in demanding conditions.",
+    "The page says the family comes with two secondary styles: an upright cursive and an angled italic. So the family does not offer only a conventional italic; it offers two, one close to disciplined handwriting and one visibly slanted.",
+    "The page states the coverage is Latin, and lists the family as Nara Slab, Nara, Nara Sans and Nara Slab Variable, with weights from Light to Black.",
+    "Typecache's font news section records Typotheque's release of Nara Slab and lists it as an editorial family."
+   ]
+  },
+  {
+   "h": "Why flat serifs specifically",
+   "p": [
+    "Flat serifs are a functional choice before an aesthetic one. Square terminals anchor the end of a stem optically, which prevents letters from eroding when printed small, on poor paper, or photographed with a phone. That is why publishers use them in newspapers, manuals and reports.",
+    "The foundry page adds an important element: the humanist structure. A heavy serif usually tends toward geometric stiffness, but here the shapes borrow from a humanist face, keeping warmth in the curves and readability in long text.",
+    "Analysis: that combination is the difference between a typeface that looks old and one that looks serious. Seriousness comes from weight and stability; life comes from the structure. Without both, a typeface becomes furniture rather than reading."
+   ]
+  },
+  {
+   "h": "The two secondary styles",
+   "p": [
+    "According to the page, the family ships with two extra styles: an upright cursive and an angled italic. The upright cursive is an old editorial convention, a handwriting-like shape that stands straight, used for quotations, marginal notes and visual signatures.",
+    "Having both means a designer can separate two tones: the cursive says this is a personal voice, the italic says this is emphasis. Together they give a magazine or a report layers without needing a third family.",
+    "Analysis: this is a practical decision for small studios. Every extra family in a system is a licence file, a loading problem and a source of error. One family with four weights and two secondary styles is enough for a newsletter, a small magazine or a full editorial identity."
+   ]
+  },
+  {
+   "h": "The variable version and why it matters",
+   "p": [
+    "The page lists Nara Slab Variable within the family. A variable typeface means weight, width and slant can be interpolated on an axis instead of shipped as separate files, which matters especially on the web, where the download shrinks, and in interactive design, where weight changes with scroll or state.",
+    "Analysis: variable typefaces need discipline, though. It is easy to use the axis like a zoom button and end up with text at random weights. The right use is to pick three or four points on the axis in advance and name them by role: text, text heavy, headline, headline bold, then stay there."
+   ]
+  },
+  {
+   "h": "How to use it in an editorial project",
+   "p": [
+    "If you are building a magazine or a report, set your text sizes before choosing the typeface. Nara Slab works well in body copy at 9 to 11 points and becomes stronger in subheads, where the flat terminals act as visual guide lines.",
+    "In bilingual Arabic design, a flat slab opens a useful door: it can pair with a modern naskh with sharp terminals, because both share a logic of the defined ending. Pairing it with a heavy geometric kufi needs care, because the page can become all corners with no breathing room.",
+    "Practically, test figures first. Reports and magazines are full of numbers, dates and percentages, and many beautiful serifs fail in a price table or a percentage sitting next to an Arabic word."
+   ]
+  },
+  {
+   "h": "What the page does not say",
+   "p": [
+    "The foundry page describes the typeface and shows specimens, but it cannot judge how it performs in the conditions its own description names: small sizes and demanding conditions. The real verdict comes from a printed test: a full page at 8 points on uncoated paper, then a photo of it taken with a phone.",
+    "Analysis: that test matters because many recent typefaces are optimised for high-resolution screens, where everything is clear. Screens forgive, paper does not, and a phone photo forgives even less, which is how many people read today."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "In the Arabic market, body text is usually set in modern sans faces, with serifs reserved for headlines or decoration. That leaves a gap: there are few Arabic families designed specifically for long editorial text with clear terminals.",
+    "So using a typeface like Nara Slab in an Arabic project needs a clear decision: is it the headline face, or the Latin body face in a bilingual project? If the second, make sure the Arabic is the lead in the body and the Latin stays in service rather than competing.",
+    "The last note is about licensing. Full families with variables and multiple weights are usually licensed by number of users or applications. Before you build a system on a family, read the licence and its digital limits, because the cost of upgrading later can exceed the cost of the typeface."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "Nara Slab is not a display typeface. It is a working typeface: an editorial serif with terminals that hold, a humanist structure that keeps reading comfortable, and two secondary styles that give text a tone without a third family.",
+    "Its real value appears on a full printed page, not in a large specimen on screen. Anyone who buys typefaces on the specimen alone pays twice: once for the typeface, and once for the redesign."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who released Nara Slab?",
+   "The foundry Typotheque, according to its typeface page and Typecache's release news."
+  ],
+  [
+   "What defines it?",
+   "A dynamic humanist structure like Nara, with heavy, flat-ended serifs that hold up at small sizes and in demanding conditions, per the foundry page."
+  ],
+  [
+   "What are the two secondary styles?",
+   "An upright cursive and an angled italic, per the typeface page."
+  ],
+  [
+   "Does it support Arabic?",
+   "No. Coverage is Latin, so an Arabic project needs a separate Arabic face."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Typotheque: Nara Slab typeface page (2026)",
+   "u": "https://www.typotheque.com/fonts/nara_slab"
+  },
+  {
+   "t": "Typecache Font News: Typotheque released Nara Slab",
+   "u": "https://typecache.com/news/7173/"
+  }
+ ],
+ "words": 970
+}
