@@ -633,7 +633,8 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>${P.mount(lang)}${sect}
 <h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
 ${more}
-<h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>`;
+<h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>
+${`<a class="toolback" href="${th}" aria-label="${lang === "ar" ? "رجوع إلى كل الأدوات" : "Back to all tools"}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${lang === "ar" ? "M9 18l6-6-6-6" : "M15 18l-6-6 6-6"}"/></svg><span>${lang === "ar" ? "كل الأدوات" : "All tools"}</span></a><div class="tb-sp" aria-hidden="true"></div>`}`;
       const ld = [{ "@context": "https://schema.org", "@graph": [
         { "@type": "WebPage", "@id": url, url, name: d.title, description: d.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
         { "@type": "WebApplication", name: d.app, url, applicationCategory: "DesignApplication", operatingSystem: "Any (web browser)", inLanguage: lang, isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, author: { "@id": ORIGIN + "/#person" } },

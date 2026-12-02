@@ -148,3 +148,8 @@ main h2[id],main h3[id]{scroll-margin-top:92px}
 @media(min-width:760px){.toc ol{grid-template-columns:1fr 1fr;gap:7px 20px}}
 .tcards-mini{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 @media(max-width:520px){.tcards-mini{grid-template-columns:repeat(2,1fr);gap:10px}.tcards-mini .tcard{min-height:0;padding:12px;gap:4px}.tcards-mini .tcard b{font-size:14px}.tcards-mini .tcard small{font-size:12px;line-height:1.45}.tcards-mini .tcard-i{width:30px;height:30px;border-radius:9px}.tcards-mini .tcard-i svg{width:17px;height:17px}}
+.toolback{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9990;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 10px 26px -8px rgba(17,18,20,.45);transition:transform .15s,box-shadow .15s}
+.toolback:hover,.toolback:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(17,18,20,.55)}
+.toolback svg{flex:none}
+.tb-sp{height:64px}
+@media(max-width:520px){.toolback{height:42px;font-size:12px;padding:0 14px 0 11px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}}
