@@ -153,3 +153,5 @@ main h2[id],main h3[id]{scroll-margin-top:92px}
 .toolback svg{flex:none}
 .tb-sp{height:64px}
 @media(max-width:520px){.toolback{height:42px;font-size:12px;padding:0 14px 0 11px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}}
+.hub-blog{margin:6px 0 22px;font-weight:600}
+.hub-blog a{color:var(--fg)}
