@@ -273,7 +273,7 @@
       const body = { _subject: `Portfolio ${subjectTag}: ${fields[0] ? fields[0][1] : ""}`.slice(0, 150), _template: "table", _captcha: "false", message: text };
       fields.forEach(([k, v]) => { body[k] = String(v); });
       if (replyTo) body._replyto = replyTo;
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(t.email)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+      const res = await fetch(`https://formsubmit.co/ajax/mk.elwayzy%40gmail.com`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "send failed");
       statusEl.innerHTML = `${L ? "تم الإرسال، وهنرد عليك قريبًا. " : "Sent. I will get back to you soon. "}<a href="${wa}" target="_blank" rel="noopener" style="text-decoration:underline">${L ? "كلمني على واتساب" : "Chat on WhatsApp too"}</a>`;
@@ -578,7 +578,7 @@
         note.textContent = L ? "جارٍ الاشتراك…" : "Subscribing…";
         const t = contactTargets();
         try {
-          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(t.email)}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "New blog subscriber", _captcha: "false", _replyto: email, email, source: "blog" }) });
+          const res = await fetch(`https://formsubmit.co/ajax/mk.elwayzy%40gmail.com`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ _subject: "New blog subscriber", _captcha: "false", _replyto: email, email, source: "blog" }) });
         const data = await res.json().catch(() => ({}));
           if (!res.ok || String(data.success) !== "true") throw new Error("failed");
           note.textContent = L ? "تم الاشتراك. شكرًا لك!" : "Subscribed. Thank you!";
