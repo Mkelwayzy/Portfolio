@@ -5,7 +5,7 @@
     add: "Add project", name: "Project name", ph: "e.g. Coffee brand identity", crit: ["Idea", "Execution", "Story", "Client type"],
     cd: ["How fresh and clever is the concept?", "How polished is the final work?", "Can you tell the problem and the result?", "How strong is the client for your target work?"],
     rm: "Remove", res: "Your top projects", none: "Add at least 2 projects to see the ranking.", first: "Open with this", last: "Close with this", mid: "Middle", out: "Leave out for now",
-    score: "Score", copy: "Copy ranking as text", copied: "Copied", reset: "Start over", cap: "Rate each from 1 (weak) to 5 (strong).", max: "Up to 12 projects.",
+    score: "Score", copy: "Copy ranking as text", copied: "Copied", print: "Print or save as PDF", title: "My portfolio ranking", reset: "Start over", cap: "Rate each from 1 (weak) to 5 (strong).", max: "Up to 12 projects.",
     ok: "Strong overall. Keep it as is.",
     tips: ["Concept is weak: add two lines on the problem and why your idea solves it, or replace it.", "Execution needs polish: fix alignment, spacing and image quality, or show fewer images.", "Story is missing: add a short before/after, the brief and the result.", "Client type is weak for your target: show it as a side project or move it lower."],
     title: "My portfolio order", ex: "Example", exn: ["Bakery identity", "Mobile app UI", "Poster series", "Logo for a friend"]
@@ -13,7 +13,7 @@
     add: "أضف مشروعاً", name: "اسم المشروع", ph: "مثال: هوية مقهى", crit: ["الفكرة", "التنفيذ", "القصة", "نوع العميل"],
     cd: ["هل المفهوم جديد وذكي؟", "هل الشغل النهائي نظيف ومصقول؟", "هل يظهر المشكلة والنتيجة؟", "هل العميل قوي بالنسبة للشغل الذي تستهدفه؟"],
     rm: "حذف", res: "أقوى مشاريعك", none: "أضف مشروعين على الأقل لتظهر الترتيبات.", first: "ابدأ بهذا", last: "اختم بهذا", mid: "في المنتصف", out: "اتركه الآن خارج البورتفوليو",
-    score: "النتيجة", copy: "نسخ الترتيب كنص", copied: "تم النسخ", reset: "ابدأ من جديد", cap: "قيّم كل نقطة من 1 (ضعيف) إلى 5 (قوي).", max: "حتى 12 مشروعاً.",
+    score: "النتيجة", copy: "نسخ الترتيب كنص", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "ترتيب أعمالي للبورتفوليو", reset: "ابدأ من جديد", cap: "قيّم كل نقطة من 1 (ضعيف) إلى 5 (قوي).", max: "حتى 12 مشروعاً.",
     ok: "قوي في المجمل. اتركه كما هو.",
     tips: ["الفكرة ضعيفة: اكتب سطرين عن المشكلة ولماذا فكرتك حلّتها، أو استبدل المشروع.", "التنفيذ محتاج تنضيف: اضبط المحاذاة والمسافات وجودة الصور، أو اعرض صوراً أقل.", "القصة ناقصة: أضف قبل وبعد مختصر وطلب العميل والنتيجة.", "نوع العميل ضعيف لما تستهدفه: اعرضه كمشروع جانبي أو أنزله لآخر الترتيب."],
     title: "ترتيب البورتفوليو", ex: "مثال", exn: ["هوية مخبز", "واجهة تطبيق", "سلسلة بوسترات", "لوجو لصديق"]
@@ -88,6 +88,15 @@
     var cp = el("button", "pc-cta", T.copy); cp.type = "button"; cp.style.marginTop = "12px";
     cp.onclick = function () { var t = textOut(); function done() { cp.textContent = T.copied; setTimeout(function () { cp.textContent = T.copy; }, 1500); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {}); };
     right.appendChild(cp);
+    var pb = el("button", "pc-t", T.print); pb.type = "button"; pb.style.marginTop = "10px";
+    pb.onclick = function () {
+      var w = window.open("", "_blank"); if (!w) return;
+      var items = o.top.map(function (x, k) { return "<li><b>" + (k + 1) + ". " + x.r.n.replace(/</g, "&lt;") + "</b> — " + sum(x.r) + "/20</li>"; }).join("");
+      var rest = o.rest.length ? "<h2>" + T.out + "</h2><ul>" + o.rest.map(function (x) { return "<li>" + x.r.n.replace(/</g, "&lt;") + " (" + sum(x.r) + "/20)</li>"; }).join("") + "</ul>" : "";
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "'><head><meta charset='utf-8'><title>" + T.title + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:20px;margin:0 0 12px}h2{font-size:15px;margin:20px 0 6px;color:#444}ol,ul{max-width:560px;padding-inline-start:22px}li{margin:6px 0}</style></head><body><h1>" + T.title + "</h1><ol>" + items + "</ol>" + rest + "</body></html>";
+      w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
+    };
+    right.appendChild(pb);
   }
   add(""); add(""); render();
 })();
