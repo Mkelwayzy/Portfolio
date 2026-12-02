@@ -946,3 +946,47 @@ html[dir="rtl"] .tz-now small { font-family: var(--tk-font); font-size: 12px; le
 @media (max-width: 760px) { .tcard b { font-size: 15px; } }
 html[data-theme="dark"] .hub-art .a3 { background: color-mix(in srgb, var(--tk-acc) 8%, transparent); }
 html[data-theme="dark"] .t-hero-art { background: var(--tk-surface-2); }
+
+/* ============================================================
+   Legacy pages brought into the system:
+   CV builder, brand guidelines, feedback board
+   ============================================================ */
+.cvb-top { background: var(--tk-surface); border-color: var(--tk-line); border-radius: var(--tk-r-3); padding: 16px 20px; box-shadow: var(--tk-sh-1); }
+.cvb-l { font: 600 11px/1 var(--tk-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tk-mut); min-width: 104px; }
+html[dir="rtl"] .cvb-l { font-family: var(--tk-font); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.cvb-seg { background: var(--tk-surface-2); border-color: var(--tk-line); }
+.cvb-seg button { font: 600 13.5px/1 var(--tk-font); color: var(--tk-mut); }
+.cvb-seg button[aria-pressed="true"] { background: var(--tk-ink); color: var(--tk-surface); }
+.cvb-sw button { box-shadow: 0 0 0 1px var(--tk-line); }
+.cvb-main { gap: 22px; }
+.cvb-main > *:last-child { background: var(--tk-surface-2); border: 1px solid var(--tk-line); border-radius: var(--tk-r-3); padding: 20px; }
+.cvb-s { background: var(--tk-surface); border-color: var(--tk-line); border-radius: var(--tk-r-2); box-shadow: var(--tk-sh-1); }
+.cvb-b { padding: 4px 18px 18px; }
+.cvb-i { border-color: var(--tk-line); border-radius: var(--tk-r-2); background: var(--tk-surface-2); }
+.cvb-add { border-color: var(--tk-line-2); border-radius: var(--tk-r-2); color: var(--tk-ink); }
+.cvb-add:hover { border-color: var(--tk-acc); color: var(--tk-acc); }
+.cvb-btn { background: var(--tk-ink); border-color: var(--tk-ink); color: var(--tk-surface); }
+.cvb-btn:hover { background: var(--tk-acc); border-color: var(--tk-acc); }
+.cvb-note { color: var(--tk-acc); }
+.cvb-tabs { background: var(--tk-bg); }
+
+.bh-tabs { gap: 8px; padding: 2px 0 14px; }
+.bh-tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--tk-line); background: var(--tk-surface); color: var(--tk-mut); font: 600 13.5px/1 var(--tk-font); cursor: pointer; white-space: nowrap; }
+.bh-tabs button[aria-selected="true"], .bh-tabs button[aria-pressed="true"] { background: var(--tk-ink); color: var(--tk-surface); border-color: var(--tk-ink); }
+.bh-step { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 16px; align-items: start; }
+.bh-step > .bh-cols, .bh-step > .bh-up, .bh-step > .bh-fs, .bh-step > .bh-opt, .bh-step > p, .bh-step > .ql-f:only-child { grid-column: 1 / -1; }
+.bh-cols { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 16px; }
+.bh-col { background: var(--tk-surface); border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); padding: 8px 12px; }
+.bh-frame { border-color: var(--tk-line); border-radius: var(--tk-r-3); box-shadow: var(--tk-sh-1); }
+.bh-prev { border-color: var(--tk-line); border-radius: 12px; background: var(--tk-surface); }
+.bh-nc { border-color: var(--tk-line); border-radius: var(--tk-r-1); background: var(--tk-surface-2); }
+
+.fb-drop { border: 1.5px dashed var(--tk-line-2); border-radius: var(--tk-r-3); background: var(--tk-surface-2); padding: 44px 24px; transition: border-color .18s, background-color .18s; }
+.fb-drop:hover, .fb-drop.on { border-color: var(--tk-acc); background: var(--tk-acc-soft); }
+.fb-dt { font-family: var(--tk-disp); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+html[dir="rtl"] .fb-dt { font-family: var(--tk-font); font-weight: 700; font-size: 19px; letter-spacing: 0; }
+.fb-pin, .fb-b { background: var(--tk-acc); }
+.fb-stage { border-color: var(--tk-line); border-radius: var(--tk-r-2); }
+.fb-note { background: var(--tk-surface); border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); padding: 10px 12px; box-shadow: var(--tk-sh-1); }
+.fb-h { font: 600 11px/1 var(--tk-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tk-mut); }
+html[dir="rtl"] .fb-h { font-family: var(--tk-font); font-size: 12.5px; letter-spacing: 0; text-transform: none; }

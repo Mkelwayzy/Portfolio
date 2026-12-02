@@ -68,7 +68,7 @@
     var box = el("section", "pc-sum"); box.appendChild(el("h2", "", TX.sum));
     var pre = el("pre", "pc-pre", summary()); box.appendChild(pre);
     var e = estimate();
-    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"), pn = el("span", "", nf(e[0]) + " - " + nf(e[1])); pn.dir = "ltr"; pn.style.display = "inline-block"; pv.appendChild(pn); pv.appendChild(document.createTextNode(" " + cfg.currency[lang])); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote)); box.appendChild(p); }
+    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"); function numSpan(v) { var s2 = el("span", "", v); s2.dir = "ltr"; s2.style.display = "inline-block"; return s2; } pv.appendChild(numSpan(nf(e[0]))); pv.appendChild(document.createTextNode(" \u2013 ")); pv.appendChild(numSpan(nf(e[1]))); pv.appendChild(document.createTextNode(" " + cfg.currency[lang])); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote)); box.appendChild(p); }
     else box.appendChild(el("p", "pc-pn", TX.noRange));
     var meta = el("div", "pc-meta");
     [["client", TX.client], ["project", TX.project]].forEach(function (f) {
@@ -102,7 +102,7 @@
         "<h1>" + (st.project || (en ? "Project quote" : "عرض سعر")) + "</h1>" +
         (st.client ? "<p style='margin:0;color:#666'>" + (en ? "For " : "لـ ") + st.client + "</p>" : "") +
         "<h2>" + TX.sum + "</h2><table>" + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
-        (e3 ? "<h2>" + TX.range + "</h2><div class='price'><span dir='ltr' style='display:inline-block'>" + nf(e3[0]) + " - " + nf(e3[1]) + "</span> " + cfg.currency[lang] + "</div><p class='note'>" + TX.rangeNote + "</p>" : "<p class='note'>" + TX.noRange + "</p>") +
+        (e3 ? "<h2>" + TX.range + "</h2><div class='price'><span dir='ltr' style='display:inline-block'>" + nf(e3[0]) + "</span> \u2013 <span dir='ltr' style='display:inline-block'>" + nf(e3[1]) + "</span> " + cfg.currency[lang] + "</div><p class='note'>" + TX.rangeNote + "</p>" : "<p class='note'>" + TX.noRange + "</p>") +
         "<p class='note'>" + (en ? "Mostafa Khaled · mkelwayzy.vercel.app" : "مصطفى خالد · mkelwayzy.vercel.app") + "</p></body></html>";
       w.document.write(html); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
     };
