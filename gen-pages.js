@@ -35,18 +35,31 @@ function fabHtml(lang) {
   return `<div class="mfab" id="mfab"><div class="mfp" id="mfp" role="menu" aria-label="${A ? "القائمة" : "Menu"}">${it("#3b6cf6", "work", A ? "الأعمال" : "All Work", `/?lang=${lang}#portfolio`)}${it("#8a5cf6", "art", A ? "المقالات" : "Articles", A ? "/articles/" : "/en/articles/")}${it("#e8801c", "blog", A ? "المدونة" : "Blog", A ? "/blog/" : "/en/blog/")}${it("#0e9f78", "cv", A ? "قوالب السيرة الذاتية" : "CV templates", A ? "/cv-templates/" : "/en/cv-templates/")}${it("#d6409f", "about", A ? "من أنا" : "About me", `/${lang}/`)}${it("#16a34a", "wa", A ? "تواصل الآن" : "Contact now", WA, 1)}</div><button type="button" id="mfb" class="mfb" aria-label="${A ? "القائمة" : "Menu"}" aria-expanded="false" aria-controls="mfp"><svg class="o" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="c" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <script>(function(){var d=document,h=d.documentElement,b=d.getElementById("mkTheme"),f=d.getElementById("mfab"),t=d.getElementById("mfb");if(b)b.onclick=function(){var n=h.getAttribute("data-theme")==="dark"?"light":"dark";h.setAttribute("data-theme",n);try{localStorage.setItem("mk-theme-v1",n)}catch(e){}};var tb=d.getElementById("mkTools"),tp=d.getElementById("mkToolsPop");if(tb&&tp){tb.onclick=function(e){e.stopPropagation();tp.hidden=!tp.hidden;tb.setAttribute("aria-expanded",String(!tp.hidden))};d.addEventListener("click",function(e){if(!tp.contains(e.target)){tp.hidden=true;tb.setAttribute("aria-expanded","false")}});d.addEventListener("keydown",function(e){if(e.key==="Escape"){tp.hidden=true;tb.setAttribute("aria-expanded","false")}})}if(t)t.onclick=function(e){e.stopPropagation();var o=f.getAttribute("data-open")!=="true";f.setAttribute("data-open",o);t.setAttribute("aria-expanded",o)};d.addEventListener("click",function(e){if(f&&!f.contains(e.target)){f.setAttribute("data-open","false");t.setAttribute("aria-expanded","false")}});if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.update()})}).catch(function(){})})()</script>`;
 }
+const TOOLN = {
+  "tools": ["أدواتي", "My tools"], "portfolio-ranker": ["ترتيب البورتفوليو", "Portfolio ranker"], "quote-link": ["رابط عرض سعر", "Quote link"],
+  "pricing": ["حاسبة التسعير", "Pricing calculator"], "installments-tracker": ["متابعة الأقساط", "Installment tracker"], "margin-calculator": ["حاسبة خصم وهامش ربح", "Discount & margin calculator"],
+  "hourly-rate": ["سعر ساعتك الحقيقي", "Real hourly rate"], "file-namer": ["تسمية ملفات التسليم", "Delivery file namer"], "client-time-zones": ["مناطق عملائك الزمنية", "Client time zones"],
+  "file-requirements": ["متطلبات ملفات العميل", "Client file requirements"], "three-task-day": ["يوم بثلاث مهام", "3-task day"], "revision-counter": ["عدّاد جولات التعديل", "Revision counter"],
+  "send-size": ["فاحص حجم الإرسال", "Send size checker"], "project-timer": ["مؤقت المشروع", "Project timer"], "quote-followup": ["رسائل متابعة عرض السعر", "Quote follow-up messages"],
+  "payment-schedule": ["جدول دفعات المشروع", "Payment schedule"], "brand-handover": ["دليل الهوية البصرية", "Brand guidelines"], "feedback-board": ["لوحة الملاحظات", "Feedback board"],
+  "cv-builder": ["منشئ السيرة الذاتية", "CV builder"], "income-tracker": ["متابعة الدخل", "Income tracker"]
+};
+const TOOLK = Object.keys(TOOLN).sort((a, b) => b.length - a.length);
 function shell(o) {
   const lang = o.lang || "ar", t = L[lang], dir = lang === "ar" ? "rtl" : "ltr";
   const alts = (o.alts || []).map((a) => `<link rel="alternate" hreflang="${a[0]}" href="${a[1]}">`).join("");
   const og = o.og || ORIGIN + "/assets/og-cover.jpg";
+  const fitTitle = (x) => { x = (x || "").trim(); if (x.length <= 65) return x; const n = x.replace(/\s*[|\u00b7]\s*(\u0645\u0635\u0637\u0641\u0649 \u062e\u0627\u0644\u062f|Mostafa Khaled)\s*$/i, "").trim(); return (n.length >= 25 && n.length < x.length) ? n : x; };
+  const fitDesc = (x) => { x = (x || "").replace(/\s+/g, " ").trim(); if (x.length <= 165) return x; const cut = x.slice(0, 160); const sent = cut.match(/^[\s\S]*[.!\u061f?]/); if (sent && sent[0].length >= 110) return sent[0].trim(); const w = cut.lastIndexOf(" "); return (w > 100 ? cut.slice(0, w) : cut).replace(/[\s\u060c,;:.\-]+$/, "") + "\u2026"; };
+  const ttl = fitTitle(o.title), dsc = fitDesc(o.desc);
   const sh = (s) => services.map((x) => `<a href="/${lang}/services/${x.slug}/">${esc(lang === "ar" ? x.nameAr : x.nameEn)}</a>`).join("");
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("mk-theme-v1");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}">
+<title>${esc(ttl)}</title><meta name="description" content="${esc(dsc)}">
 <meta name="google-site-verification" content="9BSYtdAqqqV0vR0udLDIsrIwBrKbiDhrF4oJxQ9mgLw"><link rel="canonical" href="${o.url}"><link rel="alternate" type="application/rss+xml" title="${o.lang === "en" ? "Mostafa Khaled - Articles (RSS)" : "مصطفى خالد - المقالات (RSS)"}" href="${o.lang === "en" ? "/en/feed.xml" : "/feed.xml"}"><link rel="alternate" type="application/atom+xml" title="Atom" href="${o.lang === "en" ? "/en/atom.xml" : "/atom.xml"}">${alts}${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
-<meta property="og:type" content="${o.type || "website"}"><meta property="og:site_name" content="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><meta property="og:locale" content="${lang === "ar" ? "ar_EG" : "en_US"}"><meta property="og:url" content="${o.url}"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:alt" content="${esc(o.ogAlt || o.title)}">${o.ogw ? `<meta property="og:image:width" content="${o.ogw}"><meta property="og:image:height" content="${o.ogh}">` : ""}
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
+<meta property="og:type" content="${o.type || "website"}"><meta property="og:site_name" content="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><meta property="og:locale" content="${lang === "ar" ? "ar_EG" : "en_US"}"><meta property="og:url" content="${o.url}"><meta property="og:title" content="${esc(ttl)}"><meta property="og:description" content="${esc(dsc)}"><meta property="og:image" content="${og}"><meta property="og:image:alt" content="${esc(o.ogAlt || o.title)}">${o.ogw ? `<meta property="og:image:width" content="${o.ogw}"><meta property="og:image:height" content="${o.ogh}">` : ""}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(ttl)}"><meta name="twitter:description" content="${esc(dsc)}"><meta name="twitter:image" content="${og}">
 ${o.type === "article" ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}"><meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="${o.manifest || "/manifest.webmanifest"}">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}"><script async src="https://gc.zgo.at/count.js" data-goatcounter="https://mkelwayzy-portfolio.goatcounter.com/count"></script>
@@ -167,6 +180,7 @@ for (const a of articles) {
 <p class="lead">${esc(v.lead)}</p>
 <figure><img class="hero" src="/assets/articles/${a.slug}${sfx}.jpg" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
 ${v.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.ol ? `<ol>${s.ol.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}`).join("")}
+${(() => { const tk = TOOLK.find((k) => a.slug.startsWith(k + "-tool")); return tk ? `<h2>${lang === "ar" ? "الأداة المجانية" : "The free tool"}</h2><p class="toolcta"><a class="btn" href="/${lang === "ar" ? "" : "en/"}${tk}/">${esc(lang === "ar" ? TOOLN[tk][0] : TOOLN[tk][1])}</a></p>` : ""; })()}
 ${v.faq && v.faq.length ? `<h2>${t.faq}</h2>${v.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}` : ""}
 ${v.sources && v.sources.length ? `<h2>${t.src}</h2><ul class="src">${v.sources.map((s) => `<li><a href="${esc(s.u)}" rel="noopener nofollow">${esc(s.t)}</a></li>`).join("")}</ul>` : ""}
 <div class="row">${pinBtn(url, pin, v.title, lang)}<a class="btn" href="${WA}" rel="noopener">${L[lang].wa}</a></div>
@@ -563,8 +577,13 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       const sect = key === "pricing"
         ? `<h2>${d.hh}</h2><ul>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ul><h2>${d.pre}</h2><ul>${d.pl.map((x) => `<li>${x}</li>`).join("")}</ul>`
         : `<h2>${d.hh}</h2><ol>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ol><h2>${d.pv}</h2><p>${d.pt}</p>`;
+      const gArt = articles.find((a) => a.slug.startsWith(key + "-tool")) || articles.find((a) => JSON.stringify(a.sections || []).includes(`/${key}/`));
+      const gTitle = gArt ? (lang === "ar" ? gArt.titleAr : (ENART[gArt.slug] ? ENART[gArt.slug].title : gArt.titleAr)) : "";
+      const gp = lang === "ar" ? "/articles/" : "/en/articles/", th = lang === "ar" ? "/tools/" : "/en/tools/";
+      const more = `<h2>${lang === "ar" ? "اقرأ واعمل أكثر" : "Read more, do more"}</h2><ul class="more">${gArt ? `<li><a href="${gp}${gArt.slug}.html">${esc(gTitle)}</a></li>` : ""}<li><a href="${gp}">${lang === "ar" ? "كل مقالات التصميم" : "All design articles"}</a></li><li><a href="${th}">${lang === "ar" ? "كل الأدوات المجانية" : "All free tools"}</a></li></ul>`;
       const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>${P.mount(lang)}${sect}
 <h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+${more}
 <h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>`;
       const ld = [{ "@context": "https://schema.org", "@graph": [
         { "@type": "WebPage", "@id": url, url, name: d.title, description: d.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
