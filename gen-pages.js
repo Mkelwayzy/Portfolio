@@ -60,7 +60,7 @@ function shell(o) {
 <meta name="google-site-verification" content="9BSYtdAqqqV0vR0udLDIsrIwBrKbiDhrF4oJxQ9mgLw"><link rel="canonical" href="${o.url}"><link rel="alternate" type="application/rss+xml" title="${o.lang === "en" ? "Mostafa Khaled - Articles (RSS)" : "مصطفى خالد - المقالات (RSS)"}" href="${o.lang === "en" ? "/en/feed.xml" : "/feed.xml"}"><link rel="alternate" type="application/atom+xml" title="Atom" href="${o.lang === "en" ? "/en/atom.xml" : "/atom.xml"}">${alts}${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'}
 <meta property="og:type" content="${o.type || "website"}"><meta property="og:site_name" content="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><meta property="og:locale" content="${lang === "ar" ? "ar_EG" : "en_US"}"><meta property="og:url" content="${o.url}"><meta property="og:title" content="${esc(ttl)}"><meta property="og:description" content="${esc(dsc)}"><meta property="og:image" content="${og}"><meta property="og:image:alt" content="${esc(o.ogAlt || o.title)}">${o.ogw ? `<meta property="og:image:width" content="${o.ogw}"><meta property="og:image:height" content="${o.ogh}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(ttl)}"><meta name="twitter:description" content="${esc(dsc)}"><meta name="twitter:image" content="${og}">
-${o.type === "article" ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}"><meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
+${o.type === "article" ? `${o.date ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}">` : ""}<meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="${o.manifest || "/manifest.webmanifest"}">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${V}"><script async src="https://gc.zgo.at/count.js" data-goatcounter="https://mkelwayzy-portfolio.goatcounter.com/count"></script>
 ${(o.ld || []).map(J).join("")}</head><body>
@@ -128,7 +128,7 @@ ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel
 <p><a href="/blog/">${L.ar.blog}</a> · <a href="/ar/services/${services[0].slug}/">${services[0].nameAr}</a> · <a href="/articles/">${L.ar.art}</a></p>`;
   function A_open() { return "افتح في معرض الأعمال"; }
   w(`p/${p.id}.html`, shell({ lang: "ar", other: `/en/p/${p.id}.html`, alts: [["ar", url], ["en", `${ORIGIN}/en/p/${p.id}.html`], ["x-default", url]], title: `${p.titleAr} | مصطفى خالد`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleAr, body,
-    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleAr, alternativeHeadline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "ar", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url, isPartOf: { "@type": "Blog", "@id": ORIGIN + "/blog/", name: "مدونة مصطفى خالد" }, ...(isReel && p.video ? { video: { "@type": "VideoObject", name: p.titleAr, description: desc, thumbnailUrl: slides[0], uploadDate: p.date, contentUrl: `${ORIGIN}/${p.video}` } } : {}) }, PERSON, ORG, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, ORIGIN + "/blog/"], [p.titleAr, url]])] }] }));
+    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleAr, alternativeHeadline: p.titleEn, description: desc, ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}), inLanguage: "ar", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url, isPartOf: { "@type": "Blog", "@id": ORIGIN + "/blog/", name: "مدونة مصطفى خالد" }, ...(isReel && p.video ? { video: { "@type": "VideoObject", name: p.titleAr, description: desc, thumbnailUrl: slides[0], ...(p.date ? { uploadDate: p.date } : {}), contentUrl: `${ORIGIN}/${p.video}` } } : {}) }, PERSON, ORG, crumbs([[L.ar.home, ORIGIN + "/ar/"], [L.ar.blog, ORIGIN + "/blog/"], [p.titleAr, url]])] }] }));
   add(url, p.date, slides.slice(0, 5));
 }
 // ---------- blog archive ----------
@@ -153,7 +153,7 @@ ${p.slides.map((s, i) => `<figure><img src="/${s}" width="1000" height="${isReel
 <div class="row"><a class="btn" href="/?lang=en#blog/${p.id}">Open in the interactive portfolio</a>${p.link ? `<a class="btn o" href="${esc(p.link)}" rel="noopener">Instagram</a>` : ""}${pinBtn(url, slides[0], p.titleEn, "en")}</div>
 <p><a href="/en/blog/">${L.en.blog}</a> · <a href="/en/services/${services[0].slug}/">${services[0].nameEn}</a> · <a href="/en/articles/">${L.en.art}</a></p>`;
   w(`en/p/${p.id}.html`, shell({ lang: "en", other: `/p/${p.id}.html`, alts: [["ar", arUrl], ["en", url], ["x-default", arUrl]], title: `${p.titleEn} | Mostafa Khaled`, desc, url, type: "article", date: p.date, og: slides[0], ogAlt: p.titleEn, body,
-    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleEn, description: desc, datePublished: p.date, dateModified: p.date, inLanguage: "en", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url }, PERSON, ORG, crumbs([[L.en.home, ORIGIN + "/en/"], [L.en.blog, ORIGIN + "/en/blog/"], [p.titleEn, url]])] }] }));
+    ld: [{ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": url + "#post", headline: p.titleEn, description: desc, ...(p.date ? { datePublished: p.date, dateModified: p.date } : {}), inLanguage: "en", image: slides.map((u) => ({ "@type": "ImageObject", url: u, contentUrl: u })), author: { "@id": ORIGIN + "/#person" }, publisher: { "@id": ORIGIN + "/#studio" }, mainEntityOfPage: url }, PERSON, ORG, crumbs([[L.en.home, ORIGIN + "/en/"], [L.en.blog, ORIGIN + "/en/blog/"], [p.titleEn, url]])] }] }));
   add(url, p.date, slides.slice(0, 5));
 }
 {
@@ -680,11 +680,12 @@ self.addEventListener("fetch", (e) => {
 // ---------- sitemap / robots / indexnow ----------
 const KEY = fs.existsSync("indexnow.key") ? fs.readFileSync("indexnow.key", "utf8").trim() : "";
 const hre = (u) => { const m = u.match(/^\/(ar|en)\/(services\/[^/]+\/)?$/); return m; };
+const lmf = (d) => { const m = String(d || "").match(/^\d{4}-\d{2}-\d{2}/); return m ? `<lastmod>${m[0]}</lastmod>` : ""; };
 const xml = urls.map((u) => {
   let alt = "";
   const m = u.loc.match(/\/(ar|en)\/(services\/[^/]+\/)?$/);
   if (m) alt = ["ar", "en"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${m[2] || ""}"/>`).join("");
-  return `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${alt}${u.images.filter(Boolean).slice(0, 5).map((i) => `<image:image><image:loc>${esc(loc(i))}</image:loc></image:image>`).join("")}</url>`;
+  return `  <url><loc>${esc(u.loc)}</loc>${lmf(u.lastmod)}${alt}${u.images.filter(Boolean).slice(0, 5).map((i) => `<image:image><image:loc>${esc(loc(i))}</image:loc></image:image>`).join("")}</url>`;
 }).join("\n");
 w("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xml}\n</urlset>\n`);
 w("robots.txt", `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /supabase/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
