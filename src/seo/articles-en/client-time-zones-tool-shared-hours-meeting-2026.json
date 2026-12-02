@@ -1,0 +1,114 @@
+{
+ "slug": "client-time-zones-tool-shared-hours-meeting-2026",
+ "title": "Client Time Zones Tool: Shared Hours and a Meeting Time That Converts",
+ "desc": "The problem of scheduling across countries, and a free fix: a tool that compares your time zone with your client's, shows shared working hours on a strip, and converts a meeting time with daylight saving handled.",
+ "kw": "time zone difference, shared working hours, meeting time with client, free tool for freelancers, daylight saving",
+ "imgAlt": "Article cover: a coloured hour strip between two time zones on a dark ground",
+ "cat": "Tools",
+ "accent": "#4aa3df",
+ "lead": "Every designer working with a client abroad knows the moment: you propose a meeting at three, and the client asks which three. The problem is not arithmetic. The gap between two countries changes twice a year, and some countries never change their clocks at all. This article explains the Client Time Zones tool on this site: what it actually does, how to use it, and where its limits are, as stated by the tool page and its code.",
+ "sections": [
+  {
+   "h": "The problem: one meeting, two clocks",
+   "p": [
+    "Working with a client in London, Riyadh or New York makes every sentence about time a chance for error. You write Tuesday at 3pm meaning Cairo time, the client reads it in theirs, and the mistake shows up as a missed call or half an hour of waiting.",
+    "The error doubles twice a year, when some countries move to daylight saving and others do not, and the gap becomes one or two hours instead of what it was. Because the gap is not fixed, any schedule written once becomes wrong months later.",
+    "Analysis: the real problem is not calculating the difference, which is simple. It is needing to see both times at once, and to see where your working hours actually overlap, before you pick a slot."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "The tool page introduces itself like this: working with clients in different countries means confusing appointments; pick your time zone and your client's, set both working hours, and the tool shows the shared hours on a clear strip and converts the meeting time while accounting for daylight saving on today's date.",
+    "In practice it shows four things at once: the current time in your zone and the client's, the difference in hours with a note on who is ahead, a 24-cell strip representing the whole day in your time, and the meeting time converted to the client's zone.",
+    "The strip is the important part. Each cell is coloured by state: your working hours only, the client's only, shared, or outside working hours for both. Below it comes a text list of the shared hours, or a message saying there are no shared hours with these settings."
+   ]
+  },
+  {
+   "h": "Defaults and how to change them",
+   "p": [
+    "The tool opens on your time zone as your browser reads it from your device, and a default client zone of London, with your working hours from 10:00 to 18:00, the client's from 9:00 to 17:00, and a default meeting time of 14:00.",
+    "You can change all of it: two time zone lists, four lists for start and end hours on each side, and a time field for the meeting. The list holds 32 zones, from Cairo, Riyadh, Dubai, Kuwait, Doha, Amman, Beirut, Casablanca, Algiers, Tunis and Istanbul, to London, Paris, Berlin, Madrid and Moscow, then Karachi, Mumbai, Dhaka, Bangkok, Singapore, Shanghai, Tokyo, Sydney and Auckland, then Sao Paulo, New York, Chicago, Denver, Los Angeles and Toronto, and finally UTC.",
+    "If your zone is not in the list, the tool adds it automatically when the browser knows it, showing it at the top with its technical name."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "ol": [
+    "Open the Client Time Zones page on the site.",
+    "Pick your time zone in the first list, then the client's in the second.",
+    "Set the start and end of your working day, then the client's.",
+    "Read the strip: the cells in the shared colour are the hours you can meet.",
+    "Type the meeting time in your zone in the last field and read the result in the client's zone.",
+    "Send the client the time in both zones, and name the time zone in words."
+   ]
+  },
+  {
+   "h": "Daylight saving: where it is handled",
+   "p": [
+    "The tool page states plainly that daylight saving is accounted for: times are calculated from your browser's time zone rules for today's date, so the correct difference appears. That means the tool keeps no table of fixed offsets; it asks the operating system for each zone's rule at the moment you open it.",
+    "The page explains why the difference changes through the year: some countries shift their clocks in summer and winter and others do not, so the gap between two countries changes at certain times.",
+    "Analysis: this matters for anyone planning months ahead. A meeting written in July cannot be copied into November, because the gap between, say, Cairo and London changes when London moves to summer time. The tool calculates today, and you recalculate for every distant date."
+   ]
+  },
+  {
+   "h": "Limits and what it does not do",
+   "p": [
+    "The tool sends nothing and saves nothing; all calculation happens in your browser, according to its page. That means whatever you set disappears when you close the page, so there is no saved client list and no meeting history.",
+    "It also does not know your clients' holidays or their different weekends, nor their country's official working hours. You set the working hours, and the tool respects only what you type.",
+    "Analysis: that is a deliberate limit rather than a gap. The tool solves calculation and display, not knowledge of a client's habits. Anyone wanting a guaranteed slot needs to ask the client about their working hours and weekly day off, because those genuinely differ between countries."
+   ]
+  },
+  {
+   "h": "When it actually helps",
+   "p": [
+    "It helps in three cases. First, before sending a slot to a new client, to check the hour you chose is not the middle of their night. Second, when planning a delivery schedule over weeks, to see which hours of your day suit live contact and which do not. Third, on projects with a team split across two countries, where you need a shared hour for the weekly call.",
+    "It does not help if you work with a client in your own city, or if the client works on the same clock under a different name.",
+    "One practical tip comes from the page itself: choose an hour inside the shared hours, and send the client the time in their zone too, to avoid confusion. Always add the time zone in words, not just the number, because numbers alone are what get lost in chat."
+   ]
+  },
+  {
+   "h": "Privacy",
+   "p": [
+    "The page says calculation happens inside your browser, and nothing is sent or stored. That matters if you are setting up appointments for named clients, because the tool does not need the client's name at all, only their zone.",
+    "Analysis: that makes it best used as a quick check before writing the message, not as a management tool. Open it, set the two zones, read the result, and write the time into your email or calendar. Do not expect it to remember for you."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The Client Time Zones tool solves a small problem that causes large errors: seeing two clocks at once, knowing where working hours overlap, and converting a meeting accurately.",
+    "Its real value is preventing the mistake rather than organising after it. Anyone who sends times in both zones and names the zone in words cuts the chance of apologising for a missed call to a minimum."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the tool free?",
+   "Yes, free with no signup, according to the tool page."
+  ],
+  [
+   "Does it handle daylight saving?",
+   "Yes. Times are calculated from your browser's time zone rules for today's date, so the differences are correct."
+  ],
+  [
+   "How many time zones are listed?",
+   "32, from Cairo and the Gulf through Europe, Asia, Australia, the Americas and UTC."
+  ],
+  [
+   "Is my data saved?",
+   "No. All calculation happens in your browser and nothing is sent or stored."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Client time zones tool page on this site (page and code)",
+   "u": "https://mkelwayzy.vercel.app/en/client-time-zones/"
+  },
+  {
+   "t": "Client time zones tool page (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/client-time-zones/"
+  }
+ ],
+ "words": 1121
+}
