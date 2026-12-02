@@ -168,7 +168,7 @@
         });
         out.appendChild(el("h2", "", en ? "Received by month" : "المستلم حسب الشهر"));
         out.appendChild(ch); out.appendChild(cx);
-        var lg = el("div", "tk-leg"), l1 = el("span"), l2 = el("span"); l1.appendChild(el("i", "r")); l1.appendChild(document.createTextNode(T.rec)); l2.appendChild(el("i", "p")); l2.appendChild(document.createTextNode(T.pend)); lg.appendChild(l1); lg.appendChild(l2); out.appendChild(lg);
+        var lg = el("div", "tk-leg"), l1 = el("span"), l2 = el("span"); l1.appendChild(el("i", "r")); l1.appendChild(document.createTextNode(en ? "Received" : "المستلم")); l2.appendChild(el("i", "p")); l2.appendChild(document.createTextNode(en ? "Still owed" : "لم يُدفع بعد")); lg.appendChild(l1); lg.appendChild(l2); out.appendChild(lg);
       }
       if (t.miss.length) out.appendChild(el("p", "mg-msg bad", T.norate + " (" + t.miss.join(", ") + ")"));
       out.appendChild(el("h2", "", T.owe));
