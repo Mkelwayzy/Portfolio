@@ -34,6 +34,13 @@
     var items = [["sp", m(r.sp)], ["pr", m(r.pr)], ["mg", f(r.mg, 1) + "%"], ["mk", f(r.mk, 1) + "%"], ["be", m(r.be)], ["safe", m(r.safe)], ["maxd", f(Math.max(r.maxd, 0), 1) + "%"], ["bed", f(Math.max(r.bed, 0), 1) + "%"]];
     if (isFinite(r.tot)) items.push(["tot", m(r.tot)]); if (isFinite(r.beu)) items.push(["beu", f(r.beu, 0)]);
     items.forEach(function (it) { var c = el("div", "mg-c"); c.appendChild(el("small", "", T[it[0]])); var b = el("b", "", it[1]); if ((it[0] === "pr" || it[0] === "mg") && r.pr < 0) b.className = "mg-neg"; c.appendChild(b); cards.appendChild(c); });
+    var mw = el("div", "tk-meter"), mf = el("i"), mt = el("b");
+    mf.style.width = Math.max(0, Math.min(100, r.mg)) + "%"; mt.style.insetInlineStart = Math.max(0, Math.min(99, r.mm)) + "%";
+    mw.appendChild(mf); mw.appendChild(mt); mw.title = T.mg + ": " + f(r.mg, 1) + "% / " + f(r.mm, 1) + "%";
+    var ml = el("div", "tk-leg"), m1 = el("span"), m2 = el("span"); m1.appendChild(el("i", "")); m1.appendChild(document.createTextNode(T.mg + " " + f(r.mg, 1) + "%")); m2.appendChild(el("i", "p")); m2.appendChild(document.createTextNode(en ? "your minimum " + f(r.mm, 1) + "%" : "حدك الأدنى " + f(r.mm, 1) + "%")); ml.appendChild(m1); ml.appendChild(m2);
+    var oldm = cards.parentNode.querySelector(".tk-meter"); if (oldm) oldm.parentNode.removeChild(oldm);
+    var oldl = cards.parentNode.querySelector(".tk-leg"); if (oldl) oldl.parentNode.removeChild(oldl);
+    cards.parentNode.insertBefore(mw, cards.nextSibling); cards.parentNode.insertBefore(ml, mw.nextSibling);
     msg.textContent = r.pr < 0 ? T.loss : r.mg < r.mm ? T.low : T.ok; msg.className = "mg-msg " + (r.pr < 0 ? "bad" : r.mg < r.mm ? "warn" : "good"); drawPoster();
   }
   var TH = [["#0e7a5a", "#ffffff", "#f5c542"], ["#111214", "#ffffff", "#22d3a0"], ["#e8590c", "#ffffff", "#fff3bf"]];

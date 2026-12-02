@@ -154,6 +154,22 @@
       var t1 = el("div", "mg-c"); t1.appendChild(el("small", "", T.rec)); t1.appendChild(el("b", "", f(t.rec) + " " + T.egp)); grid.appendChild(t1);
       var t2 = el("div", "mg-c"); t2.appendChild(el("small", "", T.pend)); t2.appendChild(el("b", "", f(t.pend) + " " + T.egp)); grid.appendChild(t2);
       out.appendChild(grid);
+      var chm = months().filter(function (m) { return m !== "all"; }).slice(0, 6).reverse();
+      if (P.length) {
+        var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += x.a * r; else pend += x.a * r; }); return { m: m, rec: rec, pend: pend }; });
+        var mx = 0; ser.forEach(function (z) { if (z.rec + z.pend > mx) mx = z.rec + z.pend; }); if (mx <= 0) mx = 1;
+        var ch = el("div", "tk-chart"), cx = el("div", "tk-chart-x");
+        ser.forEach(function (z) {
+          var col = el("div", "tk-chart-c"); col.title = mlabel(z.m) + " - " + f(z.rec) + " " + T.egp + (z.pend ? " + " + f(z.pend) + " " + T.pend : "");
+          var bar = el("div", "tk-chart-bar"), p1 = el("i", "p"), p2 = el("i", "r");
+          p1.style.height = Math.round(z.pend / mx * 100) + "%"; p2.style.height = Math.round(z.rec / mx * 100) + "%";
+          bar.appendChild(p1); bar.appendChild(p2); col.appendChild(bar); ch.appendChild(col);
+          cx.appendChild(el("span", "", new Date(+z.m.slice(0, 4), +z.m.slice(5, 7) - 1, 1).toLocaleDateString(T.lc, { month: "short" })));
+        });
+        out.appendChild(el("h2", "", en ? "Received by month" : "المستلم حسب الشهر"));
+        out.appendChild(ch); out.appendChild(cx);
+        var lg = el("div", "tk-leg"), l1 = el("span"), l2 = el("span"); l1.appendChild(el("i", "r")); l1.appendChild(document.createTextNode(T.rec)); l2.appendChild(el("i", "p")); l2.appendChild(document.createTextNode(T.pend)); lg.appendChild(l1); lg.appendChild(l2); out.appendChild(lg);
+      }
       if (t.miss.length) out.appendChild(el("p", "mg-msg bad", T.norate + " (" + t.miss.join(", ") + ")"));
       out.appendChild(el("h2", "", T.owe));
       var names = Object.keys(t.by);
