@@ -180,7 +180,7 @@ for (const a of articles) {
 <p class="lead">${esc(v.lead)}</p>
 <figure><img class="hero" src="/assets/articles/${a.slug}${sfx}.jpg" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
 ${v.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.ol ? `<ol>${s.ol.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}`).join("")}
-${(() => { const tk = TOOLK.find((k) => a.slug.startsWith(k + "-tool")); return tk ? `<h2>${lang === "ar" ? "الأداة المجانية" : "The free tool"}</h2><p class="toolcta"><a class="btn" href="/${lang === "ar" ? "" : "en/"}${tk}/">${esc(lang === "ar" ? TOOLN[tk][0] : TOOLN[tk][1])}</a></p>` : ""; })()}
+${(() => { const tk = TOOLK.find((k) => a.slug.startsWith(k + "-tool")) || TOOLK.find((k) => a.slug.startsWith(k + "-") && a.slug.includes("-tool")); return tk ? `<h2>${lang === "ar" ? "الأداة المجانية" : "The free tool"}</h2><p class="toolcta"><a class="btn" href="/${lang === "ar" ? "" : "en/"}${tk}/">${esc(lang === "ar" ? TOOLN[tk][0] : TOOLN[tk][1])}</a></p>` : ""; })()}
 ${v.faq && v.faq.length ? `<h2>${t.faq}</h2>${v.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}` : ""}
 ${v.sources && v.sources.length ? `<h2>${t.src}</h2><ul class="src">${v.sources.map((s) => `<li><a href="${esc(s.u)}" rel="noopener nofollow">${esc(s.t)}</a></li>`).join("")}</ul>` : ""}
 <div class="row">${pinBtn(url, pin, v.title, lang)}<a class="btn" href="${WA}" rel="noopener">${L[lang].wa}</a></div>
@@ -587,7 +587,7 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       const sect = key === "pricing"
         ? `<h2>${d.hh}</h2><ul>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ul><h2>${d.pre}</h2><ul>${d.pl.map((x) => `<li>${x}</li>`).join("")}</ul>`
         : `<h2>${d.hh}</h2><ol>${d.hl.map((x) => `<li>${x}</li>`).join("")}</ol><h2>${d.pv}</h2><p>${d.pt}</p>`;
-      const gArt = articles.find((a) => a.slug.startsWith(key + "-tool")) || articles.find((a) => JSON.stringify(a.sections || []).includes(`/${key}/`));
+      const gArt = articles.find((a) => a.slug.startsWith(key + "-tool")) || articles.find((a) => a.slug.startsWith(key + "-") && a.slug.includes("-tool")) || articles.find((a) => JSON.stringify(a.sections || []).includes(`/${key}/`));
       const gTitle = gArt ? (lang === "ar" ? gArt.titleAr : (ENART[gArt.slug] ? ENART[gArt.slug].title : gArt.titleAr)) : "";
       const gp = lang === "ar" ? "/articles/" : "/en/articles/", th = lang === "ar" ? "/tools/" : "/en/tools/";
       const more = `<h2>${lang === "ar" ? "اقرأ واعمل أكثر" : "Read more, do more"}</h2><ul class="more">${gArt ? `<li><a href="${gp}${gArt.slug}.html">${esc(gTitle)}</a></li>` : ""}<li><a href="${gp}">${lang === "ar" ? "كل مقالات التصميم" : "All design articles"}</a></li><li><a href="${th}">${lang === "ar" ? "كل الأدوات المجانية" : "All free tools"}</a></li></ul>`;
