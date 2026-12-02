@@ -990,3 +990,32 @@ html[dir="rtl"] .fb-dt { font-family: var(--tk-font); font-weight: 700; font-siz
 .fb-note { background: var(--tk-surface); border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); padding: 10px 12px; box-shadow: var(--tk-sh-1); }
 .fb-h { font: 600 11px/1 var(--tk-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tk-mut); }
 html[dir="rtl"] .fb-h { font-family: var(--tk-font); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+
+/* CV privacy bar */
+.cvb-priv { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 6px; padding: 14px 16px; border: 1px solid var(--tk-line); border-inline-start: 3px solid var(--tk-acc); border-radius: var(--tk-r-2); background: var(--tk-surface-2); color: var(--tk-ink-soft); font-size: 13.5px; line-height: 1.75; }
+.cvb-priv svg { flex: none; color: var(--tk-acc); margin-top: 2px; }
+
+/* ---------- hub card art ---------- */
+.tcard { isolation: isolate; }
+.tcard::after { z-index: 2; }
+.tcard-i, .tcard b, .tcard small, .tcard-n { position: relative; z-index: 1; }
+.tcard > .tcard-i { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 8px; }
+.tcard > .tcard-i svg { width: 24px; height: 24px; }
+.tcard > .tcard-i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-repeat: repeat;
+  opacity: .55;
+  pointer-events: none;
+  z-index: -1;
+}
+.tcard[data-cat="money"] > .tcard-i::before { background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tk-ink) 16%, transparent) 0 1px, transparent 1px 7px); }
+.tcard[data-cat="design"] > .tcard-i::before { background-image: linear-gradient(color-mix(in srgb, var(--tk-ink) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--tk-ink) 14%, transparent) 1px, transparent 1px); background-size: 11px 11px; }
+.tcard[data-cat="client"] > .tcard-i::before { background-image: radial-gradient(color-mix(in srgb, var(--tk-ink) 22%, transparent) 1px, transparent 1.2px); background-size: 9px 9px; }
+.tcard[data-cat="focus"] > .tcard-i::before { background-image: repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, color-mix(in srgb, var(--tk-ink) 14%, transparent) 7px 8px); }
+.tcard[data-cat="cv"] > .tcard-i::before { background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--tk-ink) 16%, transparent) 0 1px, transparent 1px 7px); }
+.tcard:hover > .tcard-i::before { opacity: 0; }
+.tcard .tcard-n { font-size: 10.5px; }
+.tcard::before { z-index: 2; }
