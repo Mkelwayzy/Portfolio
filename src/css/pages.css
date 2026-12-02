@@ -169,3 +169,5 @@ main h2[id],main h3[id]{scroll-margin-top:92px}
 .pc-mini:hover{border-color:var(--fg)}
 .pc-help{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
 @media(max-width:520px){.pc-meta{grid-template-columns:1fr}}
+.ql-exp{margin:6px 0;font-size:13px;font-weight:600;color:var(--mut)}
+.ql-exp-bad{color:#b42318}

@@ -8,7 +8,8 @@
     need: "Add your name and at least one item with a price.", qt: "Quote", date: "Date", by: "From", to: "For", appr: "Approve this quote", appr2: "Approve by email", copyr: "Copy approval text", ok: "Quote approved on",
     sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
-    bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"]
+    bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
@@ -16,7 +17,8 @@
     need: "اكتب اسمك وبنداً واحداً على الأقل بسعر.", qt: "عرض سعر", date: "التاريخ", by: "من", to: "إلى", appr: "الموافقة على العرض", appr2: "وافق عبر البريد", copyr: "انسخ نص الموافقة", ok: "تمت الموافقة بتاريخ",
     sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
-    bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"]
+    bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -37,14 +39,21 @@
     o.i.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", String(r[0]))); tr.appendChild(el("td", "", String(r[1]))); tr.appendChild(el("td", "", money(Number(r[2]) || 0))); tr.appendChild(el("td", "", money((Number(r[1]) || 0) * (Number(r[2]) || 0)))); tb.appendChild(tr); });
     box.appendChild(tb);
     var total = money(tot(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
+    if (o.x) { var ex = fd(o.x), td = new Date(), expd = new Date(o.x) < new Date(td.getFullYear(), td.getMonth(), td.getDate()); box.appendChild(el("p", "ql-exp" + (expd ? " ql-exp-bad" : ""), T.exp + ": " + ex + (expd ? " - " + T.expired : ""))); }
     if (o.n) box.appendChild(el("p", "pc-pn", o.n));
     var body = T.abody(o, total), subj = T.qt + " - " + o.f + " - " + o.d;
     var row = el("div", "ql-acts");
     if (o.e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e)) { var a = el("a", "pc-cta", T.appr2); a.href = "mailto:" + o.e + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); row.appendChild(a); }
-    row.appendChild(copyBtn(body, T.copyr, T.copied)); box.appendChild(row);
+    row.appendChild(copyBtn(body, T.copyr, T.copied));
+    var pb = el("button", "pc-lnk", T.print); pb.type = "button";
+    pb.onclick = function () { var w = window.open("", "_blank"); if (!w) return;
+      var rows = o.i.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + money(Number(r[2]) || 0) + "</td><td>" + money((Number(r[1]) || 0) * (Number(r[2]) || 0)) + "</td></tr>"; }).join("");
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table><p class='tot'>" + T.total + ": " + total + "</p>" + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "</body></html>";
+      w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350); };
+    row.appendChild(pb); box.appendChild(row);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", u: en ? "USD" : "EGP", n: "", i: [["", 1, ""], ["", 1, ""]] };
+  var s = { f: "", e: "", c: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
   var out = el("div", "ql-out");
   function build() {
     root.textContent = ""; var box = el("div", "pc-c");
@@ -52,6 +61,7 @@
     box.appendChild(field(T.email, s.e, "", "email", function (v) { s.e = v; }));
     box.appendChild(field(T.client, s.c, "", "text", function (v) { s.c = v; }));
     box.appendChild(field(T.cur, s.u, "", "text", function (v) { s.u = v.slice(0, 6); }));
+    box.appendChild(field(T.expf, s.x, "", "date", function (v) { s.x = v; }));
     box.appendChild(el("h2", "", T.items));
     s.i.forEach(function (r, k) {
       var line = el("div", "ql-line");
@@ -70,11 +80,12 @@
     out.textContent = "";
     var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) { return [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])]; });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
-    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
+    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), x: s.x, d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
     box.appendChild(copyBtn(url, T.copy, T.copied));
+    box.appendChild(copyBtn((en ? "Quote from " : "عرض سعر من ") + o.f + (o.c ? (en ? " for " : " لـ ") + o.c : "") + "\n" + url, T.wamsg, T.copied));
     var m = el("a", "pc-lnk", T.mail); m.href = "mailto:?subject=" + encodeURIComponent(T.qt + " - " + o.f) + "&body=" + encodeURIComponent(url); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
     box.appendChild(el("p", "pc-pn", T.hint)); out.appendChild(box);
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
