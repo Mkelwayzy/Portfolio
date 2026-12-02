@@ -1,0 +1,99 @@
+{
+ "slug": "crua-dstype-brutalist-serif-family-2026",
+ "title": "Crua by DSType: A Brutalist Serif That Works for Text and Headlines",
+ "desc": "DSType released Crua, a serif family with optical sizes from Micro to XL, built on a brutalist logic that pairs structural strength with functional clarity. What the foundry's page says, and how to use it.",
+ "kw": "Crua, DSType, serif typeface, brutalist type, Pedro Leal, 2026 typefaces, typography, text and display",
+ "imgAlt": "Article cover: angular serif letterforms in heavy strokes on a dark ground",
+ "cat": "Typefaces",
+ "accent": "#c96f2e",
+ "lead": "Every year brings dozens of new typefaces, and most look like something we have seen. Crua, from the Portuguese foundry DSType, states its position immediately: a brutalist design logic, structural strength, and a distinctive typographic presence, with the claim that it works for text and display at once. This reading covers the typeface as its foundry page describes it and as Typecache logged it in its release news, with practical notes on using it.",
+ "sections": [
+  {
+   "h": "What Crua is",
+   "p": [
+    "According to the typeface page on DSType's site, Crua embraces a brutalist design ethos, combining structural strength with a distinctive typographic personality. Its robust forms, generous proportions and angular details balance functional clarity with expressive character, adapting effortlessly to both text and display applications.",
+    "The page adds that Crua XL pushes this visual language further, amplifying the family's defining features into a bold, uncompromising statement. Together, it says, the two explore the boundaries between utility and expression, delivering a powerful typographic identity for contemporary editorial design, branding and visual communication.",
+    "The page credits the design to Pedro Leal and gives 2026 as the release year. Typecache's font news section records DSType's release of Crua on 25 November 2026."
+   ]
+  },
+  {
+   "h": "What brutalist logic means in a typeface",
+   "p": [
+    "Brutalism in type is not random coarseness. It is a decision to keep the trace of the tool and the structure visible: flat terminals, hard joints, proportions left unsmoothed. The result looks built rather than drawn.",
+    "That explains the phrase about balancing functional clarity with expressive character. The typeface wants to be readable in a long paragraph and loud in a large headline, and those two demands usually fight. The usual solution is multiple optical sizes, which is exactly what the page offers."
+   ]
+  },
+  {
+   "h": "The five optical sizes",
+   "p": [
+    "The page lists five styles within the family: Crua XL, Crua Micro, Crua Display, Crua Text and Crua Headline. It also lists weights running from Light to Heavy with italics, and Serif and Slab forms inside some styles.",
+    "Analysis: the split is the most practical thing about the release. An optical size is not a scale factor, it is a redrawing: apertures open in Micro, details shrink in Text, contrasts sharpen in Display and XL. Anyone setting a huge headline in Crua Text gets something weak, and anyone setting a paragraph in XL gets a crowded page.",
+    "The presence of both Serif and Slab forms means a designer can move between two close tones, a classic-leaning serif and a heavier, more contemporary slab, without leaving the family system."
+   ]
+  },
+  {
+   "h": "Language coverage",
+   "p": [
+    "The page states the coverage is Latin. That is a limit worth knowing before buying or building a system on the typeface, because it means an Arabic project needs a separate Arabic face beside it, and the pairing becomes a design decision rather than a ready-made option.",
+    "Analysis: wide Latin faces like Crua create a rhythm problem with Arabic. Arabic tends to greater optical depth per line because of its connections and marks, while a sturdy Latin needs breathing room. In practice the safest pairing is a modern naskh or kufi with medium weight, with the Arabic set slightly smaller than the Latin so the two balance optically."
+   ]
+  },
+  {
+   "h": "Where Crua actually works",
+   "p": [
+    "By the foundry's own description the typeface is aimed at editorial design, branding and visual communication. From working experience, faces with strong personality succeed in three places. The first is magazine covers and headline pages, where the reader buys the tone before the information. The second is cultural identities and festivals, where type is part of the image rather than a carrier of text. The third is packaging that needs one word legible from a metre away.",
+    "They usually fail in two places: small digital interfaces, where hard details turn into noise on screen, and very long text in reports, where the personality becomes fatigue after several pages."
+   ]
+  },
+  {
+   "h": "How to judge a new typeface before buying",
+   "p": [
+    "Before paying for any typeface, test it in four places. First, a 200-word paragraph at 9 points, to see whether it stays readable. Second, a three-word headline at a large size, to see whether it keeps its character. Third, a number, a price and a date, because figures expose a weak typeface quickly. Fourth, an Arabic word beside a Latin one, to see whether the optical weight balances.",
+    "If the typeface will enter a brand system, test what the specimen does not show: how it looks printed on uncoated board, and how it looks in one colour on a dark ground. Many typefaces that look beautiful on screen lose their detail in cheap print, and that is common in faces with sharp terminals."
+   ]
+  },
+  {
+   "h": "An angle for Arabic designers",
+   "p": [
+    "In the Arabic market, Latin typefaces are usually used in bilingual identities, and the choice often falls on the safest option: a neutral grotesque that looks like everything else. Choosing a face with personality like Crua is a different decision, and a good one for anyone who wants to look distinct without paying for a custom typeface.",
+    "The condition is that the Arabic face must have a clear role in the system, not arrive as a late translation. It is better to build the relationship up front: which Arabic face sits beside Crua, which leads in the headline, which steps back in the text. A system that sets those roles in advance works; one that leaves them to chance produces pages where the two scripts look like two different projects."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "Crua states its position quickly, which helps in a crowded market. Five optical sizes, italics and both serif and slab forms mean the family can work in more than one place, but it asks the user to understand the difference between optical sizes rather than treating them as weights.",
+    "And for anyone looking for a Latin face in a bilingual Arabic identity: test it with Arabic before you fall in love with the Latin specimen. That is the test most beautiful typefaces fail."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed Crua?",
+   "Pedro Leal, according to the typeface page on DSType's site, with 2026 as the release year."
+  ],
+  [
+   "What styles are in the family?",
+   "Crua XL, Crua Micro, Crua Display, Crua Text and Crua Headline, in weights from Light to Heavy with italics, plus Serif and Slab forms, per the foundry page."
+  ],
+  [
+   "Does it support Arabic?",
+   "No. Coverage is Latin per the typeface page, so an Arabic project needs a separate Arabic face beside it."
+  ],
+  [
+   "What is its design character?",
+   "A brutalist logic: robust forms, generous proportions and angular details balancing functional clarity with expressive character, per DSType."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "DSType Foundry: Crua specimen page (2026)",
+   "u": "https://www.dstype.com/fonts/crua"
+  },
+  {
+   "t": "Typecache Font News: DSType released Crua (25 Nov 2026)",
+   "u": "https://typecache.com/news/7192/"
+  }
+ ],
+ "words": 955
+}
