@@ -38,7 +38,7 @@
     items.forEach(function (x) { var a = document.createElement("a"); a.href = e ? x[2] : x[0]; a.setAttribute("role", "menuitem"); a.textContent = e ? x[3] : x[1]; pop.appendChild(a); });
   }
   function close() { pop.hidden = true; b.setAttribute("aria-expanded", "false"); }
-  b.onclick = function (ev) { ev.stopPropagation(); if (pop.hidden) { fill(); pop.hidden = false; b.setAttribute("aria-expanded", "true"); } else close(); };
+  b.onclick = function (ev) { ev.stopPropagation(); location.href = en() ? "/en/tools/" : "/tools/"; };
   document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) close(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
   box.insertBefore(sep, box.firstChild); box.insertBefore(b, box.firstChild); box.appendChild(pop); label();

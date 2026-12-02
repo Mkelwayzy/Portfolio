@@ -31,9 +31,15 @@
     t.onclick = function () { show(t.getAttribute("data-t"), true); };
     t.onkeydown = function (e) { var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!en) n = -n; var target = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : n ? (i + n + tabs.length) % tabs.length : -1; if (target >= 0) { e.preventDefault(); tabs[target].focus(); tabs[target].click(); } };
   });
-  var h = location.hash.replace("#", ""), last = ""; try { last = localStorage.getItem("mk-hub-tab") || ""; } catch (e) {}
-  show(h || last || tabs[0].getAttribute("data-t"), false);
-  window.addEventListener("hashchange", function () { var x = location.hash.replace("#", ""); if (x && document.getElementById("hp-" + x)) show(x, false); });
+  var cardsEl = document.getElementById("hubCards"), backEl = document.getElementById("hubBack");
+  function view() {
+    var x = location.hash.replace("#", ""), ok = x && document.getElementById("hp-" + x);
+    root.hidden = !ok; if (cardsEl) cardsEl.hidden = !!ok; if (backEl) backEl.hidden = !ok;
+    if (ok) { show(x, false); window.scrollTo(0, 0); }
+  }
+  if (cardsEl) Array.prototype.forEach.call(cardsEl.querySelectorAll("a[data-t]"), function (a) { a.addEventListener("click", function (e) { if (navigator.onLine === false) { e.preventDefault(); location.hash = a.getAttribute("data-t"); } }); });
+  view();
+  window.addEventListener("hashchange", view);
   /* offline + install */
   if ("serviceWorker" in navigator) navigator.serviceWorker.register(base + "sw.js", { scope: base }).catch(function () {});
   var ib = document.getElementById("hubInstall"), dp = null;
