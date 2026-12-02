@@ -2509,3 +2509,50 @@ html[data-theme="dark"] #customLogoText { color: #f2f2f0; }
 @media (min-width: 640px) and (min-height: 1000px) {
   #homePortfolioView > section:first-of-type { transform: translateY(100px) !important; }
 }
+
+/* ---------- Beige Studio identity: warm paper, warm glass, real footer ---------- */
+:root {
+  --brand-bg: #f1eade;
+  --brand-primary: #17130f;
+  --brand-muted: #6b6053;
+  --mk-line: #e3d8c4;
+  --mk-card: #fffdf8;
+  --mk-acc: #b4472a;
+}
+body { background-color: var(--brand-bg); }
+.glass-pill {
+  background: linear-gradient(180deg, rgba(255, 253, 248, .86) 0%, rgba(255, 253, 248, .6) 100%);
+  border: 1px solid rgba(227, 216, 196, .95);
+  box-shadow: 0 10px 28px -14px rgba(56, 38, 16, .35), inset 0 1px 1px rgba(255, 255, 255, .9);
+}
+.glass-card {
+  background: linear-gradient(180deg, rgba(255, 253, 248, .9) 0%, rgba(255, 253, 248, .66) 100%);
+  border: 1px solid rgba(227, 216, 196, .95);
+}
+.nav-pill-btn.active { background: var(--brand-primary) !important; color: #fffdf8 !important; }
+.nav-pill-btn:not(.active):hover { color: var(--brand-primary) !important; }
+
+footer.f { margin-top: 64px; padding: 52px 0 36px; border-top: 1px solid var(--mk-line); background: color-mix(in srgb, var(--mk-card) 70%, transparent); }
+footer.f .w { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+footer.f .fg { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.1fr; gap: 36px; }
+footer.f .fb .logo { font: 600 21px/1.2 inherit; letter-spacing: -.02em; color: var(--brand-primary); text-decoration: none; display: inline-block; }
+footer.f .fb p { margin: 14px 0 20px; font-size: 14.5px; line-height: 1.85; max-width: 32ch; color: color-mix(in srgb, var(--brand-primary) 62%, transparent); }
+footer.f .fcta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--brand-primary); color: #fffdf8 !important; font: 600 14.5px/1 inherit; text-decoration: none; }
+footer.f .fcta:hover { background: var(--mk-acc); }
+footer.f .fc { display: flex; flex-direction: column; gap: 1px; }
+footer.f .fc h2 { font: 600 10.5px/1 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--brand-primary) 52%, transparent); margin: 0 0 12px; }
+footer.f .fc a { padding: 6px 0; font-size: 14.5px; color: color-mix(in srgb, var(--brand-primary) 72%, transparent); text-decoration: none; }
+footer.f .fc a:hover, footer.f .fc a:focus-visible { color: var(--brand-primary); }
+footer.f .fr { margin: 40px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--brand-primary) 10%, transparent); font: 500 12px/1.6 ui-monospace, monospace; letter-spacing: .04em; color: color-mix(in srgb, var(--brand-primary) 50%, transparent); }
+@media (max-width: 760px) {
+  footer.f { padding: 36px 0 28px; margin-top: 48px; }
+  footer.f .fg { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  footer.f .fb { grid-column: 1 / -1; }
+  footer.f .fb .logo { font-size: 18px; }
+}
+/* the home shell reads its background from the CMS config at runtime; pin the studio paper here */
+html { --brand-bg: #f1eade !important; --brand-primary: #17130f !important; --brand-muted: #6b6053 !important; }
+html[data-theme="dark"] { --brand-bg: #14120f !important; --brand-primary: #f7f1e6 !important; --brand-muted: #b3a794 !important; }
+footer.f .fr { direction: ltr; text-align: start; padding-bottom: 8px; }
+footer.f { padding-bottom: 74px; }
+@media (max-width: 760px) { footer.f { padding-bottom: 88px; } footer.f .fr { font-size: 11.5px; } }
