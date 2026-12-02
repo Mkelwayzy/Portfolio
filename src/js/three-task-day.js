@@ -12,12 +12,12 @@
   function streak() { var n = 0, d = new Date(now), first = true; for (var i = 0; i < 400; i++) { var l = D.days[dk(d)], ok = l && l.length === 3 && l.every(function (t) { return t.d; }); if (ok) n++; else if (!(first && true)) break; first = false; d.setDate(d.getDate() - 1); } return n; }
   var box = el("div", "pc-c"), ul = el("ul", "t3-l"), top = el("div"), inp = el("input"), msg = el("p", "pc-pn"), f = el("div", "mg-in"), carry = el("button", "pc-t", T.carry);
   inp.type = "text"; inp.maxLength = 80; inp.placeholder = T.ph + "1"; var lab = el("label", "ql-f"); lab.appendChild(el("span", "", T.today)); lab.appendChild(inp); f.appendChild(lab);
-  var ab = el("button", "pc-t", T.add); ab.type = "button"; carry.type = "button"; carry.style.marginInlineStart = "8px";
+  var ab = el("button", "pc-cta", T.add); ab.type = "button"; carry.type = "button"; var acts = el("div", "pc-acts"); acts.appendChild(ab); acts.appendChild(carry);
   function addT(txt) { var l = cur(); if (l.length >= 3 || !txt.trim()) return; l.push({ t: txt.trim(), d: 0 }); save(); draw(); }
   ab.onclick = function () { if (cur().length >= 3) { msg.textContent = T.full; return; } addT(inp.value); inp.value = ""; };
   inp.onkeydown = function (e) { if (e.key === "Enter") ab.onclick(); };
   carry.onclick = function () { var y = new Date(now); y.setDate(y.getDate() - 1); var prev = D.days[dk(y)] || []; prev.filter(function (t) { return !t.d; }).forEach(function (t) { addT(t.t); }); carry.style.display = "none"; };
-  box.appendChild(f); box.appendChild(ab); box.appendChild(carry); box.appendChild(msg); box.appendChild(top); box.appendChild(ul); box.appendChild(el("p", "pc-pn", T.tip)); root.appendChild(box);
+  box.appendChild(f); box.appendChild(acts); box.appendChild(msg); box.appendChild(top); box.appendChild(ul); box.appendChild(el("p", "pc-pn", T.tip)); root.appendChild(box);
   function draw() {
     var l = cur(); ul.textContent = ""; top.textContent = ""; msg.textContent = l.length ? "" : T.empty; inp.placeholder = T.ph + Math.min(3, l.length + 1); inp.disabled = ab.disabled = l.length >= 3;
     var y = new Date(now); y.setDate(y.getDate() - 1); var prev = D.days[dk(y)] || []; carry.style.display = !l.length && prev.some(function (t) { return !t.d; }) ? "" : "none";
