@@ -4,11 +4,11 @@
   var T = en ? {
     amt: "Amount", cur: "Currency", mode: "I have", modes: ["Price without tax (add tax)", "Price with tax (remove tax)"], preset: "Country preset", rate: "Tax rate %",
     pre: ["Custom", "Egypt VAT 14%", "Saudi Arabia VAT 15%", "UAE VAT 5%"], net: "Price without tax", tax: "Tax amount", gross: "Price with tax", none: "Enter the amount and the tax rate.",
-    tip: "Tip: show the price with and without tax on your quote so the client knows what they pay. Rates change, so confirm the current rate with your tax authority.", href: "/en/pricing/", rel: "Open the pricing calculator", copy: "Copy result", copied: "Copied"
+    tip: "Tip: show the price with and without tax on your quote so the client knows what they pay. Rates change, so confirm the current rate with your tax authority.", href: "/en/pricing/", rel: "Open the pricing calculator", copy: "Copy result", copied: "Copied", print: "Print or save as PDF", title: "Tax breakdown", late: "Late payment? Add the late fee"
   } : {
     amt: "المبلغ", cur: "العملة", mode: "المبلغ الذي معي", modes: ["سعر بدون ضريبة (أضف الضريبة)", "سعر شامل الضريبة (استخرج الضريبة)"], preset: "اختيار جاهز حسب الدولة", rate: "نسبة الضريبة %",
     pre: ["نسبة مخصصة", "مصر ضريبة القيمة المضافة 14%", "السعودية ضريبة القيمة المضافة 15%", "الإمارات ضريبة القيمة المضافة 5%"], net: "السعر بدون ضريبة", tax: "قيمة الضريبة", gross: "السعر شامل الضريبة", none: "أدخل المبلغ ونسبة الضريبة.",
-    tip: "نصيحة: اكتب في عرض السعر السعر بالضريبة وبدونها حتى يعرف العميل ما سيدفعه. النسب تتغير، فتأكد من النسبة الحالية لدى الجهة الضريبية.", href: "/pricing/", rel: "افتح حاسبة التسعير", copy: "انسخ النتيجة", copied: "تم النسخ"
+    tip: "نصيحة: اكتب في عرض السعر السعر بالضريبة وبدونها حتى يعرف العميل ما سيدفعه. النسب تتغير، فتأكد من النسبة الحالية لدى الجهة الضريبية.", href: "/pricing/", rel: "افتح حاسبة التسعير", copy: "انسخ النتيجة", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "تفصيل الضريبة", late: "العميل متأخر؟ أضف غرامة التأخير"
   };
   var R = [null, 14, 15, 5], S = { amt: "", cur: "USD", mode: "0", preset: "1", rate: "14" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -38,6 +38,15 @@
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); };
     out.appendChild(cb);
+    var pb = el("button", "pc-t", T.print); pb.type = "button";
+    pb.onclick = function () {
+      var w = window.open("", "_blank"); if (!w) return;
+      var rowsH = rows.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + x[1] + "</td></tr>"; }).join("");
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "'><head><meta charset='utf-8'><title>" + T.title + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:20px;margin:0 0 10px}table{border-collapse:collapse;max-width:520px;width:100%}td{padding:8px 0;border-bottom:1px solid #e6e6e6}td:first-child{color:#666;width:45%}p.note{color:#666;font-size:13px;max-width:560px}</style></head><body><h1>" + T.title + "</h1><table>" + rowsH + "</table><p class='note'>" + T.tip + "</p></body></html>";
+      w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
+    };
+    out.appendChild(pb);
+    var lf = el("a", "pc-lnk", T.late); lf.href = en ? "/en/late-fee/" : "/late-fee/"; lf.style.display = "inline-block"; lf.style.marginTop = "10px"; out.appendChild(lf);
   }
   update();
 })();

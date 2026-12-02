@@ -4,13 +4,13 @@
   var T = en ? {
     amt: "Invoice amount", cur: "Currency", due: "Due date", chk: "Check date (today by default)", type: "Late fee type", grace: "Grace days", rate: "Rate or fee", client: "Client name (optional)", inv: "Invoice number (optional)",
     ty: ["Percent per month", "Percent per day", "Flat fee"], late: "Days overdue", fee: "Late fee", total: "Total now due", none: "Enter the invoice amount and the due date.", ontime: "Not overdue yet. No late fee applies.",
-    copy: "Copy reminder", copied: "Copied", tip: "Tip: a late fee only works if it is written in your quote or contract before the project starts. Without that, use the reminder as a polite nudge and keep the fee for the next agreement.", href: "/en/quote-link/", rel: "Create a dated quote link", warn: "Check your local law: some countries cap late fees or require the fee to be agreed in writing.",
+    copy: "Copy reminder", copied: "Copied", print: "Print or save as PDF", title: "Late payment notice", vat: "Add the tax line with the VAT calculator", tip: "Tip: a late fee only works if it is written in your quote or contract before the project starts. Without that, use the reminder as a polite nudge and keep the fee for the next agreement.", href: "/en/quote-link/", rel: "Create a dated quote link", warn: "Check your local law: some countries cap late fees or require the fee to be agreed in writing.",
     days: function (n) { return n + (n === 1 ? " day" : " days"); },
     msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "Hi" + (c ? " " + c : "") + ",\n\nA friendly reminder that invoice" + (inv ? " " + inv : "") + " for " + amt + " was due on " + due + " and is now " + late + " overdue. " + (hasFee ? "As agreed, a late fee of " + fee + " applies, so the total now due is " + tot + ". " : "The total due is " + tot + ". ") + "Please let me know when I can expect the payment, or if anything is blocking it.\n\nThank you."; }
   } : {
     amt: "مبلغ الفاتورة", cur: "العملة", due: "تاريخ الاستحقاق", chk: "تاريخ الفحص (اليوم افتراضياً)", type: "نوع غرامة التأخير", grace: "أيام السماح", rate: "النسبة أو المبلغ", client: "اسم العميل (اختياري)", inv: "رقم الفاتورة (اختياري)",
     ty: ["نسبة في الشهر", "نسبة في اليوم", "مبلغ ثابت"], late: "أيام التأخير", fee: "غرامة التأخير", total: "الإجمالي المستحق الآن", none: "أدخل مبلغ الفاتورة وتاريخ الاستحقاق.", ontime: "لم تتأخر بعد. لا غرامة حالياً.",
-    copy: "انسخ التذكير", copied: "تم النسخ", tip: "نصيحة: غرامة التأخير لا تنفع إلا إذا كانت مكتوبة في عرض السعر أو العقد قبل بدء المشروع. وإلا فاستخدم الرسالة كتذكير مهذب واحتفظ بالغرامة للاتفاق القادم.", href: "/quote-link/", rel: "أنشئ رابط عرض سعر مؤرخ", warn: "راجع القانون في بلدك: بعض الدول تحدد سقفاً للغرامة أو تشترط الاتفاق عليها كتابةً.",
+    copy: "انسخ التذكير", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "إشعار تأخير السداد", vat: "أضف سطر الضريبة من حاسبة الضريبة", tip: "نصيحة: غرامة التأخير لا تنفع إلا إذا كانت مكتوبة في عرض السعر أو العقد قبل بدء المشروع. وإلا فاستخدم الرسالة كتذكير مهذب واحتفظ بالغرامة للاتفاق القادم.", href: "/quote-link/", rel: "أنشئ رابط عرض سعر مؤرخ", warn: "راجع القانون في بلدك: بعض الدول تحدد سقفاً للغرامة أو تشترط الاتفاق عليها كتابةً.",
     days: function (n) { return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; },
     msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "أهلاً" + (c ? " " + c : "") + "،\n\nتذكير ودّي بأن الفاتورة" + (inv ? " " + inv : "") + " بمبلغ " + amt + " كان موعد استحقاقها " + due + " وقد تأخرت " + late + ". " + (hasFee ? "حسب الاتفاق تُضاف غرامة تأخير قدرها " + fee + "، فيصبح الإجمالي المستحق الآن " + tot + ". " : "الإجمالي المستحق " + tot + ". ") + "أخبرني متى يمكنني توقع الدفع، أو إن كان هناك ما يعطّله.\n\nشكراً لك."; }
   };
@@ -47,6 +47,15 @@
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); };
     out.appendChild(cb);
+    var pb = el("button", "pc-t", T.print); pb.type = "button";
+    pb.onclick = function () {
+      var w = window.open("", "_blank"); if (!w) return;
+      var rowsH = rows.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + x[1] + "</td></tr>"; }).join("");
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "'><head><meta charset='utf-8'><title>" + T.title + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:20px;margin:0 0 10px}table{border-collapse:collapse;max-width:520px;width:100%}td{padding:8px 0;border-bottom:1px solid #e6e6e6}td:first-child{color:#666;width:45%}pre{white-space:pre-wrap;font:14px/1.7 system-ui,Segoe UI,Arial;background:#f6f6f7;padding:14px;border-radius:10px;max-width:560px}</style></head><body><h1>" + T.title + "</h1><table>" + rowsH + "</table><pre>" + pre.textContent.replace(/</g, "&lt;") + "</pre></body></html>";
+      w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
+    };
+    out.appendChild(pb);
+    var vl = el("a", "pc-lnk", T.vat); vl.href = en ? "/en/vat-calc/" : "/vat-calc/"; vl.style.display = "inline-block"; vl.style.marginTop = "10px"; out.appendChild(vl);
   }
   update();
 })();
