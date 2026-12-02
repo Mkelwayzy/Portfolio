@@ -13,6 +13,7 @@
       sum: "ملخص مشروعك", wType: "النوع", wQty: "الكمية", wTa: "التسليم", wAd: "الإضافات", none: "بدون",
       range: "تقدير استرشادي", rangeNote: "الرقم تقدير يتغير بحسب التفاصيل، والسعر النهائي يُتفق عليه قبل بدء العمل.", noRange: "أرسل الملخص وأرد عليك بعرض سعر مناسب لحجم العمل.",
       quote: "اطلب عرض سعر على واتساب", mail: "أو أرسل بالبريد", copy: "نسخ الملخص", copied: "تم النسخ",
+      client: "اسم العميل", project: "اسم المشروع", save: "حفظ العرض", saved: "تم الحفظ", savedTitle: "العروض المحفوظة", noneSaved: "لا توجد عروض محفوظة بعد.", load: "فتح", del: "حذف", print: "طباعة أو حفظ PDF", copyQuote: "نسخ عرض السعر", quoteCopied: "تم نسخ عرض السعر", margin: "احسب هامش الربح من هذا الرقم", hourly: "اعرف سعر ساعتك الحقيقي",
       msg: function (s) { return "مرحباً مصطفى، أريد عرض سعر لمشروع:\n" + s + "\nأرسلت هذا من حاسبة التسعير في موقعك."; }
     },
     en: {
@@ -24,10 +25,12 @@
       sum: "Your project brief", wType: "Type", wQty: "Quantity", wTa: "Turnaround", wAd: "Add-ons", none: "None",
       range: "Indicative estimate", rangeNote: "This is an estimate that moves with the details. The final price is agreed before work starts.", noRange: "Send the brief and I will reply with a quote that fits the size of the work.",
       quote: "Request a quote on WhatsApp", mail: "or send by email", copy: "Copy brief", copied: "Copied",
+      client: "Client name", project: "Project name", save: "Save quote", saved: "Saved", savedTitle: "Saved quotes", noneSaved: "No saved quotes yet.", load: "Open", del: "Delete", print: "Print or save as PDF", copyQuote: "Copy quote", quoteCopied: "Quote copied", margin: "Work out the margin on this number", hourly: "Find your real hourly rate",
       msg: function (s) { return "Hi Mostafa, I would like a quote for a project:\n" + s + "\nSent from the pricing calculator on your site."; }
     }
   }[lang];
-  var st = { type: "brand", qty: 1, ta: "standard", ad: {} };
+  var st = { type: "brand", qty: 1, ta: "standard", ad: {}, client: "", project: "" };
+  var LS = "mk-pricing-quotes-v1";
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function seg(items, get, set, cls) {
     var w = el("div", cls || "pc-seg"); items.forEach(function (it) { var b = el("button", "", it[1]); b.type = "button"; b.onclick = function () { set(it[0]); render(); }; b.setAttribute("aria-pressed", get() === it[0] ? "true" : "false"); w.appendChild(b); }); return w;
@@ -67,11 +70,75 @@
     var e = estimate();
     if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); p.appendChild(el("div", "pc-pv", nf(e[0]) + " - " + nf(e[1]) + " " + cfg.currency[lang])); p.appendChild(el("p", "pc-pn", TX.rangeNote)); box.appendChild(p); }
     else box.appendChild(el("p", "pc-pn", TX.noRange));
+    var meta = el("div", "pc-meta");
+    [["client", TX.client], ["project", TX.project]].forEach(function (f) {
+      var lb = el("label", "pc-field"), sp = el("span", "", f[1]), inp = document.createElement("input");
+      inp.type = "text"; inp.value = st[f[0]] || ""; inp.autocomplete = "off";
+      inp.oninput = function () { st[f[0]] = inp.value; };
+      lb.appendChild(sp); lb.appendChild(inp); meta.appendChild(lb);
+    });
+    box.appendChild(meta);
     var body = TX.msg(summary());
-    var a = el("a", "pc-cta", TX.quote); a.href = WA + "?text=" + encodeURIComponent(body); a.rel = "noopener"; a.target = "_blank"; box.appendChild(a);
-    var row = el("div", "pc-row"), m = el("a", "pc-lnk", TX.mail); m.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(en ? "Quote request" : "طلب عرض سعر") + "&body=" + encodeURIComponent(body);
-    var cp = el("button", "pc-lnk", TX.copy); cp.type = "button"; cp.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(body) : Promise.reject()).then(function () { cp.textContent = TX.copied; }).catch(function () { var ta = document.createElement("textarea"); ta.value = body; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); cp.textContent = TX.copied; } catch (x) {} ta.remove(); }); };
-    row.appendChild(m); row.appendChild(cp); box.appendChild(row); r.appendChild(box);
+    function quoteText() {
+      var e2 = estimate(), lines = [];
+      if (st.client) lines.push((en ? "Client: " : "العميل: ") + st.client);
+      if (st.project) lines.push((en ? "Project: " : "المشروع: ") + st.project);
+      lines.push(""); lines.push(summary());
+      if (e2) { lines.push(""); lines.push((en ? "Estimate: " : "التقدير: ") + nf(e2[0]) + " - " + nf(e2[1]) + " " + cfg.currency[lang]); }
+      lines.push(""); lines.push(en ? "The final price is agreed before work starts." : "السعر النهائي يُتفق عليه قبل بدء العمل.");
+      return lines.join("\n");
+    }
+    function copy(txt, btn, okText) {
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { btn.textContent = okText; }).catch(function () { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); btn.textContent = okText; } catch (x) {} ta.remove(); });
+    }
+    var acts = el("div", "pc-acts");
+    var cq = el("button", "pc-lnk", TX.copyQuote); cq.type = "button"; cq.onclick = function () { copy(quoteText(), cq, TX.quoteCopied); }; acts.appendChild(cq);
+    var pr = el("button", "pc-lnk", TX.print); pr.type = "button";
+    pr.onclick = function () {
+      var e3 = estimate(), w = window.open("", "_blank");
+      if (!w) return;
+      var rows = [[TX.wType, TX.types.filter(function (x) { return x[0] === st.type; })[0][1]], [TX.wQty, unit(st.qty)], [TX.wTa, TX.ta.filter(function (x) { return x[0] === st.ta; })[0][1]], [TX.wAd, TX.ad.filter(function (x) { return st.ad[x[0]]; }).map(function (x) { return x[1]; }).join(en ? ", " : "، ") || TX.none]];
+      var html = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + lang + "'><head><meta charset='utf-8'><title>" + (st.project || (en ? "Quote" : "عرض سعر")) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:22px;margin:0 0 4px}h2{font-size:13px;letter-spacing:.06em;color:#666;margin:24px 0 6px}table{border-collapse:collapse;width:100%;max-width:560px}td{padding:7px 0;border-bottom:1px solid #e6e6e6;vertical-align:top}td:first-child{color:#666;width:38%}.price{font-size:24px;font-weight:800;margin:10px 0}.note{color:#666;font-size:13px;max-width:560px}</style></head><body>" +
+        "<h1>" + (st.project || (en ? "Project quote" : "عرض سعر")) + "</h1>" +
+        (st.client ? "<p style='margin:0;color:#666'>" + (en ? "For " : "لـ ") + st.client + "</p>" : "") +
+        "<h2>" + TX.sum + "</h2><table>" + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
+        (e3 ? "<h2>" + TX.range + "</h2><div class='price'>" + nf(e3[0]) + " - " + nf(e3[1]) + " " + cfg.currency[lang] + "</div><p class='note'>" + TX.rangeNote + "</p>" : "<p class='note'>" + TX.noRange + "</p>") +
+        "<p class='note'>" + (en ? "Mostafa Khaled · mkelwayzy.vercel.app" : "مصطفى خالد · mkelwayzy.vercel.app") + "</p></body></html>";
+      w.document.write(html); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
+    };
+    acts.appendChild(pr);
+    box.appendChild(acts);
+    var save = el("button", "pc-cta pc-save", TX.save); save.type = "button";
+    save.onclick = function () {
+      var e4 = estimate(), list = [];
+      try { list = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {}
+      list.unshift({ at: Date.now(), client: st.client, project: st.project, price: e4 ? nf(e4[0]) + " - " + nf(e4[1]) + " " + cfg.currency[lang] : "", type: st.type, qty: st.qty, ta: st.ta, ad: st.ad });
+      try { localStorage.setItem(LS, JSON.stringify(list.slice(0, 20))); } catch (x) {}
+      save.textContent = TX.saved; setTimeout(function () { save.textContent = TX.save; }, 1600);
+      render();
+    };
+    box.appendChild(save);
+    var savedWrap = el("div", "pc-saved"), saved = [];
+    try { saved = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {}
+    if (saved.length) {
+      savedWrap.appendChild(el("h3", "", TX.savedTitle));
+      saved.forEach(function (it, idx) {
+        var row2 = el("div", "pc-srow");
+        row2.appendChild(el("b", "", (it.project || it.client || (en ? "Quote" : "عرض")) + (it.price ? " · " + it.price : "")));
+        var lo = el("button", "pc-mini", TX.load); lo.type = "button";
+        lo.onclick = function () { st.type = it.type || "brand"; st.qty = it.qty || 1; st.ta = it.ta || "standard"; st.ad = it.ad || {}; st.client = it.client || ""; st.project = it.project || ""; render(); };
+        var de = el("button", "pc-mini", TX.del); de.type = "button";
+        de.onclick = function () { var l2 = []; try { l2 = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {} l2.splice(idx, 1); try { localStorage.setItem(LS, JSON.stringify(l2)); } catch (x) {} render(); };
+        row2.appendChild(lo); row2.appendChild(de); savedWrap.appendChild(row2);
+      });
+    } else { savedWrap.appendChild(el("p", "pc-pn", TX.noneSaved)); }
+    box.appendChild(savedWrap);
+    var helpers = el("div", "pc-help"), b1 = el("a", "pc-lnk", TX.margin), b2 = el("a", "pc-lnk", TX.hourly);
+    var ee = estimate();
+    b1.href = (en ? "/en/margin-calculator/" : "/margin-calculator/") + (ee ? "#price=" + ee[0] : "");
+    b2.href = en ? "/en/hourly-rate/" : "/hourly-rate/";
+    helpers.appendChild(b1); helpers.appendChild(b2); box.appendChild(helpers);
+    r.appendChild(box);
     g.appendChild(l); g.appendChild(r); root.appendChild(g);
   }
   render();
