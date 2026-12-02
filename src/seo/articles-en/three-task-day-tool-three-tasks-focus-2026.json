@@ -1,0 +1,113 @@
+{
+ "slug": "three-task-day-tool-three-tasks-focus-2026",
+ "title": "Three-Task Day Tool: A Short List You Actually Finish",
+ "desc": "Long lists produce a feeling of falling behind, not of finishing. A free tool limits the day to three tasks, keeps your progress in the browser, and counts consecutive days where all three were done.",
+ "kw": "three tasks, time management for designers, daily task list, focus tool, freelancer productivity",
+ "imgAlt": "Article cover: three task rows with one ticked and a progress bar on a dark ground",
+ "cat": "Tools",
+ "accent": "#e8b923",
+ "lead": "The problem in a freelance designer's day is not too few tasks, it is too many. You write a list of eleven items in the morning, finish four, and go to bed with seven still in your head. This tool works the other way: three tasks only, the most important first, and a progress bar that tells you the truth. This article explains the Three-Task Day tool on this site, as its page and code describe it.",
+ "sections": [
+  {
+   "h": "The problem: a long list as a way to postpone a decision",
+   "p": [
+    "A long list looks like organisation, but it is usually a way to postpone a decision. Writing eleven items means you have not set priorities, you have deferred the choice to the moment of doing, and at that moment you usually pick the easiest item rather than the most important one.",
+    "The result is a daily feeling of falling behind. You finished four things and felt you finished nothing, because the standard you set was impossible from the start.",
+    "Analysis: the limit is not a reduction of ambition, it is a decision tool. When you know you have three slots, you are forced to ask which three tasks actually change this week."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "The tool page introduces itself like this: long lists exhaust and do not get done; pick three tasks only for today, the most important first, and tick each one as you finish it. It adds that the tool keeps today's tasks in your browser, shows the number of consecutive days where all your tasks were done, and lets you carry over what is left from yesterday.",
+    "In practice there is a field to add a task, a list showing up to three, a checkbox per task, a remove button beside it, a progress bar filling to the proportion of three completed, and a message reading all done, well played when the three are complete.",
+    "Try to add a fourth and a message appears: three tasks is the limit, finish one or remove one to make room. The limit is not a suggestion, it is enforced by the tool."
+   ]
+  },
+  {
+   "h": "The streak counter",
+   "p": [
+    "The counter tracks consecutive days in which three tasks existed and all were complete. It only appears when the number is above zero, so it does not nag you with an empty line on day one.",
+    "Analysis: the counter is the cleverest part, because it turns a constraint into a game. The point stops being finishing three tasks today and becomes not breaking the chain tomorrow, and that kind of drive is stronger than any reminder.",
+    "But note the condition: the counter requires three completed tasks, not one. Add only two tasks and finish both, and the streak does not count. The counter measures commitment to the full limit, not mere activity."
+   ]
+  },
+  {
+   "h": "Carrying over from yesterday",
+   "p": [
+    "The carry-over button appears in exactly one situation: today's list is empty and yesterday's list has unfinished tasks. It brings over only the unfinished ones, then disappears once pressed.",
+    "Analysis: this design prevents clutter. Automatic carry-over would fill every day with the debris of previous days and bring the long list back through the side door. Making it manual means you choose what deserves to cross into today."
+   ]
+  },
+  {
+   "h": "How to use it",
+   "ol": [
+    "Open the Three-Task Day page on the site.",
+    "Type the first task, usually the most important and hardest, and press add.",
+    "Add the second and third.",
+    "Order them in your head so the first gets done before you open messages, as the tool itself advises.",
+    "Tick each task as you finish and watch the progress bar.",
+    "The next day, if tasks remain, press carry over from yesterday, or start a fresh list."
+   ]
+  },
+  {
+   "h": "Why three specifically",
+   "p": [
+    "The tool page gives the reason in a common question: the constraint forces you to choose the most important, and three clear tasks get finished better than ten that get abandoned. It adds a selection tip: start with the task that brings you closest to delivering a project or collecting a payment, then a medium task, then a small quick one.",
+    "Analysis: that order matters for freelancers in particular, because the day mixes creative work with administration. Putting delivery or collection first means the day ends with something tangible, even if the other tasks take longer than expected."
+   ]
+  },
+  {
+   "h": "Limits",
+   "p": [
+    "The tool says tasks are saved in your browser on your device only, are not sent to any server, and need no account. It adds that clearing site data deletes them and that they do not sync between devices.",
+    "So your tasks live in one browser. Open the site on your phone and you will not find the desktop list, and clearing browser data will erase the streak.",
+    "Analysis: that is a limit worth knowing before relying on it. The tool suits fast daily planning, not archiving achievement or tracking a project for weeks. If you want a long record, write the finished tasks into a notebook or file at the end of the day."
+   ]
+  },
+  {
+   "h": "When it helps and when it does not",
+   "p": [
+    "It helps when your tasks are many and tangled and need filtering. It helps most when your days pass without a clear sense of achievement, because the constraint forces you to define what achievement means in your day.",
+    "It does not help on emergency days, when ten requests arrive from one client and you need execution rather than focus. Nor does it help when your tasks are too small to deserve a slot, since three slots will force you to choose between things that are not measured in days.",
+    "A last tip: use the first slot for the task you are avoiding. The tool does not know what you avoid, but you do, and the streak will break if you fill all three slots with work you enjoy."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The Three-Task Day tool is not a productivity tool in the usual sense, it is a decision tool. It assumes your daily energy is finite, that choosing matters more than collecting, and that real output is measured by what you finished rather than what you planned.",
+    "Its value is that it makes that assumption measurable: three, a bar, and a streak. Anyone who keeps to it for a week learns something about their day that no long list will tell them."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the tool free?",
+   "Yes, free with no signup, according to the tool page."
+  ],
+  [
+   "Can I add a fourth task?",
+   "No. Three is the intended limit, and a message explains it."
+  ],
+  [
+   "Where are tasks saved?",
+   "In your browser on your device only. They do not sync between devices, and clearing site data deletes them."
+  ],
+  [
+   "How is the streak counted?",
+   "It counts days where three tasks existed and all were completed, and it appears only when the number is above zero."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Three-task day tool page on this site (page and code)",
+   "u": "https://mkelwayzy.vercel.app/en/three-task-day/"
+  },
+  {
+   "t": "Three-task day tool page (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/three-task-day/"
+  }
+ ],
+ "words": 1011
+}

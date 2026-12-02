@@ -323,19 +323,21 @@
    "topic": "TOOL ARTICLE: /client-time-zones/ tool",
    "date": "2026-12-02",
    "status": "published"
+  },
+  {
+   "slug": "file-requirements-tool-client-checklist-message-2026",
+   "topic": "TOOL ARTICLE: /file-requirements/ tool",
+   "date": "2026-12-02",
+   "status": "published"
+  },
+  {
+   "slug": "three-task-day-tool-three-tasks-focus-2026",
+   "topic": "TOOL ARTICLE: /three-task-day/ tool",
+   "date": "2026-12-02",
+   "status": "published"
   }
  ],
  "queue": [
-  {
-   "topic": "TOOL ARTICLE (priority): /file-requirements/ - file requirements tool, live 30 Nov",
-   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/file-requirements/ (en: /en/file-requirements/). Read live page and src/js first, invent nothing",
-   "found": "2026-11-30"
-  },
-  {
-   "topic": "TOOL ARTICLE (priority): /three-task-day/ - three-task day tool, live 30 Nov",
-   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/three-task-day/ (en: /en/three-task-day/). Read live page and src/js first, invent nothing",
-   "found": "2026-11-30"
-  },
   {
    "topic": "TOOL ARTICLE (priority): /revision-counter/ - revision counter tool, live 30 Nov",
    "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/revision-counter/ (en: /en/revision-counter/). Read live page and src/js first, invent nothing",
