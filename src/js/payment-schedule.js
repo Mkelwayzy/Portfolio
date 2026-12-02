@@ -41,7 +41,7 @@
     if (!(n(S.price) > 0)) { res.appendChild(el("p", "pc-pn", T.none)); return; }
     if (!r) { res.appendChild(el("p", "mg-msg bad", T.bad)); return; }
     var tb = el("table", "ps-t"), th = el("tr"); [T.lbl, T.dl, T.am, T.pc].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
-    var cols = ["#0e7a5a", "#1f6feb", "#8a5a00", "#a23b72", "#555", "#2a9d8f", "#e76f51", "#6a4c93", "#264653", "#999"], bar = el("div", "ps-bar");
+    var cols = [100, 74, 56, 42, 32, 24, 18, 13, 9, 6].map(function (o) { return "color-mix(in srgb, var(--tk-ink) " + o + "%, var(--tk-surface-3))"; }), bar = el("div", "ps-bar");
     r.forEach(function (x, i) { var tr = el("tr"); tr.appendChild(el("td", "", x.l)); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", f(x.a) + " " + S.cur)); tr.appendChild(el("td", "", f(x.p) + "%")); tb.appendChild(tr); var b = el("i"); b.style.width = x.p + "%"; b.style.background = cols[i % cols.length]; bar.appendChild(b); });
     res.appendChild(bar); res.appendChild(tb);
     res.appendChild(el("h2", "", T.sumh)); var pre = el("pre", "ps-sum", text(r)); pre.setAttribute("dir", "auto"); res.appendChild(pre);

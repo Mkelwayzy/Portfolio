@@ -32,14 +32,15 @@
   function field(label, key, type, ph, extra) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; i.value = form[key]; if (ph) i.placeholder = ph; i.maxLength = 40; if (extra) for (var k in extra) i.setAttribute(k, extra[k]); i.oninput = function () { form[key] = i.value; }; w.appendChild(i); return w; }
   function render() {
     root.textContent = "";
-    var box = el("div", "pc-c");
-    box.appendChild(field(T.name, "n", "text", T.ph)); box.appendChild(field(T.start, "s", "date")); box.appendChild(field(T.months, "m", "number", "12", { min: "1", max: "360", inputmode: "numeric" }));
-    box.appendChild(field(T.amt, "a", "number", "", { min: "0", step: "any", inputmode: "decimal" })); box.appendChild(field(T.cur, "c", "text", en ? "USD" : "ج.م"));
-    var ab = el("button", "pc-cta", T.add); ab.type = "button"; ab.style.marginTop = "12px"; ab.onclick = add; box.appendChild(ab);
+    var box = el("div", "pc-c"), grid = el("div", "mg-in");
+    grid.appendChild(field(T.name, "n", "text", T.ph)); grid.appendChild(field(T.start, "s", "date")); grid.appendChild(field(T.months, "m", "number", "12", { min: "1", max: "360", inputmode: "numeric" }));
+    grid.appendChild(field(T.amt, "a", "number", "", { min: "0", step: "any", inputmode: "decimal" })); grid.appendChild(field(T.cur, "c", "text", en ? "USD" : "ج.م"));
+    box.appendChild(grid);
+    var ab = el("button", "pc-cta", T.add); ab.type = "button"; ab.onclick = add; box.appendChild(ab);
     if (err) { var e = el("p", "pc-pn", err); e.setAttribute("role", "alert"); box.appendChild(e); }
     box.appendChild(el("p", "pc-pn", T.note)); root.appendChild(box);
     var list = el("div", "it-list");
-    if (!items.length) list.appendChild(el("p", "pc-pn", T.empty));
+    if (!items.length) { var es = el("div", "pc-c"); es.appendChild(el("p", "pc-pn", T.empty)); list.appendChild(es); }
     else {
       var rows = items.map(function (x, i) { return { x: x, i: i, c: calc(x) }; }).sort(function (a, b) { return (a.c.left === 0) - (b.c.left === 0) || a.c.fin - b.c.fin; }), tot = 0, cur = "";
       rows.forEach(function (r) { tot += r.c.rem; if (r.x.c) cur = r.x.c; });

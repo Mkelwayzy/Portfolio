@@ -147,10 +147,13 @@
     function upd() {
       out.textContent = "";
       var sel = el("select"); months().concat(["all"]).forEach(function (m) { var o = el("option", "", mlabel(m)); o.value = m; sel.appendChild(o); }); sel.value = M; sel.onchange = function () { M = sel.value; upd(); };
-      var lw = el("label", "ql-f"); lw.appendChild(el("span", "", T.month)); lw.appendChild(sel); out.appendChild(lw);
+      var top = el("div", "pc-row"); top.style.marginTop = "0";
+      var lw = el("label", "ql-f"); lw.style.minWidth = "230px"; lw.style.flex = "0 1 320px"; lw.appendChild(el("span", "", T.month)); lw.appendChild(sel); top.appendChild(lw); out.appendChild(top);
       var t = totals();
-      var st = el("div", "ps-btns"); st.appendChild(el("p", "", T.rec + ": " + f(t.rec) + " " + T.egp)); st.appendChild(el("p", "", T.pend + ": " + f(t.pend) + " " + T.egp)); st.style.flexDirection = "column"; st.style.alignItems = "flex-start";
-      st.firstChild.style.fontWeight = "700"; out.appendChild(st);
+      var grid = el("div", "mg-grid");
+      var t1 = el("div", "mg-c"); t1.appendChild(el("small", "", T.rec)); t1.appendChild(el("b", "", f(t.rec) + " " + T.egp)); grid.appendChild(t1);
+      var t2 = el("div", "mg-c"); t2.appendChild(el("small", "", T.pend)); t2.appendChild(el("b", "", f(t.pend) + " " + T.egp)); grid.appendChild(t2);
+      out.appendChild(grid);
       if (t.miss.length) out.appendChild(el("p", "mg-msg bad", T.norate + " (" + t.miss.join(", ") + ")"));
       out.appendChild(el("h2", "", T.owe));
       var names = Object.keys(t.by);

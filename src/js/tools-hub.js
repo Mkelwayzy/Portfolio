@@ -32,6 +32,36 @@
     t.onkeydown = function (e) { var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!en) n = -n; var target = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : n ? (i + n + tabs.length) % tabs.length : -1; if (target >= 0) { e.preventDefault(); tabs[target].focus(); tabs[target].click(); } };
   });
   var cardsEl = document.getElementById("hubCards"), backEl = document.getElementById("hubBack");
+  /* search + category filter */
+  (function () {
+    var q = document.getElementById("hubSearch"), chips = Array.prototype.slice.call(document.querySelectorAll(".hub-chips button")), emptyEl = document.getElementById("hubEmpty");
+    if (!cardsEl) return;
+    var cards = Array.prototype.slice.call(cardsEl.querySelectorAll("a[data-t]")), cat = "all";
+    function norm(v) {
+      return String(v || "").toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+        .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+        .replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647")
+        .replace(/\s+/g, " ").trim();
+    }
+    function apply() {
+      var term = norm(q ? q.value : ""), shown = 0;
+      cards.forEach(function (a) {
+        var ok = (cat === "all" || a.getAttribute("data-cat") === cat) && (!term || norm(a.getAttribute("data-name") || "").indexOf(term) >= 0 || norm(a.getAttribute("data-t") || "").indexOf(term) >= 0);
+        a.hidden = !ok; if (ok) shown++;
+      });
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      cardsEl.hidden = shown === 0;
+    }
+    if (q) q.addEventListener("input", apply);
+    chips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        cat = b.getAttribute("data-cat");
+        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        apply();
+      });
+    });
+  })();
   function view() {
     var x = location.hash.replace("#", ""), ok = x && document.getElementById("hp-" + x);
     root.hidden = !ok; if (cardsEl) cardsEl.hidden = !!ok; if (backEl) backEl.hidden = !ok;
