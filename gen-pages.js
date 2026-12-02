@@ -658,8 +658,32 @@ ${more}
       feedback: `<div id="fb" class="fb" data-ui="${lang}"></div>`,
       cv: `<div id="cvb" class="cvb" data-ui="${lang}"></div>`
     };
+    const IC = {
+  ranker: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3"/><path d="M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v5"/><path d="M9 20h6"/>',
+  quote: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+  focus: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 2"/><path d="M9 2.5h6"/>',
+  pricing: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  installments: '<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>',
+  margin: '<path d="M6 18 18 6"/><circle cx="8" cy="8" r="2.2"/><circle cx="16" cy="16" r="2.2"/>',
+  hourly: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  namer: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2h7.8A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M9 13h6"/>',
+  clienttz: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
+  filereq: '<path d="M20 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l9-9a3.4 3.4 0 0 1 4.8 4.8l-9 9a1.8 1.8 0 0 1-2.5-2.5l8-8"/>',
+  threetask: '<path d="M4 7l2 2 3-3"/><path d="M4 16l2 2 3-3"/><path d="M12 8h8M12 17h8"/>',
+  income: '<path d="M4 20h16"/><rect x="6" y="12" width="3.5" height="5" rx="1"/><rect x="12" y="8" width="3.5" height="9" rx="1"/><rect x="17.5" y="5" width="3" height="12" rx="1"/>',
+  revcount: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/>',
+  latefee: '<path d="M8 3h8"/><path d="M8 21h8"/><path d="M9 3v2.5c0 2 3 3.5 3 4.5s-3 2.5-3 4.5V21"/><path d="M15 3v2.5c0 2-3 3.5-3 4.5s3 2.5 3 4.5V21"/>',
+  vat: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  sendsize: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/>',
+  ptimer: '<path d="M10 2h4"/><path d="M12 2v2.5"/><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 2"/>',
+  followup: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.2A7.5 7.5 0 0 1 12.5 4 7.5 7.5 0 0 1 20 11.5z"/><path d="M9 11h7M9 14.5h4"/>',
+  payschedule: '<path d="M6 3v18"/><circle cx="6" cy="8" r="1.8"/><circle cx="6" cy="16" r="1.8"/><path d="M10 8h9M10 16h6"/>',
+  handover: '<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v20H7.5A2.5 2.5 0 0 1 5 19.5z"/><path d="M5 17.5h14"/><path d="M9 7h6M9 11h4"/>',
+  feedback: '<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+  cv: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="2.2"/><path d="M8.5 17a3.5 3.5 0 0 1 7 0"/>'
+};
     const CD = { ranker: ["portfolio-ranker", "🏆", "رتّب أفضل أعمالك للبورتفوليو", "Pick and order your best 6 projects"], quote: ["quote-link", "🔗", "عرض سعر برابط واحد بتاريخ ثابت", "A dated quote in one link"], focus: ["", "⏱️", "جلسة تركيز بمؤقت بسيط", "A simple focus timer session"], pricing: ["pricing", "💰", "احسب سعر مشروعك بالتفصيل", "Work out your project price"], installments: ["installments-tracker", "📅", "تابع الأقساط والدفعات المستحقة", "Track installments and what is due"], margin: ["margin-calculator", "📉", "الخصم وهامش الربح في ثوانٍ", "Discount and profit margin"], hourly: ["hourly-rate", "🕒", "اعرف سعر ساعتك الحقيقي", "Find your real hourly rate"], namer: ["file-namer", "🗂️", "سمِّ ملفات التسليم بشكل مرتب", "Name delivery files cleanly"], clienttz: ["client-time-zones", "🌍", "أوقات عملائك حول العالم", "Your clients' local times"], filereq: ["file-requirements", "📎", "اطلب ملفات العميل في رسالة واحدة", "Ask for client files in one message"], threetask: ["three-task-day", "✅", "ثلاث مهام فقط لتنجز يومك", "Three tasks to finish your day"], income: ["income-tracker", "📊", "كشف دخلك ودفعاتك", "Your income and payments"], revcount: ["revision-counter", "🔁", "عدّ جولات التعديل وتكلفة الزائد", "Count revision rounds and extra cost"], latefee: ["late-fee", "⌛", "غرامة التأخير ورسالة تذكير", "Late fee and a reminder message"], vat: ["vat-calc", "🧾", "أضف الضريبة أو استخرجها", "Add tax to a price or remove it"], sendsize: ["send-size", "📦", "هل يمر ملفك عبر واتساب أو الإيميل؟", "Will your file pass WhatsApp or email?"], ptimer: ["project-timer", "⏳", "سجّل وقت كل مشروع", "Log time on each project"], followup: ["quote-followup", "💬", "رسائل متابعة عرض السعر جاهزة", "Ready follow-up messages for quotes"], payschedule: ["payment-schedule", "🗓️", "قسّم الدفعات على مراحل", "Split payments into milestones"], handover: ["brand-handover", "📘", "دليل الهوية البصرية للتسليم", "Brand guidelines for handover"], feedback: ["feedback-board", "📌", "دبابيس ملاحظات على الصور", "Pin feedback on images"], cv: ["cv-builder", "📄", "منشئ سيرة ذاتية مجاني", "A free CV builder"] };
-    const cardsH = `<nav class="tcards" id="hubCards" aria-label="${d.crumb}">${TL.map((x) => { const c = CD[x[0]]; const href = c[0] ? (A ? "/" : "/en/") + c[0] + "/" : base + "#" + x[0]; return `<a class="tcard" href="${href}" data-t="${x[0]}"><b>${A ? x[2] : x[4]}</b><small>${A ? c[2] : c[3]}</small></a>`; }).join("")}</nav>`;
+    const cardsH = `<nav class="tcards" id="hubCards" aria-label="${d.crumb}">${TL.map((x) => { const c = CD[x[0]]; const href = c[0] ? (A ? "/" : "/en/") + c[0] + "/" : base + "#" + x[0]; return `<a class="tcard" href="${href}" data-t="${x[0]}"><span class="tcard-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[x[0]] || ""}</svg></span><b>${A ? x[2] : x[4]}</b><small>${A ? c[2] : c[3]}</small></a>`; }).join("")}</nav>`;
     const tabsH = `<div class="hub-tabs" role="tablist" aria-label="${d.crumb}">${TL.map((x) => `<button type="button" role="tab" data-t="${x[0]}" aria-selected="false" aria-controls="hp-${x[0]}">${A ? x[2] : x[4]}</button>`).join("")}</div>`;
     const panels = TL.map((x) => `<section class="hub-panel" id="hp-${x[0]}" role="tabpanel" data-js="/assets/js/${x[5]}" hidden>${mounts[x[0]]}</section>`).join("");
     const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<h1>${d.h1}</h1><p class="lead">${d.lead}</p>
