@@ -1,0 +1,124 @@
+{
+ "slug": "quote-followup-tool-follow-up-without-nagging-2026",
+ "title": "Quote Follow-Up Messages: Chasing a Client Without Nagging",
+ "desc": "A free tool that writes four follow-up messages for a quote: after two days, five days and ten days, plus a polite close, in a formal or friendly tone. Built from the tool page and its code.",
+ "kw": "quote follow-up, follow up email, design quote, chasing a client politely, free tool for designers",
+ "imgAlt": "Article cover: three message bubbles in sequence on a dark ground",
+ "cat": "Tools",
+ "accent": "#4aa3df",
+ "lead": "Most quotes are not rejected. They are forgotten. You send the quote, the client reads it, their day takes over, and two weeks later you are asking yourself whether to follow up, and how to write something that does not read as nagging. The quote follow-up tool on this site solves only the hard part: four messages for four stages, in a formal or friendly tone, ready to copy and send yourself. This article is built from the tool's page and code as they are on the site.",
+ "sections": [
+  {
+   "h": "The problem: a quote that dies in silence",
+   "p": [
+    "You send the quote and wait. No refusal and no yes. After three days you think about following up, then put it off because you do not want to look pushy. After ten days a follow-up feels awkward, so it is dropped. The quote dies, not because it was expensive, but because it was never mentioned again.",
+    "The loss is silent too, because it appears nowhere. You do not know how many quotes you lost this month to silence, or how many would have been accepted had one message arrived on day three.",
+    "Analysis: following up is not nagging, it is part of the service. A busy client needs one clear reminder to decide. A designer who does not follow up leaves the decision to forgetting, and forgetting always decides no."
+   ]
+  },
+  {
+   "h": "What the tool does",
+   "p": [
+    "The tool page describes itself this way: many quotes are lost because nobody followed up; enter the client name, project and price and you get four polite messages, a follow-up after two days, after five days and after ten days, plus a closing message; copy the one that fits and send it yourself, and the tool never opens WhatsApp or sends anything.",
+    "In practice it is a small form: client name, your name, project name, quote price, currency (default USD), and a tone choice, formal or friendly.",
+    "As you type, four messages appear in a Your messages section under the headings After 2 days, After 5 days, After 10 days and Polite close. Each has a copy button."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "ol": [
+    "Open the quote follow-up page on the site.",
+    "Enter the client name, your name, the project name, the quote price and the currency.",
+    "Choose the tone: formal or friendly.",
+    "Read the four messages and pick the one that matches the day you are on.",
+    "Press Copy, paste the text into WhatsApp, email or whichever app you use, and send it yourself.",
+    "Wait for a reply before the next message, then move to the next stage on its date.",
+    "After the fourth message, file the quote away and move on, with the door left open."
+   ]
+  },
+  {
+   "h": "What the four messages say",
+   "p": [
+    "The first, after two days, greets the client and asks one direct, polite question: did the quote arrive, and did you get a chance to look at it? It closes with your willingness to answer questions. Its job is confirming delivery, not applying pressure.",
+    "The second, after five days, is a gentle reminder that also opens a door: if scope, timing or budget needs adjusting, tell me and I will see what I can do. It offers a ten minute call if that is easier.",
+    "The third, after ten days, gives a practical reason for the follow-up: you are planning your schedule for the coming weeks and need to know whether to hold a slot. It asks for a quick yes, no, or not now.",
+    "The fourth is a polite close: I have not heard back, so I will assume the timing is not right and close the quote for now; if things change, message me any time.",
+    "Analysis: the sequence is the idea. Each message is clearer and less padded than the one before, until it reaches a close that embarrasses nobody. That is better than one long message mixing the question, the reminder and the apology."
+   ]
+  },
+  {
+   "h": "Tone: formal or friendly",
+   "p": [
+    "The tone changes the opening and the sign-off: formal opens with a formal greeting to the client by name and ends with a formal closing, while friendly opens with a casual hello and ends with a warm sign-off. The body stays close in both, because what is needed is clarity, not style.",
+    "Each message adds the client's name if you entered it, and your name as a signature if you entered that. If you leave the client name empty, the tool falls back to a generic address, as its text states.",
+    "The quote price appears in brackets after the project name if you entered it, for example a logo quote (500 USD). Leave it empty and the message goes out without a number.",
+    "Analysis: the tone is not cosmetic. A client you have dealt with formally reads a casual hello as a downgrade, and a friendly client reads a stiff greeting as coldness. Pick the tone from your first exchange, not from today's mood."
+   ]
+  },
+  {
+   "h": "Timing: why two, five and ten days",
+   "p": [
+    "The tool uses three stages then a close: after two days, after five days, after ten days, then a closing message. The order is logical: the first confirms delivery, the second discusses details, the third asks for the decision, and the fourth ends the wait.",
+    "The tool's own tip sets a practical rule: send one message per stage and wait for a reply. That means not sending the second before you know the first arrived, and not sending two messages in one day.",
+    "Analysis: the spacing is what separates a follow-up from nagging. Two messages in two days read as pressure, one every five days reads as attention. The tool does not force the timing, but its headings tell you which stage you are in."
+   ]
+  },
+  {
+   "h": "What the tool does not do",
+   "p": [
+    "It sends nothing, and it does not open WhatsApp or any messaging app. All it does is build the text and copy it, and you send it. That is stated on the page and in the code.",
+    "It saves nothing: there is no browser storage, so closing the page clears what you typed, and there is no client list or follow-up history.",
+    "It does not remind you when the next message is due, and it does not know whether the client replied. The timing is your responsibility.",
+    "Analysis: that limit is deliberate, and it makes the tool right for quick drafting rather than client management. Anyone following up dozens of quotes a month needs a calendar or a sheet beside it, because the tool writes and does not track."
+   ]
+  },
+  {
+   "h": "Using it with the rest of the site's tools",
+   "p": [
+    "The tool complements what happens before and after a quote. The quote itself can go out as a single link through the quote link tool on the site, so the client lands on a clear page instead of an attachment.",
+    "After acceptance, the scheduling tools take over: the payment schedule for milestone dates, the project timer for the actual hours, and the revision counter for the agreed revision limit.",
+    "Analysis: what these tools share is clarity. A clear quote, a clear follow-up, and a clear agreement on payments and revisions. Clarity is what makes a client decide faster."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The quote follow-up tool solves the part most designers avoid: writing the follow-up. Four messages, three stages and a close, in the tone you choose, copied with one press.",
+    "Its value is making follow-up a habit rather than an awkward moment. Anyone who follows up every quote on schedule, and knows when to stop, loses fewer quotes and keeps their relationships at the same time."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Is the tool free?",
+   "Yes, free with no signup, according to the tool page."
+  ],
+  [
+   "When should I follow up after sending a quote?",
+   "The page says usually after two days, then five days, then ten days, then a polite closing message that leaves the door open."
+  ],
+  [
+   "Does the tool send the messages?",
+   "No. It copies the text and you send it yourself; it never opens WhatsApp or any app."
+  ],
+  [
+   "Is my data saved?",
+   "No. Everything runs in your browser and nothing is stored, so closing the page clears it."
+  ],
+  [
+   "Can I edit the text?",
+   "Yes. The messages are plain text you can paste and adjust before sending."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Quote follow-up tool page on this site (page and code)",
+   "u": "https://mkelwayzy.vercel.app/en/quote-followup/"
+  },
+  {
+   "t": "Quote follow-up tool page (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/quote-followup/"
+  }
+ ],
+ "words": 1210
+}
