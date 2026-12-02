@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Color of the Year 2027 Is Aqua Splash: What Pantone Actually Announced](https://mkelwayzy.vercel.app/en/articles/pantone-aqua-splash-color-of-the-year-2027.html): Pantone named PANTONE 14-4812 Aqua Splash its 2027 Color of the Year, a blue-green the institute calls buoyant and reviving. The details fro
 - [From Prada Group to 1913 Group: Why a Luxury Giant Took a Year as Its Name](https://mkelwayzy.vercel.app/en/articles/prada-group-1913-group-corporate-rename-2026.html): Prada Group renamed itself 1913 Group after the year Mario Prada opened his first Milan store. A reading of the decision after the Versace a
 - [DNEG x DesignStudio: An Identity That Starts With Impossible and Moves Like Its Films](https://mkelwayzy.vercel.app/en/articles/dneg-designstudio-start-with-impossible-refresh-2026.html): DesignStudio refreshed VFX studio DNEG's identity with a Start With Impossible spirit, an animated brand vision and the DNEG Script typeface
 - [Alpha Bank x Pentagram: A 2,500-Year-Old Silver Coin Retunes a 147-Year-Old Bank](https://mkelwayzy.vercel.app/en/articles/alpha-bank-pentagram-silver-stater-aegina-identity-2026.html): Domenic Lippa's Pentagram team redrew Alpha Bank's emblem from the silver stater of Aegina, liberated the symbol from the wordmark, and desi
@@ -65,9 +66,9 @@
 - [Turner's House Identity: How a Window Becomes a Logo](https://mkelwayzy.vercel.app/en/articles/turners-house-identity-stop-look-and-listen-2026.html): Studio Stop, Look and Listen designed the identity for painter Turner's London home around a window monogram, a second typeface and photogra
 - [Problem: Lines Too Tight](https://mkelwayzy.vercel.app/en/p/c124.html): Problem: lines stuck together: the problem and the fix. Source: Leading - Wikipedia. Follow us for more graphic design basics ➡️ Contact: de
 - [Problem: Colors Change in Print](https://mkelwayzy.vercel.app/en/p/c123.html): Problem: colors change in print: the problem and the fix. Source: CMYK color model - Wikipedia. Follow us for more graphic design basics ➡️ 
-- [Problem: Pixelated Print](https://mkelwayzy.vercel.app/en/p/c122.html): Problem: a pixelated image in print: the problem and the fix. Source: Dots per inch - Wikipedia. Follow us for more graphic design basics ➡️
 
 ## Arabic articles and posts
+- [لون العام 2027 هو Aqua Splash: ماذا أعلنت بانتون فعلاً وماذا يعني للمصمم](https://mkelwayzy.vercel.app/articles/pantone-aqua-splash-color-of-the-year-2027.html): أعلنت بانتون أن PANTONE 14-4812 Aqua Splash هو لون العام 2027، أزرق مخضر يصفه المعهد بالمرح والانتعاش. التفاصيل كما وردت في البيان وDezeen و
 - [من Prada Group إلى 1913 Group: لماذا غيّرت أكبر مجموعة فاخرة إيطالية اسمها؟](https://mkelwayzy.vercel.app/articles/prada-group-1913-group-corporate-rename-2026.html): أعلنت مجموعة برادا تغيير اسمها إلى 1913 Group نسبة إلى سنة تأسيس أول متجر لماريو برادا في ميلانو. قراءة في القرار بعد شراء فيرزاتشي، بمصدرين
 - [DNEG × DesignStudio: هوية تبدأ من المستحيل وتتحرك كما تتحرك أفلامها](https://mkelwayzy.vercel.app/articles/dneg-designstudio-start-with-impossible-refresh-2026.html): حدّثت DesignStudio هوية استوديو المؤثرات البصرية DNEG بشعار Start With Impossible ورؤية متحركة وخط DNEG Script مع Lift Type. قراءة بمصدرين م
 - [Alpha Bank × Pentagram: عملة فضية عمرها 2500 عام تعيد ضبط هوية بنك عمره 147 عاماً](https://mkelwayzy.vercel.app/articles/alpha-bank-pentagram-silver-stater-aegina-identity-2026.html): أعاد فريق دومينيك ليبا في Pentagram رسم شعار Alpha Bank المستمد من الستاتر الفضي لجزيرة إيجينا، وحرّر الرمز من الشعار الكتابي، وصمم خط Alpha
@@ -107,4 +108,3 @@
 - [هوية بيت تيرنر الجديدة: كيف يتحول شباك إلى شعار؟](https://mkelwayzy.vercel.app/articles/turners-house-identity-stop-look-and-listen-2026.html): استوديو Stop, Look and Listen يصمم هوية بيت الرسام تيرنر في لندن حول رمز نافذة وخط ثانٍ وصور عبر الزجاج. قراءة تصميمية في القرارات.
 - [مشكلة: الأسطر لازقة في بعض](https://mkelwayzy.vercel.app/p/c124.html): مشكلة: الأسطر لازقة في بعض: المشكلة والحل.المصدر: Leading - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر سلايد.
 - [مشكلة: الألوان بتتغير في الطباعة](https://mkelwayzy.vercel.app/p/c123.html): مشكلة: الألوان بتتغير في الطباعة: المشكلة والحل.المصدر: CMYK color model - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في
-- [مشكلة: صورة مبكسلة في الطباعة](https://mkelwayzy.vercel.app/p/c122.html): مشكلة: صورة مبكسلة في الطباعة: المشكلة والحل.المصدر: Dots per inch - Wikipedia.تابعنا لمزيد من أساسيات الجرافيك ➡️للتواصل: البيانات في آخر س
