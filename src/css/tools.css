@@ -1080,3 +1080,13 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .trel-g b { display: block; font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
 .trel-g span { display: block; font-size: 13px; line-height: 1.55; color: var(--tk-ink-soft); }
 @media (max-width: 620px) { .trel-g { grid-template-columns: 1fr 1fr; } .trel-g a { padding: 12px; } .trel-g b { font-size: 14px; } .trel-g span { font-size: 12px; } }
+
+/* Mobile: 16px form text stops iOS Safari zooming the page on focus; roomier checkboxes */
+@media (max-width: 860px) {
+  .pc input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  .pc select, .pc textarea,
+  .fb input:not([type="checkbox"]):not([type="radio"]), .fb textarea,
+  .cvb input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  .cvb select, .cvb textarea { font-size: 16px; }
+  .pc input[type="checkbox"], .pc input[type="radio"], .fb input[type="checkbox"], .cvb input[type="checkbox"] { min-width: 20px; min-height: 20px; }
+}
