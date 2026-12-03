@@ -1209,3 +1209,12 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .sz-mrow{display:inline-flex;gap:.35em;align-items:baseline;flex-wrap:wrap}
 .sz-iso{font-variant-numeric:tabular-nums}
 .sz-fname{display:block;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.cz-root{display:block}
+.cz{display:grid;gap:14px}
+.cz-drop{display:grid;gap:6px;place-items:center;padding:22px 16px;border:1.5px dashed rgba(17,18,20,.22);border-radius:16px;background:rgba(255,255,255,.55);text-align:center}
+.cz-drop.over{border-color:#b4542f;background:rgba(180,84,47,.06)}
+.cz-drop-t{font-weight:700;font-size:1rem;margin:0}
+.cz-drop-h{font-size:.82rem;color:rgba(17,18,20,.6);max-width:34ch;margin:0}
+.cz-list{display:grid;gap:12px}
+.cz-item{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center}
+.sz-warn{color:#a3352a;font-size:.72rem}

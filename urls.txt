@@ -255,6 +255,8 @@ https://mkelwayzy.vercel.app/cv-templates/
 https://mkelwayzy.vercel.app/en/cv-templates/
 https://mkelwayzy.vercel.app/cv-builder/
 https://mkelwayzy.vercel.app/en/cv-builder/
+https://mkelwayzy.vercel.app/compress/
+https://mkelwayzy.vercel.app/en/compress/
 https://mkelwayzy.vercel.app/sizepack/
 https://mkelwayzy.vercel.app/en/sizepack/
 https://mkelwayzy.vercel.app/studio/
