@@ -278,9 +278,12 @@
           card.appendChild(el("b", "", p.title));
           card.appendChild(el("span", "st-proj-c", clientLabel(p)));
           var meta = [];
-          if (p.price) meta.push(num(p.price) + " " + curOf(p));
-          if (p.due) meta.push(fd(p.due));
-          if (meta.length) card.appendChild(el("span", "st-proj-m", meta.join(" · ")));
+          // each piece gets its own bidi isolate, otherwise "4,200 EGP - 20 Dec 2026" reorders into nonsense in Arabic
+          var mline = el("span", "st-proj-m");
+          if (p.price) { var mp = el("span", "st-iso", num(p.price) + " " + curOf(p)); mp.setAttribute("dir", "ltr"); mline.appendChild(mp); }
+          if (p.price && p.due) mline.appendChild(document.createTextNode(" · "));
+          if (p.due) { var md = el("span", "st-iso", fd(p.due)); md.setAttribute("dir", "rtl"); mline.appendChild(md); }
+          if (mline.childNodes.length) card.appendChild(mline);
           var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
           if (ix >= 0 && ix < FLOW.length - 1) {
             var nx = el("button", "pc-mini", T.next); nx.type = "button";

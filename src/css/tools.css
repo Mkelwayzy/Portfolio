@@ -1157,3 +1157,4 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .st-attn-i { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 10px 12px; }
 .st-attn-b { display: grid; gap: 3px; flex: 1; min-width: 0; text-align: start; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .st-hint { margin-top: 4px; }
+.st-iso{unicode-bidi:isolate}
