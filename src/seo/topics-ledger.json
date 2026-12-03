@@ -435,6 +435,26 @@
  ],
  "queue": [
   {
+   "topic": "TOOL ARTICLE (priority): /sizepack/ - social size pack: one design out as every platform size, exact pixels, ZIP, live 3 Dec",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/<path>/ (en: /en/<path>/). Read the live page and src/js first, invent nothing",
+   "found": "2026-12-03"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority): /cutout/ - background cutout, person to transparent PNG in browser (MediaPipe), live 3 Dec",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/<path>/ (en: /en/<path>/). Read the live page and src/js first, invent nothing",
+   "found": "2026-12-03"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority): /compress/ - web image compressor: batch photos to target KB or longest side, before/after, ZIP, live 3 Dec",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/<path>/ (en: /en/<path>/). Read the live page and src/js first, invent nothing",
+   "found": "2026-12-03"
+  },
+  {
+   "topic": "TOOL ARTICLE (priority): /handoff/ - client handoff pack: versioned names, template check, one-page guide PDF, ZIP with folders, live 3 Dec",
+   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/<path>/ (en: /en/<path>/). Read the live page and src/js first, invent nothing",
+   "found": "2026-12-03"
+  },
+  {
    "topic": "Arabic fonts series: next candidates must be well-documented with clear license (e.g. Noto Naskh/Kufi, IBM Plex Arabic, Cairo, Tajawal on Google Fonts OFL) - fetch official pages first",
    "found": "2026-11-28"
   },
