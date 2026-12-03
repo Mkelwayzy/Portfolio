@@ -1206,3 +1206,6 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .sz-res-m b{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sz-res-m span{font-size:.72rem;color:rgba(17,18,20,.6);font-variant-numeric:tabular-nums}
 @media (max-width:420px){.sz-presets{grid-template-columns:1fr}}
+.sz-mrow{display:inline-flex;gap:.35em;align-items:baseline;flex-wrap:wrap}
+.sz-iso{font-variant-numeric:tabular-nums}
+.sz-fname{display:block;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}

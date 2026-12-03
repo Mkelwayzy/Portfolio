@@ -86,6 +86,7 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function ltr(t, c, h) { var e = el(t, c, h); e.setAttribute("dir", "ltr"); e.style.unicodeBidi = "isolate"; return e; }
   function slug(n) {
     var s = String(n || "design").replace(/\.[a-z0-9]+$/i, "").toLowerCase();
     s = s.replace(/[^a-z0-9\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, "");
@@ -271,8 +272,12 @@
       thumb.src = URL.createObjectURL(file);
       row.appendChild(thumb);
       var meta = el("div", "sz-file-m");
-      meta.appendChild(el("b", "", file.name));
-      meta.appendChild(el("span", "", num(d.w) + " × " + num(d.h) + " " + T.px + " · " + kb(file.size)));
+      meta.appendChild(ltr("b", "sz-fname", file.name));
+      var mrow = el("span", "sz-mrow");
+      mrow.appendChild(ltr("span", "sz-iso", num(d.w) + " × " + num(d.h)));
+      mrow.appendChild(document.createTextNode(" " + T.px + " · "));
+      mrow.appendChild(ltr("span", "sz-iso", kb(file.size)));
+      meta.appendChild(mrow);
       row.appendChild(meta);
       dz.appendChild(row);
     }
@@ -314,7 +319,7 @@
       var b = el("button", "sz-preset" + (on ? " on" : ""));
       b.type = "button";
       b.appendChild(el("b", "", label(p)));
-      b.appendChild(el("span", "", p.w + " × " + p.h));
+      b.appendChild(ltr("span", "", p.w + " × " + p.h));
       b.onclick = function () {
         var i = S.on.indexOf(p.k);
         if (i >= 0) S.on.splice(i, 1); else S.on.push(p.k);
@@ -413,8 +418,13 @@
         im.src = URL.createObjectURL(r.blob);
         it.appendChild(im);
         var m = el("div", "sz-res-m");
-        m.appendChild(el("b", "", r.name));
-        m.appendChild(el("span", "", r.w + " × " + r.h + " " + T.px + " · " + kb(r.size) + (r.over ? " · " + T.big : "")));
+        m.appendChild(ltr("b", "sz-fname", r.name));
+        var mrow2 = el("span", "sz-mrow");
+        mrow2.appendChild(ltr("span", "sz-iso", r.w + " × " + r.h));
+        mrow2.appendChild(document.createTextNode(" " + T.px + " · "));
+        mrow2.appendChild(ltr("span", "sz-iso", kb(r.size)));
+        if (r.over) mrow2.appendChild(document.createTextNode(" · " + T.big));
+        m.appendChild(mrow2);
         it.appendChild(m);
         var dl = el("button", "pc-mini", en ? "Download" : "تحميل");
         dl.type = "button";
