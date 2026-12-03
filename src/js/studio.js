@@ -115,21 +115,32 @@
   }
 
   function attention() {
-    var out = [], t = today();
+    var map = {}, order = [], t = today();
+    function add(p, sev, why, kind, n) {
+      var lbl = clientLabel(p);
+      var it = map[p.id];
+      if (!it) {
+        it = map[p.id] = { sev: sev, who: lbl === T.chooseClient ? (en ? "No client" : "بلا عميل") : lbl, what: p.title, id: p.id, reasons: [], kind: kind, n: n };
+        order.push(p.id);
+      }
+      if (sev > it.sev) { it.sev = sev; it.kind = kind; it.n = n; }
+      if (it.reasons.indexOf(why) < 0) it.reasons.push(why);
+    }
     ST.projects.forEach(function (p) {
-      var who = clientLabel(p), who2 = who === T.chooseClient ? (en ? "No client" : "بلا عميل") : who;
       var d = pd(p.due);
       if (p.status !== "paid" && d) {
         var late = daysFrom(d, t);
-        if (late > 0) out.push({ sev: 2, who: who2, what: p.title, why: late + " " + T.attnLate, id: p.id, kind: "late" });
+        if (late > 0) add(p, 2, late + " " + T.attnLate, "late", late);
       }
-      if (p.status === "delivered") out.push({ sev: 1, who: who2, what: p.title, why: T.attnDelivered, id: p.id, kind: "unpaid" });
-      if (p.status !== "lead" && p.status !== "paid" && !p.price) out.push({ sev: 1, who: who2, what: p.title, why: T.attnNoPrice, id: p.id, kind: "noprice" });
+      if (p.status === "delivered") add(p, 1, T.attnDelivered, "unpaid", 0);
+      if (p.status !== "lead" && p.status !== "paid" && !p.price) add(p, 1, T.attnNoPrice, "noprice", 0);
       var age = p.at ? Math.floor((Date.now() - p.at) / 86400000) : -1;
-      if (p.status === "lead" && age >= 7) out.push({ sev: 0, who: who2, what: p.title, why: T.attnLead + " " + days(age), id: p.id, kind: "lead" });
-      if (p.status === "quoted" && age >= 5) out.push({ sev: 0, who: who2, what: p.title, why: T.attnQuote + " " + days(age), id: p.id, kind: "quote" });
+      if (p.status === "lead" && age >= 7) add(p, 0, T.attnLead + " " + days(age), "lead", age);
+      if (p.status === "quoted" && age >= 5) add(p, 0, T.attnQuote + " " + days(age), "quote", age);
     });
-    return out.sort(function (a, b) { return b.sev - a.sev; }).slice(0, 8);
+    // one row per project, every reason on it, so nothing looks counted twice
+    return order.map(function (k) { var it = map[k]; it.why = it.reasons.join(" · "); return it; })
+      .sort(function (a, b) { return b.sev - a.sev; }).slice(0, 8);
   }
 
   function quoteRange(type) {
@@ -206,7 +217,7 @@
         open.appendChild(el("span", "", it.who + " · " + it.why));
         open.onclick = function () { editing = it.id; showProjectForm = true; showClientForm = false; render(); };
         wrap.appendChild(open);
-        var n = parseInt(String(it.why).match(/\d+/), 10) || 0;
+        var n = typeof it.n === "number" ? it.n : (parseInt(String(it.why).match(/\d+/), 10) || 0);
         var rem = el("button", "pc-mini", T.reminder); rem.type = "button";
         rem.onclick = function () { copyText(reminderText(p, it.kind, n), rem, T.reminderCopied); };
         wrap.appendChild(rem);
