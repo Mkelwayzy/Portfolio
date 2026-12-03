@@ -106,7 +106,7 @@
       behanceUrl: "https://www.behance.net/Mkelwayzy",
       socialHandle: "Behance & Socials (@MKELWAYZY)",
       primaryColor: "#111214",
-      bgColor: "#FFFFFF",
+      bgColor: "#f5f5f6",
       mutedColor: "#5A5C60",
       customLogoDataUrl: "",
       customLogoText: ""
@@ -612,7 +612,7 @@
     function applyCmsThemeAndContact() {
       // Apply Brand Colors via CSS Variables
       document.documentElement.style.setProperty("--brand-primary", cmsConfig.primaryColor || "#111214");
-      document.documentElement.style.setProperty("--brand-bg", cmsConfig.bgColor || "#FFFFFF");
+      document.documentElement.style.setProperty("--brand-bg", cmsConfig.bgColor || "#f5f5f6");
       document.documentElement.style.setProperty("--brand-muted", cmsConfig.mutedColor || "#5A5C60");
 
       // Apply Custom Logo or Default Signature SVG
@@ -3038,7 +3038,7 @@
       const context = card.getContext("2d");
       if (!context) throw new Error("Your browser could not prepare a project image card.");
       const radius = 14;
-      context.fillStyle = dark ? "#e5e5e3" : "#ffffff";
+      context.fillStyle = dark ? "#e5e5e3" : "#f5f5f6";
       context.beginPath();
       context.roundRect(0, 0, card.width, card.height, radius);
       context.fill();

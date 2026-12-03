@@ -1,4 +1,4 @@
-:root{--bg:#ffffff;--fg:#111214;--mut:#5a5c60;--card:#fff;--line:#e1e2e5;--acc:#111214}
+:root{--bg:#f5f5f6;--fg:#111214;--mut:#5a5c60;--card:#fff;--line:#e1e2e5;--acc:#111214}
 html[data-theme=dark]{--bg:#111214;--fg:#f4f4f1;--mut:#a9abb0;--card:#1c1d20;--line:#2b2d31;--acc:#f4f4f1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.9 system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,"Noto Naskh Arabic",sans-serif}
 a{color:inherit}.w{max-width:760px;margin:0 auto;padding:0 20px}.wide{max-width:1040px}

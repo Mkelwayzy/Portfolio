@@ -64,7 +64,7 @@
     if (animate && !reduced) document.body.classList.add("theme-transition");
     document.documentElement.dataset.theme = theme;
     if (animate) localStorage.setItem(LS.theme, theme);
-    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = theme === "dark" ? "#141517" : "#FFFFFF"; });
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = theme === "dark" ? "#141517" : "#f5f5f6"; });
     document.documentElement.style.colorScheme = theme;
     if (animate && !reduced) setTimeout(() => document.body.classList.remove("theme-transition"), 260);
   }
