@@ -1,0 +1,453 @@
+(function () {
+  var root = document.getElementById("st"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    clients: "Clients", projectsTitle: "Projects", active: "Active projects", owed: "Owed to you", late: "Late",
+    board: "Needs attention today", boardEmpty: "Nothing needs attention. Add a client and a project to start.",
+    noClients: "No clients yet. Add the first one below.",
+    noProjects: "No projects yet. Pick a client and add the first project.",
+    addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Note",
+    addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Due date", status: "Stage",
+    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete",
+    lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
+    projectWord: "project", projectsWord: "projects",
+    backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
+    backupHint: "One file holds every client, project and payment. It stays on your device. Keep it private.",
+    restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
+    confirmImport: "Restore replaces everything on this device. Continue?",
+    needClient: "Add a client first, then add projects to it.", needTitle: "Give the project a title.",
+    attnLate: "days past the due date", attnDelivered: "delivered, not paid yet", attnNoPrice: "no price set yet",
+    attnLead: "still a lead after", attnQuote: "quoted, no answer for",
+    allGood: "All clear", resume: "Continue where you left off", reminder: "Copy a reminder",
+    reminderCopied: "Reminder copied", priceLow: "below what you usually charge for this type", priceHigh: "above your usual range for this type", priceOk: "inside your usual range for this type",
+    usual: "your usual", noQuotes: "No saved quotes for this type yet, so there is nothing to compare against.",
+    types: ["Brand identity", "Social media", "Packaging", "Menu", "3D", "CV", "Other"],
+    confirmDel: "Delete this for good? This cannot be undone."
+  } : {
+    clients: "العملاء", projectsTitle: "المشاريع", active: "مشاريع جارية", owed: "مستحق لك", late: "متأخر",
+    board: "يحتاج انتباهك اليوم", boardEmpty: "لا شيء يحتاج انتباهك الآن. أضف عميلاً ومشروعاً للبدء.",
+    noClients: "لا يوجد عملاء بعد. أضف أول عميل بالأسفل.",
+    noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
+    addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة",
+    addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
+    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف",
+    lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
+    projectWord: "مشروع", projectsWord: "مشاريع",
+    backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
+    backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات. يبقى على جهازك. احفظه في مكان خاص.",
+    restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
+    confirmImport: "الاستعادة تستبدل كل شيء على هذا الجهاز. نكمل؟",
+    needClient: "أضف عميلاً أولاً، ثم أضف له المشاريع.", needTitle: "اكتب اسم المشروع.",
+    attnLate: "يوماً بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnNoPrice: "بلا سعر محدد",
+    attnLead: "ما زال عميلاً محتملاً منذ", attnQuote: "عرض سعر بلا رد منذ",
+    allGood: "كله تمام", resume: "أكمل من حيث توقفت", reminder: "انسخ تذكيراً",
+    reminderCopied: "تم نسخ التذكير", priceLow: "أقل من سعرك المعتاد لهذا النوع", priceHigh: "أعلى من نطاقك المعتاد لهذا النوع", priceOk: "داخل نطاقك المعتاد لهذا النوع",
+    usual: "المعتاد", noQuotes: "لا توجد عروض محفوظة من هذا النوع بعد، فلا يوجد ما تقارن به.",
+    types: ["هوية بصرية", "سوشيال ميديا", "تغليف", "منيو", "ثلاثي الأبعاد", "سيرة ذاتية", "أخرى"],
+    confirmDel: "حذف نهائي؟ لا يمكن التراجع."
+  };
+  var KEY = "mk-studio-v1", QK = "mk-pricing-quotes-v1";
+  var TYPEK = ["brand", "social", "packaging", "menu", "3d", "cv", "other"];
+  var FLOW = ["lead", "quoted", "active", "delivered", "paid"];
+  var STATUSLBL = { lead: "lead", quoted: "quoted", active: "activeS", delivered: "delivered", paid: "paid" };
+  var ST = load(), notice = "", editing = null, showClientForm = false, showProjectForm = false;
+
+  function blank() { return { v: 1, clients: [], projects: [], payments: [], last: "" }; }
+  function cleanItem(x) {
+    if (!x || typeof x !== "object") return null;
+    var o = { id: String(x.id || uid()) };
+    if (typeof x.n === "string") o.n = x.n.slice(0, 60);
+    if (typeof x.co === "string") o.co = x.co.slice(0, 60);
+    if (typeof x.em === "string") o.em = x.em.slice(0, 80);
+    if (typeof x.ph === "string") o.ph = x.ph.slice(0, 40);
+    if (typeof x.cur === "string") o.cur = x.cur.slice(0, 8);
+    if (typeof x.note === "string") o.note = x.note.slice(0, 120);
+    if (typeof x.cid === "string") o.cid = x.cid;
+    if (typeof x.title === "string") o.title = x.title.slice(0, 60);
+    if (typeof x.type === "string" && TYPEK.indexOf(x.type) >= 0) o.type = x.type;
+    if (typeof x.price === "number" && isFinite(x.price) && x.price >= 0) o.price = x.price;
+    else if (typeof x.price === "string" && x.price.trim() !== "" && isFinite(Number(x.price))) o.price = Number(x.price);
+    if (typeof x.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.due)) o.due = x.due;
+    o.status = (typeof x.status === "string" && FLOW.indexOf(x.status) >= 0) ? x.status : "lead";
+    o.at = typeof x.at === "number" && isFinite(x.at) ? x.at : Date.now();
+    return o;
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY));
+      if (!o || o.v !== 1) return blank();
+      var out = blank();
+      if (Array.isArray(o.clients)) out.clients = o.clients.map(cleanItem).filter(function (c) { return c && (c.n || c.co); }).slice(0, 200);
+      if (Array.isArray(o.projects)) out.projects = o.projects.map(cleanItem).filter(function (p) { return p && p.title; }).slice(0, 500);
+      if (Array.isArray(o.payments)) out.payments = o.payments.filter(function (p) { return p && typeof p === "object"; }).slice(0, 2000);
+      if (typeof o.last === "string") out.last = o.last;
+      // a project must point at an existing client, otherwise it stands alone rather than disappearing
+      var ids = {}; out.clients.forEach(function (c) { ids[c.id] = 1; });
+      out.projects.forEach(function (p) { if (p.cid && !ids[p.cid]) p.cid = ""; });
+      return out;
+    } catch (e) { return blank(); }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); return true; } catch (e) { return false; } }
+  function uid() { return "s" + Math.random().toString(36).slice(2, 9); }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function num(n) { return Number(n || 0).toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }); }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function pd(s) { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function daysFrom(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
+  function fd(s) { var d = pd(s); return d ? d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "short", year: "numeric" }) : ""; }
+  function days(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوماً"; }
+  function clientOf(id) { for (var i = 0; i < ST.clients.length; i++) if (ST.clients[i].id === id) return ST.clients[i]; return null; }
+  function projOf(id) { for (var i = 0; i < ST.projects.length; i++) if (ST.projects[i].id === id) return ST.projects[i]; return null; }
+  function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "EGP"; }
+  function clientLabel(p) { var c = clientOf(p.cid); return (c && (c.co || c.n)) || T.chooseClient; }
+
+  function totals() {
+    var byCur = {}, lateN = 0, activeN = 0, t = today();
+    ST.projects.forEach(function (p) {
+      if (p.status === "active" || p.status === "delivered") activeN++;
+      if (p.status !== "paid") {
+        var k = curOf(p); byCur[k] = (byCur[k] || 0) + (Number(p.price) || 0);
+        var d = pd(p.due); if (d && daysFrom(d, t) > 0) lateN++;
+      }
+    });
+    var parts = Object.keys(byCur).filter(function (k) { return byCur[k] > 0; }).map(function (k) { return num(byCur[k]) + " " + k; });
+    return { owed: parts.join(" · ") || "0", late: lateN, active: activeN };
+  }
+
+  function attention() {
+    var out = [], t = today();
+    ST.projects.forEach(function (p) {
+      var who = clientLabel(p), who2 = who === T.chooseClient ? (en ? "No client" : "بلا عميل") : who;
+      var d = pd(p.due);
+      if (p.status !== "paid" && d) {
+        var late = daysFrom(d, t);
+        if (late > 0) out.push({ sev: 2, who: who2, what: p.title, why: late + " " + T.attnLate, id: p.id, kind: "late" });
+      }
+      if (p.status === "delivered") out.push({ sev: 1, who: who2, what: p.title, why: T.attnDelivered, id: p.id, kind: "unpaid" });
+      if (p.status !== "lead" && p.status !== "paid" && !p.price) out.push({ sev: 1, who: who2, what: p.title, why: T.attnNoPrice, id: p.id, kind: "noprice" });
+      var age = p.at ? Math.floor((Date.now() - p.at) / 86400000) : -1;
+      if (p.status === "lead" && age >= 7) out.push({ sev: 0, who: who2, what: p.title, why: T.attnLead + " " + days(age), id: p.id, kind: "lead" });
+      if (p.status === "quoted" && age >= 5) out.push({ sev: 0, who: who2, what: p.title, why: T.attnQuote + " " + days(age), id: p.id, kind: "quote" });
+    });
+    return out.sort(function (a, b) { return b.sev - a.sev; }).slice(0, 8);
+  }
+
+  function quoteRange(type) {
+    var qs = [];
+    try { qs = JSON.parse(localStorage.getItem(QK) || "[]"); } catch (e) { return null; }
+    if (!Array.isArray(qs)) return null;
+    var lows = [], highs = [], cur = "";
+    qs.forEach(function (q) {
+      if (!q || q.type !== type || !q.price) return;
+      var m = String(q.price).match(/\d[\d,.]*/g) || [];
+      var n = m.map(function (z) { return parseFloat(z.replace(/,/g, "")); }).filter(function (z) { return isFinite(z); });
+      if (n.length >= 2) { lows.push(Math.min(n[0], n[1])); highs.push(Math.max(n[0], n[1])); }
+      var c = String(q.price).match(/USD|EGP|EUR|SAR|AED|GBP/); if (c) cur = c[0];
+    });
+    if (lows.length < 2) return null;
+    lows.sort(function (a, b) { return a - b; }); highs.sort(function (a, b) { return a - b; });
+    return { low: lows[Math.floor(lows.length / 2)], high: highs[Math.floor(highs.length / 2)], n: lows.length, cur: cur };
+  }
+
+  function reminderText(p, kind, n) {
+    var c = clientOf(p.cid), who = (c && c.n) || (c && c.co) || (en ? "there" : "أستاذ/ة");
+    var money = p.price ? num(p.price) + " " + curOf(p) : "";
+    if (en) {
+      if (kind === "late") return "Hi " + who + ",\n\nA quick note about " + p.title + (money ? " (" + money + ")" : "") + ". It was due " + fd(p.due) + ", " + n + " days ago. Could you let me know where it stands?\n\nThanks,\nMostafa";
+      if (kind === "unpaid") return "Hi " + who + ",\n\n" + p.title + " was delivered" + (money ? " and the invoice is " + money : "") + ". Could you confirm the payment date?\n\nThanks,\nMostafa";
+      if (kind === "quote") return "Hi " + who + ",\n\nJust following up on the quote for " + p.title + (money ? " (" + money + ")" : "") + " that I sent " + n + " days ago. Happy to adjust the scope if something does not fit.\n\nThanks,\nMostafa";
+      return "Hi " + who + ",\n\nChecking in about " + p.title + ". Is it still something you would like to do?\n\nThanks,\nMostafa";
+    }
+    if (kind === "late") return "السلام عليكم " + who + "،\n\nبخصوص " + p.title + (money ? " (" + money + ")" : "") + ": كان المفروض التسليم " + fd(p.due) + "، وده " + days(n) + " فاتوا. ممكن أعرف الوضع؟\n\nشكراً،\nمصطفى";
+    if (kind === "unpaid") return "السلام عليكم " + who + "،\n\n" + p.title + " اتسلّم" + (money ? " والفاتورة " + money : "") + ". ممكن تأكيد ميعاد الدفع؟\n\nشكراً،\nمصطفى";
+    if (kind === "quote") return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص عرض سعر " + p.title + (money ? " (" + money + ")" : "") + " اللي بعته قبل " + days(n) + ". لو النطاق مش مناسب أقدر أعدله.\n\nشكراً،\nمصطفى";
+    return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص " + p.title + ". لسه الموضوع ماشي؟\n\nشكراً،\nمصطفى";
+  }
+  function copyText(txt, btn, ok) {
+    var done = function () { if (btn) { var old = btn.textContent; btn.textContent = ok; setTimeout(function () { btn.textContent = old; }, 1600); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done);
+    else { var ta = el("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
+  }
+
+  function stat(v, l, cls) { var d = el("div", "st-stat" + (cls ? " " + cls : "")); d.appendChild(el("b", "", v)); d.appendChild(el("span", "", l)); return d; }
+
+  function render() {
+    root.textContent = "";
+    var t = totals();
+
+    var stats = el("div", "st-stats");
+    stats.appendChild(stat(String(ST.clients.length), T.clients));
+    stats.appendChild(stat(String(t.active), T.active));
+    stats.appendChild(stat(t.owed, T.owed));
+    stats.appendChild(stat(String(t.late), T.late, t.late ? "warn" : ""));
+    root.appendChild(stats);
+
+    // resume: the project he was last working on, one tap back into it
+    var lastP = ST.last ? projOf(ST.last) : null;
+    if (lastP && lastP.status !== "paid") {
+      var rz = el("button", "st-resume"); rz.type = "button";
+      rz.appendChild(el("span", "", T.resume));
+      rz.appendChild(el("b", "", lastP.title + " · " + T[STATUSLBL[lastP.status]] + (lastP.price ? " · " + num(lastP.price) + " " + curOf(lastP) : "")));
+      rz.onclick = function () { editing = lastP.id; showProjectForm = true; showClientForm = false; render(); };
+      root.appendChild(rz);
+    }
+
+    var board = el("section", "st-card");
+    board.appendChild(el("h2", "", T.board));
+    var items = attention();
+    if (!items.length) board.appendChild(el("p", "pc-smart", ST.projects.length ? T.allGood : T.boardEmpty));
+    else {
+      var ul = el("div", "st-attn");
+      items.forEach(function (it) {
+        var p = projOf(it.id);
+        var wrap = el("div", "st-attn-i" + (it.sev === 2 ? " warn" : it.sev === 1 ? " mid" : ""));
+        var open = el("button", "st-attn-b"); open.type = "button";
+        open.appendChild(el("b", "", it.what));
+        open.appendChild(el("span", "", it.who + " · " + it.why));
+        open.onclick = function () { editing = it.id; showProjectForm = true; showClientForm = false; render(); };
+        wrap.appendChild(open);
+        var n = parseInt(String(it.why).match(/\d+/), 10) || 0;
+        var rem = el("button", "pc-mini", T.reminder); rem.type = "button";
+        rem.onclick = function () { copyText(reminderText(p, it.kind, n), rem, T.reminderCopied); };
+        wrap.appendChild(rem);
+        ul.appendChild(wrap);
+      });
+      board.appendChild(ul);
+    }
+    root.appendChild(board);
+
+    // clients
+    var cSec = el("section", "st-card"), cHead = el("div", "st-head");
+    cHead.appendChild(el("h2", "", T.clients));
+    var cAdd = el("button", "pc-t", showClientForm ? T.cancel : T.addClient); cAdd.type = "button";
+    cAdd.onclick = function () { showClientForm = !showClientForm; if (showClientForm) { editing = null; showProjectForm = false; } render(); };
+    cHead.appendChild(cAdd); cSec.appendChild(cHead);
+    if (showClientForm) cSec.appendChild(clientForm());
+    if (!ST.clients.length) cSec.appendChild(el("p", "pc-pn", T.noClients));
+    else {
+      var cl = el("div", "st-clients");
+      ST.clients.forEach(function (c) {
+        var ps = ST.projects.filter(function (p) { return p.cid === c.id; });
+        var row = el("div", "st-client"), info = el("div", "st-client-i");
+        info.appendChild(el("b", "", c.co || c.n));
+        var sub = [c.co && c.n ? c.n : "", ps.length ? ps.length + " " + (ps.length === 1 ? T.projectWord : T.projectsWord) : "", c.phone || "", c.em || ""].filter(Boolean).join(" · ");
+        info.appendChild(el("span", "", sub)); row.appendChild(info);
+        var acts = el("div", "st-acts");
+        var ed = el("button", "pc-mini", T.edit); ed.type = "button"; ed.onclick = function () { editing = { client: c }; showClientForm = true; showProjectForm = false; render(); }; acts.appendChild(ed);
+        var rm = el("button", "pc-mini", T.del); rm.type = "button";
+        rm.onclick = function () {
+          if (!confirm(T.confirmDel)) return;
+          ST.clients = ST.clients.filter(function (x) { return x.id !== c.id; });
+          ST.projects.forEach(function (p) { if (p.cid === c.id) p.cid = ""; });
+          save(); render();
+        };
+        acts.appendChild(rm); row.appendChild(acts); cl.appendChild(row);
+      });
+      cSec.appendChild(cl);
+    }
+    root.appendChild(cSec);
+
+    // projects
+    var pSec = el("section", "st-card"), pHead = el("div", "st-head");
+    pHead.appendChild(el("h2", "", T.projectsTitle));
+    var pAdd = el("button", "pc-t", showProjectForm && !editing ? T.cancel : T.addProject); pAdd.type = "button";
+    pAdd.onclick = function () { if (showProjectForm) { showProjectForm = false; editing = null; } else { showProjectForm = true; editing = null; showClientForm = false; } render(); };
+    pHead.appendChild(pAdd); pSec.appendChild(pHead);
+    if (showProjectForm) pSec.appendChild(projectForm());
+    if (!ST.projects.length) pSec.appendChild(el("p", "pc-pn", ST.clients.length ? T.noProjects : T.needClient));
+    else {
+      var pipe = el("div", "st-pipe");
+      FLOW.forEach(function (f) {
+        var list = ST.projects.filter(function (p) { return p.status === f; });
+        var col = el("div", "st-col"), ch = el("div", "st-col-h");
+        ch.appendChild(el("b", "", T[STATUSLBL[f]])); ch.appendChild(el("i", "", String(list.length))); col.appendChild(ch);
+        if (!list.length) col.appendChild(el("p", "st-empty", "—"));
+        list.forEach(function (p) {
+          var card = el("div", "st-proj" + (f === "paid" ? " done" : ""));
+          card.appendChild(el("b", "", p.title));
+          card.appendChild(el("span", "st-proj-c", clientLabel(p)));
+          var meta = [];
+          if (p.price) meta.push(num(p.price) + " " + curOf(p));
+          if (p.due) meta.push(fd(p.due));
+          if (meta.length) card.appendChild(el("span", "st-proj-m", meta.join(" · ")));
+          var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
+          if (ix >= 0 && ix < FLOW.length - 1) {
+            var nx = el("button", "pc-mini", T.next); nx.type = "button";
+            nx.onclick = function () { p.status = FLOW[ix + 1]; save(); render(); };
+            acts.appendChild(nx);
+          }
+          var ed = el("button", "pc-mini", T.edit); ed.type = "button";
+          ed.onclick = function () { editing = p.id; showProjectForm = true; showClientForm = false; render(); };
+          acts.appendChild(ed);
+          var rm = el("button", "pc-mini", T.del); rm.type = "button";
+          rm.onclick = function () { if (!confirm(T.confirmDel)) return; ST.projects = ST.projects.filter(function (x) { return x.id !== p.id; }); if (ST.last === p.id) ST.last = ""; save(); render(); };
+          acts.appendChild(rm); card.appendChild(acts); col.appendChild(card);
+        });
+        pipe.appendChild(col);
+      });
+      pSec.appendChild(pipe);
+    }
+    root.appendChild(pSec);
+
+    root.appendChild(backupUI());
+  }
+
+  function clientForm() {
+    var f = el("div", "st-form");
+    var c = (editing && editing.client) || null;
+    var state = c ? { n: c.n || "", co: c.co || "", em: c.em || "", ph: c.ph || "", cur: c.cur || "EGP", note: c.note || "" } : { n: "", co: "", em: "", ph: "", cur: "EGP", note: "" };
+    function fld(label, key, type, ph) {
+      var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
+      var i = el("input"); i.type = type; i.value = state[key]; if (ph) i.placeholder = ph; i.maxLength = 60;
+      i.oninput = function () { state[key] = i.value; }; w.appendChild(i); return w;
+    }
+    f.appendChild(fld(T.name, "n", "text"));
+    f.appendChild(fld(T.company, "co", "text"));
+    f.appendChild(fld(T.email, "em", "email"));
+    f.appendChild(fld(T.phone, "ph", "tel"));
+    f.appendChild(fld(T.currency, "cur", "text", "EGP"));
+    f.appendChild(fld(T.note, "note", "text"));
+    var row = el("div", "st-form-acts");
+    var ok = el("button", "pc-cta", T.save); ok.type = "button";
+    ok.onclick = function () {
+      if (!state.n.trim() && !state.co.trim()) return;
+      if (c) { c.n = state.n.trim(); c.co = state.co.trim(); c.em = state.em.trim(); c.ph = state.ph.trim(); c.cur = state.cur.trim() || "EGP"; c.note = state.note.trim(); }
+      else ST.clients.unshift({ id: uid(), n: state.n.trim(), co: state.co.trim(), em: state.em.trim(), ph: state.ph.trim(), cur: state.cur.trim() || "EGP", note: state.note.trim(), at: Date.now() });
+      save(); showClientForm = false; editing = null; render();
+    };
+    row.appendChild(ok);
+    var no = el("button", "pc-t", T.cancel); no.type = "button"; no.onclick = function () { showClientForm = false; editing = null; render(); }; row.appendChild(no);
+    f.appendChild(row);
+    return f;
+  }
+
+  function projectForm() {
+    var f = el("div", "st-form");
+    var p = editing ? projOf(editing) : null;
+    var state = p ? { cid: p.cid || "", title: p.title || "", type: p.type || "brand", price: p.price === 0 || p.price ? String(p.price) : "", cur: p.cur || "", due: p.due || "", status: p.status || "lead" }
+      : { cid: (ST.clients[0] || {}).id || "", title: "", type: "brand", price: "", cur: "", due: "", status: "lead" };
+
+    var cw = el("label", "ql-f"); cw.appendChild(el("span", "", T.client));
+    var sel = el("select");
+    var opt0 = el("option", "", T.chooseClient); opt0.value = ""; sel.appendChild(opt0);
+    ST.clients.forEach(function (c) {
+      var o = el("option", "", (c.co || c.n) + (c.co && c.n ? " · " + c.n : ""));
+      o.value = c.id; if (c.id === state.cid) o.selected = true; sel.appendChild(o);
+    });
+    if (state.cid) sel.value = state.cid;
+    sel.onchange = function () { state.cid = sel.value; check(); };
+    cw.appendChild(sel); f.appendChild(cw);
+
+    var tw = el("label", "ql-f"); tw.appendChild(el("span", "", T.title));
+    var ti = el("input"); ti.type = "text"; ti.value = state.title; ti.maxLength = 60; ti.oninput = function () { state.title = ti.value; };
+    tw.appendChild(ti); f.appendChild(tw);
+
+    var yw = el("label", "ql-f"); yw.appendChild(el("span", "", T.type));
+    var ys = el("select");
+    TYPEK.forEach(function (k, i) { var o = el("option", "", T.types[i]); o.value = k; if (k === state.type) o.selected = true; ys.appendChild(o); });
+    ys.onchange = function () { state.type = ys.value; check(); };
+    yw.appendChild(ys); f.appendChild(yw);
+
+    var pw = el("label", "ql-f"); pw.appendChild(el("span", "", T.price));
+    var pi = el("input"); pi.type = "number"; pi.inputMode = "decimal"; pi.min = "0"; pi.step = "any"; pi.value = state.price;
+    pi.oninput = function () { state.price = pi.value; check(); }; pw.appendChild(pi); f.appendChild(pw);
+
+    var cuw = el("label", "ql-f"); cuw.appendChild(el("span", "", T.currency));
+    var cui = el("input"); cui.type = "text"; cui.maxLength = 8; cui.placeholder = (clientOf(state.cid) || {}).cur || "EGP"; cui.value = state.cur;
+    cui.oninput = function () { state.cur = cui.value; }; cuw.appendChild(cui); f.appendChild(cuw);
+
+    var dw = el("label", "ql-f"); dw.appendChild(el("span", "", T.due));
+    var di = el("input"); di.type = "date"; di.value = state.due; di.oninput = function () { state.due = di.value; };
+    dw.appendChild(di); f.appendChild(dw);
+
+    var sw = el("label", "ql-f"); sw.appendChild(el("span", "", T.status));
+    var ss = el("select");
+    FLOW.forEach(function (k) { var o = el("option", "", T[STATUSLBL[k]]); o.value = k; if (k === state.status) o.selected = true; ss.appendChild(o); });
+    ss.onchange = function () { state.status = ss.value; };
+    sw.appendChild(ss); f.appendChild(sw);
+
+    var hint = el("p", "pc-smart st-hint");
+    function check() {
+      var r = quoteRange(state.type);
+      var v = parseFloat(state.price);
+      hint.className = "pc-smart st-hint";
+      if (!r) { hint.textContent = T.noQuotes; hint.hidden = false; return; }
+      var txt = T.usual + ": " + num(r.low) + " - " + num(r.high) + (r.cur ? " " + r.cur : "");
+      if (isFinite(v) && v > 0) {
+        if (v < r.low) { hint.className = "pc-smart st-hint warn"; txt = T.priceLow + " · " + txt; }
+        else if (v > r.high) { txt = T.priceHigh + " · " + txt; }
+        else { txt = T.priceOk + " · " + txt; }
+      }
+      hint.textContent = txt;
+    }
+    check();
+    f.appendChild(hint);
+
+    var row = el("div", "st-form-acts");
+    var ok = el("button", "pc-cta", T.save); ok.type = "button";
+    ok.onclick = function () {
+      if (!state.title.trim()) return;
+      var price = state.price === "" ? "" : Number(state.price);
+      if (price !== "" && (!isFinite(price) || price < 0)) price = "";
+      if (p) {
+        p.cid = state.cid; p.title = state.title.trim(); p.type = state.type; p.price = price;
+        p.cur = (state.cur || "").trim(); p.due = state.due; p.status = state.status;
+      } else {
+        ST.projects.unshift({ id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, at: Date.now() });
+      }
+      ST.last = p ? p.id : ST.projects[0].id;
+      save(); showProjectForm = false; editing = null; render();
+    };
+    row.appendChild(ok);
+    var no = el("button", "pc-t", T.cancel); no.type = "button"; no.onclick = function () { showProjectForm = false; editing = null; render(); }; row.appendChild(no);
+    f.appendChild(row);
+    return f;
+  }
+
+  function dl(name, text) {
+    try {
+      var b = new Blob([text], { type: "application/json" }), u = URL.createObjectURL(b), a = document.createElement("a");
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    } catch (e) {}
+  }
+  function backupUI() {
+    var s = el("section", "st-card");
+    s.appendChild(el("h2", "", T.backup));
+    var row = el("div", "mg-in");
+    var ex = el("button", "pc-t", T.exportB); ex.type = "button";
+    ex.onclick = function () { dl("studio-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(ST, null, 2)); };
+    row.appendChild(ex);
+    var im = el("button", "pc-t", T.importB); im.type = "button";
+    var inp = el("input"); inp.type = "file"; inp.accept = "application/json,.json"; inp.hidden = true;
+    im.onclick = function () { inp.click(); };
+    inp.onchange = function () {
+      var file = inp.files && inp.files[0]; if (!file) return;
+      if (!confirm(T.confirmImport)) { inp.value = ""; return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var o = JSON.parse(String(rd.result));
+          if (!o || o.v !== 1 || !Array.isArray(o.clients) || !Array.isArray(o.projects)) throw new Error("bad");
+          var prevRaw = localStorage.getItem(KEY), wrote = false;
+          try {
+            localStorage.setItem(KEY, JSON.stringify(o)); wrote = true;
+            var next = load();
+            if (!next.clients.length && !next.projects.length && (o.clients.length || o.projects.length)) throw new Error("bad");
+            ST = next; notice = T.restored;
+          } catch (e) {
+            if (wrote) { try { if (prevRaw === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, prevRaw); } catch (x) {} }
+            ST = load(); notice = T.badFile;
+          }
+        } catch (e) { notice = T.badFile; }
+        inp.value = ""; render();
+      };
+      rd.readAsText(file);
+    };
+    row.appendChild(im); row.appendChild(inp); s.appendChild(row);
+    s.appendChild(el("p", "pc-pn", T.backupHint));
+    if (notice) { var n = el("p", "pc-smart", notice); n.setAttribute("role", "status"); s.appendChild(n); }
+    return s;
+  }
+
+  render();
+})();
