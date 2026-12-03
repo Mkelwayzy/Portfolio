@@ -2,10 +2,10 @@
   var root = document.getElementById("fu"); if (!root) return;
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
-    client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied",
+    client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied", fromSaved: "Start from a saved quote",
     days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there"
   } : {
-    client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ",
+    client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
     days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: ""
   };
   var S = { client: "", me: "", project: "", price: "", cur: "USD", tone: 0 };
@@ -33,7 +33,8 @@
     ];
   }
   var box = el("div", "pc-c"), res = el("div");
-  function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } i.value = S[key]; i.maxLength = 60; i.oninput = function () { S[key] = i.value; update(); }; w.appendChild(i); return w; }
+  var INP = {};
+  function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } i.value = S[key]; i.maxLength = 60; i.oninput = function () { S[key] = i.value; update(); }; INP[key] = i; w.appendChild(i); return w; }
   function cp(t, b) { var done = function () { b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } }
   function update() {
     res.textContent = ""; msgs().forEach(function (m, i) {
@@ -42,7 +43,27 @@
     });
   }
   var g = el("div", "mg-in"); [["client", "text"], ["me", "text"], ["project", "text"], ["price", "number"], ["cur", "text"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
-  box.appendChild(g); box.appendChild(el("h2", "", T.tone));
+  box.appendChild(g);
+  var qs = []; try { qs = JSON.parse(localStorage.getItem("mk-pricing-quotes-v1") || "[]"); } catch (e) {}
+  qs = qs.filter(function (q) { return q && (q.client || q.project) && q.price; }).slice(0, 4);
+  if (qs.length) {
+    box.appendChild(el("h2", "", T.fromSaved));
+    var qrow = el("div", "fu-q");
+    qs.forEach(function (q) {
+      var b = el("button", "pc-t", (q.project || q.client) + " · " + q.price); b.type = "button";
+      b.onclick = function () {
+        S.client = q.client || ""; S.project = q.project || "";
+        var m = String(q.price).match(/\d[\d,.]*/g) || [];
+        if (m.length) S.price = String(parseFloat(m[0].replace(/,/g, "")));
+        var cm = String(q.price).match(/USD|EGP|EUR|SAR|AED|GBP|ج\.م|جنيه|دولار|ريال/);
+        if (cm) S.cur = cm[0];
+        Object.keys(INP).forEach(function (k) { INP[k].value = S[k]; });
+        update();
+      };
+      qrow.appendChild(b);
+    });
+    box.appendChild(qrow);
+  } box.appendChild(el("h2", "", T.tone));
   var seg = el("div", "pc-seg"); T.tones.forEach(function (t, i) { var b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === S.tone ? "true" : "false"); b.onclick = function () { S.tone = i; [].forEach.call(seg.children, function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); }); update(); }; seg.appendChild(b); });
   box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
 })();

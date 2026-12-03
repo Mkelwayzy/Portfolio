@@ -1096,3 +1096,6 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
   .pc-srow { flex-wrap: wrap; gap: 6px 8px; padding: 8px 0; }
   .pc-srow b { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
 }
+
+/* Follow-up tool: chips that start from a saved pricing quote */
+.fu-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
