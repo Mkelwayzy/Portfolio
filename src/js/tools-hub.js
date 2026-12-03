@@ -50,6 +50,11 @@
         var ok = (cat === "all" || a.getAttribute("data-cat") === cat) && (!term || norm(a.getAttribute("data-name") || "").indexOf(term) >= 0 || norm(a.getAttribute("data-t") || "").indexOf(term) >= 0);
         a.hidden = !ok; if (ok) shown++;
       });
+      Array.prototype.forEach.call(cardsEl.querySelectorAll(".hub-cat"), function (h) {
+        var ck = h.getAttribute("data-for"), any = false;
+        cards.forEach(function (a) { if (!a.hidden && a.getAttribute("data-cat") === ck) any = true; });
+        h.hidden = !any || (cat !== "all" && cat !== ck);
+      });
       if (emptyEl) emptyEl.hidden = shown > 0;
       cardsEl.hidden = shown === 0;
     }

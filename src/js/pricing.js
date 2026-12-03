@@ -68,7 +68,21 @@
     var box = el("section", "pc-sum"); box.appendChild(el("h2", "", TX.sum));
     var pre = el("pre", "pc-pre", summary()); box.appendChild(pre);
     var e = estimate();
-    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"); function numSpan(v) { var s2 = el("span", "", v); s2.dir = "ltr"; s2.style.display = "inline-block"; return s2; } pv.appendChild(numSpan(nf(e[0]))); pv.appendChild(document.createTextNode(" \u2013 ")); pv.appendChild(numSpan(nf(e[1]))); pv.appendChild(document.createTextNode(" " + cfg.currency[lang])); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote)); box.appendChild(p); }
+    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"); function numSpan(v) { var s2 = el("span", "", v); s2.dir = "ltr"; s2.style.display = "inline-block"; return s2; } pv.appendChild(numSpan(nf(e[0]))); pv.appendChild(document.createTextNode(" \u2013 ")); pv.appendChild(numSpan(nf(e[1]))); pv.appendChild(document.createTextNode(" " + cfg.currency[lang])); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote));
+      var sv = []; try { sv = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {}
+      var same = sv.filter(function (o) { return o && o.type === st.type && o.price; });
+      if (same.length >= 2) {
+        var lows = [], highs = [];
+        same.forEach(function (o) { var m = String(o.price).match(/\d[\d,.]*/g) || []; var n = m.map(function (z) { return parseFloat(z.replace(/,/g, "")); }).filter(function (z) { return isFinite(z); }); if (n.length >= 2) { lows.push(Math.min(n[0], n[1])); highs.push(Math.max(n[0], n[1])); } });
+        if (lows.length >= 2) {
+          lows.sort(function (a, b) { return a - b; }); highs.sort(function (a, b) { return a - b; });
+          var ml = lows[Math.floor(lows.length / 2)], mh = highs[Math.floor(highs.length / 2)];
+          var lowNow = Math.min(e[0], e[1]), highNow = Math.max(e[0], e[1]);
+          var vd = highNow < ml ? (en ? "below your usual range" : "أقل من نطاقك المعتاد") : lowNow > mh ? (en ? "above your usual range" : "أعلى من نطاقك المعتاد") : (en ? "inside your usual range" : "داخل نطاقك المعتاد");
+          p.appendChild(el("p", "pc-smart" + (highNow < ml ? " warn" : ""), (en ? "From your last " + lows.length + " saved quotes of this type: " : "من آخر " + lows.length + " عروض محفوظة من هذا النوع: ") + nf(ml) + " - " + nf(mh) + " " + cfg.currency[lang] + " · " + vd));
+        }
+      }
+      box.appendChild(p); }
     else box.appendChild(el("p", "pc-pn", TX.noRange));
     var meta = el("div", "pc-meta");
     [["client", TX.client], ["project", TX.project]].forEach(function (f) {

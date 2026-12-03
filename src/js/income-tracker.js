@@ -154,6 +154,9 @@
       var t1 = el("div", "mg-c"); t1.appendChild(el("small", "", T.rec)); t1.appendChild(el("b", "", f(t.rec) + " " + T.egp)); grid.appendChild(t1);
       var t2 = el("div", "mg-c"); t2.appendChild(el("small", "", T.pend)); t2.appendChild(el("b", "", f(t.pend) + " " + T.egp)); grid.appendChild(t2);
       out.appendChild(grid);
+      var od = [], tnow = new Date();
+      P.forEach(function (x) { if (x.s !== "pending") return; var dd = new Date(x.d + "T00:00:00"); var days = Math.floor((tnow - dd) / 86400000); if (days >= 14) od.push({ x: x, days: days }); });
+      if (od.length) { od.sort(function (a, b) { return b.days - a.days; }); var ob = el("p", "pc-smart warn", (en ? "Late: " : "متأخر: ") + od.slice(0, 3).map(function (o) { return o.x.c + " (" + o.days + (en ? " days" : " يوم") + ")"; }).join(" · ") + (od.length > 3 ? " +" + (od.length - 3) : "") + (en ? " — send a reminder from the follow-up messages tool." : " — أرسل تذكيراً من أداة رسائل المتابعة.")); out.appendChild(ob); }
       var chm = months().filter(function (m) { return m !== "all"; }).slice(0, 6).reverse();
       if (P.length) {
         var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += x.a * r; else pend += x.a * r; }); return { m: m, rec: rec, pend: pend }; });
