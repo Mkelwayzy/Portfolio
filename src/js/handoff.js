@@ -1,0 +1,434 @@
+/* Handoff pack builder: finished project files in, the folder a client receives out.
+   Renames and versions every file, checks them against a template, writes a one-page
+   PDF guide, and packs the lot into one ZIP. All in the browser. */
+(function () {
+  var root = document.getElementById("hf"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    drop: "Drop the project files here", pick: "Choose files",
+    accept: "SVG, PNG, JPG, PDF, AI, EPS, TXT. Mixed is expected.",
+    setup: "Project", name: "Project name", namePh: "sitt-cafe-brand", version: "Version", ver: "v",
+    tpl: "Template", tplHint: "The template decides the folder structure and what a complete handoff contains.",
+    run: "Build the pack", again: "Build again", running: "Building",
+    slots: "What this template expects", found: "found", missing: "missing", wrong: "wrong file type",
+    unverif: "found, contents not checked", none: "no file",
+    assign: "Put it in", extra: "Extra files", unassigned: "not in the template, goes to 99-extra",
+    guide: "One-page guide", guideNote: "A printable A4 page listing every file and what it is for, drawn at 300dpi and embedded in the pack.",
+    dl: "Download the pack (ZIP)", dlHint: "Files keep their folders, so the client sees a tidy structure, not a heap.",
+    needName: "Give the project a name first.", needFiles: "Add at least one file.",
+    files: "files", check: "Check", all: "All good", privacy: "Files never leave this device. Renaming, checking, the guide and the ZIP all happen in your browser.",
+    report: "What the check found", ok: "Every slot in this template is filled.",
+    typeOk: "right type", dims: "px", page: "pages",
+    tpls: { brand: "Brand identity", social: "Social media kit", print: "Print job" }
+  } : {
+    drop: "أفلت ملفات المشروع هنا", pick: "اختر الملفات",
+    accept: "SVG أو PNG أو JPG أو PDF أو AI أو EPS أو TXT. الخلط طبيعي.",
+    setup: "المشروع", name: "اسم المشروع", namePh: "sitt-cafe-brand", version: "الإصدار", ver: "v",
+    tpl: "القالب", tplHint: "القالب هو اللي بيحدد شكل الفولدرات وإيه اللي لازم يكون موجود في التسليم.",
+    run: "ابنِ الحزمة", again: "ابنِ مرة أخرى", running: "جارٍ البناء",
+    slots: "اللي القالب مستنيه", found: "موجود", missing: "ناقص", wrong: "نوع الملف غلط",
+    unverif: "موجود، والمحتوى لم يُفحص", none: "لا يوجد ملف",
+    assign: "حطه في", extra: "ملفات زيادة", unassigned: "مش في القالب، هيروح على 99-extra",
+    guide: "صفحة الدليل", guideNote: "صفحة A4 للطبع فيها كل ملف ومعناه، مرسومة بدقة 300 ومدموجة جوه الحزمة.",
+    dl: "حمّل الحزمة (ZIP)", dlHint: "الملفات بتحفظ فولدراتها، فالعميل يشوف ترتيب مش كومة.",
+    needName: "اكتب اسم المشروع الأول.", needFiles: "أضف ملفاً واحداً على الأقل.",
+    files: "ملفات", check: "الفحص", all: "كله تمام", privacy: "الملفات لا تخرج من جهازك. التسمية والفحص والدليل والـZIP كله داخل متصفحك.",
+    report: "نتيجة الفحص", ok: "كل خانة في القالب مليانة.",
+    typeOk: "النوع صح", dims: "بكسل", page: "صفحات",
+    tpls: { brand: "هوية بصرية", social: "حزمة سوشيال", print: "شغل طباعة" }
+  };
+
+  var KEY = "mk-handoff-v1";
+  var TP = {
+    brand: [
+      { k: "logo-primary", f: "01-logos", ex: ["svg", "ai", "eps", "pdf", "png"], kw: ["primary", "main", "logo", "اساسي", "أساسي"], ar: "الشعار الأساسي", en: "Primary logo", pa: "الشعار الرسمي، يُستخدم في كل مكان.", pe: "The official logo. Use this one by default." },
+      { k: "logo-mono", f: "01-logos", ex: ["svg", "ai", "eps", "pdf", "png"], kw: ["mono", "onecolor", "1color", "احادي", "أحادي"], ar: "الشعار أحادي اللون", en: "One-colour logo", pa: "نسخة بلون واحد للطباعة والتطبيقات الصغيرة.", pe: "Single-colour version for print and tiny sizes." },
+      { k: "logo-mark", f: "01-logos", ex: ["svg", "ai", "eps", "png"], kw: ["mark", "icon", "symbol", "رمز", "علامة"], ar: "الرمز وحده", en: "Logo mark", pa: "الرمز بدون الاسم، للصور الرمزية والأيقونات.", pe: "Symbol without the name, for avatars and icons." },
+      { k: "logo-white", f: "01-logos", ex: ["svg", "ai", "eps", "png"], kw: ["white", "reverse", "negative", "ابيض", "أبيض"], ar: "الشعار الأبيض", en: "White logo", pa: "نسخة بيضاء للخلفيات الغامقة والصور.", pe: "White version for dark backgrounds and photos." },
+      { k: "brand-guidelines", f: "02-guidelines", ex: ["pdf"], kw: ["guideline", "guide", "brand", "دليل", "هوية"], ar: "دليل الهوية", en: "Brand guidelines", pa: "الملف اللي بيشرح الاستخدام والمسافات والألوان.", pe: "Explains usage, clear space and colour rules." },
+      { k: "colour-palette", f: "03-colour", ex: ["png", "jpg", "jpeg", "ase", "pdf"], kw: ["color", "colour", "palette", "الوان", "ألوان"], ar: "لوحة الألوان", en: "Colour palette", pa: "أكواد الألوان ودرجاتها.", pe: "Colour codes and tints." },
+      { k: "typography", f: "04-type", ex: ["pdf", "txt", "png"], kw: ["type", "font", "خط", "خطوط"], ar: "الخطوط", en: "Typography", pa: "أسماء الخطوط وأوزانها وطريقة استخدامها.", pe: "Font names, weights and how to use them." },
+      { k: "social-avatar", f: "05-social", ex: ["png", "jpg", "jpeg"], kw: ["avatar", "profile", "بروفايل"], ar: "صورة البروفايل", en: "Profile image", pa: "مربعة أو دائرية للحسابات.", pe: "Square or round image for accounts." }
+    ],
+    social: [
+      { k: "post-square", f: "01-posts", ex: ["png", "jpg", "jpeg", "pdf"], kw: ["square", "post", "1080", "بوست"], ar: "بوست مربع", en: "Square post", pa: "1080×1080 لانستجرام وفيسبوك.", pe: "1080x1080 for Instagram and Facebook." },
+      { k: "post-portrait", f: "01-posts", ex: ["png", "jpg", "jpeg", "pdf"], kw: ["portrait", "1350", "طولي"], ar: "بوست طولي", en: "Portrait post", pa: "1080×1350 لزيادة المساحة.", pe: "1080x1350 for more room." },
+      { k: "story", f: "02-stories", ex: ["png", "jpg", "jpeg", "mp4", "pdf"], kw: ["story", "reel", "ستوري", "ريل"], ar: "ستوري / ريلز", en: "Story / Reels", pa: "1080×1920 رأسية.", pe: "1080x1920 vertical." },
+      { k: "cover", f: "03-covers", ex: ["png", "jpg", "jpeg", "pdf"], kw: ["cover", "banner", "غلاف", "بانر"], ar: "غلاف", en: "Cover", pa: "غلاف الصفحة أو البانر.", pe: "Page cover or banner." },
+      { k: "caption", f: "04-copy", ex: ["txt", "docx", "pdf"], kw: ["caption", "copy", "text", "كابشن", "كلام"], ar: "نص الكابشن", en: "Caption copy", pa: "النص الجاهز للنشر مع الهاشتاجات.", pe: "Ready-to-post copy with hashtags." }
+    ],
+    print: [
+      { k: "print-ready", f: "01-print", ex: ["pdf"], kw: ["print", "ready", "bleed", "طبع", "طباعة"], ar: "ملف الطباعة", en: "Print-ready file", pa: "PDF بالبليد والعلامات وبألوان الطبع.", pe: "PDF with bleed, marks and print colour." },
+      { k: "spec-sheet", f: "02-spec", ex: ["pdf", "txt"], kw: ["spec", "sheet", "مواصفات"], ar: "ورقة المواصفات", en: "Spec sheet", pa: "المقاس والورق والتشطيب والكمية.", pe: "Size, stock, finish and quantity." },
+      { k: "mockup", f: "03-mockup", ex: ["png", "jpg", "jpeg"], kw: ["mockup", "موك"], ar: "موك أب", en: "Mockup", pa: "صورة توضيحية للشكل النهائي.", pe: "A visual of the finished piece." },
+      { k: "source", f: "04-source", ex: ["ai", "indd", "psd", "pdf"], kw: ["source", "master", "مصدر"], ar: "الملف المصدر", en: "Source file", pa: "الملف اللي يتعدل عليه لاحقاً.", pe: "The editable master." }
+    ]
+  };
+
+  var S = load();
+  var items = [], out = null, busy = false, notice = "";
+
+  function blank() { return { v: 1, name: "", ver: "1", tpl: "brand" }; }
+  function load() {
+    var o = blank();
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!r || r.v !== 1) return o;
+      if (typeof r.name === "string") o.name = r.name.slice(0, 40);
+      if (typeof r.ver === "string" && /^[0-9]{1,2}$/.test(r.ver)) o.ver = r.ver;
+      if (TP[r.tpl]) o.tpl = r.tpl;
+    } catch (e) { return blank(); }
+    return o;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function ltr(t, c, h) { var e = el(t, c, h); e.setAttribute("dir", "ltr"); e.style.unicodeBidi = "isolate"; return e; }
+  function kb(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(0) + " KB" : (n / 1048576).toFixed(2) + " MB"; }
+  function num(n) { return Number(n).toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn"); }
+  function slug(n) { var s = String(n || "").replace(/\.[a-z0-9]+$/i, "").toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, ""); return s; }
+  function extOf(n) { var m = /\.([a-z0-9]+)$/i.exec(n || ""); return m ? m[1].toLowerCase() : ""; }
+  function slotOf(k) { var l = TP[S.tpl] || []; for (var i = 0; i < l.length; i++) if (l[i].k === k) return l[i]; return null; }
+  function slots() { return TP[S.tpl] || []; }
+  function tplLabel() { return T.tpls[S.tpl] || S.tpl; }
+
+  /* ---- file reading ---- */
+  function readText(f) { return f.text().catch(function () { return ""; }); }
+  function readHead(f, n) { return f.slice(0, n).arrayBuffer().then(function (b) { return new Uint8Array(b); }).catch(function () { return null; }); }
+  function probe(it) {
+    var e = extOf(it.file.name);
+    if (e === "svg") return readText(it.file).then(function (t) { return { ok: /<svg[\s>]/i.test(t), note: /<svg[\s>]/i.test(t) ? "" : "no <svg> tag" }; });
+    if (e === "pdf") return readHead(it.file, 8).then(function (u) { var s = u ? String.fromCharCode.apply(null, u) : ""; return { ok: s.indexOf("%PDF") === 0, note: s.indexOf("%PDF") === 0 ? "" : "no %PDF header" }; });
+    if (["png", "jpg", "jpeg", "gif", "webp"].indexOf(e) >= 0) {
+      return new Promise(function (res) {
+        var im = new Image();
+        im.onload = function () { res({ ok: true, w: im.naturalWidth, h: im.naturalHeight }); };
+        im.onerror = function () { res({ ok: false, note: "image did not decode" }); };
+        im.src = URL.createObjectURL(it.file);
+      });
+    }
+    if (e === "txt") return readText(it.file).then(function (t) { return { ok: t.length > 0, note: t.length ? "" : "empty" }; });
+    return Promise.resolve({ ok: true, unverified: true });
+  }
+  function autoMatch(it) {
+    var e = extOf(it.file.name), base = it.file.name.toLowerCase();
+    var best = null, bestScore = 0;
+    slots().forEach(function (s) {
+      if (s.ex.indexOf(e) < 0) return;
+      var score = 0;
+      // the slot's own name in the file name is decisive: logo-mono.png is the mono logo
+      if (base.indexOf(s.k) >= 0 || base.indexOf(s.k.replace(/-/g, "")) >= 0) score += 10;
+      s.kw.forEach(function (k) { if (base.indexOf(k) >= 0) score += 3; });
+      if (!score) score = 1; // right type, nothing else to go on: a weak candidate
+      if (score > bestScore) { bestScore = score; best = s.k; }
+    });
+    return best;
+  }
+  function taken(k) { for (var i = 0; i < items.length; i++) if (items[i].slot === k) return true; return false; }
+
+  /* ---- naming and folders ---- */
+  function targetName(it) {
+    var project = slug(S.name) || "project";
+    var e = extOf(it.file.name);
+    var s = it.slot ? slotOf(it.slot) : null;
+    var mid = s ? s.k : (slug(it.file.name) || "file");
+    return project + "-" + mid + "-v" + (S.ver || "1") + (e ? "." + e : "");
+  }
+  function targetPath(it) {
+    var s = it.slot ? slotOf(it.slot) : null;
+    return (s ? s.f : "99-extra") + "/" + targetName(it);
+  }
+
+  /* ---- check ---- */
+  function check() {
+    var rows = [], used = {};
+    items.forEach(function (it) { if (it.slot) used[it.slot] = it; });
+    slots().forEach(function (s) {
+      var it = used[s.k];
+      if (!it) { rows.push({ slot: s, state: "missing" }); return; }
+      var e = extOf(it.file.name);
+      if (s.ex.indexOf(e) < 0) { rows.push({ slot: s, state: "wrong", it: it, got: e }); return; }
+      var p = it.probe || {};
+      if (p.ok === false) { rows.push({ slot: s, state: "bad", it: it, why: p.note || "" }); return; }
+      if (p.unverified) { rows.push({ slot: s, state: "unverif", it: it }); return; }
+      rows.push({ slot: s, state: "found", it: it, w: p.w, h: p.h });
+    });
+    return rows;
+  }
+
+  /* ---- the guide page, drawn at 300dpi and embedded as a PDF image ---- */
+  function drawGuide(rows) {
+    var W = 2480, H = 3508, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var x = c.getContext("2d");
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    var ink = "#111214", soft = "#6b6560", rule = "#d9d2c7", accent = "#b4542f";
+    var M = 200, y = M, rtl = !en;
+    if ("direction" in x) x.direction = rtl ? "rtl" : "ltr";
+    function font(px, w) { x.font = (w || 400) + " " + px + "px system-ui, 'Segoe UI', 'Noto Sans Arabic', Arial, sans-serif"; }
+    function text(t, px, w, col, dy) {
+      font(px, w); x.fillStyle = col || ink; x.textAlign = rtl ? "right" : "left";
+      x.fillText(t, rtl ? W - M : M, y + (dy || 0));
+    }
+    function ruleLine() { x.strokeStyle = rule; x.lineWidth = 3; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke(); }
+    text(en ? "Handoff pack" : "حزمة التسليم", 54, 600, accent, 0); y += 90;
+    text(S.name || (en ? "Project" : "مشروع"), 108, 700, ink, 0); y += 90;
+    var iso = new Date().toISOString().slice(0, 10);
+text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 0); y += 80;
+    ruleLine(); y += 70;
+    text(en ? "What is in this folder" : "اللي جوه الفولدر", 54, 700, ink, 0); y += 70;
+    rows.forEach(function (r) {
+      if (y > H - 320) return;
+      var s = r.slot;
+      var title = en ? s.en : s.ar;
+      var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
+      var purpose = en ? s.pe : s.pa;
+      text(title, 48, 700, ink, 0); y += 52;
+      // a file path is Latin: draw it left to right so "01-logos/..." keeps its order
+      if ("direction" in x) x.direction = "ltr";
+      font(36, 400); x.fillStyle = r.it ? soft : accent; x.textAlign = rtl ? "right" : "left";
+      x.fillText(file, rtl ? W - M : M, y);
+      if ("direction" in x) x.direction = rtl ? "rtl" : "ltr";
+      y += 46;
+      font(36, 400); x.fillStyle = soft; x.textAlign = rtl ? "right" : "left";
+      x.fillText(purpose, rtl ? W - M : M, y); y += 66;
+      x.strokeStyle = "#efe9df"; x.lineWidth = 2; x.beginPath(); x.moveTo(M, y - 20); x.lineTo(W - M, y - 20); x.stroke();
+      y += 10;
+    });
+    var extra = items.filter(function (it) { return !it.slot; });
+    if (extra.length) {
+      y += 20;
+      text(en ? "Also included" : "وموجود كذلك", 44, 700, ink, 0); y += 56;
+      extra.forEach(function (it) { text(targetPath(it), 34, 400, soft, 0); y += 44; });
+    }
+    font(30, 400); x.fillStyle = soft; x.textAlign = "center";
+    x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 120);
+    return c;
+  }
+  function canvasJPEG(c, q) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/jpeg", q); }); }
+  function imagePDF(jpegBytes, wPx, hPx) {
+    var enc = new TextEncoder();
+    function bytes(str) { return enc.encode(str); }
+    var parts = [], offs = [], pos = 0;
+    function push(u) { parts.push(u); pos += u.length; }
+    function obj(n, dict, stream) {
+      offs[n] = pos;
+      push(bytes(n + " 0 obj\n" + dict + "\n"));
+      if (stream) { push(bytes("stream\n")); push(stream); push(bytes("\nendstream\n")); }
+      push(bytes("endobj\n"));
+    }
+    push(bytes("%PDF-1.4\n"));
+    var pageW = 595.28, pageH = 842; // A4 points
+    obj(1, "<</Type/Catalog/Pages 2 0 R>>");
+    obj(2, "<</Type/Pages/Kids[3 0 R]/Count 1>>");
+    obj(3, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + pageW + " " + pageH + "]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+    obj(4, "<</Type/XObject/Subtype/Image/Width " + wPx + "/Height " + hPx + "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + jpegBytes.length + ">>", jpegBytes);
+    var content = "q " + pageW + " 0 0 " + pageH + " 0 0 cm /Im0 Do Q";
+    obj(5, "<</Length " + content.length + ">>", bytes(content));
+    var xref = pos;
+    var t = "xref\n0 6\n0000000000 65535 f \n";
+    for (var i = 1; i <= 5; i++) t += ("0000000000" + offs[i]).slice(-10) + " 00000 n \n";
+    t += "trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n" + xref + "\n%%EOF";
+    push(bytes(t));
+    return new Blob(parts, { type: "application/pdf" });
+  }
+
+  /* ---- ZIP ---- */
+  var CRC = (function () { var t = new Uint32Array(256); for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xffffffff; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function zip(files) {
+    return Promise.all(files.map(function (f) { return f.blob.arrayBuffer().then(function (ab) { return { name: f.name, data: new Uint8Array(ab) }; }); }))
+      .then(function (list) {
+        var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+        list.forEach(function (f) {
+          var nb = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+          var lh = new DataView(new ArrayBuffer(30));
+          lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+          lh.setUint16(8, 0, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
+          lh.setUint16(26, nb.length, true);
+          chunks.push(new Uint8Array(lh.buffer), nb, f.data);
+          var ch = new DataView(new ArrayBuffer(46));
+          ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+          ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true);
+          ch.setUint16(28, nb.length, true); ch.setUint32(42, offset, true);
+          central.push(new Uint8Array(ch.buffer), nb);
+          offset += 30 + nb.length + size;
+        });
+        var cdSize = central.reduce(function (n, u) { return n + u.length; }, 0);
+        var eo = new DataView(new ArrayBuffer(22));
+        eo.setUint32(0, 0x06054b50, true); eo.setUint16(8, list.length, true); eo.setUint16(10, list.length, true);
+        eo.setUint32(12, cdSize, true); eo.setUint32(16, offset, true);
+        return new Blob(chunks.concat(central, [new Uint8Array(eo.buffer)]), { type: "application/zip" });
+      });
+  }
+  function download(blob, name) {
+    var a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 4000);
+  }
+
+  /* ---- build ---- */
+  function build() {
+    notice = "";
+    if (!S.name.trim()) { notice = T.needName; render(); return; }
+    if (!items.length) { notice = T.needFiles; render(); return; }
+    busy = true; render();
+    var rows = check();
+    var guideCanvas = drawGuide(rows);
+    canvasJPEG(guideCanvas, 0.9).then(function (jpeg) {
+      return jpeg.arrayBuffer().then(function (ab) {
+        var pdf = imagePDF(new Uint8Array(ab), guideCanvas.width, guideCanvas.height);
+        var list = items.map(function (it) { return { name: targetPath(it), blob: it.file }; });
+        list.push({ name: "guide.pdf", blob: pdf });
+        return zip(list).then(function (blob) {
+          out = { blob: blob, rows: rows, guide: pdf, count: items.length };
+          busy = false; render();
+        });
+      });
+    }).catch(function () { busy = false; notice = T.needFiles; render(); });
+  }
+
+  /* ---- UI ---- */
+  function render() {
+    root.textContent = "";
+    var wrap = el("div", "hf");
+    var dz = el("div", "cz-drop" + (items.length ? " has" : ""));
+    dz.appendChild(el("p", "cz-drop-t", T.drop));
+    dz.appendChild(el("p", "cz-drop-h", T.accept));
+    var pick = el("button", "sz-pick", T.pick); pick.type = "button";
+    var input = el("input"); input.type = "file"; input.multiple = true; input.className = "sz-input";
+    pick.onclick = function () { input.click(); };
+    input.onchange = function () { addFiles(Array.prototype.slice.call(input.files || [])); input.value = ""; };
+    dz.appendChild(pick); dz.appendChild(input);
+    dz.ondragover = function (e) { e.preventDefault(); dz.classList.add("over"); };
+    dz.ondragleave = function () { dz.classList.remove("over"); };
+    dz.ondrop = function (e) { e.preventDefault(); dz.classList.remove("over"); addFiles(Array.prototype.slice.call((e.dataTransfer && e.dataTransfer.files) || [])); };
+    wrap.appendChild(dz);
+    wrap.appendChild(el("p", "sz-priv", T.privacy));
+
+    var setup = el("section", "sz-card");
+    setup.appendChild(el("h2", "", T.setup));
+    var r1 = el("label", "sz-row");
+    r1.appendChild(el("span", "sz-lbl", T.name));
+    var ni = el("input"); ni.type = "text"; ni.value = S.name; ni.placeholder = T.namePh; ni.className = "sz-name";
+    ni.oninput = function () { S.name = ni.value.slice(0, 40); save(); };
+    r1.appendChild(ni); setup.appendChild(r1);
+    var r2 = el("label", "sz-row");
+    r2.appendChild(el("span", "sz-lbl", T.version));
+    var vi = el("input"); vi.type = "text"; vi.inputMode = "numeric"; vi.value = S.ver; vi.className = "sz-num";
+    vi.onchange = function () { var v = vi.value.replace(/[^0-9]/g, "").slice(0, 2) || "1"; S.ver = v; vi.value = v; save(); };
+    r2.appendChild(vi); setup.appendChild(r2);
+    var r3 = el("label", "sz-row");
+    r3.appendChild(el("span", "sz-lbl", T.tpl));
+    var sel = el("select", "sz-sel");
+    Object.keys(TP).forEach(function (k) {
+      var o = el("option", "", T.tpls[k] || k); o.value = k; if (S.tpl === k) o.selected = true; sel.appendChild(o);
+    });
+    sel.onchange = function () {
+      S.tpl = sel.value; save();
+      items.forEach(function (it) { it.slot = ""; });
+      items.forEach(function (it) { var m = autoMatch(it); if (m && !taken(m)) it.slot = m; });
+      out = null; render();
+    };
+    r3.appendChild(sel); setup.appendChild(r3);
+    setup.appendChild(el("p", "sz-hint", T.tplHint));
+    wrap.appendChild(setup);
+
+    if (items.length) {
+      var listCard = el("section", "sz-card");
+      var head = el("div", "sz-head");
+      head.appendChild(el("h2", "", items.length + " " + T.files));
+      listCard.appendChild(head);
+      var list = el("div", "hf-list");
+      items.forEach(function (it, idx) {
+        var row = el("div", "hf-item");
+        var top = el("div", "hf-top");
+        top.appendChild(ltr("b", "sz-fname", it.file.name));
+        top.appendChild(el("span", "sz-mrow", kb(it.file.size)));
+        row.appendChild(top);
+        var sel2 = el("select", "sz-sel hf-slot");
+        var none = el("option", "", T.unassigned); none.value = ""; sel2.appendChild(none);
+        slots().forEach(function (s) {
+          var o = el("option", "", en ? s.en : s.ar); o.value = s.k;
+          if (it.slot === s.k) o.selected = true;
+          sel2.appendChild(o);
+        });
+        sel2.onchange = function () {
+          var v = sel2.value;
+          if (v) items.forEach(function (o) { if (o !== it && o.slot === v) o.slot = ""; });
+          it.slot = v; out = null; render();
+        };
+        row.appendChild(sel2);
+        if (it.slot) {
+          var dest = el("span", "hf-dest");
+          dest.appendChild(ltr("span", "sz-iso", targetPath(it)));
+          row.appendChild(dest);
+        }
+        list.appendChild(row);
+      });
+      listCard.appendChild(list);
+      wrap.appendChild(listCard);
+    }
+
+    var go = el("button", "sz-go", busy ? T.running : (out ? T.again : T.run));
+    go.type = "button"; go.disabled = busy;
+    go.onclick = build;
+    wrap.appendChild(go);
+    if (notice) wrap.appendChild(el("p", "sz-notice", notice));
+
+    // check report
+    var rows = check();
+    var card = el("section", "sz-card");
+    card.appendChild(el("h2", "", T.report));
+    var missing = rows.filter(function (r) { return r.state !== "found" && r.state !== "unverif"; }).length;
+    card.appendChild(el("p", "sz-hint", missing ? (missing + " " + T.missing) : T.ok));
+    var table = el("div", "hf-check");
+    rows.forEach(function (r) {
+      var line = el("div", "hf-row " + r.state);
+      line.appendChild(el("b", "", en ? r.slot.en : r.slot.ar));
+      var stateTxt = r.state === "found" ? T.found : r.state === "missing" ? T.missing : r.state === "wrong" ? (T.wrong + " (" + r.got + ")") : r.state === "bad" ? (r.why || T.wrong) : T.unverif;
+      line.appendChild(el("span", "hf-state", stateTxt));
+      if (r.it) line.appendChild(ltr("span", "hf-file", targetName(r.it)));
+      if (r.w) line.appendChild(ltr("span", "hf-dim", r.w + " × " + r.h));
+      table.appendChild(line);
+    });
+    card.appendChild(table);
+    wrap.appendChild(card);
+
+    if (out) {
+      var dlCard = el("section", "sz-card");
+      var dh = el("div", "sz-head");
+      dh.appendChild(el("h2", "", T.guide));
+      var dl = el("button", "pc-t", T.dl); dl.type = "button";
+      dl.onclick = function () { download(out.blob, (slug(S.name) || "handoff") + "-v" + (S.ver || "1") + ".zip"); };
+      dh.appendChild(dl);
+      dlCard.appendChild(dh);
+      dlCard.appendChild(el("p", "sz-hint", T.guideNote + " " + T.dlHint));
+      var g = el("a", "hf-guide");
+      var gu = URL.createObjectURL(out.guide);
+      g.href = gu; g.target = "_blank"; g.rel = "noopener";
+      g.appendChild(el("span", "", en ? "Open the guide (PDF)" : "افتح الدليل (PDF)"));
+      dlCard.appendChild(g);
+      dlCard.appendChild(el("p", "sz-hint", (en ? "Pack: " : "الحزمة: ") + out.count + " " + T.files + " + guide.pdf · " + kb(out.blob.size)));
+      wrap.appendChild(dlCard);
+    }
+    root.appendChild(wrap);
+  }
+
+  function addFiles(list) {
+    notice = "";
+    var queue = list.slice(0, 40);
+    if (!queue.length) return;
+    var pending = queue.length;
+    queue.forEach(function (f) {
+      var it = { file: f, slot: "", probe: null };
+      probe(it).then(function (p) { it.probe = p; }).then(function () {
+        items.push(it);
+        var m = autoMatch(it);
+        if (m && !taken(m)) it.slot = m;
+        if (--pending === 0) { out = null; render(); }
+      });
+    });
+  }
+
+  render();
+})();
