@@ -17,7 +17,8 @@
     same: "already smaller than the target, kept as is",
     privacy: "Photos never leave this device. Everything happens in your browser.",
     errRead: "That file could not be read as an image.",
-    clear: "Clear list", big: "Large photo: full resolution may take a few seconds."
+    clear: "Clear list", big: "Large photo: full resolution may take a few seconds.",
+    pngNote: "PNG is lossless, so the KB target does not apply. Use JPEG or WebP to hit a size."
   } : {
     drop: "أفلت الصور هنا أو اخترها", pick: "اختر الصور",
     accept: "PNG أو JPG أو WebP. عدة صور مرة واحدة ممكنة.",
@@ -32,7 +33,8 @@
     same: "أصغر من الحجم المطلوب أصلاً، اتحفظ كما هو",
     privacy: "الصور لا تخرج من جهازك. كل شيء داخل متصفحك.",
     errRead: "هذا الملف لا يُقرأ كصورة.",
-    clear: "تفريغ القائمة", big: "صورة كبيرة: الدقة الكاملة قد تأخذ ثوانٍ."
+    clear: "تفريغ القائمة", big: "صورة كبيرة: الدقة الكاملة قد تأخذ ثوانٍ.",
+    pngNote: "PNG صيغة بلا فقد، فحد الحجم بالكيلوبايت لا يُطبق عليها. استخدم JPEG أو WebP للوصول لحجم محدد."
   };
 
   var KEY = "mk-compress-v1";
@@ -219,6 +221,7 @@
       r4.appendChild(q); r4.appendChild(qv); op.appendChild(r4);
     }
     op.appendChild(el("p", "sz-hint", T.targetHint + " " + T.edgeHint));
+    if (S.fmt === "png" && S.target) op.appendChild(el("p", "sz-notice", T.pngNote));
     wrap.appendChild(op);
 
     var go = el("button", "sz-go", busy ? T.running : (items.some(function (x) { return x.out; }) ? T.again : T.run));
