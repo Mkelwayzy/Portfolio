@@ -630,6 +630,8 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       }
     }
   };
+  // every generated tool page: PG entries plus the CV builder, which is built separately
+  const TOOLTOTAL = Object.keys(PG).length + 1;
   for (const key of Object.keys(PG)) {
     const P = PG[key], U = { ar: ORIGIN + P.path.ar, en: ORIGIN + P.path.en };
     for (const lang of ["ar", "en"]) {
@@ -645,7 +647,7 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       const TCAT = { studio: "money", pricing: "money", quote: "money", margin: "money", hourly: "money", installments: "money", income: "money", latefee: "money", vat: "money", payschedule: "money", ptimer: "money", ranker: "design", filereq: "design", namer: "design", handover: "design", followup: "client", clienttz: "client", sendsize: "client", revcount: "client", focus: "focus", threetask: "focus", cv: "cv", feedback: "cv" };
       const shortOf = (slug) => Object.keys(CD).find((k) => CD[k][0] === slug) || slug;
       const tS = shortOf(key), tCat = TCAT[tS] || "design", tCatL = CATM[tCat][lang === "ar" ? 0 : 1];
-      const tIdx = Object.keys(PG).indexOf(key) + 1, tTot = Object.keys(PG).length;
+      const tIdx = Object.keys(PG).indexOf(key) + 1, tTot = TOOLTOTAL;
       const hero = `<header class="t-hero" data-cat="${tCat}"><div class="t-hero-in"><p class="t-eyebrow"><span class="dot"></span><span>${esc(tCatL)}</span><span class="sep"></span><span>${lang === "ar" ? "أداة" : "Tool"} <span dir="ltr">${tIdx} / ${tTot}</span></span></p><h1>${d.h1}</h1><p class="lead">${d.lead}</p></div><div class="t-hero-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="glow"></span><span class="idx">${String(tIdx).padStart(2, "0")}</span><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[tS] || ""}</svg></span><span class="pin"></span></div></header>`;
       const relKeys = Object.keys(CD).filter((k) => CD[k][0] && k !== tS && (TCAT[k] || "design") === tCat).slice(0, 2);
       Object.keys(CD).filter((k) => CD[k][0] && k !== tS && (TCAT[k] || "design") !== tCat && relKeys.indexOf(k) < 0).slice(0, 2).forEach((k) => relKeys.push(k));
