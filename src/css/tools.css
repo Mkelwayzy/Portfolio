@@ -1247,3 +1247,22 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .hf .sz-card,.hf .sz-card>*{min-width:0}
 .sz-row{min-width:0}
 .sz-name{width:100%}
+
+/* background cutout */
+.co-root{display:block}
+.co{display:grid;gap:14px}
+.co>*{min-width:0}
+.co-view{position:relative;border:1px solid rgba(17,18,20,.1);border-radius:16px;background:repeating-conic-gradient(#e3e0da 0 25%,#f7f5f0 0 50%) 0 0/18px 18px;overflow:hidden;display:grid;place-items:center;min-height:220px}
+.co-view canvas{max-width:100%;height:auto;display:block}
+.co-badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(17,18,20,.75);color:#fff;font-size:.7rem;padding:3px 9px;border-radius:999px;z-index:1}
+.co-sw{display:inline-flex;border:1px solid rgba(17,18,20,.16);border-radius:999px;overflow:hidden;background:#fff}
+.co-sw button{border:0;background:transparent;padding:7px 14px;font:inherit;font-size:.84rem;cursor:pointer}
+.co-sw button[aria-pressed="true"]{background:#111214;color:#ececee}
+.co-bg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.co-bg button{width:30px;height:30px;border-radius:50%;border:2px solid rgba(17,18,20,.18);cursor:pointer;padding:0;background:var(--c,#fff)}
+.co-bg button.t{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px}
+.co-bg button[aria-pressed="true"]{border-color:#b4542f;box-shadow:0 0 0 2px rgba(180,84,47,.3)}
+.co-bg input[type="color"]{width:30px;height:30px;border:2px solid rgba(17,18,20,.18);border-radius:50%;background:none;padding:0;cursor:pointer}
+.co-note{font-size:.78rem;color:rgba(17,18,20,.6);margin:0}
+.co-warn{color:#a3352a;font-size:.78rem;margin:0}
+.co-status{font-size:.84rem;color:rgba(17,18,20,.7);margin:0}
