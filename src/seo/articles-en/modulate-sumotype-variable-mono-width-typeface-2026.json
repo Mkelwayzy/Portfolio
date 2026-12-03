@@ -1,0 +1,105 @@
+{
+ "slug": "modulate-sumotype-variable-mono-width-typeface-2026",
+ "title": "Modulate: A Variable Typeface That Never Changes Width",
+ "desc": "Sumotype has released the first version of Modulate, a variable typeface where every character keeps the same horizontal width across nine weights. A read of the idea and its use, from two independent reports.",
+ "kw": "Modulate, Sumotype, variable font, typography, monospaced width, type design, Future Fonts",
+ "imgAlt": "Article cover: rounded squares of equal width with strokes of changing thickness",
+ "cat": "Typography",
+ "accent": "#7a4fd0",
+ "lead": "Sumotype Foundry has released the first version of Modulate through Future Fonts, built on one clear idea: every character keeps the same horizontal width, even when its stroke goes from thin to black. The result is that a line keeps its columns and spacing while only the weight changes. This is a read of the idea and its use from two independent reports, with each fact attributed and the analysis marked.",
+ "sections": [
+  {
+   "h": "What was released",
+   "p": [
+    "Design Compass reports that Sumotype Foundry unveiled the first version of its variable typeface Modulate through Future Fonts, with version 0.1 released on 28 October, giving every character the same horizontal width.",
+    "The report explains the practical result: even when switching from a thin stroke to a thick one, the starting position of the next character remains the same. A word does not expand or contract when the weight changes.",
+    "It adds that Modulate is a unicase typeface, folding uppercase and lowercase characteristics into a single set, and that in the samples the designer released, rounded squares and horizontally elongated inner spaces repeat."
+   ]
+  },
+  {
+   "h": "The only axis you can move",
+   "p": [
+    "Design Compass notes the continuously adjustable axis in the first version is thickness, moving from the thinnest Thin to the thickest Black, with the nine weights also provided as individual files.",
+    "It adds that the character set includes accented Latin letters, numbers, punctuation and currency symbols, and that the creators plan to explore an italic axis and additional character compositions in future versions.",
+    "Analysis: one axis is not a shortfall, it is a decision. Variable fonts that open five axes at once become hard to control in daily use; a font that opens one axis well is faster to apply and easier to understand."
+   ]
+  },
+  {
+   "h": "Why fixed width is a strong idea",
+   "p": [
+    "In most typefaces, changing weight changes width. A bolder letter takes more space, the word shifts, spacing changes, and the designer has to reset the lines.",
+    "In Modulate the width is fixed, so the change happens inside the letter rather than outside it. The word keeps its width, the column keeps its grid, and the weight can change in place.",
+    "Analysis: that opens a practical use in visual systems: a headline whose weight can change with context without changing the space reserved for it. That matters to anyone building templates or interfaces, where spatial stability beats variety."
+   ]
+  },
+  {
+   "h": "Unicase: simplification or constraint",
+   "p": [
+    "A unicase typeface folds uppercase and lowercase into one shape, which means writing does not separate a sentence from a name with a capital, but with other means.",
+    "The report describes the samples: rounded squares and horizontally elongated inner spaces repeating, with each character occupying the same width when words sit side by side, while line density varies with the area taken by strokes and the whitespace left inside the letters.",
+    "Analysis: the choice suits headlines, logos and short interface labels, and suits long text less, because long reading needs clear differences between letter shapes. The font does not hide this: it is presented as a display and expression face, not a text face."
+   ]
+  },
+  {
+   "h": "Where it actually works",
+   "p": [
+    "The first use the idea imposes is variable headlines inside a fixed space: a cover, a card, a digital sign, where the designer wants to change weight without re-laying out.",
+    "The second is systems that need quiet differentiation: lists, data strips, interfaces, where a weight change is enough to signal priority.",
+    "The third is identities built on an even typographic rhythm, because fixed width creates a clear grid rhythm, which shows in the repeated squares of the published samples.",
+    "Analysis: the new face is not a replacement for a text face but a tool for one element in a system. Used as full text it will read tiring; used as a highlight it earns its place."
+   ]
+  },
+  {
+   "h": "What it means for an Arabic-speaking designer",
+   "p": [
+    "Variable Arabic fonts exist and are developing, but the idea here transfers: fixed width with variable weight is a solution to a layout problem, not only a shape problem.",
+    "In bilingual Arabic design, the recurring problem is that Arabic and Latin text occupy different widths when the weight changes. The lesson is that horizontal stability can be a design goal in itself.",
+    "Analysis: anyone working on a bilingual identity needs an Arabic and a Latin face that behave the same way when weight changes. Faces that do not hold their width turn every line alignment into manual work, a daily cost the client never sees but that eats the designer's time."
+   ]
+  },
+  {
+   "h": "What the announcement does not say",
+   "p": [
+    "The current file is version 0.1, an early version in development on Future Fonts, and files on that platform are updated in stages and may change proportions before a final release.",
+    "The only axis available now is thickness, with italic and additional compositions planned for later versions, according to the report.",
+    "Analysis: anyone using a version 0.1 file on a long-term project should know the file may change. The safe use today is experimentation and presentation, not a final commitment in an identity printed in thousands of copies."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "Modulate is a variable typeface with fixed horizontal width and nine weights, unicase, with a full Latin character set, released in its first version on Future Fonts.",
+    "Its value is that it solves a problem every typesetter knows: changing the weight should not move the word out of place."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who released Modulate?",
+   "Sumotype Foundry, through Future Fonts, with version 0.1 out on 28 October."
+  ],
+  [
+   "What is its core idea?",
+   "Every character keeps the same horizontal width, so changing weight does not move the next character."
+  ],
+  [
+   "How many weights?",
+   "Nine, from Thin to Black, also provided as individual files, according to Design Compass."
+  ],
+  [
+   "Is it good for long text?",
+   "The author's read: it is a display and highlight face rather than a text face, because it is unicase and fixed width."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Design Compass: Modulate, a variable typeface that switches between nine weights",
+   "u": "https://designcompass.org/en/2026/12/03/sumotype-modulate-monospaced-variable-font/"
+  },
+  {
+   "t": "TypeCache Font News: Modulate by Sumotype Foundry added to Future Fonts",
+   "u": "http://www.typecache.com/news/7135/"
+  }
+ ],
+ "words": 853
+}
