@@ -85,7 +85,13 @@ function shell(o) {
   const lang = o.lang || "ar", t = L[lang], dir = lang === "ar" ? "rtl" : "ltr";
   const alts = (o.alts || []).map((a) => `<link rel="alternate" hreflang="${a[0]}" href="${a[1]}">`).join("");
   const og = o.og || ORIGIN + "/assets/og-cover.jpg";
-  const fitTitle = (x) => { x = (x || "").trim(); if (x.length <= 65) return x; const n = x.replace(/\s*[|\u00b7]\s*(\u0645\u0635\u0637\u0641\u0649 \u062e\u0627\u0644\u062f|Mostafa Khaled)\s*$/i, "").trim(); return (n.length >= 25 && n.length < x.length) ? n : x; };
+  const fitTitle = (x) => {
+    x = (x || "").trim(); if (x.length <= 65) return x;
+    let n = x.replace(/\s*[|\u00b7]\s*(\u0645\u0635\u0637\u0641\u0649 \u062e\u0627\u0644\u062f|Mostafa Khaled)\s*$/i, "").trim();
+    if (n.length > 62) { const nf = n.replace(/\s*\((Free|\u0645\u062c\u0627\u0646\u0627\u064b|\u0645\u062c\u0627\u0646\u0627)\)\s*$/i, "").trim(); if (nf.length >= 25) n = nf; }
+    if (n.length > 62) { const c = n.split(/\s*[:\uff1a]\s*/); if (c[0].length >= 24 && c[0].length <= 62) n = c[0]; }
+    return (n.length >= 20 && n.length < x.length) ? n : x;
+  };
   const fitDesc = (x) => { x = (x || "").replace(/\s+/g, " ").trim(); if (x.length <= 165) return x; const cut = x.slice(0, 160); const sent = cut.match(/^[\s\S]*[.!\u061f?]/); if (sent && sent[0].length >= 110) return sent[0].trim(); const w = cut.lastIndexOf(" "); return (w > 100 ? cut.slice(0, w) : cut).replace(/[\s\u060c,;:.\-]+$/, "") + "\u2026"; };
   const ttl = fitTitle(o.title), dsc = fitDesc(o.desc);
   const sh = (s) => services.map((x) => `<a href="/${lang}/services/${x.slug}/">${esc(lang === "ar" ? x.nameAr : x.nameEn)}</a>`).join("");
@@ -636,8 +642,14 @@ ${rel.length && (!en || rel.some((r) => ENART[r.slug])) ? `<h2>${t.also}</h2>${a
       const tS = shortOf(key), tCat = TCAT[tS] || "design", tCatL = CATM[tCat][lang === "ar" ? 0 : 1];
       const tIdx = Object.keys(PG).indexOf(key) + 1, tTot = Object.keys(PG).length;
       const hero = `<header class="t-hero" data-cat="${tCat}"><div class="t-hero-in"><p class="t-eyebrow"><span class="dot"></span><span>${esc(tCatL)}</span><span class="sep"></span><span>${lang === "ar" ? "أداة" : "Tool"} <span dir="ltr">${tIdx} / ${tTot}</span></span></p><h1>${d.h1}</h1><p class="lead">${d.lead}</p></div><div class="t-hero-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="glow"></span><span class="idx">${String(tIdx).padStart(2, "0")}</span><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[tS] || ""}</svg></span><span class="pin"></span></div></header>`;
+      const relKeys = Object.keys(CD).filter((k) => CD[k][0] && k !== tS && (TCAT[k] || "design") === tCat).slice(0, 2);
+      Object.keys(CD).filter((k) => CD[k][0] && k !== tS && (TCAT[k] || "design") !== tCat && relKeys.indexOf(k) < 0).slice(0, 2).forEach((k) => relKeys.push(k));
+      const relName = (k) => (TOOLN[CD[k][0]] || [CD[k][2], CD[k][3]])[lang === "ar" ? 0 : 1];
+      const relHref = (k) => PG[CD[k][0]] ? PG[CD[k][0]].path[lang] : "/" + (lang === "ar" ? "" : "en/") + "tools/";
+      const rel = `<section class="trel"><h2>${lang === "ar" ? "\u0623\u062f\u0648\u0627\u062a \u0623\u062e\u0631\u0649 \u0645\u0641\u064a\u062f\u0629" : "Other useful tools"}</h2><div class="trel-g">${relKeys.map((k) => `<a href="${relHref(k)}"><b>${esc(relName(k))}</b><span>${esc(lang === "ar" ? CD[k][2] : CD[k][3])}</span></a>`).join("")}<a href="${th}"><b>${lang === "ar" ? "\u0643\u0644 \u0627\u0644\u0623\u062f\u0648\u0627\u062a" : "All tools"}</b><span>${lang === "ar" ? "22 \u0623\u062f\u0627\u0629 \u0645\u062c\u0627\u0646\u064a\u0629 \u0641\u064a \u0645\u0643\u0627\u0646 \u0648\u0627\u062d\u062f" : "22 free tools in one place"}</span></a></div></section>`;
       const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}${hero}${P.mount(lang)}${sect}
 <h2>${d.qh}</h2>${d.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}
+${rel}
 ${more}
 <h2>${d.ch}</h2><p>${d.cp}</p><div class="row"><a class="btn" href="${WA}" rel="noopener">${d.wa}</a></div>
 ${`<a class="toolback" href="${th}" aria-label="${lang === "ar" ? "رجوع إلى كل الأدوات" : "Back to all tools"}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${lang === "ar" ? "M9 18l6-6-6-6" : "M15 18l-6-6 6-6"}"/></svg><span>${lang === "ar" ? "كل الأدوات" : "All tools"}</span></a><div class="tb-sp" aria-hidden="true"></div>`}`;

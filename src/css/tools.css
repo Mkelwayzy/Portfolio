@@ -1070,3 +1070,13 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 
 /* scroll-reveal removed: view-timeline faded tall cards */
 
+
+/* Related tools (internal links on every tool page) */
+.trel { margin: 34px 0 6px; padding-top: 24px; border-top: 1px solid var(--tk-line); }
+.trel h2 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--tk-ink-soft); margin: 0 0 14px; }
+.trel-g { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.trel-g a { display: block; padding: 14px 16px; border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); background: var(--tk-surface); text-decoration: none; color: var(--tk-ink); transition: border-color .18s, transform .18s; }
+.trel-g a:hover, .trel-g a:focus-visible { border-color: var(--tk-acc); transform: translateY(-1px); }
+.trel-g b { display: block; font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
+.trel-g span { display: block; font-size: 13px; line-height: 1.55; color: var(--tk-ink-soft); }
+@media (max-width: 620px) { .trel-g { grid-template-columns: 1fr 1fr; } .trel-g a { padding: 12px; } .trel-g b { font-size: 14px; } .trel-g span { font-size: 12px; } }
