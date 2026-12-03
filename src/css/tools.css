@@ -1090,3 +1090,9 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
   .cvb select, .cvb textarea { font-size: 16px; }
   .pc input[type="checkbox"], .pc input[type="radio"], .fb input[type="checkbox"], .cvb input[type="checkbox"] { min-width: 20px; min-height: 20px; }
 }
+
+/* Saved quote rows: three actions on a phone need the label on its own line */
+@media (max-width: 560px) {
+  .pc-srow { flex-wrap: wrap; gap: 6px 8px; padding: 8px 0; }
+  .pc-srow b { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.45; }
+}

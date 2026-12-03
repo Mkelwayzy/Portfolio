@@ -13,7 +13,7 @@
       sum: "ملخص مشروعك", wType: "النوع", wQty: "الكمية", wTa: "التسليم", wAd: "الإضافات", none: "بدون",
       range: "تقدير استرشادي", rangeNote: "الرقم تقدير يتغير بحسب التفاصيل، والسعر النهائي يُتفق عليه قبل بدء العمل.", noRange: "أرسل الملخص وأرد عليك بعرض سعر مناسب لحجم العمل.",
       quote: "اطلب عرض سعر على واتساب", mail: "أو أرسل بالبريد", copy: "نسخ الملخص", copied: "تم النسخ",
-      client: "اسم العميل", project: "اسم المشروع", save: "حفظ العرض", saved: "تم الحفظ", savedTitle: "العروض المحفوظة", noneSaved: "لا توجد عروض محفوظة بعد.", load: "فتح", del: "حذف", print: "طباعة أو حفظ PDF", copyQuote: "نسخ عرض السعر", quoteCopied: "تم نسخ عرض السعر", margin: "احسب هامش الربح من هذا الرقم", hourly: "اعرف سعر ساعتك الحقيقي",
+      client: "اسم العميل", project: "اسم المشروع", save: "حفظ العرض", saved: "تم الحفظ", savedTitle: "العروض المحفوظة", noneSaved: "لا توجد عروض محفوظة بعد.", load: "فتح", del: "حذف", fu: "متابعة", fuTitle: "أرسل متابعة لهذا العرض", today: "اليوم", yest: "أمس", twoD: "قبل يومين", print: "طباعة أو حفظ PDF", copyQuote: "نسخ عرض السعر", quoteCopied: "تم نسخ عرض السعر", margin: "احسب هامش الربح من هذا الرقم", hourly: "اعرف سعر ساعتك الحقيقي",
       msg: function (s) { return "مرحباً مصطفى، أريد عرض سعر لمشروع:\n" + s + "\nأرسلت هذا من حاسبة التسعير في موقعك."; }
     },
     en: {
@@ -25,7 +25,7 @@
       sum: "Your project brief", wType: "Type", wQty: "Quantity", wTa: "Turnaround", wAd: "Add-ons", none: "None",
       range: "Indicative estimate", rangeNote: "This is an estimate that moves with the details. The final price is agreed before work starts.", noRange: "Send the brief and I will reply with a quote that fits the size of the work.",
       quote: "Request a quote on WhatsApp", mail: "or send by email", copy: "Copy brief", copied: "Copied",
-      client: "Client name", project: "Project name", save: "Save quote", saved: "Saved", savedTitle: "Saved quotes", noneSaved: "No saved quotes yet.", load: "Open", del: "Delete", print: "Print or save as PDF", copyQuote: "Copy quote", quoteCopied: "Quote copied", margin: "Work out the margin on this number", hourly: "Find your real hourly rate",
+      client: "Client name", project: "Project name", save: "Save quote", saved: "Saved", savedTitle: "Saved quotes", noneSaved: "No saved quotes yet.", load: "Open", del: "Delete", fu: "Follow up", fuTitle: "Send a follow-up for this quote", today: "today", yest: "yesterday", twoD: "2 days ago", print: "Print or save as PDF", copyQuote: "Copy quote", quoteCopied: "Quote copied", margin: "Work out the margin on this number", hourly: "Find your real hourly rate",
       msg: function (s) { return "Hi Mostafa, I would like a quote for a project:\n" + s + "\nSent from the pricing calculator on your site."; }
     }
   }[lang];
@@ -138,11 +138,14 @@
       savedWrap.appendChild(el("h3", "", TX.savedTitle));
       saved.forEach(function (it, idx) {
         var row2 = el("div", "pc-srow");
-        row2.appendChild(el("b", "", (it.project || it.client || (en ? "Quote" : "عرض")) + (it.price ? " · " + it.price : "")));
+        var age = it.at ? Math.floor((Date.now() - it.at) / 86400000) : -1;
+        var ageTxt = age < 0 ? "" : age === 0 ? TX.today : age === 1 ? TX.yest : age === 2 ? TX.twoD : age <= 10 ? (en ? age + " days ago" : "قبل " + age + " أيام") : (en ? age + " days ago" : "قبل " + age + " يوماً");
+        row2.appendChild(el("b", "", (it.project || it.client || (en ? "Quote" : "عرض")) + (it.price ? " · " + it.price : "") + (ageTxt ? " · " + ageTxt : "")));
         var lo = el("button", "pc-mini", TX.load); lo.type = "button";
         lo.onclick = function () { st.type = it.type || "brand"; st.qty = it.qty || 1; st.ta = it.ta || "standard"; st.ad = it.ad || {}; st.client = it.client || ""; st.project = it.project || ""; render(); };
         var de = el("button", "pc-mini", TX.del); de.type = "button";
         de.onclick = function () { var l2 = []; try { l2 = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {} l2.splice(idx, 1); try { localStorage.setItem(LS, JSON.stringify(l2)); } catch (x) {} render(); };
+        if (age >= 3) { var fu = el("a", "pc-mini", TX.fu); fu.href = en ? "/en/quote-followup/" : "/quote-followup/"; fu.title = TX.fuTitle; fu.style.textDecoration = "none"; fu.style.display = "inline-flex"; fu.style.alignItems = "center"; row2.appendChild(fu); }
         row2.appendChild(lo); row2.appendChild(de); savedWrap.appendChild(row2);
       });
     } else { savedWrap.appendChild(el("p", "pc-pn", TX.noneSaved)); }
