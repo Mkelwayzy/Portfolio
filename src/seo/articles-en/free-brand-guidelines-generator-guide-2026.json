@@ -1,0 +1,129 @@
+{
+ "slug": "free-brand-guidelines-generator-guide-2026",
+ "title": "Brand Guidelines in Seven Steps: Delivering a Full Identity With a Free Tool",
+ "desc": "A practical guide to the free brand guidelines generator: logo versions and clear space, a palette with HEX, RGB, CMYK, HSL and WCAG contrast, Arabic fonts, tone of voice, mockups and social sizes, exported as HTML, PDF or ZIP.",
+ "kw": "brand guidelines, brand identity handover, brand guidelines generator, free design tools, colour palette, WCAG contrast, Arabic fonts",
+ "imgAlt": "Article cover: a brand guidelines page on a dark ground",
+ "cat": "Free tools",
+ "accent": "#0e9f78",
+ "lead": "The hardest part of handing over a brand identity is not the logo but what comes after it: how the client uses the brand once the contract ends. The guidelines are the answer, and many designers postpone them because they look like long administrative work. The brand guidelines generator on this site compresses that into seven steps and produces a full guidelines page ready to deliver. This is a practical guide to what the tool actually does, based on its own page and the script that runs it, not on guesswork.",
+ "sections": [
+  {
+   "h": "What comes out of the tool",
+   "p": [
+    "The output is a brand guidelines page with a cover and contents, covering: the logo, its versions, clear space, minimum size and misuse; the colour system with HEX, RGB, CMYK and HSL codes and contrast ratios; fonts and a type scale; brand personality and tone of voice; imagery, icons and patterns; application mockups; and social media sizes.",
+    "The seven steps are: brand, logo, colours, typography, voice, style, export. Each is filled in one long form with a live preview that updates as you type.",
+    "The difference from a short identity handover page is that guidelines explain how the brand is used, while the handover page only shows the logo and colours."
+   ]
+  },
+  {
+   "h": "The logo: versions and clear space",
+   "p": [
+    "You upload a primary logo, an optional secondary logo and an optional icon. The tool handles logos with a solid background: it detects the background and removes it, generating white and black versions automatically so the logo can be shown on light, on dark and on the brand colour.",
+    "Where a background is intentional, an option keeps it in the white and black versions instead of removing it.",
+    "You then set the minimum size on screen in pixels and in print in millimetres. Those are numbers the designer should state, not numbers the client should guess.",
+    "Clear space is calculated at a fixed ratio the guide states: a space equal to one quarter of the logo height. One rule like that prevents the most common misuse, which is setting the logo flush against text or an edge."
+   ]
+  },
+  {
+   "h": "Colours: four codes and readable contrast",
+   "p": [
+    "You choose a primary, secondary and accent colour, or extract them from the logo. The tool also generates neutral colours automatically from the primary hue, in five steps from darkest to lightest.",
+    "Every colour appears in four codes: HEX for the web, RGB for screens, CMYK for print and HSL for manual adjustment. That matters in practice, because a printer asks for CMYK and a web developer asks for HEX, and a guide that gives only one code creates endless correspondence.",
+    "Most importantly, the guide shows each colour's contrast ratio on white and on black, against the WCAG measure. Contrast is not a cosmetic detail but a condition of reading: text in a low-contrast brand colour disappears on screen and in sunlight.",
+    "The guide also states a proportion rule: neutrals lead, primary supports, secondary and accent are used sparingly. That rule protects the client from using the brand colour on everything."
+   ]
+  },
+  {
+   "h": "Fonts: Arabic and English",
+   "p": [
+    "You pick a heading font and a body font from a list of free Google Fonts, including Arabic ones: Cairo, IBM Plex Sans Arabic, Tajawal, Almarai, Noto Kufi Arabic, Readex Pro, El Messiri, Changa, Amiri and Noto Naskh Arabic.",
+    "The tool shows a type scale from display down to caption, with a sample line at each level.",
+    "It states plainly that the fonts are free Google Fonts and that the exported page loads them online. That is information the client needs, because a guide relying on a web-loaded font changes shape when the connection is missing."
+   ]
+  },
+  {
+   "h": "Voice and style",
+   "p": [
+    "The voice step uses four axes: formal or casual, serious or playful, classic or modern, minimal or expressive. It adds two lists: what we say, and what we never say.",
+    "Those two lists matter more than the four axes, because they produce usable examples. A client reading that the tone is friendly does not know what to do with it; a client reading two sentences to say and two never to say knows immediately.",
+    "The style step sets imagery style (photography, flat illustration, 3D, minimal, documentary), icon style (outline, filled, duotone, rounded) and pattern (dots, lines, grid, waves, diagonal), plus free notes.",
+    "Analysis: this step is what separates guidelines from a colour and font file. A guide that does not say what images look like leaves the client choosing images that undo the work."
+   ]
+  },
+  {
+   "h": "Mockups and social sizes",
+   "p": [
+    "The tool draws from your inputs: a two-sided business card, a profile picture, a social post, a letterhead and an envelope. The mockups are drawn from your data, not from ready-made templates.",
+    "The social kit includes nine formats: profile picture 1080x1080, Instagram post 1080x1080, Instagram portrait 1080x1350, story and reels 1080x1920, Facebook cover 820x312, LinkedIn banner 1584x396, X header 1500x500, YouTube banner 2560x1440 and link preview 1200x630.",
+    "Having the sizes inside the guide solves a repeated problem: the client asks another designer for a post at the wrong size because they have no reference. The size in the guide becomes that reference.",
+    "Analysis: these are platform standards, and standards change. The client should treat them as a quick reference and re-check when a platform changes its rules."
+   ]
+  },
+  {
+   "h": "Export and limits",
+   "p": [
+    "There are four exports: a full HTML page, a print view you save as PDF from the browser's print dialog, a ZIP containing the logo as PNG versions, application mockups, social media files and a CSS colour file, and a JSON project file.",
+    "The JSON matters because it lets you reopen and edit the project later instead of re-entering everything. Work is also saved automatically in the browser.",
+    "The limits are stated plainly: everything runs in the browser, the logo is never uploaded, and there is no account. The PDF here is a save from the print dialog, not a production print file with crop marks and bleed.",
+    "Analysis: that limit should be said to the client clearly. A page-based guide is excellent for quick handover and small to mid-size projects, while a project needing a controlled print file needs a print designer, not a web page."
+   ]
+  },
+  {
+   "h": "Practical steps for a good handover",
+   "p": [
+    "Start with the brand name, mission, vision and values, because everything after them builds on them. A guide that starts with colours ends with a palette and no reason.",
+    "Upload the logo at the best quality you have, preferably a transparent PNG. The white and black versions the tool generates depend on the original's quality.",
+    "Take colours from the logo first, then adjust by hand if needed. Extracted colour keeps consistency; manual adjustment keeps the code right for print.",
+    "Write two sentences the brand says and two it never says. That is the smallest step and the most used after handover.",
+    "Export HTML, PDF and ZIP, save the JSON, and send the client one organised file instead of scattered links.",
+    "Analysis: the tool's value is not that it produces a guide, but that it forces you to answer the questions most designers skip under time pressure: minimum size, contrast, and what the brand never says."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The brand guidelines generator produces a full guidelines page in seven steps: brand, logo, colours, typography, voice, style and export.",
+    "It carries all four colour codes plus WCAG contrast, free Arabic and English fonts, application mockups, nine social sizes, and exports HTML, PDF, ZIP and JSON.",
+    "It runs in the browser with no upload and no account, suits quick handover and small to mid-size projects, and states its limits clearly around production print files."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "How do guidelines differ from an identity handover page?",
+   "The handover page is a quick summary of the logo and colours; guidelines add fonts, brand personality, mockups and social sizes. This tool produces the full guidelines."
+  ],
+  [
+   "Are logos uploaded to a server?",
+   "No. Everything runs in the browser, the logo is never uploaded or stored, and there is no account."
+  ],
+  [
+   "What do I get on export?",
+   "An HTML page, a print view to save as PDF, a ZIP with the logo as PNG versions, mockups, social files and a CSS colour file, and a JSON project file."
+  ],
+  [
+   "Does it support Arabic fonts?",
+   "Yes: Cairo, IBM Plex Sans Arabic, Tajawal, Almarai, Noto Kufi Arabic, Readex Pro, El Messiri, Changa, Amiri and Noto Naskh Arabic."
+  ],
+  [
+   "Can I continue later?",
+   "Work is saved automatically in the browser, and you can also save it as JSON and reopen it any time."
+  ],
+  [
+   "Is it free?",
+   "Yes, free to use with no sign-up."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Brand guidelines generator (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/brand-handover/"
+  },
+  {
+   "t": "Brand guidelines generator (English)",
+   "u": "https://mkelwayzy.vercel.app/en/brand-handover/"
+  }
+ ],
+ "words": 1223
+}

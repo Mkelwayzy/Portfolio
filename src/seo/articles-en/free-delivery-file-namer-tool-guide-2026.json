@@ -1,0 +1,124 @@
+{
+ "slug": "free-delivery-file-namer-tool-guide-2026",
+ "title": "Delivery File Naming: How to End final_final2 for Good With a Free Tool",
+ "desc": "A practical guide to the free delivery file namer: name pattern, separator, version and date, Arabic-to-Latin conversion, a rename script and a ZIP sorted into folders, with a worked example.",
+ "kw": "file naming, client delivery files, file names, free design tools, file organisation, rename script",
+ "imgAlt": "Article cover: tidy file names on a dark ground",
+ "cat": "Free tools",
+ "accent": "#3b6cf6",
+ "lead": "Every designer has handed a client a file called final_final2.png at least once. The problem is not the name itself but what it means: the client does not know which copy to open, you do not know which one you sent, and the right version disappears among dozens of files. The delivery file namer on this site fixes that with one logic: a name built from client, project, asset, variant, version and date, repeated for every file in the delivery. This is a practical guide to using it, based on the tool's own page and the script that runs it, not on guesswork.",
+ "sections": [
+  {
+   "h": "The problem it solves",
+   "p": [
+    "Files arrive from different places: an export from Illustrator, an image from Photoshop, a PDF from InDesign, a font from a supplier. Each source names things its own way, and the result is a delivery folder where nothing matches.",
+    "The damage does not stop at appearance. The client opens the wrong copy, or asks for a change to a file you no longer remember, or sends something back under a new name and the copies multiply. Every minute of that loop is unpaid time.",
+    "A consistent name fixes it because it answers four questions in one line: whose file this is, which project, what kind of asset, and which version."
+   ]
+  },
+  {
+   "h": "What you enter before any file",
+   "p": [
+    "The tool starts with three fields: client name, project name, then a name pattern. There are three patterns: client-project-asset-variant-version-date, project-asset-variant-version, or client-asset-date.",
+    "Then you pick a separator: hyphen, underscore or none, and a letter case: lowercase, capitalised first letter, or keep as typed.",
+    "On the same row sit three switches: add date (YYYYMMDD), a version number, and convert Arabic letters to Latin.",
+    "The first pattern suits most deliveries because it carries everything the client needs. The second helps when one project has many files for a single client. The third is for quick deliveries that need no version number."
+   ]
+  },
+  {
+   "h": "What happens when you add files",
+   "p": [
+    "When you add your files, the tool reads each name and pulls out two parts: the asset and the variant. Words such as dark, light, white, black, mono, icon, primary, secondary, horizontal, vertical, stacked, transparent, cmyk, rgb, print, web and color are split out automatically and placed in the variant field.",
+    "Leftovers such as v1, final, copy or (1) are stripped from the name, because they describe a save history rather than the file.",
+    "You can then edit the asset and variant of every row by hand, and the new name appears under the row as you type. That matters because automation proposes and you decide.",
+    "The files themselves are never uploaded: names are built in your browser and the files stay on your machine. No account, no sign-up."
+   ]
+  },
+  {
+   "h": "The three warnings",
+   "p": [
+    "The tool shows warnings in a separate box: a name longer than 100 characters, a duplicate name (the tool adds a number automatically), and an empty asset name.",
+    "These look small but they prevent real failures. Some systems, email clients and upload services reject or truncate long names, and a duplicate name means one file will overwrite another when both land in the same folder.",
+    "When nothing is wrong, the tool says plainly that all names look safe. That is a useful confirmation before delivery, not a verdict on the design."
+   ]
+  },
+  {
+   "h": "A worked example (made-up data)",
+   "p": [
+    "Take a made-up client called Nour Bookshop, a project called identity, a file named logo-dark.png, version 1, today's date, a hyphen separator and lowercase.",
+    "With the first pattern the name comes out as nour-bookshop-identity-logo-dark-v01-20261203.png. This example is invented for illustration and is not a real client's data.",
+    "Notice what the name carries: the client, the project, that the asset is a logo, that it is the dark variant, that it is version one, and the delivery date. Six questions in one name.",
+    "Add a second file with the same name and the tool appends a number and warns you about the duplicate, so you see immediately that two files claim the same identity."
+   ]
+  },
+  {
+   "h": "Arabic letters: when to convert",
+   "p": [
+    "The convert option turns Arabic words inside the name into Latin letters, with a dictionary for common words such as city and business names and handling for the definite article.",
+    "The reason is practical: some systems, email clients and upload services struggle with Arabic file names, and they can arrive at a client on another system as garbled characters.",
+    "The conversion is optional and can be switched off when the client is Arabic-speaking and works on a system that handles Arabic. The choice is yours; the tool does not impose it.",
+    "Analysis: in Arabic-language delivery the better practice is a Latin file name with the Arabic title inside the design. The file has to work on any system; the title has to read correctly to the person."
+   ]
+  },
+  {
+   "h": "Export: four routes",
+   "p": [
+    "The tool gives four outputs: copy the name list as text, download a CSV, download a rename script for Windows (.bat) or Mac and Linux (.sh), and download a ZIP of renamed copies.",
+    "The script is the cleanest route, because a browser cannot rename your original files for security reasons. The script runs on your machine and you run it yourself after reading it.",
+    "The ZIP helps when you want to send the delivery ready to open. It has an option to sort files into folders by type, such as Vector, Raster, Source, PDF and Fonts, so the client lands in one organised folder.",
+    "The site states one practical limit: the ZIP is built in memory, so for large files it recommends the rename script instead."
+   ]
+  },
+  {
+   "h": "How to use it on a real delivery",
+   "p": [
+    "First, settle the client and project names once, and write them the way you want the client to see them, not the way you write them in your own notes.",
+    "Second, add every delivery file in one go rather than in batches. The full list is what reveals duplicates and long names before sending.",
+    "Third, review the variant field on each file. The automation catches dark and light, but it cannot tell logo-horizontal from logo-stacked if the file name never said so.",
+    "Fourth, read the warnings, download the script or the ZIP, then send the client one folder with consistent names.",
+    "Analysis: that order is the tool's real value. Naming is not cosmetic work at the end of a project but a decision taken before export that saves hours of correspondence afterwards."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The delivery file namer builds each name from client, project, asset, variant, version and date, with three patterns, three letter cases and an Arabic-to-Latin option.",
+    "It runs in the browser, never uploads your files, and exports a name list, CSV, a rename script and a ZIP sorted into folders.",
+    "The real benefit is not a professional look but that the client finds the right file first time, and you stop sending the latest version three times."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Does the tool upload my files?",
+   "No. Names are built in your browser, the files stay on your machine, and there is no account or sign-up."
+  ],
+  [
+   "Does it rename the files on my computer?",
+   "A browser cannot rename your original files. You get a rename script to run yourself, or a ZIP of renamed copies."
+  ],
+  [
+   "Why convert Arabic letters to Latin?",
+   "Some systems, email clients and upload services struggle with Arabic names. Converting makes the name safe anywhere, and you can switch it off."
+  ],
+  [
+   "How does it sort files into folders?",
+   "The ZIP option sorts files into folders by type: Vector, Raster, Source, PDF, Fonts and others."
+  ],
+  [
+   "Is it free?",
+   "Yes, free to use on the site with no sign-up."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Delivery file namer (Arabic)",
+   "u": "https://mkelwayzy.vercel.app/file-namer/"
+  },
+  {
+   "t": "Delivery file namer (English)",
+   "u": "https://mkelwayzy.vercel.app/en/file-namer/"
+  }
+ ],
+ "words": 1106
+}
