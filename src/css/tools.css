@@ -1099,3 +1099,10 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 
 /* Follow-up tool: chips that start from a saved pricing quote */
 .fu-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+
+/* Hub: private summary of what the browser already holds */
+.hub-mine { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--tk-ink-soft); }
+.hub-mine span:first-child { opacity: .8; }
+.hub-mine a { color: var(--tk-ink); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--tk-acc) 45%, transparent); padding-bottom: 1px; }
+.hub-mine a b { color: var(--tk-acc-2); }
+.hub-mine .sep { margin: 0 8px; opacity: .5; }

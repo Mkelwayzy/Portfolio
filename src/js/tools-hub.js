@@ -82,3 +82,35 @@
   if (ib) ib.onclick = function () { if (dp) { dp.prompt(); dp.userChoice.then(function () { dp = null; ib.hidden = true; }); } };
   window.addEventListener("appinstalled", function () { if (ib) ib.hidden = true; });
 })();
+/* Hub: a private line about what the browser already holds (quotes, installments due) */
+(function () {
+  var box = document.getElementById("hubMine"); if (!box) return;
+  var en = (document.documentElement.lang || "ar").slice(0, 2) === "en";
+  function rd(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function pd(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addM(d, k) { var y = d.getFullYear(), m = d.getMonth() + k, dim = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(d.getDate(), dim)); }
+  var parts = [], quotes = rd("mk-pricing-quotes-v1");
+  if (Array.isArray(quotes) && quotes.length) {
+    var n = quotes.length, qAr = n === 1 ? "عرض محفوظ واحد" : n === 2 ? "عرضان محفوظان" : n <= 10 ? "<b>" + n + "</b> عروض محفوظة" : "<b>" + n + "</b> عرضاً محفوظاً";
+    var qEn = "<b>" + n + "</b> " + (n === 1 ? "saved quote" : "saved quotes");
+    parts.push('<a href="' + (en ? "/en/pricing/" : "/pricing/") + '">' + (en ? qEn : qAr) + "</a>");
+  }
+  var inst = rd("mk-inst-v1");
+  if (Array.isArray(inst) && inst.length) {
+    var now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), soon = 0;
+    inst.forEach(function (x) {
+      if (!x || !x.s || !(x.m >= 1)) return;
+      var st = pd(x.s), paid = 0;
+      for (var k = 0; k < x.m; k++) if (addM(st, k) <= t) paid++;
+      if (paid < x.m) { var nx = addM(st, paid); if (Math.round((nx - t) / 86400000) <= 7) soon++; }
+    });
+    if (soon) {
+      var iAr = soon === 1 ? "دفعة واحدة مستحقة هذا الأسبوع" : soon === 2 ? "دفعتان مستحقتان هذا الأسبوع" : soon <= 10 ? "<b>" + soon + "</b> دفعات مستحقة هذا الأسبوع" : "<b>" + soon + "</b> دفعة مستحقة هذا الأسبوع";
+      var iEn = "<b>" + soon + "</b> " + (soon === 1 ? "payment due this week" : "payments due this week");
+      parts.push('<a href="' + (en ? "/en/installments-tracker/" : "/installments-tracker/") + '">' + (en ? iEn : iAr) + "</a>");
+    }
+  }
+  if (!parts.length) return;
+  box.innerHTML = "<span>" + (en ? "On this device:" : "على هذا الجهاز:") + "</span> " + parts.join('<span class="sep">·</span>');
+  box.hidden = false;
+})();
