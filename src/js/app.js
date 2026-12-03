@@ -106,7 +106,7 @@
       behanceUrl: "https://www.behance.net/Mkelwayzy",
       socialHandle: "Behance & Socials (@MKELWAYZY)",
       primaryColor: "#111214",
-      bgColor: "#D9DADB",
+      bgColor: "#FFFFFF",
       mutedColor: "#5A5C60",
       customLogoDataUrl: "",
       customLogoText: ""
@@ -612,7 +612,7 @@
     function applyCmsThemeAndContact() {
       // Apply Brand Colors via CSS Variables
       document.documentElement.style.setProperty("--brand-primary", cmsConfig.primaryColor || "#111214");
-      document.documentElement.style.setProperty("--brand-bg", cmsConfig.bgColor || "#D9DADB");
+      document.documentElement.style.setProperty("--brand-bg", cmsConfig.bgColor || "#FFFFFF");
       document.documentElement.style.setProperty("--brand-muted", cmsConfig.mutedColor || "#5A5C60");
 
       // Apply Custom Logo or Default Signature SVG

@@ -5,17 +5,17 @@
    ============================================================ */
 
 :root {
-  --tk-bg: #f1eade;
-  --tk-bg-top: #fbf6ec;
-  --tk-surface: #fffdf8;
-  --tk-surface-2: #f7f0e3;
-  --tk-surface-3: #ece1cf;
-  --tk-line: #e3d8c4;
-  --tk-line-2: #cbbca1;
+  --tk-bg: #ffffff;
+  --tk-bg-top: #ffffff;
+  --tk-surface: #ffffff;
+  --tk-surface-2: #f6f6f7;
+  --tk-surface-3: #ececee;
+  --tk-line: #e1e2e5;
+  --tk-line-2: #c6c8cd;
   --tk-ink: #17130f;
   --tk-ink-soft: #33291f;
-  --tk-mut: #6b6053;
-  --tk-mut-2: #918675;
+  --tk-mut: #5c5e63;
+  --tk-mut-2: #717378;
   --tk-acc: #b4472a;
   --tk-acc-2: #8d3520;
   --tk-acc-soft: #f6e4da;
@@ -48,7 +48,7 @@ html[data-theme="dark"] {
   --tk-surface-3: #2c261e;
   --tk-line: #342d24;
   --tk-line-2: #4b4236;
-  --tk-ink: #f7f1e6;
+  --tk-ink: #f7f7f8;
   --tk-ink-soft: #e4dac9;
   --tk-mut: #b3a794;
   --tk-mut-2: #8b8071;
@@ -1179,17 +1179,17 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .sz-head h2{font-size:.95rem;margin:0}
 .sz-mini{display:flex;gap:6px}
 .sz-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sz-preset{display:grid;gap:2px;text-align:start;border:1px solid rgba(17,18,20,.12);background:#faf8f4;border-radius:12px;padding:9px 10px;font:inherit;cursor:pointer}
+.sz-preset{display:grid;gap:2px;text-align:start;border:1px solid rgba(17,18,20,.12);background:#f7f7f8;border-radius:12px;padding:9px 10px;font:inherit;cursor:pointer}
 .sz-preset b{font-size:.8rem;line-height:1.25}
 .sz-preset span{font-size:.72rem;color:rgba(17,18,20,.55);font-variant-numeric:tabular-nums}
-.sz-preset.on{border-color:#111214;background:#111214;color:#f6f2ea}
+.sz-preset.on{border-color:#111214;background:#111214;color:#f7f7f8}
 .sz-preset.on span{color:rgba(246,242,234,.7)}
 .sz-custom{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .sz-lbl{font-size:.82rem;color:rgba(17,18,20,.7)}
 .sz-num{width:78px;padding:7px 9px;border:1px solid rgba(17,18,20,.16);border-radius:9px;font:inherit;font-size:.85rem}
 .sz-modes{display:grid;gap:8px}
-.sz-mode{text-align:start;border:1px solid rgba(17,18,20,.12);background:#faf8f4;border-radius:12px;padding:10px 12px;font:inherit;font-size:.84rem;cursor:pointer}
-.sz-mode.on{border-color:#111214;background:#111214;color:#f6f2ea}
+.sz-mode{text-align:start;border:1px solid rgba(17,18,20,.12);background:#f7f7f8;border-radius:12px;padding:10px 12px;font:inherit;font-size:.84rem;cursor:pointer}
+.sz-mode.on{border-color:#111214;background:#111214;color:#f7f7f8}
 .sz-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sz-color{width:42px;height:30px;border:1px solid rgba(17,18,20,.16);border-radius:8px;background:none;padding:2px}
 .sz-sel{padding:7px 9px;border:1px solid rgba(17,18,20,.16);border-radius:9px;font:inherit;font-size:.85rem;background:#fff}
@@ -1222,13 +1222,13 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .hf{display:grid;gap:14px}
 .sz-name{flex:1;min-width:0;padding:8px 10px;border:1px solid rgba(17,18,20,.16);border-radius:9px;font:inherit;font-size:.86rem}
 .hf-list{display:grid;gap:10px}
-.hf-item{display:grid;gap:6px;padding:10px;border:1px solid rgba(17,18,20,.1);border-radius:12px;background:#faf8f4}
+.hf-item{display:grid;gap:6px;padding:10px;border:1px solid rgba(17,18,20,.1);border-radius:12px;background:#f7f7f8}
 .hf-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .hf-top span{font-size:.74rem;color:rgba(17,18,20,.55);white-space:nowrap}
 .hf-slot{width:100%}
-.hf-dest{font-size:.72rem;color:#7a6f63}
+.hf-dest{font-size:.72rem;color:#686a6f}
 .hf-check{display:grid;gap:6px}
-.hf-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border-radius:9px;background:#f7f5f0}
+.hf-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border-radius:9px;background:#f7f7f8}
 .hf-row b{font-size:.8rem}
 .hf-state{font-size:.72rem;color:rgba(17,18,20,.6);white-space:nowrap}
 .hf-row.missing{background:#fdf3ef}
@@ -1252,7 +1252,7 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .co-root{display:block}
 .co{display:grid;gap:14px}
 .co>*{min-width:0}
-.co-view{position:relative;border:1px solid rgba(17,18,20,.1);border-radius:16px;background:repeating-conic-gradient(#e3e0da 0 25%,#f7f5f0 0 50%) 0 0/18px 18px;overflow:hidden;display:grid;place-items:center;min-height:220px}
+.co-view{position:relative;border:1px solid rgba(17,18,20,.1);border-radius:16px;background:repeating-conic-gradient(#e3e0da 0 25%,#f7f7f8 0 50%) 0 0/18px 18px;overflow:hidden;display:grid;place-items:center;min-height:220px}
 .co-view canvas{max-width:100%;height:auto;display:block}
 .co-badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(17,18,20,.75);color:#fff;font-size:.7rem;padding:3px 9px;border-radius:999px;z-index:1}
 .co-sw{display:inline-flex;border:1px solid rgba(17,18,20,.16);border-radius:999px;overflow:hidden;background:#fff}
