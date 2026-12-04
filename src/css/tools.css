@@ -1372,3 +1372,7 @@ html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom))
 .inc-item-st.ok { color: var(--tk-acc); border-color: color-mix(in srgb, var(--tk-acc) 35%, var(--tk-line)); }
 .inc-item-a { display: flex; gap: 8px; margin-top: 10px; }
 .inc-item-a .pc-t { flex: 1 1 auto; min-height: 40px; font-size: 13.5px; }
+
+/* income tracker: the late warning carries its own reminder button */
+.pc-smart.warn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.inc-late-i { display: block; margin-top: 2px; }

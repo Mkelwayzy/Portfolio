@@ -31,6 +31,7 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function daysWord(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; }
   function rate(c) { if (c === "EGP") return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
   P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
   var F = { c: "", a: "", cur: "EGP", d: iso(new Date()), s: "paid", n: "" }, M = iso(new Date()).slice(0, 7), err = "";
@@ -156,7 +157,22 @@
       out.appendChild(grid);
       var od = [], tnow = new Date();
       P.forEach(function (x) { if (x.s !== "pending") return; var dd = new Date(x.d + "T00:00:00"); var days = Math.floor((tnow - dd) / 86400000); if (days >= 14) od.push({ x: x, days: days }); });
-      if (od.length) { od.sort(function (a, b) { return b.days - a.days; }); var ob = el("p", "pc-smart warn", (en ? "Late: " : "متأخر: ") + od.slice(0, 3).map(function (o) { return o.x.c + " (" + o.days + (en ? " days" : " يوم") + ")"; }).join(" · ") + (od.length > 3 ? " +" + (od.length - 3) : "") + (en ? " — send a reminder from the follow-up messages tool." : " — أرسل تذكيراً من أداة رسائل المتابعة.")); out.appendChild(ob); }
+      if (od.length) {
+        od.sort(function (a, b) { return b.days - a.days; });
+        var ob = el("div", "pc-smart warn");
+        if (en) ob.appendChild(el("span", "", "Late: " + od.slice(0, 3).map(function (o) { return o.x.c + " (" + daysWord(o.days) + ")"; }).join(" · ") + (od.length > 3 ? " +" + (od.length - 3) : "")));
+        else {
+          ob.appendChild(el("span", "", "متأخر:"));
+          od.slice(0, 3).forEach(function (o) { var ln = el("span", "inc-late-i", o.x.c + " · " + daysWord(o.days)); ln.setAttribute("dir", "auto"); ob.appendChild(ln); });
+          if (od.length > 3) ob.appendChild(el("span", "inc-late-i", "+" + (od.length - 3)));
+        }
+        if (window.BZP && BZP.sendData) {
+          var rem = el("button", "pc-t", en ? "Send a payment reminder" : "أرسل تذكير سداد"); rem.type = "button"; rem.style.marginTop = "10px";
+          rem.onclick = function () { var o0 = od[0].x; BZP.sendData("late-fee", { t: "late", c: o0.c, amt: o0.a, u: o0.cur, due: o0.d }); };
+          ob.appendChild(rem);
+        }
+        out.appendChild(ob);
+      }
       var chm = months().filter(function (m) { return m !== "all"; }).slice(0, 6).reverse();
       if (P.length) {
         var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += x.a * r; else pend += x.a * r; }); return { m: m, rec: rec, pend: pend }; });
