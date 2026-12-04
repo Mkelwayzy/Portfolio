@@ -1344,4 +1344,4 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 }
 
 /* while a shared quote is open, the floating menu and the All tools pill would sit over the approve and PDF buttons */
-html.ql-open .mfab, html.ql-open .toolback { display: none; }
+html.ql-open .mfab, html.ql-open .toolback, html.ql-open .tb-sp { display: none; }
