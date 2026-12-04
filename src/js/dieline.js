@@ -6,6 +6,10 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     tpl: "Template", tBox: "Straight tuck-end box", tRte: "Reverse tuck-end box", tSleeve: "Sleeve (open ends)", tLabel: "Flat label", tHint: "Pick a template. Each picture is the real flat shape of that template.",
+    tBoxD: "One piece, tuck flap top and bottom, glue flap on one long edge. Glued into a tube, opens from one end.",
+    tRteD: "Same one-piece carton, but the top tuck is on one face and the bottom tuck on the opposite face.",
+    tSleeveD: "A tube with no tuck flaps, open at both ends. Slides over a tray or an inner box.",
+    tLabelD: "A single rectangle with bleed and safe margin, for a jar, bottle or sticker sheet.",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
     job: "Job name", printerName: "Printer name",
     d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
@@ -30,6 +34,10 @@
     ppi: "effective resolution", lowRes: "below 200 ppi, will print soft", small: "no art placed", printerNC: "Printer dieline is loaded as a reference. Its lines were not measured."
   } : {
     tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tRte: "علبة بلسان عكسي", tSleeve: "سليف (غلاف مفتوح الطرفين)", tLabel: "ليبل مسطح", tHint: "اختر قالباً. كل صورة هي الشكل المسطح الحقيقي لذلك القالب.",
+    tBoxD: "قطعة واحدة، لسان طي أعلى وأسفل ولسان غراء على أحد الجانبين الطويلين. تُلصق أنبوباً وتُفتح من جهة واحدة.",
+    tRteD: "نفس العلبة، لكن لسان الأعلى على وجه ولسان الأسفل على الوجه المقابل.",
+    tSleeveD: "أنبوب بلا ألسنة طي، مفتوح من الجهتين، ينزلق على صينية أو علبة داخلية.",
+    tLabelD: "مستطيل واحد بهوامش قص وأمان، لبرطمان أو زجاجة أو ورقة استيكرات.",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
     job: "اسم الشغل", printerName: "اسم المطبعة",
     d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
@@ -646,14 +654,19 @@
 
     card.appendChild(el("b", "", T.tpl)); card.appendChild(el("p", "co-note", T.tHint));
     var pk = el("div", "dl-pick");
+    var tName = function (id) { return id === "box" ? T.tBox : id === "rte" ? T.tRte : id === "sleeve" ? T.tSleeve : T.tLabel; };
+    var tDesc = function (id) { return id === "box" ? T.tBoxD : id === "rte" ? T.tRteD : id === "sleeve" ? T.tSleeveD : T.tLabelD; };
     TPLS.forEach(function (id) {
       var bt = el("button", "dl-tp" + (S.tpl === id ? " on" : ""), ""); bt.type = "button"; bt.setAttribute("aria-pressed", S.tpl === id ? "true" : "false");
+      bt.setAttribute("aria-label", tName(id) + ". " + tDesc(id));
+      bt.title = tName(id) + ". " + tDesc(id);
       var tc = document.createElement("canvas"); tc.width = 160; tc.height = 120; tc.setAttribute("aria-hidden", "true"); drawThumb(tc, id); bt.appendChild(tc);
-      bt.appendChild(el("span", "", id === "box" ? T.tBox : id === "rte" ? T.tRte : id === "sleeve" ? T.tSleeve : T.tLabel));
+      bt.appendChild(el("span", "", tName(id)));
       bt.addEventListener("click", function () { S.tpl = id; save(); render(); });
       pk.appendChild(bt);
     });
     card.appendChild(pk);
+    card.appendChild(el("p", "co-note", tDesc(S.tpl)));
 
     card.appendChild(field(T.w + " (" + T.mm + ")", "W"));
     card.appendChild(field(T.h + " (" + T.mm + ")", "H"));
