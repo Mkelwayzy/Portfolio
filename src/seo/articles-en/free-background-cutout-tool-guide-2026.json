@@ -1,0 +1,119 @@
+{
+ "slug": "free-background-cutout-tool-guide-2026",
+ "title": "Background Cutout: A Transparent PNG of a Person, in Your Browser",
+ "desc": "A practical guide to the free background cutout tool: one photo of a person, an engine that runs in the browser, transparent or white background, a PNG at the original dimensions, and its limits.",
+ "kw": "background removal, cutout, transparent PNG, product photos, free design tools, MediaPipe",
+ "imgAlt": "Article cover: a cut-out person on a transparent background over a dark ground",
+ "cat": "Free tools",
+ "accent": "#3b6cf6",
+ "lead": "Cutting out a background used to mean minutes in design software: select, refine the edges, then clean up hair and detail. The background cutout tool on this site does it in the browser: give it a photo with a person and get a transparent PNG at the original dimensions. No upload to a server, no account, and the engine runs on your machine. This is a practical guide to what the tool does, from its page and the script that runs it, including its stated limits.",
+ "sections": [
+  {
+   "h": "The problem: a background that eats the photo",
+   "p": [
+    "A product or portrait photo usually arrives from the client with a busy background: an office, a wall, a street. For a post or a page it needs a clean or transparent background.",
+    "Doing it by hand is slow and the result varies by whoever did it. A fast automatic result often gives hard edges that look scissor-cut.",
+    "This tool takes the middle road: a cutout model running in the browser, good enough for ordinary photos of people in posts and presentations.",
+    "The tool is free and runs in the browser: the <a href=\"/en/cutout/\">background cutout</a>, one photo at a time, with no account and no upload."
+   ]
+  },
+  {
+   "h": "What you add and choose",
+   "p": [
+    "One photo at a time: PNG, JPG or WebP. The tool is tuned for photos of people, and its page says so.",
+    "After the cutout you choose the background: transparent or white. Transparent downloads as a PNG that keeps transparency, and white helps when the image sits on a light background where transparency is not supported.",
+    "You get a before and after preview before downloading, which is the most important step: an automatic cutout needs a human look before use."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "p": [
+    "The steps in order, and what you get at each:",
+    "The first use downloads the cutout engine (about 12 MB), and after that it works offline. The tool's page says so, and it is why the first photo takes longer than the next."
+   ],
+   "ol": [
+    "Add a photo with a person: drop it in or choose it from your device.",
+    "Wait for the engine on first use, then wait for the cutout to finish.",
+    "Check the preview: compare before and after at the hair, the edges and the hands, where automatic cutouts tend to fail.",
+    "Choose the background: transparent or white.",
+    "Download the PNG, at the same dimensions as the original.",
+    "If the result is not good enough, pick another photo with a calmer background or clearer light instead of trying to repair the cutout."
+   ]
+  },
+  {
+   "h": "What you get at the end",
+   "p": [
+    "A PNG with a transparent or white background, at the original dimensions, ready to sit on any background in the design.",
+    "The important part is that the file leaves your machine directly, with no copy on a server and no account, which matters to anyone working on unpublished client photos."
+   ]
+  },
+  {
+   "h": "The limits, and what the tool does not do",
+   "p": [
+    "The tool is tuned for people. If it finds no clear person in the photo it says so and asks you to check the preview before downloading, which is an honest statement of the model's limit.",
+    "The engine runs Google's MediaPipe model under the Apache-2.0 licence and loads from the internet on first use. With no connection on that first run, the cutout does not work and the tool says so.",
+    "There is no fine edge work, no manual selection and no layers. Anyone needing a precise cutout for a large advertising image needs design software, not a web page.",
+    "It also cuts one photo at a time and keeps no history of what you have cut out."
+   ]
+  },
+  {
+   "h": "When it helps and when it does not",
+   "p": [
+    "It helps with post images, team photos, quote presentations, illustrations inside an article, and when you need a person on the brand colour quickly.",
+    "It does not help with product photos that are not people, images needing hair-level precision, or large print.",
+    "Analysis: its best use is quick work that does not deserve a design-software session. Work that will be printed, or will stay for years, makes the hour spent on a manual cutout the cheaper option.",
+    "One technical detail matters to anyone reading about safety: the engine is a machine-learning model running on your machine through WebAssembly, not a service you send the photo to. That means cutout quality depends on how clear the original is, not on internet speed after the first load.",
+    "It also explains why results vary more between photos than cloud services do: the model is small enough to run in a browser, so it loses some precision on loose hair or backgrounds close to the colour of the person’s clothes.",
+    "The practical rule: a photo with clear front lighting and a background unlike the clothing gives a better result than a beautiful photo with a complicated background."
+   ]
+  },
+  {
+   "h": "The Arabic angle: client photos, speed and privacy",
+   "p": [
+    "Most free background removers upload the photo to their server. For many clients in the region, a person's photo before a campaign is published can be sensitive, and uploading it to an unknown service is not a small decision.",
+    "This tool runs in the browser, and that is a practical advantage rather than a technical one: the photo never leaves the device, so it works on images that have not been published yet.",
+    "The cost is a result less precise than a paid cloud service, a fair trade for most social media work."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The background cutout takes one photo of a person and returns a PNG with a transparent or white background at the original dimensions, with the engine running in the browser and nothing uploaded.",
+    "Its limits: tuned for people, needs a connection on first use, and offers no manual selection or fine edge work.",
+    "The better practice is to check the preview at the hair and edges before downloading, and to choose a well-lit original instead of repairing a weak result."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Are my photos uploaded to a server?",
+   "No. The cutout runs in your browser and the photo never leaves your device."
+  ],
+  [
+   "Does it work offline?",
+   "After the first use, yes, because the engine (about 12 MB) loads once. The first run needs a connection."
+  ],
+  [
+   "Does it cut any photo or only people?",
+   "It is tuned for photos of people, and when it finds no clear person it warns you to check the preview."
+  ],
+  [
+   "What format comes out?",
+   "A PNG at the original dimensions, with a transparent or white background."
+  ],
+  [
+   "Is it suitable for large print?",
+   "No. For print or large advertising images you need a manual cutout in design software."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "أداة قص الخلفية (عربي)",
+   "u": "https://mkelwayzy.vercel.app/cutout/"
+  },
+  {
+   "t": "Background cutout (English)",
+   "u": "https://mkelwayzy.vercel.app/en/cutout/"
+  }
+ ]
+}

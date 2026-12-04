@@ -1,0 +1,118 @@
+{
+ "slug": "free-social-size-pack-tool-guide-2026",
+ "title": "Social Size Pack: One Design File Out to Every Platform Size",
+ "desc": "A practical guide to the free social size pack tool: ready sizes and a custom one, fill-and-crop or whole design with a background, format and quality, an optional KB cap, a ZIP download, and its limits.",
+ "kw": "social media sizes, platform exports, Instagram, LinkedIn, free design tools, size pack",
+ "imgAlt": "Article cover: frames of different sizes on a dark ground",
+ "cat": "Free tools",
+ "accent": "#3b6cf6",
+ "lead": "Every platform wants a different size, and the designer exports the same design six times, each at a new dimension. The social size pack tool on this site takes one design file and returns every required size in a single ZIP, with a choice between filling the frame or showing the whole design over a background. Everything runs in the browser and the file never leaves your machine. This is a practical guide to what the tool does, from its page and the script that runs it.",
+ "sections": [
+  {
+   "h": "The problem: one design, ten sizes",
+   "p": [
+    "A good design is made once and exported ten times. Each platform has a different ratio, each ratio needs a different crop, and the designer ends up rebuilding the composition by hand at every size.",
+    "The second problem is that the sizes themselves change, and the designer keeps the list in a file or in memory. Get one wrong and the design ships cropped or with an odd margin.",
+    "The tool gathers the decision in one place: ready sizes, a custom size when you need one, then build the pack and download it.",
+    "The tool is free and runs in the browser: the <a href=\"/en/sizepack/\">social size pack</a>, one file at a time, and the file is never uploaded."
+   ]
+  },
+  {
+   "h": "What you add and choose",
+   "p": [
+    "You add one design file: PNG, JPG, WebP or GIF. One file is enough; the pack is built from it.",
+    "Then you pick sizes from a ready list covering Instagram (post, portrait, story and reels), Facebook (post and cover), LinkedIn (post and banner), X, YouTube (thumbnail), Pinterest, the website share card, the website hero, and A4 at 300dpi. You can also add a custom width and height.",
+    "Then the fill method: fill and crop with no empty edges, or the whole design with a background filling the edges. Below that come the format, the JPEG quality, and an optional maximum file size in kilobytes."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "p": [
+    "The steps in order, and what you get at each:",
+    "The choice most people get wrong is the fill method. Fill and crop gives a full frame but cuts the edges of the design; whole design keeps every element and adds a background. It depends on the design: a centred logo survives a crop, text near the edge does not."
+   ],
+   "ol": [
+    "Add the design file: drop it in or choose it from your device.",
+    "Pick the sizes you need from the list, or press All to build every size at once.",
+    "Add a custom size with width and height if the platform you want is not listed.",
+    "Choose the fill method: fill and crop, or whole design with a background colour.",
+    "Choose the format and JPEG quality, and set a maximum file size if the platform caps it.",
+    "Press Build the pack, check the file list and their dimensions, then download everything as one ZIP."
+   ]
+  },
+  {
+   "h": "What you get at the end",
+   "p": [
+    "A list of files, each at its exact size, with a marker saying the size matches exactly. That marker matters because it turns doubt into confirmation before the client sees it.",
+    "If you set a size cap and a file cannot reach it at the lowest quality, the tool says so instead of passing along a file larger than allowed.",
+    "The final download is a single ZIP carrying the whole pack, so the client gets one organised file instead of ten messages."
+   ]
+  },
+  {
+   "h": "The limits, and what the tool does not do",
+   "p": [
+    "The tool does not redesign the composition per size. It crops or fills; it does not move elements. A design needing a different composition for a portrait ratio needs a second design, not an export.",
+    "PNG keeps transparency, while JPEG fills the background with the chosen colour. Anyone needing transparency in every size picks PNG.",
+    "The tool does not rename files into final delivery names or sort them into folders by type; that is what the delivery file namer and the client handoff pack are for.",
+    "It keeps no history of previous packs, and the file is never uploaded to a server.",
+    "One size in the list deserves a note: A4 at 300dpi means a file sized for paper rather than screen, and its pixel dimensions are far larger than any social size. Using it for a post gives a heavy file for nothing, and using a screen size for print gives a blocky image."
+   ]
+  },
+  {
+   "h": "When it helps and when it does not",
+   "p": [
+    "It helps when a client hands you one design and asks for every social size, when preparing a campaign for several platforms, and when you need a website share image at the right size.",
+    "It does not help when the design itself does not work at other ratios: a crowded portrait design does not become a good square post by cropping.",
+    "Analysis: the difference between a designer using this well and one using it fast is a single question: does the design survive the crop? If the answer is no, the fix is a second design, not a size pack."
+   ]
+  },
+  {
+   "h": "The Arabic angle: handing over a whole campaign",
+   "p": [
+    "In the local market, many requests come from a small business owner asking for social designs with no sizes specified. The pack becomes a way to manage expectations: hand over every size at once, and they will not come back a week later asking for one you forgot.",
+    "The practical lesson is to put sizes into the quote from the start: how many designs, how many sizes each, and the repeated negotiation stops.",
+    "And when working with whoever runs the accounts, one pack in one language saves a lot of messages: one file, named sizes, a clear format."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The size pack tool takes one design file and returns the ready platform sizes or a custom one, using fill-and-crop or the whole design over a background, with format, quality and a size cap, then one ZIP.",
+    "Its limits are that cropping does not recompose, transparency needs PNG, and naming and folder sorting belong to other tools.",
+    "The real benefit is handing over a whole campaign in one go instead of exporting the same design again every week."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Do I need more than one design file?",
+   "No. One file is enough and the whole pack is built from it at different sizes."
+  ],
+  [
+   "What is the difference between fill and crop and whole design?",
+   "Fill and crop fills the frame and cuts the edges of the design; whole design keeps every element and adds a background colour for the edges."
+  ],
+  [
+   "Are my files uploaded?",
+   "No. Drawing, compression and the ZIP all happen in the browser, and the file never leaves your device."
+  ],
+  [
+   "Can I cap the file size?",
+   "Yes, an optional field in kilobytes. If a file cannot reach it at the lowest quality, the tool says so."
+  ],
+  [
+   "Is transparency kept?",
+   "PNG keeps it; JPEG fills the background with the chosen colour."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "أداة حزمة مقاسات السوشيال (عربي)",
+   "u": "https://mkelwayzy.vercel.app/sizepack/"
+  },
+  {
+   "t": "Social size pack (English)",
+   "u": "https://mkelwayzy.vercel.app/en/sizepack/"
+  }
+ ]
+}

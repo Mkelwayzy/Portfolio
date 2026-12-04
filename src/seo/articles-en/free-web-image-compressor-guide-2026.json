@@ -1,0 +1,119 @@
+{
+ "slug": "free-web-image-compressor-guide-2026",
+ "title": "Compressing Images for the Web: Smaller Files Without Wrecking the Design",
+ "desc": "A practical guide to the free web image compressor: longest side, target size in KB, format and top quality, with what you get and what the tool does not do, step by step.",
+ "kw": "image compression, web images, WebP, JPEG, image size, page speed, free design tools",
+ "imgAlt": "Article cover: a before and after image with two different file sizes on a dark ground",
+ "cat": "Free tools",
+ "accent": "#3b6cf6",
+ "lead": "An image that looks right on your screen can be the reason the whole page is slow. The designer exports at the highest quality, the site needs the smallest file, and between them sits a step that often gets skipped: compression. The web image compressor on this site does that in the browser with no upload and no account: give it photos, set the longest side and the size each file should fit in, and it lowers quality until the file fits. This is a practical guide to what the tool actually does, from its page and the script that runs it.",
+ "sections": [
+  {
+   "h": "The problem: high quality is not always right",
+   "p": [
+    "A full-quality transparent PNG suits print and logos, and does not suit a photo in an article or a post. It can run to several megabytes, and a visitor on a weak connection pays for that in seconds of waiting.",
+    "The second problem is that manual compression in design software takes steps per image: export, pick a format, guess a quality, check the size. With twenty images the work becomes tedious and easy to get wrong.",
+    "The tool reduces that to two decisions: the maximum width or height you want, and the maximum size in kilobytes. The rest is arithmetic.",
+    "The tool itself is free and runs in the browser: the <a href=\"/en/compress/\">web image compressor</a>, with no upload and no account, and your photos never leave your machine."
+   ]
+  },
+  {
+   "h": "What you enter before compressing",
+   "p": [
+    "First the photos: PNG, JPG or WebP, and you can pick several at once. The photos stay on your machine and are never uploaded.",
+    "Second the settings, four of them: longest side in pixels, target size per file in kilobytes, format (JPEG, WebP or PNG), and the highest quality allowed (0.9 by default).",
+    "The first two fields can be left empty, and each choice means something: an empty longest side keeps the original size, and an empty target means the best quality available.",
+    "The settings are saved in your browser, so you do not retype them every time you open the tool."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "p": [
+    "The steps in order, and what you enter in each:",
+    "Done in this order the result is explainable: you know why the file got smaller, not just that it did."
+   ],
+   "ol": [
+    "Add the photos: drop them into the area or choose them from your device. Several at once is fine.",
+    "Type the longest side you want in pixels. For an image inside an article 1200 to 1600 pixels is usually enough; a thumbnail needs less.",
+    "Type the target size per file in kilobytes, or leave it empty if quality matters more than size.",
+    "Choose the format: WebP for the web, JPEG for photographs, PNG when you need transparency.",
+    "Set the highest quality allowed, then press Compress and wait for the list to finish.",
+    "Read the Before and After sizes and the smaller-by figure for each file, then download them one by one or all together as a ZIP."
+   ]
+  },
+  {
+   "h": "What you get at the end",
+   "p": [
+    "For each image you get two numbers, size before and size after, plus the saving. Those numbers are what convinces a client the page is faster, not the word optimised.",
+    "You download images individually or as one ZIP. And if an image was already smaller than the target, the tool says plainly it kept it as it was, which beats compressing an image that did not need it."
+   ]
+  },
+  {
+   "h": "The limits, and what the tool does not do",
+   "p": [
+    "PNG is lossless, so the KB target does not apply to it. The tool says so plainly and suggests JPEG or WebP to hit a size. Anyone wanting transparency and a small file together needs WebP.",
+    "If a file cannot reach the target even at the lowest quality, the tool says it did not reach it rather than pretending.",
+    "The tool does not rename files, sort them into folders or turn a batch into a delivery pack. Other tools on the site do that: the delivery file namer and the client handoff pack.",
+    "And large photos at full resolution can take a few seconds, which the tool warns about before you assume something broke."
+   ]
+  },
+  {
+   "h": "When it helps and when it does not",
+   "p": [
+    "It helps before publishing an article or a service page with many images, before sending photos to a client who needs light files, and before uploading to a platform that caps file size.",
+    "It does not help with a print file, or with a photo that needs cropping or background removal. Compression does not fix an image's composition.",
+    "Analysis: the better practice is to export at the right size first, then compress. Compressing a 4000-pixel image down to 200 KB produces a small file that is still stored at a size the page never needed."
+   ]
+  },
+  {
+   "h": "The Arabic angle: page speed on slow networks",
+   "p": [
+    "In Egypt and the Gulf, part of the audience browses on mobile data rather than wifi, and a page with ten uncompressed images becomes a painful experience. Compression here is not a technical nicety but part of respecting the reader.",
+    "The practical lesson is to make compression a fixed step at the end of every design project, not a chore done when someone complains about speed.",
+    "And when working with a developer, the better agreement is to hand over compressed images at agreed sizes, not raw files for them to compress their own way.",
+    "The difference between the three formats is practical rather than theoretical: JPEG gives the smallest file for a photograph with no transparency, WebP gives a smaller file than JPEG at comparable quality in most modern images, and PNG stays the choice when you need transparency or hard-edged artwork such as logos.",
+    "So the format decision comes before the quality decision. Compressing a photograph and keeping it as PNG means fighting size for nothing, and turning a logo into JPEG gives blocky edges around the type."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "The web image compressor runs in the browser: PNG, JPG and WebP in, longest side and a KB target, a format and a quality ceiling, then a before-and-after list and a single or ZIP download.",
+    "Its limits are clear: PNG ignores the size target, files that miss the target say so, and it does not rename or organise anything.",
+    "The real benefit is a light image at the right size, not a small image at the wrong one."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Are my photos uploaded?",
+   "No. They stay on your device and everything happens in the browser, with no account and no sign-up."
+  ],
+  [
+   "Why does the size target not work for PNG?",
+   "PNG is lossless, so quality cannot be traded for size. Use JPEG or WebP to hit a specific size."
+  ],
+  [
+   "What size suits an image inside an article?",
+   "Usually 1200 to 1600 pixels on the longest side, depending on column width and the screens you target."
+  ],
+  [
+   "What if the image is already smaller than the target?",
+   "The tool keeps it as it is and says so, instead of compressing for no reason."
+  ],
+  [
+   "Are my settings saved?",
+   "Yes, in your browser, so you do not retype them each time."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "أداة ضغط الصور للويب (عربي)",
+   "u": "https://mkelwayzy.vercel.app/compress/"
+  },
+  {
+   "t": "Web image compressor (English)",
+   "u": "https://mkelwayzy.vercel.app/en/compress/"
+  }
+ ]
+}
