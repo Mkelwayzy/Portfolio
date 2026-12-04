@@ -7,6 +7,8 @@
   var T = en ? {
     tpl: "Template", tBox: "Straight tuck-end box", tLabel: "Flat label",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
+    pWidth: "Width must be a number of at least 5 mm.", pHeight: "Height must be a number of at least 5 mm.", pDepth: "Depth must be at least 1 mm. A box needs depth.", pTuck: "Tuck flap is not a valid number.", pGlue: "Glue tab is not a valid number.", pBleed: "Bleed is not a valid number.", pBig: "The flat size with bleed is over 1500 mm. Reduce the size.", pBlock: "Fix the size above before exporting. Nothing was exported.",
+    prodNote: "NOT A PRODUCTION DIELINE. Simplified: flaps are plain rectangles (no dust flaps, no curved tucks, no lock tabs). The fold preview is a flat oblique sketch, not a 3D render. Cut and fold are CMYK lines on named layers, not spot colours. Artwork is placed as-is, with no colour conversion. Send your printer's own dieline for production.",
     prof: "Printer profile", bleed: "Bleed (mm)", margin: "Safe margin (mm)", marginHint: "Distance art must keep from folds and cuts. Leave empty if you have no profile yet.",
     dims: "Dimensions", preview: "Preview", layers: "Layers",
     lArt: "Artwork", lCut: "Cut", lFold: "Fold", lGlue: "Glue", lNames: "Names", lPrinter: "Printer dieline",
@@ -27,6 +29,8 @@
   } : {
     tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tLabel: "ليبل مسطح",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
+    pWidth: "العرض لازم يكون رقماً لا يقل عن 5 مم.", pHeight: "الارتفاع لازم يكون رقماً لا يقل عن 5 مم.", pDepth: "العمق لازم يكون 1 مم على الأقل. العلبة تحتاج عمقاً.", pTuck: "لسان الإغلاق ليس رقماً صحيحاً.", pGlue: "لسان الغراء ليس رقماً صحيحاً.", pBleed: "الصَّدْر ليس رقماً صحيحاً.", pBig: "المقاس المسطح مع الصَّدْر يتجاوز 1500 مم. صغّر المقاس.", pBlock: "صحّح المقاس أعلاه قبل التصدير. لم يُصدَّر شيء.",
+    prodNote: "هذا ليس داي لاين للإنتاج. مبسّط: الألسنة مستطيلات عادية (بدون أجنحة غبار ولا أطراف مقوسة ولا ألسنة قفل). معاينة الطي رسم مائل مسطح وليست 3D. القص والطي خطوط CMYK على طبقات مسماة وليست ألواناً خاصة. التصميم يوضع كما هو بدون تحويل ألوان. أرسل للمطبعة الداي لاين الخاص بها للإنتاج.",
     prof: "إعدادات المطبعة", bleed: "الصَّدْر (مم)", margin: "الهامش الآمن (مم)", marginHint: "المسافة التي يلزم أن يبتعدها التصميم عن الطيات والقص. اتركه فارغاً لو ما عندك إعدادات المطبعة.",
     dims: "الأبعاد", preview: "المعاينة", layers: "الطبقات",
     lArt: "التصميم", lCut: "القص", lFold: "الطي", lGlue: "الغراء", lNames: "الأسماء", lPrinter: "داي لاين المطبعة",
@@ -68,6 +72,23 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function ltr(t, c, h) { var e = el(t, c, h); e.setAttribute("dir", "ltr"); e.style.unicodeBidi = "isolate"; return e; }
   function num(v, d) { var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : d; }
+  function clean(v) {
+    v = String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06f0-\u06f9]/g, function (c) { return c.charCodeAt(0) - 0x6f0; })
+      .replace(/[\u066b\u066c,]/g, ".").replace(/[^0-9.]/g, "");
+    var i = v.indexOf("."); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "");
+    return v.slice(0, 7);
+  }
+  function raw(k) { var v = parseFloat(S[k]); return isFinite(v) ? v : NaN; }
+  function problems() {
+    var P = [], box = S.tpl !== "label", w = raw("W"), h = raw("H"), d = raw("D");
+    if (!(w >= 5)) P.push(T.pWidth); if (!(h >= 5)) P.push(T.pHeight);
+    if (box && !(d >= 1)) P.push(T.pDepth);
+    if (box && !isFinite(raw("T"))) P.push(T.pTuck);
+    if (box && !isFinite(raw("G"))) P.push(T.pGlue);
+    if (!isFinite(raw("bleed"))) P.push(T.pBleed);
+    if (isFinite(w) && isFinite(h)) { var gg = geometry(); if (gg.w + 2 * (bleedMM() + 8) > 1500 || gg.h + 2 * (bleedMM() + 8) > 1500) P.push(T.pBig); }
+    return P;
+  }
   function r2(n) { return Math.round(n * 100) / 100; }
 
   /* ---------- geometry ---------- */
@@ -101,7 +122,7 @@
     var x2 = 0, y2 = 0; P.forEach(function (p) { x2 = Math.max(x2, p.x + p.w); y2 = Math.max(y2, p.y + p.h); });
     return { panels: P, cut: cut, fold: fold, cnt: cnt, w: x2, h: y2 };
   }
-  function bleedMM() { return num(S.bleed, 3); }
+  function bleedMM() { return S.bleed === "" ? 0 : num(S.bleed, 0); }
   function fillRect(g, p) {
     var b = bleedMM(), x = p.x, y = p.y, w = p.w, h = p.h;
     if (g.cnt[p.ek.l] === 1) { x -= b; w += b; }
@@ -254,7 +275,7 @@
     ctx.fillStyle = "#111214"; ctx.font = "700 40px sans-serif"; ctx.textAlign = "left"; ctx.direction = "ltr";
     var title = S.tpl === "label" ? "Label " + S.W + " x " + S.H + " mm" : "Box " + S.W + " x " + S.H + " x " + S.D + " mm";
     ctx.fillText(title, 50, 62);
-    ctx.fillStyle = "#6b6e74"; ctx.font = "400 24px sans-serif"; ctx.fillText("Fold preview. Not a production file. Bleed " + S.bleed + " mm.", 50, 98);
+    ctx.fillStyle = "#6b6e74"; ctx.font = "400 24px sans-serif"; ctx.fillText("Fold preview. NOT A PRODUCTION FILE. Simplified flat sketch, not 3D. Bleed " + r2(bleedMM()) + " mm.", 50, 98);
     if (hasIso) drawIso(ctx, g, 50, top, W - 100, isoH);
     ctx.save(); ctx.translate(50, top + isoH);
     drawFlat(ctx, g, flatSc, pad, { art: true, glue: true, fold: true, cut: true, bleed: false, names: true, fontk: 3, printer: false });
@@ -302,8 +323,25 @@
       document.head.appendChild(s);
     });
   }
+  function jpegOrient(b) {
+    try {
+      if (b[0] !== 0xFF || b[1] !== 0xD8) return 1; var i = 2;
+      while (i < b.length - 4) {
+        if (b[i] !== 0xFF) return 1; var m = b[i + 1], len = (b[i + 2] << 8) | b[i + 3];
+        if (m === 0xE1 && b[i + 4] === 0x45 && b[i + 5] === 0x78) {
+          var t = i + 10, le = b[t] === 0x49, rd16 = function (o) { return le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]; };
+          var rd32 = function (o) { return le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]); };
+          var ifd = t + rd32(t + 4), n = rd16(ifd);
+          for (var k = 0; k < n; k++) { var e = ifd + 2 + k * 12; if (rd16(e) === 0x0112) return rd16(e + 8); }
+          return 1;
+        }
+        if (m === 0xDA) return 1; i += 2 + len;
+      }
+    } catch (e) {}
+    return 1;
+  }
   function bmpBytes(it) {
-    if (it.mime === "image/jpeg" || it.mime === "image/png") return Promise.resolve({ bytes: it.bytes, png: it.mime === "image/png" });
+    if ((it.mime === "image/jpeg" && jpegOrient(it.bytes) <= 1) || it.mime === "image/png") return Promise.resolve({ bytes: it.bytes, png: it.mime === "image/png" });
     var c = document.createElement("canvas"); c.width = it.pw; c.height = it.ph; c.getContext("2d").drawImage(it.bmp, 0, 0);
     return new Promise(function (res) { c.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) { res({ bytes: new Uint8Array(ab), png: true }); }); }, "image/png"); });
   }
@@ -316,6 +354,7 @@
   }
 
   function exportPdf() {
+    if (problems().length) return Promise.reject(new Error("invalid"));
     var g = geometry(), b = bleedMM(), slug = 8;
     var L = null;
     return loadPdfLib().then(function (lib) {
@@ -325,6 +364,17 @@
       var pr = all[0], imgs = all.slice(1);
       var PL = L, pt = 72 / 25.4;
       return PL.PDFDocument.create().then(function (doc) {
+        return doc.embedFont(PL.StandardFonts.HelveticaBold).then(function (bf) { return [doc, bf]; });
+      }).then(function (dd) {
+        var doc = dd[0], font0 = dd[1];
+        var WARN = "NOT A PRODUCTION DIELINE. Simplified shapes: plain rectangular flaps, no dust flaps, no curved tucks. Cut and fold are CMYK lines on named layers, not spot colours. Artwork is not colour-converted. Confirm everything against your printer's own dieline before print.";
+        var legend = "Cut: magenta  Fold: cyan dashed  Glue: green  Bleed " + r2(b) + " mm  Trim " + r2(g.w) + " x " + r2(g.h) + " mm (flat dieline bounding box)";
+        var pwMin = (g.w + 2 * (b + slug)) * pt, wrapW = pwMin - 16 * pt > 40 ? pwMin - 16 * pt : 40, lines = [];
+        (WARN + " " + legend).split(" ").reduce(function (cur, w) { var t = cur ? cur + " " + w : w; if (font0.widthOfTextAtSize(t, 5.5) > wrapW && cur) { lines.push(cur); return w; } return t; }, "");
+        var cur2 = ""; lines = [];
+        (WARN + " " + legend).split(" ").forEach(function (w) { var t = cur2 ? cur2 + " " + w : w; if (font0.widthOfTextAtSize(t, 5.5) > wrapW && cur2) { lines.push(cur2); cur2 = w; } else cur2 = t; });
+        if (cur2) lines.push(cur2);
+        slug = Math.max(8, Math.ceil((lines.length * 7 + 6) / pt));
         var pw = (g.w + 2 * (b + slug)) * pt, ph = (g.h + 2 * (b + slug)) * pt;
         var page = doc.addPage([pw, ph]);
         var ox = (b + slug) * pt, oy = (b + slug) * pt;
@@ -353,7 +403,7 @@
               var d = drawn(it);
               page.pushOperators(PL.pushGraphicsState());
               page.pushOperators(PL.rectangle(X(it.x), Y(it.y + it.h), it.w * pt, it.h * pt), PL.clip(), PL.endPath());
-              page.drawImage(img, X(d.dx), Y(d.dy + d.dh), d.dw * pt, d.dh * pt);
+              page.drawImage(img, { x: X(d.dx), y: Y(d.dy + d.dh), width: d.dw * pt, height: d.dh * pt });
               page.pushOperators(PL.popGraphicsState());
             });
           });
@@ -363,7 +413,7 @@
           var p2 = Promise.resolve();
           if (pr) {
             p2 = doc.embedPng(pr).then(function (pim) {
-              begin("Printer dieline"); page.drawImage(pim, X(0), Y(g.h), g.w * pt, g.h * pt, { opacity: 0.6 }); end();
+              begin("Printer dieline"); page.drawImage(pim, { x: X(0), y: Y(g.h), width: g.w * pt, height: g.h * pt, opacity: 0.6 }); end();
             });
           }
           return p2;
@@ -380,7 +430,7 @@
           begin("Cut");
           g.cut.forEach(function (s) { page.drawLine({ start: { x: X(s[0]), y: Y(s[1]) }, end: { x: X(s[2]), y: Y(s[3]) }, thickness: 0.5, color: PL.cmyk(0, 1, 0, 0) }); });
           end();
-          return doc.embedFont(PL.StandardFonts.HelveticaBold);
+          return font0;
         }).then(function (font) {
           begin("Names");
           g.panels.forEach(function (p) {
@@ -389,9 +439,9 @@
             if (p.h > p.w * 1.6) page.drawText(p.name, { x: cx + sz / 3, y: cy - tw / 2, size: sz, font: font, color: PL.cmyk(0, 0, 0, 0.7), rotate: PL.degrees(90) });
             else page.drawText(p.name, { x: cx - tw / 2, y: cy - sz / 3, size: sz, font: font, color: PL.cmyk(0, 0, 0, 0.7) });
           });
-          page.drawText("Cut: magenta  Fold: cyan dashed  Glue: green  Bleed " + r2(b) + " mm  Trim " + r2(g.w) + " x " + r2(g.h) + " mm", { x: 8 * pt, y: 3 * pt, size: 6, font: font, color: PL.cmyk(0, 0, 0, 0.6) });
+          lines.forEach(function (ln, k) { page.drawText(ln, { x: 8 * pt, y: 3 * pt + (lines.length - 1 - k) * 7, size: 5.5, font: font, color: PL.cmyk(0, 0, 0, 0.75) }); });
           end();
-          doc.setTitle(fname(""));
+          doc.setTitle(fname("")); doc.setSubject("NOT A PRODUCTION DIELINE: simplified template, confirm with printer dieline"); doc.setKeywords(["not-production", "simplified-dieline"]); doc.setProducer("mkelwayzy dieline placer"); doc.setCreator("mkelwayzy dieline placer");
           return doc.save();
         });
       });
@@ -424,7 +474,7 @@
   function field(lbl, key, hint) {
     var row = el("div", "sz-row"); row.appendChild(el("span", "sz-lbl", lbl));
     var inp = document.createElement("input"); inp.className = "sz-num"; inp.setAttribute("inputmode", "decimal"); inp.value = S[key]; inp.setAttribute("dir", "ltr");
-    inp.addEventListener("input", function () { S[key] = inp.value.replace(/[^0-9.]/g, "").slice(0, 6); inp.value = S[key]; save(); refresh(); });
+    inp.addEventListener("input", function () { S[key] = clean(inp.value); inp.value = S[key]; save(); render2(); });
     row.appendChild(inp); return row;
   }
   function render() {
@@ -501,7 +551,8 @@
       exportPdf().catch(function () { msg = T.errPdf; }).then(function () { busy = ""; render(); });
     });
     bPng.addEventListener("click", function () { if (busy) return; busy = "png"; setTimeout(function () { try { exportPng(); } catch (e) { msg = T.errPdf; } busy = ""; render(); }, 30); });
-    card6.appendChild(bPdf); card6.appendChild(bPng);
+    card6.appendChild(bPdf); card6.appendChild(bPng); root._bPdf = bPdf; root._bPng = bPng;
+    card6.appendChild(el("p", "co-warn", T.prodNote));
     card6.appendChild(el("p", "co-note", T.pxIn));
     card6.appendChild(el("p", "co-note", T.privacy));
     root._cv = cv; refresh();
@@ -525,7 +576,7 @@
     [["x", T.x], ["y", T.y], ["w", T.bw], ["h", T.bh]].forEach(function (k) {
       var l = el("label", "dl-f"); l.appendChild(el("span", "", k[1]));
       var i = document.createElement("input"); i.className = "sz-num"; i.setAttribute("inputmode", "decimal"); i.setAttribute("dir", "ltr"); i.value = it[k[0]];
-      i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v) && (k[0] === "x" || k[0] === "y" || v > 0)) { it[k[0]] = v; refresh(); } });
+      i.addEventListener("input", function () { var v = parseFloat(clean(i.value)); if (isFinite(v) && (k[0] === "x" || k[0] === "y" || v > 0)) { it[k[0]] = v; refresh(); } });
       inputs[k[0]] = i; l.appendChild(i); grid.appendChild(l);
     });
     c.appendChild(grid);
@@ -545,10 +596,20 @@
     return c;
   }
 
+  function render2() { refresh(); }
   function refresh() {
     var g = geometry(), cv = root._cv; if (!cv) return;
+    var pb = problems(), rep = document.getElementById("dlRep");
+    if (root._bPdf) { root._bPdf.disabled = !!pb.length; root._bPng.disabled = !!pb.length; }
+    if (pb.length) {
+      var cx = cv.getContext("2d"); cx.clearRect(0, 0, cv.width, cv.height);
+      if (!rep) return; rep.innerHTML = "";
+      pb.forEach(function (t) { var row = el("div", "hf-row bad"); row.appendChild(el("b", "", t)); row.appendChild(el("span", "hf-state", T.issue)); rep.appendChild(row); });
+      var r = el("div", "hf-row missing"); r.appendChild(el("b", "", T.pBlock)); r.appendChild(el("span", "hf-state", T.nc)); rep.appendChild(r);
+      return;
+    }
     drawPreview(cv, g);
-    var rep = document.getElementById("dlRep"); if (!rep) return;
+    if (!rep) return;
     rep.innerHTML = "";
     checks(g).forEach(function (r) {
       var row = el("div", "hf-row " + (r.st === "ok" ? "found" : r.st === "issue" ? "bad" : "missing"));
@@ -560,5 +621,5 @@
 
   render();
   window.addEventListener("resize", function () { refresh(); });
-  root._dbg = { geometry: geometry, checks: function () { return checks(geometry()); }, items: function () { return items; } };
+  root._dbg = { drawn: function (i) { return drawn(items[i]); }, geometry: geometry, checks: function () { return checks(geometry()); }, items: function () { return items; } };
 })();
