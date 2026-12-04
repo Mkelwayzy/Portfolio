@@ -15,7 +15,7 @@
   --tk-ink: #17130f;
   --tk-ink-soft: #33291f;
   --tk-mut: #5c5e63;
-  --tk-mut-2: #717378;
+  --tk-mut-2: #6a6c71;
   --tk-acc: #b4472a;
   --tk-acc-2: #8d3520;
   --tk-acc-soft: #f6e4da;
@@ -1381,3 +1381,18 @@ html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom))
 /* income tracker: the late warning carries its own reminder button */
 .pc-smart.warn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .inc-late-i { display: block; margin-top: 2px; }
+
+/* a11y: focus ring for tool controls that had none (sz-go / sz-pick / row buttons) */
+.sz-go:focus-visible, .sz-pick:focus-visible, .pc-mini:focus-visible,
+.sz-sel:focus-visible, .sz-num:focus-visible, .sz-range:focus-visible,
+.hub-chips button:focus-visible, .tbtn:focus-visible, a.logo:focus-visible {
+  outline: 2px solid var(--tk-acc);
+  outline-offset: 2px;
+}
+
+/* a11y: 44px thumb targets on phones only, so desktop keeps its current layout */
+@media (max-width: 640px) {
+  .pc-mini, .pc-lnk, .pc-t, .sz-go, .sz-pick, .sz-sel, select { min-height: 44px; }
+  .pc-mini, .pc-lnk { display: inline-flex; align-items: center; justify-content: center; }
+  input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+}
