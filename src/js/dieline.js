@@ -1,0 +1,564 @@
+/* Packaging dieline placer: box or label dieline from dimensions, artwork placed in mm,
+   cut/fold/glue on separate PDF layers, checks against a printer profile, PNG fold preview.
+   Runs in the browser. pdf-lib is loaded from /assets/vendor on first export. */
+(function () {
+  var root = document.getElementById("dl"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    tpl: "Template", tBox: "Straight tuck-end box", tLabel: "Flat label",
+    w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
+    prof: "Printer profile", bleed: "Bleed (mm)", margin: "Safe margin (mm)", marginHint: "Distance art must keep from folds and cuts. Leave empty if you have no profile yet.",
+    dims: "Dimensions", preview: "Preview", layers: "Layers",
+    lArt: "Artwork", lCut: "Cut", lFold: "Fold", lGlue: "Glue", lNames: "Names", lPrinter: "Printer dieline",
+    art: "Artwork", add: "Add artwork", addHint: "PNG, JPG or WebP. Each image is placed in millimetres and can fill a panel.",
+    panel: "Panel", fill: "Fill panel", center: "Centre in panel", fit: "Fit", cover: "Cover box", contain: "Fit inside box",
+    x: "X", y: "Y", bw: "Width", bh: "Height", remove: "Remove", nudge: "Move 1 mm",
+    none: "No artwork yet. Add an image and place it on a panel.",
+    printerLoad: "Load printer's dieline (reference)", printerHint: "PNG, JPG or SVG, scaled to the flat size. Shown on its own layer. Not measured.",
+    printerRemove: "Remove printer dieline",
+    check: "Check", ok: "Found", issue: "Issue", nc: "Not checked",
+    expPdf: "Download print PDF", expPng: "Download fold preview PNG",
+    working: "Building the file…", errImg: "That file could not be read as an image.", errPdf: "The PDF could not be built.",
+    privacy: "Files never leave this device. Everything is drawn in your browser.",
+    pxIn: "Panels are named in English in the exported files so the printer can read them.",
+    noMargin: "No safe margin set, so distance to folds and cuts was not checked.",
+    crossFold: "crosses the fold", nearFold: "is near the fold", nearCut: "is near the cut", pastBleed: "goes past the bleed by", outside: "is outside the dieline",
+    ppi: "effective resolution", lowRes: "below 200 ppi, will print soft", small: "no art placed", printerNC: "Printer dieline is loaded as a reference. Its lines were not measured."
+  } : {
+    tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tLabel: "ليبل مسطح",
+    w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
+    prof: "إعدادات المطبعة", bleed: "الصَّدْر (مم)", margin: "الهامش الآمن (مم)", marginHint: "المسافة التي يلزم أن يبتعدها التصميم عن الطيات والقص. اتركه فارغاً لو ما عندك إعدادات المطبعة.",
+    dims: "الأبعاد", preview: "المعاينة", layers: "الطبقات",
+    lArt: "التصميم", lCut: "القص", lFold: "الطي", lGlue: "الغراء", lNames: "الأسماء", lPrinter: "داي لاين المطبعة",
+    art: "التصميم", add: "أضف تصميماً", addHint: "PNG أو JPG أو WebP. كل صورة تُوضع بالمليمتر ويمكن أن تملأ وجهاً.",
+    panel: "الوجه", fill: "املأ الوجه", center: "في منتصف الوجه", fit: "الملاءمة", cover: "تغطية الصندوق", contain: "داخل الصندوق",
+    x: "س", y: "ص", bw: "العرض", bh: "الارتفاع", remove: "حذف", nudge: "حرّك 1 مم",
+    none: "لا يوجد تصميم بعد. أضف صورة وضعها على وجه.",
+    printerLoad: "حمّل داي لاين المطبعة (مرجع)", printerHint: "PNG أو JPG أو SVG، يُمدَّد على مقاس القالب ويظهر في طبقة مستقلة. لا يُقاس.",
+    printerRemove: "أزل داي لاين المطبعة",
+    check: "الفحص", ok: "سليم", issue: "مشكلة", nc: "لم يُفحص",
+    expPdf: "حمّل PDF الطباعة", expPng: "حمّل معاينة الطي PNG",
+    working: "جارٍ بناء الملف…", errImg: "هذا الملف لا يُقرأ كصورة.", errPdf: "تعذّر بناء الـPDF.",
+    privacy: "الملفات لا تخرج من جهازك. كل شيء يُرسم داخل متصفحك.",
+    pxIn: "أسماء الأوجه بالإنجليزية في الملفات المصدّرة ليقرأها المطبعجي.",
+    noMargin: "لم تحدد هامشاً آمناً، فلم تُفحص المسافة عن الطيات والقص.",
+    crossFold: "يعبر خط الطي", nearFold: "قريب من خط الطي", nearCut: "قريب من خط القص", pastBleed: "يتجاوز الصَّدْر بمقدار", outside: "خارج الداي لاين",
+    ppi: "الدقة الفعلية", lowRes: "أقل من 200 بكسل/بوصة وستطبع ناعمة", small: "لم يوضع تصميم",
+    printerNC: "داي لاين المطبعة محمّل كمرجع فقط، ولم تُقَس خطوطه."
+  };
+
+  var KEY = "mk-dieline-v1";
+  var S = load();
+  var items = [], printer = null, busy = "", uid = 0;
+  var vis = { art: true, cut: true, fold: true, glue: true, names: true, printer: true };
+  var EPS = 0.01;
+
+  function blank() { return { v: 1, tpl: "box", W: "80", H: "120", D: "40", T: "15", G: "15", bleed: "3", margin: "" }; }
+  function load() {
+    var o = blank();
+    try {
+      var r = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!r || r.v !== 1) return o;
+      ["W", "H", "D", "T", "G", "bleed", "margin"].forEach(function (k) { if (typeof r[k] === "string") o[k] = r[k].replace(/[^0-9.]/g, "").slice(0, 6); });
+      if (r.tpl === "label" || r.tpl === "box") o.tpl = r.tpl;
+    } catch (e) { return blank(); }
+    return o;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function ltr(t, c, h) { var e = el(t, c, h); e.setAttribute("dir", "ltr"); e.style.unicodeBidi = "isolate"; return e; }
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : d; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  /* ---------- geometry ---------- */
+  function geometry() {
+    var W = Math.max(5, num(S.W, 80)), H = Math.max(5, num(S.H, 120)), D = Math.max(5, num(S.D, 40)), Tk = num(S.T, 15), G = num(S.G, 15);
+    var P = [];
+    if (S.tpl === "label") {
+      P.push({ id: "label", name: "LABEL", x: 0, y: 0, w: W, h: H });
+    } else {
+      var bx = [0, W, W + D, 2 * W + D, 2 * W + 2 * D, 2 * W + 2 * D + G];
+      var yb = Tk + D;
+      P.push({ id: "back", name: "BACK", x: bx[0], y: yb, w: W, h: H });
+      P.push({ id: "sideA", name: "SIDE A", x: bx[1], y: yb, w: D, h: H });
+      P.push({ id: "front", name: "FRONT", x: bx[2], y: yb, w: W, h: H });
+      P.push({ id: "sideB", name: "SIDE B", x: bx[3], y: yb, w: D, h: H });
+      if (G > 0) P.push({ id: "glue", name: "GLUE TAB", x: bx[4], y: yb, w: G, h: H, glue: true });
+      P.push({ id: "lid", name: "TOP", x: 0, y: Tk, w: W, h: D });
+      if (Tk > 0) P.push({ id: "tuckT", name: "TOP TUCK", x: 0, y: 0, w: W, h: Tk });
+      P.push({ id: "bottom", name: "BOTTOM", x: 0, y: yb + H, w: W, h: D });
+      if (Tk > 0) P.push({ id: "tuckB", name: "BOTTOM TUCK", x: 0, y: yb + H + D, w: W, h: Tk });
+    }
+    var cnt = {}, segs = {};
+    function key(a) { return a.map(function (v) { return r2(v); }).join(","); }
+    P.forEach(function (p) {
+      var es = { t: [p.x, p.y, p.x + p.w, p.y], b: [p.x, p.y + p.h, p.x + p.w, p.y + p.h], l: [p.x, p.y, p.x, p.y + p.h], r: [p.x + p.w, p.y, p.x + p.w, p.y + p.h] };
+      p.ek = {};
+      Object.keys(es).forEach(function (s) { var k = key(es[s]); p.ek[s] = k; cnt[k] = (cnt[k] || 0) + 1; segs[k] = es[s]; });
+    });
+    var cut = [], fold = [];
+    Object.keys(cnt).forEach(function (k) { (cnt[k] > 1 ? fold : cut).push(segs[k]); });
+    var x2 = 0, y2 = 0; P.forEach(function (p) { x2 = Math.max(x2, p.x + p.w); y2 = Math.max(y2, p.y + p.h); });
+    return { panels: P, cut: cut, fold: fold, cnt: cnt, w: x2, h: y2 };
+  }
+  function bleedMM() { return num(S.bleed, 3); }
+  function fillRect(g, p) {
+    var b = bleedMM(), x = p.x, y = p.y, w = p.w, h = p.h;
+    if (g.cnt[p.ek.l] === 1) { x -= b; w += b; }
+    if (g.cnt[p.ek.r] === 1) { w += b; }
+    if (g.cnt[p.ek.t] === 1) { y -= b; h += b; }
+    if (g.cnt[p.ek.b] === 1) { h += b; }
+    return { x: x, y: y, w: w, h: h };
+  }
+  function drawn(it) {
+    var s = it.fit === "contain" ? Math.min(it.w / it.pw, it.h / it.ph) : Math.max(it.w / it.pw, it.h / it.ph);
+    var dw = it.pw * s, dh = it.ph * s;
+    return { s: s, dw: dw, dh: dh, dx: it.x + (it.w - dw) / 2, dy: it.y + (it.h - dh) / 2 };
+  }
+  function artRect(it) {
+    var d = drawn(it);
+    if (it.fit === "contain") return { x1: d.dx, y1: d.dy, x2: d.dx + d.dw, y2: d.dy + d.dh };
+    return { x1: it.x, y1: it.y, x2: it.x + it.w, y2: it.y + it.h };
+  }
+  function placeFill(g, it, pid) {
+    var p = g.panels.filter(function (q) { return q.id === pid; })[0]; if (!p) return;
+    var f = fillRect(g, p); it.x = r2(f.x); it.y = r2(f.y); it.w = r2(f.w); it.h = r2(f.h); it.fit = "cover";
+  }
+  function placeCenter(g, it, pid) {
+    var p = g.panels.filter(function (q) { return q.id === pid; })[0]; if (!p) return;
+    var m = num(S.margin, 0);
+    it.w = r2(Math.max(1, p.w - 2 * m)); it.h = r2(Math.max(1, p.h - 2 * m));
+    it.x = r2(p.x + m); it.y = r2(p.y + m); it.fit = "contain";
+  }
+
+  /* ---------- checks ---------- */
+  function checks(g) {
+    var rows = [], m = S.margin === "" ? null : num(S.margin, 0), b = bleedMM();
+    if (!items.length) rows.push({ st: "nc", t: T.small });
+    items.forEach(function (it) {
+      var a = artRect(it), d = drawn(it), nm = it.name, issues = 0;
+      var ppi = Math.round(25.4 / d.s);
+      var fine = ppi >= 200;
+      rows.push({ st: fine ? "ok" : "issue", t: nm + ": " + T.ppi + " " + ppi + " ppi" + (fine ? "" : ", " + T.lowRes) });
+      if (!fine) issues++;
+      g.fold.forEach(function (s) {
+        var vert = Math.abs(s[0] - s[2]) < EPS;
+        var cross = vert
+          ? (a.x1 < s[0] - EPS && a.x2 > s[0] + EPS && a.y1 < s[3] - EPS && a.y2 > s[1] + EPS)
+          : (a.y1 < s[1] - EPS && a.y2 > s[1] + EPS && a.x1 < s[2] - EPS && a.x2 > s[0] + EPS);
+        if (cross) { issues++; rows.push({ st: "issue", t: nm + " " + T.crossFold + " (" + (vert ? "x " : "y ") + r2(vert ? s[0] : s[1]) + " " + T.mm + ")" }); }
+        else if (m !== null && m > 0) {
+          var dx = Math.max(a.x1 - s[2], s[0] - a.x2, 0), dy = Math.max(a.y1 - s[3], s[1] - a.y2, 0), dist = Math.hypot(dx, dy);
+          if (dist > EPS && dist < m - EPS) { issues++; rows.push({ st: "issue", t: nm + " " + T.nearFold + ": " + r2(dist) + " " + T.mm + " < " + m + " " + T.mm }); }
+        }
+      });
+      if (m !== null && m > 0) {
+        g.cut.forEach(function (s) {
+          var dx = Math.max(a.x1 - s[2], s[0] - a.x2, 0), dy = Math.max(a.y1 - s[3], s[1] - a.y2, 0), dist = Math.hypot(dx, dy);
+          var vert = Math.abs(s[0] - s[2]) < EPS;
+          var inside = vert ? (a.x1 >= s[0] - EPS && a.x2 <= s[0] + 1e9) : (a.y1 >= s[1] - EPS);
+          var overlaps = dx < EPS && dy < EPS;
+          if (!overlaps && dist < m - EPS) { issues++; rows.push({ st: "issue", t: nm + " " + T.nearCut + ": " + r2(dist) + " " + T.mm + " < " + m + " " + T.mm }); }
+        });
+      }
+      var maxOut = 0, step = 2, x, y;
+      for (x = a.x1; x <= a.x2 + 1e-6; x += step) for (y = a.y1; y <= a.y2 + 1e-6; y += step) {
+        var best = 1e9;
+        for (var i = 0; i < g.panels.length; i++) {
+          var p = g.panels[i];
+          var ox = Math.max(p.x - x, x - (p.x + p.w), 0), oy = Math.max(p.y - y, y - (p.y + p.h), 0);
+          var dd = Math.hypot(ox, oy); if (dd < best) best = dd;
+          if (best === 0) break;
+        }
+        if (best > maxOut) maxOut = best;
+      }
+      if (maxOut > b + 1) { issues++; rows.push({ st: "issue", t: nm + " " + T.pastBleed + " " + r2(maxOut - b) + " " + T.mm }); }
+      if (!issues) rows.push({ st: "ok", t: nm + ": " + T.ok });
+    });
+    if (m === null) rows.push({ st: "nc", t: T.noMargin });
+    if (printer) rows.push({ st: "nc", t: T.printerNC });
+    return rows;
+  }
+
+  /* ---------- drawing ---------- */
+  function drawFlat(ctx, g, sc, pad, o) {
+    var b = bleedMM();
+    ctx.save(); ctx.translate(pad * sc, pad * sc);
+    if (o.art !== false) {
+      items.forEach(function (it) {
+        var d = drawn(it);
+        ctx.save(); ctx.beginPath(); ctx.rect(it.x * sc, it.y * sc, it.w * sc, it.h * sc); ctx.clip();
+        ctx.drawImage(it.bmp, d.dx * sc, d.dy * sc, d.dw * sc, d.dh * sc);
+        ctx.restore();
+      });
+    }
+    if (o.printer && printer) {
+      ctx.save(); ctx.globalAlpha = 0.55; ctx.drawImage(printer.bmp, 0, 0, g.w * sc, g.h * sc); ctx.restore();
+    }
+    var lw = Math.max(1, sc * 0.25);
+    function seg(s) { ctx.beginPath(); ctx.moveTo(s[0] * sc, s[1] * sc); ctx.lineTo(s[2] * sc, s[3] * sc); ctx.stroke(); }
+    if (o.glue) {
+      g.panels.forEach(function (p) {
+        if (!p.glue) return;
+        ctx.save(); ctx.fillStyle = "rgba(120,200,60,.18)"; ctx.fillRect(p.x * sc, p.y * sc, p.w * sc, p.h * sc);
+        ctx.strokeStyle = "#5aa02c"; ctx.lineWidth = lw; ctx.strokeRect(p.x * sc, p.y * sc, p.w * sc, p.h * sc); ctx.restore();
+      });
+    }
+    if (o.fold) { ctx.save(); ctx.strokeStyle = "#0aa6d6"; ctx.lineWidth = lw; ctx.setLineDash([sc * 2.2, sc * 1.6]); g.fold.forEach(seg); ctx.restore(); }
+    if (o.cut) { ctx.save(); ctx.strokeStyle = "#e0187c"; ctx.lineWidth = lw * 1.2; g.cut.forEach(seg); ctx.restore(); }
+    if (o.bleed) {
+      ctx.save(); ctx.strokeStyle = "rgba(17,18,20,.35)"; ctx.lineWidth = Math.max(1, sc * 0.15); ctx.setLineDash([sc * 1, sc * 1]);
+      ctx.strokeRect(-b * sc, -b * sc, (g.w + 2 * b) * sc, (g.h + 2 * b) * sc); ctx.restore();
+    }
+    if (o.names) {
+      ctx.save(); ctx.fillStyle = "rgba(17,18,20,.7)"; ctx.font = "600 " + Math.max(8, Math.min(sc * 4, 14 * (o.fontk || 1))) + "px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "ltr";
+      g.panels.forEach(function (p) {
+        var tx = (p.x + p.w / 2) * sc, ty = (p.y + p.h / 2) * sc;
+        ctx.save(); ctx.translate(tx, ty); if (p.h > p.w * 1.6) ctx.rotate(-Math.PI / 2);
+        ctx.shadowColor = "rgba(255,255,255,.9)"; ctx.shadowBlur = 4; ctx.fillText(p.name, 0, 0); ctx.restore();
+      });
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawPreview(cv, g) {
+    var b = bleedMM(), pad = b + 4, wmm = g.w + 2 * pad, hmm = g.h + 2 * pad;
+    var cssW = Math.min(root.clientWidth || 340, 980), sc = cssW / wmm, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = cssW + "px"; cv.style.height = Math.round(hmm * sc) + "px";
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(hmm * sc * dpr);
+    var ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cssW, hmm * sc);
+    drawFlat(ctx, g, sc, pad, { art: vis.art, printer: vis.printer, glue: vis.glue, fold: vis.fold, cut: vis.cut, bleed: true, names: vis.names });
+  }
+
+  /* ---------- exports ---------- */
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function fname(ext) {
+    var base = S.tpl === "label" ? "label-" + S.W + "x" + S.H : "box-" + S.W + "x" + S.H + "x" + S.D;
+    return "dieline-" + base + "mm" + ext;
+  }
+
+  function exportPng() {
+    var g = geometry(), W = 2000, flatSc, c = document.createElement("canvas"), ctx;
+    var b = bleedMM(), pad = b + 6;
+    var hasIso = S.tpl === "box";
+    var flatW = W - 100, fw = g.w + 2 * pad, fh = g.h + 2 * pad; flatSc = flatW / fw;
+    var isoH = hasIso ? 1000 : 0, top = 110;
+    c.width = W; c.height = Math.round(top + isoH + fh * flatSc + 70);
+    ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#111214"; ctx.font = "700 40px sans-serif"; ctx.textAlign = "left"; ctx.direction = "ltr";
+    var title = S.tpl === "label" ? "Label " + S.W + " x " + S.H + " mm" : "Box " + S.W + " x " + S.H + " x " + S.D + " mm";
+    ctx.fillText(title, 50, 62);
+    ctx.fillStyle = "#6b6e74"; ctx.font = "400 24px sans-serif"; ctx.fillText("Fold preview. Not a production file. Bleed " + S.bleed + " mm.", 50, 98);
+    if (hasIso) drawIso(ctx, g, 50, top, W - 100, isoH);
+    ctx.save(); ctx.translate(50, top + isoH);
+    drawFlat(ctx, g, flatSc, pad, { art: true, glue: true, fold: true, cut: true, bleed: false, names: true, fontk: 3, printer: false });
+    ctx.restore();
+    ctx.fillStyle = "#6b6e74"; ctx.font = "400 22px sans-serif"; ctx.fillText("Magenta: cut   Cyan dashed: fold   Green: glue", 50, c.height - 24);
+    c.toBlob(function (bl) { if (bl) download(bl, fname("-fold-preview.png")); }, "image/png");
+  }
+
+  function drawIso(ctx, g, ox, oy, aw, ah) {
+    var W = num(S.W, 80), H = num(S.H, 120), D = num(S.D, 40);
+    var kx = 0.55, ky = 0.36;
+    var totalW = W + D * kx, totalH = H + D * ky;
+    var s = Math.min((aw - 40) / totalW, (ah - 60) / totalH);
+    var fx = ox + (aw - totalW * s) / 2, fy = oy + 20 + D * ky * s;
+    var sc = 6; /* flat art raster at 6 px/mm, capped */
+    var pad = 0, fwmm = g.w, fhmm = g.h;
+    while (fwmm * sc > 3200) sc -= 0.5;
+    var fc = document.createElement("canvas"); fc.width = Math.round(fwmm * sc); fc.height = Math.round(fhmm * sc);
+    var fctx = fc.getContext("2d"); fctx.fillStyle = "#fff"; fctx.fillRect(0, 0, fc.width, fc.height);
+    drawFlat(fctx, g, sc, 0, { art: true });
+    function P(id) { return g.panels.filter(function (p) { return p.id === id; })[0]; }
+    function face(p, mat) {
+      ctx.save(); ctx.setTransform.apply(ctx, mat);
+      ctx.beginPath(); ctx.rect(0, 0, p.w, p.h); ctx.clip();
+      ctx.drawImage(fc, p.x * sc, p.y * sc, p.w * sc, p.h * sc, 0, 0, p.w, p.h);
+      ctx.restore();
+    }
+    var front = P("front"), side = P("sideB"), lid = P("lid");
+    face(front, [s, 0, 0, s, fx, fy]);
+    face(side, [kx * s, -ky * s, 0, s, fx + W * s, fy]);
+    face(lid, [-s, 0, kx * s, -ky * s, fx + W * s, fy]);
+    ctx.save(); ctx.strokeStyle = "rgba(17,18,20,.55)"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.rect(fx, fy, W * s, H * s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx + W * s, fy); ctx.lineTo(fx + W * s + D * kx * s, fy - D * ky * s); ctx.lineTo(fx + W * s + D * kx * s, fy + H * s - D * ky * s); ctx.lineTo(fx + W * s, fy + H * s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + D * kx * s, fy - D * ky * s); ctx.lineTo(fx + W * s + D * kx * s, fy - D * ky * s); ctx.lineTo(fx + W * s, fy); ctx.stroke();
+    ctx.restore();
+  }
+
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      s.onload = function () { window.PDFLib ? res(window.PDFLib) : rej(new Error("pdflib")); };
+      s.onerror = function () { rej(new Error("pdflib")); };
+      document.head.appendChild(s);
+    });
+  }
+  function bmpBytes(it) {
+    if (it.mime === "image/jpeg" || it.mime === "image/png") return Promise.resolve({ bytes: it.bytes, png: it.mime === "image/png" });
+    var c = document.createElement("canvas"); c.width = it.pw; c.height = it.ph; c.getContext("2d").drawImage(it.bmp, 0, 0);
+    return new Promise(function (res) { c.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) { res({ bytes: new Uint8Array(ab), png: true }); }); }, "image/png"); });
+  }
+  function rasterPrinter() {
+    if (!printer) return Promise.resolve(null);
+    var c = document.createElement("canvas"), g = geometry(), k = 6;
+    c.width = Math.round(g.w * k); c.height = Math.round(g.h * k);
+    var x = c.getContext("2d"); x.drawImage(printer.bmp, 0, 0, c.width, c.height);
+    return new Promise(function (res) { c.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) { res(new Uint8Array(ab)); }); }, "image/png"); });
+  }
+
+  function exportPdf() {
+    var g = geometry(), b = bleedMM(), slug = 8;
+    var L = null;
+    return loadPdfLib().then(function (lib) {
+      L = lib;
+      return Promise.all([rasterPrinter()].concat(items.map(bmpBytes)));
+    }).then(function (all) {
+      var pr = all[0], imgs = all.slice(1);
+      var PL = L, pt = 72 / 25.4;
+      return PL.PDFDocument.create().then(function (doc) {
+        var pw = (g.w + 2 * (b + slug)) * pt, ph = (g.h + 2 * (b + slug)) * pt;
+        var page = doc.addPage([pw, ph]);
+        var ox = (b + slug) * pt, oy = (b + slug) * pt;
+        function X(mm) { return ox + mm * pt; }
+        function Y(mm) { return ph - oy - mm * pt; }
+        page.setTrimBox(ox, oy, g.w * pt, g.h * pt);
+        page.setBleedBox(ox - b * pt, oy - b * pt, (g.w + 2 * b) * pt, (g.h + 2 * b) * pt);
+        var ctx = doc.context, names = ["Artwork", "Printer dieline", "Glue", "Fold", "Cut", "Names"], ocg = {}, refs = [];
+        names.forEach(function (n, i) {
+          var d = ctx.obj({ Type: "OCG", Name: PL.PDFString.of(n) });
+          var ref = ctx.register(d); ocg[n] = { ref: ref, tag: "L" + i }; refs.push(ref);
+        });
+        var props = ctx.obj({}); names.forEach(function (n) { props.set(PL.PDFName.of(ocg[n].tag), ocg[n].ref); });
+        page.node.Resources().set(PL.PDFName.of("Properties"), props);
+        doc.catalog.set(PL.PDFName.of("OCProperties"), ctx.obj({ OCGs: refs, D: { Order: refs, ON: refs } }));
+        function begin(n) { page.pushOperators(PL.PDFOperator.of("BDC", [PL.PDFName.of("OC"), PL.PDFName.of(ocg[n].tag)])); }
+        function end() { page.pushOperators(PL.PDFOperator.of("EMC", [])); }
+        var out = Promise.resolve();
+        /* artwork */
+        begin("Artwork");
+        var p1 = Promise.resolve();
+        items.forEach(function (it, i) {
+          p1 = p1.then(function () {
+            var im = imgs[i];
+            return (im.png ? doc.embedPng(im.bytes) : doc.embedJpg(im.bytes)).then(function (img) {
+              var d = drawn(it);
+              page.pushOperators(PL.pushGraphicsState());
+              page.pushOperators(PL.rectangle(X(it.x), Y(it.y + it.h), it.w * pt, it.h * pt), PL.clip(), PL.endPath());
+              page.drawImage(img, X(d.dx), Y(d.dy + d.dh), d.dw * pt, d.dh * pt);
+              page.pushOperators(PL.popGraphicsState());
+            });
+          });
+        });
+        return p1.then(function () {
+          end();
+          var p2 = Promise.resolve();
+          if (pr) {
+            p2 = doc.embedPng(pr).then(function (pim) {
+              begin("Printer dieline"); page.drawImage(pim, X(0), Y(g.h), g.w * pt, g.h * pt, { opacity: 0.6 }); end();
+            });
+          }
+          return p2;
+        }).then(function () {
+          begin("Glue");
+          g.panels.forEach(function (p) {
+            if (!p.glue) return;
+            page.drawRectangle({ x: X(p.x), y: Y(p.y + p.h), width: p.w * pt, height: p.h * pt, color: PL.cmyk(0.35, 0, 0.7, 0), opacity: 0.25, borderColor: PL.cmyk(0.6, 0, 1, 0), borderWidth: 0.4 });
+          });
+          end();
+          begin("Fold");
+          g.fold.forEach(function (s) { page.drawLine({ start: { x: X(s[0]), y: Y(s[1]) }, end: { x: X(s[2]), y: Y(s[3]) }, thickness: 0.5, color: PL.cmyk(1, 0, 0, 0), dashArray: [4, 3] }); });
+          end();
+          begin("Cut");
+          g.cut.forEach(function (s) { page.drawLine({ start: { x: X(s[0]), y: Y(s[1]) }, end: { x: X(s[2]), y: Y(s[3]) }, thickness: 0.5, color: PL.cmyk(0, 1, 0, 0) }); });
+          end();
+          return doc.embedFont(PL.StandardFonts.HelveticaBold);
+        }).then(function (font) {
+          begin("Names");
+          g.panels.forEach(function (p) {
+            var sz = Math.max(5, Math.min(11, Math.min(p.w, p.h) * pt / 5)), tw = font.widthOfTextAtSize(p.name, sz);
+            var cx = X(p.x + p.w / 2), cy = Y(p.y + p.h / 2);
+            if (p.h > p.w * 1.6) page.drawText(p.name, { x: cx + sz / 3, y: cy - tw / 2, size: sz, font: font, color: PL.cmyk(0, 0, 0, 0.7), rotate: PL.degrees(90) });
+            else page.drawText(p.name, { x: cx - tw / 2, y: cy - sz / 3, size: sz, font: font, color: PL.cmyk(0, 0, 0, 0.7) });
+          });
+          page.drawText("Cut: magenta  Fold: cyan dashed  Glue: green  Bleed " + r2(b) + " mm  Trim " + r2(g.w) + " x " + r2(g.h) + " mm", { x: 8 * pt, y: 3 * pt, size: 6, font: font, color: PL.cmyk(0, 0, 0, 0.6) });
+          end();
+          doc.setTitle(fname(""));
+          return doc.save();
+        });
+      });
+    }).then(function (bytes) { download(new Blob([bytes], { type: "application/pdf" }), fname(".pdf")); });
+  }
+
+  /* ---------- images ---------- */
+  function readFile(file) {
+    return file.arrayBuffer().then(function (ab) {
+      var bytes = new Uint8Array(ab), mime = file.type || "";
+      if (!/^image\/(png|jpeg|webp)$/.test(mime)) { var n = (file.name || "").toLowerCase(); mime = /\.png$/.test(n) ? "image/png" : /\.jpe?g$/.test(n) ? "image/jpeg" : /\.webp$/.test(n) ? "image/webp" : mime; }
+      return createImageBitmap(new Blob([bytes], { type: mime })).then(function (bmp) { return { bmp: bmp, bytes: bytes, mime: mime, pw: bmp.width, ph: bmp.height }; });
+    });
+  }
+  function readPrinter(file) {
+    var isSvg = /svg/.test(file.type) || /\.svg$/i.test(file.name || "");
+    if (!isSvg) return createImageBitmap(file).then(function (bmp) { return { bmp: bmp }; });
+    return file.text().then(function (txt) {
+      return new Promise(function (res, rej) {
+        var u = URL.createObjectURL(new Blob([txt], { type: "image/svg+xml" })), im = new Image();
+        im.onload = function () { var c = document.createElement("canvas"); c.width = im.naturalWidth || 1200; c.height = im.naturalHeight || 800; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); createImageBitmap(c).then(function (bmp) { res({ bmp: bmp }); }); };
+        im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("svg")); };
+        im.src = u;
+      });
+    });
+  }
+
+  /* ---------- UI ---------- */
+  var msg = "";
+  function field(lbl, key, hint) {
+    var row = el("div", "sz-row"); row.appendChild(el("span", "sz-lbl", lbl));
+    var inp = document.createElement("input"); inp.className = "sz-num"; inp.setAttribute("inputmode", "decimal"); inp.value = S[key]; inp.setAttribute("dir", "ltr");
+    inp.addEventListener("input", function () { S[key] = inp.value.replace(/[^0-9.]/g, "").slice(0, 6); inp.value = S[key]; save(); refresh(); });
+    row.appendChild(inp); return row;
+  }
+  function render() {
+    root.innerHTML = "";
+    var box = el("div", "dl"); root.appendChild(box);
+    var card = el("div", "sz-card"); box.appendChild(card);
+
+    var r0 = el("div", "sz-row"); r0.appendChild(el("span", "sz-lbl", T.tpl));
+    var sel = el("select", "sz-sel");
+    [["box", T.tBox], ["label", T.tLabel]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (S.tpl === o[0]) op.selected = true; sel.appendChild(op); });
+    sel.addEventListener("change", function () { S.tpl = sel.value; save(); items.forEach(function () {}); render(); });
+    r0.appendChild(sel); card.appendChild(r0);
+
+    card.appendChild(field(T.w + " (" + T.mm + ")", "W"));
+    card.appendChild(field(T.h + " (" + T.mm + ")", "H"));
+    if (S.tpl === "box") { card.appendChild(field(T.d + " (" + T.mm + ")", "D")); card.appendChild(field(T.tuck + " (" + T.mm + ")", "T")); card.appendChild(field(T.glue + " (" + T.mm + ")", "G")); }
+
+    var card2 = el("div", "sz-card"); box.appendChild(card2);
+    card2.appendChild(el("b", "", T.prof));
+    card2.appendChild(field(T.bleed, "bleed"));
+    card2.appendChild(field(T.margin, "margin"));
+    card2.appendChild(el("p", "co-note", T.marginHint));
+
+    var card3 = el("div", "sz-card"); box.appendChild(card3);
+    card3.appendChild(el("b", "", T.preview));
+    var cvWrap = el("div", "dl-view"); var cv = document.createElement("canvas"); cvWrap.appendChild(cv); card3.appendChild(cvWrap);
+    var lay = el("div", "dl-layers");
+    [["art", T.lArt], ["cut", T.lCut], ["fold", T.lFold], ["glue", T.lGlue], ["names", T.lNames]].concat(printer ? [["printer", T.lPrinter]] : []).forEach(function (l) {
+      var lb = el("label", "dl-lay"); var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = vis[l[0]];
+      cb.addEventListener("change", function () { vis[l[0]] = cb.checked; refresh(); });
+      lb.appendChild(cb); lb.appendChild(el("span", "", l[1])); lay.appendChild(lb);
+    });
+    card3.appendChild(lay);
+
+    var card4 = el("div", "sz-card"); box.appendChild(card4);
+    card4.appendChild(el("b", "", T.art));
+    card4.appendChild(el("p", "co-note", T.addHint));
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/png,image/jpeg,image/webp"; inp.multiple = true; inp.style.display = "none";
+    var bAdd = el("button", "sz-pick", T.add); bAdd.type = "button"; bAdd.addEventListener("click", function () { inp.click(); });
+    card4.appendChild(bAdd); card4.appendChild(inp);
+    inp.addEventListener("change", function () {
+      var fs = Array.prototype.slice.call(inp.files || []); msg = "";
+      var p = Promise.resolve();
+      fs.forEach(function (f) {
+        p = p.then(function () { return readFile(f).then(function (r) {
+          var g = geometry(), it = { id: ++uid, name: (f.name || "art").slice(0, 40), bmp: r.bmp, bytes: r.bytes, mime: r.mime, pw: r.pw, ph: r.ph, x: 0, y: 0, w: 10, h: 10, fit: "cover" };
+          placeFill(g, it, g.panels.filter(function (q) { return q.id === "front" || q.id === "label"; })[0].id);
+          items.push(it);
+        }); }).catch(function () { msg = T.errImg; });
+      });
+      p.then(function () { render(); });
+    });
+    if (msg) card4.appendChild(el("p", "co-warn", msg));
+    var g = geometry();
+    if (!items.length) card4.appendChild(el("p", "co-note", T.none));
+    items.forEach(function (it) { card4.appendChild(itemCard(it, g)); });
+
+    var pr = el("div", "sz-row");
+    var pin = document.createElement("input"); pin.type = "file"; pin.accept = "image/png,image/jpeg,image/svg+xml,.svg"; pin.style.display = "none";
+    var bp = el("button", "pc-mini", printer ? T.printerRemove : T.printerLoad); bp.type = "button";
+    bp.addEventListener("click", function () { if (printer) { printer = null; render(); } else pin.click(); });
+    pin.addEventListener("change", function () { if (pin.files && pin.files[0]) readPrinter(pin.files[0]).then(function (r) { printer = r; render(); }).catch(function () { msg = T.errImg; render(); }); });
+    pr.appendChild(bp); pr.appendChild(pin); card4.appendChild(pr); card4.appendChild(el("p", "co-note", T.printerHint));
+
+    var card5 = el("div", "sz-card"); box.appendChild(card5);
+    card5.appendChild(el("b", "", T.check));
+    var rep = el("div", "hf-check"); rep.id = "dlRep"; card5.appendChild(rep);
+
+    var card6 = el("div", "sz-card"); box.appendChild(card6);
+    var bPdf = el("button", "sz-go", busy === "pdf" ? T.working : T.expPdf); bPdf.type = "button";
+    var bPng = el("button", "pc-mini", busy === "png" ? T.working : T.expPng); bPng.type = "button";
+    bPdf.addEventListener("click", function () {
+      if (busy) return; busy = "pdf"; bPdf.textContent = T.working;
+      exportPdf().catch(function () { msg = T.errPdf; }).then(function () { busy = ""; render(); });
+    });
+    bPng.addEventListener("click", function () { if (busy) return; busy = "png"; setTimeout(function () { try { exportPng(); } catch (e) { msg = T.errPdf; } busy = ""; render(); }, 30); });
+    card6.appendChild(bPdf); card6.appendChild(bPng);
+    card6.appendChild(el("p", "co-note", T.pxIn));
+    card6.appendChild(el("p", "co-note", T.privacy));
+    root._cv = cv; refresh();
+  }
+
+  function itemCard(it, g) {
+    var c = el("div", "dl-item");
+    var top = el("div", "sz-row"); top.appendChild(ltr("b", "", it.name));
+    var rm = el("button", "pc-mini", T.remove); rm.type = "button";
+    rm.addEventListener("click", function () { items = items.filter(function (x) { return x !== it; }); render(); });
+    top.appendChild(rm); c.appendChild(top);
+    var pr = el("div", "sz-row"); pr.appendChild(el("span", "sz-lbl", T.panel));
+    var sel = el("select", "sz-sel"); g.panels.forEach(function (p) { var o = el("option", "", p.name); o.value = p.id; sel.appendChild(o); });
+    pr.appendChild(sel); c.appendChild(pr);
+    var ar = el("div", "sz-row");
+    var b1 = el("button", "pc-mini", T.fill); b1.type = "button"; b1.addEventListener("click", function () { placeFill(geometry(), it, sel.value); sync(); });
+    var b2 = el("button", "pc-mini", T.center); b2.type = "button"; b2.addEventListener("click", function () { placeCenter(geometry(), it, sel.value); sync(); });
+    ar.appendChild(b1); ar.appendChild(b2); c.appendChild(ar);
+    var inputs = {};
+    var grid = el("div", "dl-grid");
+    [["x", T.x], ["y", T.y], ["w", T.bw], ["h", T.bh]].forEach(function (k) {
+      var l = el("label", "dl-f"); l.appendChild(el("span", "", k[1]));
+      var i = document.createElement("input"); i.className = "sz-num"; i.setAttribute("inputmode", "decimal"); i.setAttribute("dir", "ltr"); i.value = it[k[0]];
+      i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v) && (k[0] === "x" || k[0] === "y" || v > 0)) { it[k[0]] = v; refresh(); } });
+      inputs[k[0]] = i; l.appendChild(i); grid.appendChild(l);
+    });
+    c.appendChild(grid);
+    var fr = el("div", "sz-row"); fr.appendChild(el("span", "sz-lbl", T.fit));
+    var fs = el("select", "sz-sel");
+    [["cover", T.cover], ["contain", T.contain]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (it.fit === o[0]) op.selected = true; fs.appendChild(op); });
+    fs.addEventListener("change", function () { it.fit = fs.value; refresh(); });
+    fr.appendChild(fs); c.appendChild(fr);
+    var nr = el("div", "dl-nudge");
+    [["←", -1, 0], ["→", 1, 0], ["↑", 0, -1], ["↓", 0, 1]].forEach(function (n) {
+      var b = el("button", "pc-mini", n[0]); b.type = "button"; b.setAttribute("aria-label", T.nudge); b.setAttribute("dir", "ltr");
+      b.addEventListener("click", function () { it.x = r2(it.x + n[1]); it.y = r2(it.y + n[2]); sync(); });
+      nr.appendChild(b);
+    });
+    c.appendChild(nr);
+    function sync() { ["x", "y", "w", "h"].forEach(function (k) { inputs[k].value = it[k]; }); refresh(); }
+    return c;
+  }
+
+  function refresh() {
+    var g = geometry(), cv = root._cv; if (!cv) return;
+    drawPreview(cv, g);
+    var rep = document.getElementById("dlRep"); if (!rep) return;
+    rep.innerHTML = "";
+    checks(g).forEach(function (r) {
+      var row = el("div", "hf-row " + (r.st === "ok" ? "found" : r.st === "issue" ? "bad" : "missing"));
+      row.appendChild(el("b", "", r.t));
+      row.appendChild(el("span", "hf-state", r.st === "ok" ? T.ok : r.st === "issue" ? T.issue : T.nc));
+      rep.appendChild(row);
+    });
+  }
+
+  render();
+  window.addEventListener("resize", function () { refresh(); });
+  root._dbg = { geometry: geometry, checks: function () { return checks(geometry()); }, items: function () { return items; } };
+})();

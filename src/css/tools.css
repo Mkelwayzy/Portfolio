@@ -1266,3 +1266,18 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .co-note{font-size:.78rem;color:rgba(17,18,20,.6);margin:0}
 .co-warn{color:#a3352a;font-size:.78rem;margin:0}
 .co-status{font-size:.84rem;color:rgba(17,18,20,.7);margin:0}
+
+/* packaging dieline placer */
+.dl-root{display:block}
+.dl{display:grid;gap:14px}
+.dl>*,.dl .sz-card>*{min-width:0}
+.dl-view{border:1px solid rgba(17,18,20,.1);border-radius:12px;background:#fff;overflow:hidden}
+.dl-view canvas{display:block;max-width:100%}
+.dl-layers{display:flex;flex-wrap:wrap;gap:8px 14px}
+.dl-lay{display:inline-flex;align-items:center;gap:6px;font-size:.82rem}
+.dl-item{display:grid;gap:8px;padding:10px;border:1px solid rgba(17,18,20,.1);border-radius:12px;background:#f7f7f8}
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dl-f{display:grid;gap:3px;font-size:.74rem;color:rgba(17,18,20,.6)}
+.dl-f .sz-num{width:100%}
+.dl-nudge{display:flex;gap:8px}
+.dl-nudge .pc-mini{min-width:44px}
