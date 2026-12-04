@@ -55,7 +55,7 @@
       if (!S.date) seq = seq.filter(function (x) { return x !== dt; }); var sepc = ["-", "_", ""][S.sep];
       var base = seq.filter(Boolean).join(sepc), warn = [];
       if (!a) warn.push(T.wempty); var e = r.ext, full = base + (e ? "." + e : ""), k = full.toLowerCase();
-      if (used[k]) { var i = used[k] + 1; used[k] = i; base += sepc + i; full = base + (e ? "." + e : ""); warn.push(T.wdup); used[full.toLowerCase()] = 1; } else used[k] = 1;
+      if (used[k]) { var i = 2, stem = base; do { base = stem + sepc + i++; full = base + (e ? "." + e : ""); } while (used[full.toLowerCase()]); warn.push(T.wdup); } used[full.toLowerCase()] = 1;
       if (full.length > 100) warn.push(T.wlen); out.push({ name: full, warn: warn });
     }); return out;
   }
