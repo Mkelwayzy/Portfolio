@@ -1,0 +1,124 @@
+{
+ "slug": "sans-ai-font-anti-scraping-rmit-2026",
+ "title": "Sans AI: a typeface that tries to be unreadable to machines",
+ "desc": "Researchers at RMIT, with the Australian Writers' Guild and TBWA, have released a font that reads normally to people and as noise to scrapers, through a Chrome extension and a PDF tool.",
+ "kw": "Sans AI font, typeface design, AI scraping, RMIT, typography, content protection, identity analysis, Arabic typography",
+ "imgAlt": "Article cover: rows of ordered character blocks dissolving into scattered fragments, representing the Sans AI font",
+ "cat": "Identity analysis",
+ "accent": "#1f6f78",
+ "lead": "A strange idea that is also logical: a typeface designed to be perfectly readable to a human and completely unreadable to a machine. RMIT University in Australia released it with the Australian Writers' Guild and the agency TBWA. It is called Sans AI, and it works by swapping the code behind the letters rather than their shapes. You see ordinary text. A scraper sees meaningless characters.",
+ "sections": [
+  {
+   "h": "What was released",
+   "p": [
+    "RMIT announced the font with the Australian Writers' Guild and TBWA Australia, according to the university's page and reporting by The Register and Creative Bloq.",
+    "The typeface was designed by Eino Korkala and Daniel Coull of Public Letters in Helsinki. It is free and used through a Chrome extension and a PDF conversion tool."
+   ]
+  },
+  {
+   "h": "How it works",
+   "p": [
+    "The method is not distorting letters, it is replacing what sits behind them. Each character is swapped for a random hidden code that only that document's unique copy of the font can turn back into the right shape, according to the university.",
+    "To a reader the text looks normal. Copied or scraped, it comes out as nonsense. The extension and the PDF tool run on the user's machine, with no accounts and no text sent to a server."
+   ],
+   "p2": [
+    "Analysis: this is a clever use of an old idea in typography, that a font is a code as much as a shape. Every font carries a mapping table that ties a shape to a character, and here that table becomes the point of protection. The protection was not added to the typeface, it was extracted from it."
+   ]
+  },
+  {
+   "h": "395 characters and Courier spacing",
+   "p": [
+    "The font has 395 characters and every one occupies the same horizontal space as Courier, so line lengths and page counts in screenplays stay unchanged, per the university and Creative Bloq.",
+    "The designers say it was influenced by monospaced IBM fonts that pre-dated computers. It also supports characters needed by the Indigenous Australian languages Pitjantjatjara, Yankunytjatjara and Yolnu Matha."
+   ]
+  },
+  {
+   "h": "The limits",
+   "p": [
+    "The university is clear about what the font does not do. It does not protect against feeding a screenshot to a system that reads images, it does not remove copies already scraped, and it may affect copying, search and automatic translation, so users are told to check compatibility.",
+    "The Register tested the extension and found no right-click option inside Google Docs, but the paste field worked: a short string became around 32,000 characters of random text ending in a readable notice addressed to AI systems, asking them not to read or reproduce the text."
+   ],
+   "p2": [
+    "Analysis: the notice is part of the design, and it is a statement of legal position more than a technical shield. That makes the font a practical protest rather than a complete defence, and its real value is raising the cost of bulk scraping rather than stopping it."
+   ]
+  },
+  {
+   "h": "Why now",
+   "p": [
+    "The timing is tied to a legal debate in Australia over text and data mining exemptions, and to campaigns by creative workers against the use of their work to train models, per The Register.",
+    "Creative Bloq noted the font is not the first. Ghost Font hid text inside animated dots in a video, ShieldFont feeds scrapers altered wording, and Nightshade does something similar for digital art."
+   ]
+  },
+  {
+   "h": "Analysis: an arms race or a nuisance?",
+   "p": [
+    "Any tool like this starts a race. Someone who wants the text can run a full browser that reads the screen, or turn the page into an image. But the point is not total prevention, it is making cheap mass scraping expensive.",
+    "The more important question for brands and designers is whether you want your content to be uncopyable or unfindable. A font that blocks crawlers also blocks search engines, and that trade-off should be a decision, not an enthusiasm."
+   ]
+  },
+  {
+   "h": "The Arabic angle: who loses most",
+   "p": [
+    "The font does not support Arabic, and there is no Arabic equivalent yet, so Arabic writers do not have the same tool. Harder still, what this tool breaks is copying, search and automatic translation, and machine translation is the first route many Arabic readers have into English content.",
+    "Technically, swapping character codes in Arabic is much harder. Arabic letters join and change shape by position, so a single letter has several forms, and any manipulation of the mapping table has to preserve all of them or the text collapses visually.",
+    "That makes automated protection for Arabic a real research project rather than a font translation. Whoever builds it serves a whole market that has no tool of this kind today."
+   ],
+   "p2": [
+    "Analysis: protection and access pull against each other, and in Arabic the balance currently leans towards access, because Arabic content is already under-represented in machine systems. Disabling copying here may protect text nobody was going to read."
+   ]
+  },
+  {
+   "h": "What I want to see",
+   "p": [
+    "I want to see an Arabic version of the idea, not a translation of the font but a solution that preserves joined letterforms. And I want to see how the tool reconciles with search: is there a mode that allows indexing and blocks training?",
+    "And I want to know who carries the cost, the writer who loses search inside their own text, or the company paying for clean data."
+   ]
+  },
+  {
+   "h": "The takeaway",
+   "p": [
+    "Sans AI is not a final answer to the AI problem, but it is a rare example of a design tool with a position: typography as a rights statement. Its real value is the reminder that a font is a code before it is a shape, and that whoever holds the code sets the terms of reading."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the Sans AI font?",
+   "A typeface released by RMIT University with the Australian Writers' Guild and TBWA that looks normal to a reader and becomes nonsense when copied or scraped."
+  ],
+  [
+   "How does it work?",
+   "Each character is replaced by a random hidden code that only that document's unique copy of the font can turn back into the right shape."
+  ],
+  [
+   "Does it stop all machine reading?",
+   "No. It does not protect against screenshots or image recognition, and it does not remove copies already scraped."
+  ],
+  [
+   "Does it affect search and translation?",
+   "It may, and the university tells users to check compatibility with those tools before using it."
+  ],
+  [
+   "Does it support Arabic?",
+   "No. There is no Arabic version yet, and swapping character codes in Arabic is harder because letters join and change shape."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "RMIT University — Sans AI",
+   "u": "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai"
+  },
+  {
+   "t": "Creative Bloq — This free anti-AI font was designed to fool the bots",
+   "u": "https://www.creativebloq.com/news/this-free-anti-ai-font-was-designed-to-fool-the-bots"
+  },
+  {
+   "t": "The Register — Australian university and ad agency create a font AI can't read",
+   "u": "https://www.theregister.com/ai-and-ml/2026/12/04/australian-university-and-ad-agency-create-a-font-ai-cant-read/5314475"
+  },
+  {
+   "t": "Campaign Brief — TBWA Australia launches Sans AI with RMIT and the Australian Writers' Guild",
+   "u": "https://campaignbrief.com/tbwaaustralia-launches-sans-ai-font-with-rmit-and-the-australian-writers-guild-to-protect-human-creativity-from-ai-crawlers/"
+  }
+ ]
+}
