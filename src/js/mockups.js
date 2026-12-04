@@ -182,7 +182,7 @@
       var sepMM = H + Math.max(9, b + 5), titleMM = sepMM + 7;
       var rowMM = function (i) { return titleMM + 6.5 + i * 5.5; };
       var noteMM = rowMM(info.length - 1) + 7, creditMM = noteMM + 6;
-      var pwmm = W + 2 * M, phmm = creditMM + 11;
+      var pwmm = W + 2 * M, phmm = creditMM + 14;
       return PL.PDFDocument.create().then(function (doc) {
         return Promise.all([doc.embedFont(PL.StandardFonts.HelveticaBold), doc.embedFont(PL.StandardFonts.Helvetica)]).then(function (f) {
           return (window.BZCREDIT ? BZCREDIT.embedLogo(doc) : Promise.resolve(null)).then(function (lg) { return [doc, f[0], f[1], lg]; });
@@ -222,9 +222,13 @@
               page.drawImage(logo, { x: 10 * pt, y: YM(creditMM) - 1.4 * pt, width: lw * pt, height: lh * pt });
               tx = 10 + lw + 2.5;
             }
-            page.drawText(creditLine(), { x: tx * pt, y: YM(creditMM), size: 5.6, font: fr, color: grey });
-            doc.setTitle(fname("")); doc.setSubject("Print file: artwork only, 1:1 with bleed and crop marks. " + creditLine()); doc.setAuthor("Beige Studio"); doc.setCreator("Beige Studio mockups tool, mkelwayzy.vercel.app");
-            return doc.save();
+            var cr = window.BZCREDIT ? BZCREDIT.pdf(page, PL, { doc: doc, x: tx * pt, y: YM(creditMM), arY: YM(creditMM + 6.2), size: 5.6, arSize: 5.6, font: fr, color: grey, logo: false }) : null;
+            if (!cr) page.drawText(creditLine(), { x: tx * pt, y: YM(creditMM), size: 5.6, font: fr, color: grey });
+            var done = function () {
+              doc.setTitle(fname("")); doc.setSubject("Print file: artwork only, 1:1 with bleed and crop marks. " + creditLine()); doc.setAuthor("Beige Studio"); doc.setCreator("Beige Studio mockups tool, mkelwayzy.vercel.app");
+              return doc.save();
+            };
+            return cr ? cr.then(done) : done();
           });
         });
       });

@@ -10,6 +10,7 @@
     logoUrl: "/assets/icon-192.png"
   };
   C.line = function () { return "Made by Beige Studio | " + C.site + " | " + C.email + " | WhatsApp " + C.wa; };
+  C.arLine = "\u0635\u064f\u0646\u0639 \u0628\u0648\u0627\u0633\u0637\u0629 \u0628\u064a\u062c \u0633\u062a\u0648\u062f\u064a\u0648";
   C.logoImage = function () {
     if (!C._p) C._p = new Promise(function (res) {
       var im = new Image();
@@ -25,6 +26,29 @@
       .then(function (ab) { return ab ? doc.embedPng(new Uint8Array(ab)) : null; })
       .catch(function () { return null; });
   };
+  C.loadAr = function () {
+    if (C._ar) return C._ar;
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = "/assets/vendor/fontkit.umd.min.js";
+      s.onload = function () { res(window.fontkit); }; s.onerror = rej; document.head.appendChild(s);
+    });
+    C._ar = Promise.all([kit, fetch("/assets/fonts/IBMPlexSansArabic-Regular.ttf").then(function (r) { return r.arrayBuffer(); })])
+      .then(function (a) { return { kit: a[0], bytes: new Uint8Array(a[1]) }; })
+      .catch(function () { return null; });
+    return C._ar;
+  };
+  C.arText = function (page, PL, o) {
+    o = o || {};
+    var size = o.size || 5.8, col = o.color || PL.cmyk(0, 0, 0, 0.62);
+    if (o.font) { page.drawText(C.arLine, { x: o.x, y: o.y, size: size, font: o.font, color: col }); return Promise.resolve(); }
+    return C.loadAr().then(function (ar) {
+      if (!ar) return null;
+      if (ar.kit && o.doc && !o.doc.__bzar) { try { o.doc.registerFontkit(ar.kit); } catch (e) {} o.doc.__bzar = 1; }
+      return o.doc.embedFont(ar.bytes, { subset: false }).then(function (f) {
+        page.drawText(C.arLine, { x: o.x, y: o.y, size: size, font: f, color: col });
+      });
+    }).catch(function () { return null; });
+  };
   /* pdf-lib: baseline at (o.x, o.y) in points, logo to the left of the text */
   C.pdf = function (page, PL, o) {
     o = o || {};
@@ -37,10 +61,12 @@
         x += lw + 4;
       }
       page.drawText(C.line(), { x: x, y: y, size: size, font: o.font, color: col });
+      if (o.ar === false) return null;
+      return C.arText(page, PL, { doc: o.doc, font: o.arFont, x: o.x, y: (o.arY != null ? o.arY : y + (o.arGap || 6.4)), size: o.arSize || size, color: col });
     });
   };
   /* 2d canvas: baseline-left at (x, y) in canvas pixels */
-  C.canvas = function (ctx, x, y, size, color, img) {
+  C.canvas = function (ctx, x, y, size, color, img, arY) {
     size = size || 18;
     ctx.save();
     ctx.fillStyle = color || "#8a8d93";
@@ -55,6 +81,12 @@
       tx = x + lw + size * 0.4;
     }
     ctx.fillText(C.line(), tx, y);
+    if (arY != null) {
+      ctx.direction = "rtl";
+      ctx.textAlign = "left";
+      ctx.font = "400 " + Math.round(size * 1.05) + "px 'IBM Plex Sans Arabic', system-ui, sans-serif";
+      ctx.fillText(C.arLine, x, arY);
+    }
     ctx.restore();
   };
   /* PNG text metadata (tEXt Description), keeps the image valid */

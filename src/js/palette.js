@@ -231,8 +231,8 @@
         txt((en ? "Normal " : "عادي ") + (a === "pass" ? T.pass : T.issue) + "   " + (en ? "Large " : "كبير ") + (b === "pass" ? T.pass : T.issue), cx + cw - 28, ry + 32, 22, 600, a === "pass" && b === "pass" ? "#2f6b4f" : "#a3352a", "right");
       });
     });
-    txt(T.wcagNote, 90, H - 100, 22, 400, "#666"); txt(T.printNote, 90, H - 66, 22, 400, "#666");
-    if (window.BZCREDIT) BZCREDIT.canvas(x, 90, H - 26, 19, "#8a8d93", CRED_IMG);
+    txt(T.wcagNote, 90, H - 130, 22, 400, "#666"); txt(T.printNote, 90, H - 96, 22, 400, "#666");
+    if (window.BZCREDIT) BZCREDIT.canvas(x, 90, H - 56, 19, "#8a8d93", CRED_IMG, H - 26);
     return c;
   }
   var CRED_IMG = null;

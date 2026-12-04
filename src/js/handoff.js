@@ -204,7 +204,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     }
     font(30, 400); x.fillStyle = soft; x.textAlign = "center";
     x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 120);
-    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 56, 30, "#8a8d93", CRED_IMG);
+    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 64, 30, "#8a8d93", CRED_IMG, H - 30);
     return c;
   }
   function canvasJPEG(c, q) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/jpeg", q); }); }
