@@ -172,6 +172,12 @@
       x.fillText(t, rtl ? W - M : M, y + (dy || 0));
     }
     function ruleLine() { x.strokeStyle = rule; x.lineWidth = 3; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke(); }
+    function wrapText(t, px, maxW) {
+      font(px, 400);
+      var words = String(t).split(/\s+/), out = [], cur = "";
+      words.forEach(function (w) { var q = cur ? cur + " " + w : w; if (x.measureText(q).width > maxW && cur) { out.push(cur); cur = w; } else cur = q; });
+      if (cur) out.push(cur); return out;
+    }
     text(en ? "Handoff pack" : "حزمة التسليم", 54, 600, accent, 0); y += 90;
     text(S.name || (en ? "Project" : "مشروع"), 108, 700, ink, 0); y += 90;
     var iso = new Date().toISOString().slice(0, 10);
@@ -179,7 +185,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     ruleLine(); y += 70;
     text(en ? "What is in this folder" : "اللي جوه الفولدر", 54, 700, ink, 0); y += 70;
     rows.forEach(function (r) {
-      if (y > H - 320) return;
+      if (y > H - 720) return;
       var s = r.slot;
       var title = en ? s.en : s.ar;
       var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
@@ -202,6 +208,19 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
       text(en ? "Also included" : "وموجود كذلك", 44, 700, ink, 0); y += 56;
       extra.forEach(function (it) { text(targetPath(it), 34, 400, soft, 0); y += 44; });
     }
+    var how = en ? ["Start with folder 01: the primary logo is what every design begins with.", "Every file name carries the project and the version, so the newest one is obvious.", "If a file is missing or you need another format, message Beige Studio on WhatsApp +201002779252."]
+                  : ["ابدأ من فولدر 01: الشعار الأساسي هو اللي تبدأ بيه أي تصميم.", "كل ملف اسمه فيه المشروع والنسخة، فتقدر تعرف أحدث نسخة من الاسم.", "لو ملف ناقص أو محتاج صيغة تانية، كلّم بيج استوديو على واتساب +201002779252."];
+    var howLines = [];
+    how.forEach(function (ln) { wrapText(ln, 34, W - 2 * M).forEach(function (piece) { howLines.push(piece); }); howLines.push(""); });
+    y = Math.min(Math.max(y + 40, H - 300 - (140 + howLines.length * 46)), H - 260 - (140 + howLines.length * 46));
+    x.strokeStyle = rule; x.lineWidth = 3; x.beginPath(); x.moveTo(M, y); x.lineTo(W - M, y); x.stroke(); y += 70;
+    text(en ? "How to use this pack" : "إزاي تستخدم الحزمة", 54, 700, ink, 0); y += 70;
+    howLines.forEach(function (piece, i) {
+      if (!piece) return;
+      font(34, 400); x.fillStyle = soft; x.textAlign = rtl ? "right" : "left";
+      x.fillText(piece, rtl ? W - M : M, y + i * 46);
+    });
+    y += howLines.length * 46;
     font(30, 400); x.fillStyle = soft; x.textAlign = "center";
     x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 190);
     if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 120, 30, "#8a8d93", CRED_IMG, H - 74);
@@ -335,6 +354,11 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
             return tw;
           }
           var y = 200, lx = rtl ? W - M : M, al = rtl ? "right" : "left";
+          function wrap(s2, size, maxW) {
+            var words = String(s2).split(/\s+/), out = [], cur = "";
+            words.forEach(function (w) { var q = cur ? cur + " " + w : w; if (F.regular.widthOfTextAtSize(q, size) > maxW && cur) { out.push(cur); cur = w; } else cur = q; });
+            if (cur) out.push(cur); return out;
+          }
           draw(en ? "Handoff pack" : "حزمة التسليم", lx, H - y * k, 54 * k, true, accent, al); y += 90;
           draw(S.name || (en ? "Project" : "مشروع"), lx, H - y * k, 108 * k, true, ink, al); y += 90;
           var iso = new Date().toISOString().slice(0, 10);
@@ -342,7 +366,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
           page.drawLine({ start: { x: M, y: H - y * k }, end: { x: W - M, y: H - y * k }, thickness: 0.7, color: col(P, rule) }); y += 70;
           draw(en ? "What is in this folder" : "اللي جوه الفولدر", lx, H - y * k, 54 * k, true, ink, al); y += 70;
           rows.forEach(function (r) {
-            if (y > 3508 - 320) return;
+            if (y > 3508 - 720) return;
             var s = r.slot, title = en ? s.en : s.ar;
             var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
             var purpose = en ? s.pe : s.pa;
@@ -357,6 +381,15 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
             draw(en ? "Also included" : "وموجود كذلك", lx, H - y * k, 44 * k, true, ink, al); y += 56;
             extra.forEach(function (it) { draw(targetPath(it), lx, H - y * k, 34 * k, false, soft, al, true); y += 44; });
           }
+          var how = en ? ["Start with folder 01: the primary logo is what every design begins with.", "Every file name carries the project and the version, so the newest one is obvious.", "If a file is missing or you need another format, message Beige Studio on WhatsApp +201002779252."]
+                        : ["ابدأ من فولدر 01: الشعار الأساسي هو اللي تبدأ بيه أي تصميم.", "كل ملف اسمه فيه المشروع والنسخة، فتقدر تعرف أحدث نسخة من الاسم.", "لو ملف ناقص أو محتاج صيغة تانية، كلّم بيج استوديو على واتساب +201002779252."];
+          var howLines = [];
+          how.forEach(function (ln) { wrap(ln, 34 * k, W - 2 * M).forEach(function (piece) { howLines.push(piece); }); howLines.push(""); });
+          y = Math.min(Math.max(y + 40, 3508 - 300 - (140 + howLines.length * 46)), 3508 - 260 - (140 + howLines.length * 46));
+          page.drawLine({ start: { x: M, y: H - y * k }, end: { x: W - M, y: H - y * k }, thickness: 0.7, color: col(P, rule) }); y += 70;
+          draw(en ? "How to use this pack" : "إزاي تستخدم الحزمة", lx, H - y * k, 54 * k, true, ink, al); y += 70;
+          howLines.forEach(function (piece, i) { if (piece) draw(piece, lx, H - (y + i * 46) * k, 34 * k, false, soft, al); });
+          y += howLines.length * 46;
           draw(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, 190 * k, 30 * k, false, soft, "center");
           var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: M, y: 120 * k, arY: 74 * k, size: 30 * k, arSize: 30 * k, font: F.regular }) : Promise.resolve();
           doc.setTitle((S.name || (en ? "Handoff" : "مشروع")) + " - " + (en ? "handoff guide" : "دليل التسليم"));
