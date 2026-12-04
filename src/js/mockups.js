@@ -35,8 +35,8 @@
     none: "لا يوجد تصميم بعد. أضف صورة لتراها على المنتج.",
     preview: "معاينة الموك أب", showArea: "أظهر حدود مساحة الطباعة",
     expPng: "حمّل صورة الموك أب PNG", expPdf: "حمّل PDF الطباعة",
-    prof: "ملف الطباعة", bleed: "الصَّدْر (مم)", job: "اسم الشغل",
-    jobHint: "PDF الطباعة يحتوي التصميم فقط، بمقاس 1:1 مع الصَّدْر وعلامات القص. الموك أب ليس داخله.",
+    prof: "ملف الطباعة", bleed: "البليد (مم)", job: "اسم الشغل",
+    jobHint: "PDF الطباعة يحتوي التصميم فقط، بمقاس 1:1 مع البليد وعلامات القص. الموك أب ليس داخله.",
     check: "الفحص", ok: "سليم", issue: "مشكلة", nc: "لم يُفحص",
     ppi: "الدقة الفعلية", lowRes: "أقل من 200 بكسل/بوصة وستطبع ناعمة", bigArt: "التصميم أصغر من مساحة الطباعة وسيحتاج تكبيراً أو سيطلع ناعماً",
     flat: "الموك أب مسطح: يوضح المكان والمقاس. ليس صورة فوتوغرافية، فلا يُظهر ثنية القماش ولا الإضاءة ولا شكل الحبر على الخامة.",
@@ -215,9 +215,14 @@
     return loadPdfLib().then(function (PL) {
       var b = bleedMM(), pt = 72 / 25.4, W = pw(), H = ph(), M = b + 18, ar = !en;
       var PRODAR = { shirt: "تي شيرت من الأمام", mug: "لف المج", banner: "بانر رول أب" };
-      var MS = { title: "ملف طباعة: التصميم فقط", job: "المشروع", prod: "المنتج", area: "مساحة الطباعة", bleed: "الصَّدْر", scale: "مقياس التصميم", date: "التاريخ", notSet: "(غير محدد)", note: "الموك أب المسطح ليس في هذا الملف. التصميم كما أُرسل، بدون تحويل ألوان." };
+      var MS = { title: "ملف طباعة: التصميم فقط", job: "المشروع", prod: "المنتج", area: "مساحة الطباعة", bleed: "البليد", scale: "مقياس التصميم", date: "التاريخ", res: "الدقة", notSet: "(غير محدد)", note: "هذا الملف يحتوي التصميم فقط، وليس صورة موك أب. التصميم موضوع كما أُرسل، بدون تحويل ألوان." };
       var info = [["Job", S.job || "(not set)"], ["Product", PRODEN[S.prod]], ["Print area", r2(W) + " x " + r2(H) + " mm (1:1)"], ["Bleed", r2(b) + " mm"], ["Artwork scale", (S.scale || 100) + "%"], ["Date", new Date().toISOString().slice(0, 10)]];
       var infoAr = [[MS.job, S.job || MS.notSet], [MS.prod, PRODAR[S.prod] || PRODEN[S.prod]], [MS.area, r2(W) + " × " + r2(H) + " مم (1:1)"], [MS.bleed, r2(b) + " مم"], [MS.scale, (S.scale || 100) + "%"], [MS.date, new Date().toISOString().slice(0, 10)]];
+      var printedMM = art ? fitArt(W, H).w : 0, dpi = printedMM ? art.naturalWidth / (printedMM / 25.4) : 0;
+      if (dpi && dpi < 200) {
+        info.push(["Resolution", Math.round(dpi) + " ppi - below 200 ppi, will print soft"]);
+        infoAr.push([MS.res, Math.round(dpi) + " بكسل/بوصة، أقل من 200 وستطبع ناعمة"]);
+      }
       var sepMM = H + Math.max(9, b + 5), titleMM = sepMM + 7;
       var rowMM = function (i) { return titleMM + 6.5 + i * 5.5; };
       var noteMM = rowMM(info.length - 1) + 7, creditMM = noteMM + 6;
