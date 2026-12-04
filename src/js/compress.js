@@ -14,7 +14,9 @@
     before: "Before", after: "After", saved: "Smaller by", files: "files",
     dl: "Download all as ZIP", dlOne: "Download",
     over: "could not reach the target at the lowest quality",
-    same: "already smaller than the target, kept as is",
+    same: "kept as is: already under the target size",
+    keep: "kept as is: re-encoding made it bigger",
+    grow: "bigger than the original: WebP or the original format would be smaller",
     privacy: "Photos never leave this device. Everything happens in your browser.",
     errRead: "That file could not be read as an image.",
     clear: "Clear list", big: "Large photo: full resolution may take a few seconds.",
@@ -30,7 +32,9 @@
     before: "قبل", after: "بعد", saved: "أصغر بـ", files: "ملفات",
     dl: "حمّل الكل كملف ZIP", dlOne: "تحميل",
     over: "لم يصل للحجم المطلوب بأقل جودة",
-    same: "أصغر من الحجم المطلوب أصلاً، اتحفظ كما هو",
+    same: "اتحفظ كما هو: أصغر من الحجم المطلوب أصلاً",
+    keep: "اتحفظ كما هو: إعادة الترميز كبّرته",
+    grow: "أكبر من الأصل: جرّب WebP أو خلّي الصيغة الأصلية",
     privacy: "الصور لا تخرج من جهازك. كل شيء داخل متصفحك.",
     errRead: "هذا الملف لا يُقرأ كصورة.",
     clear: "تفريغ القائمة", big: "صورة كبيرة: الدقة الكاملة قد تأخذ ثوانٍ.",
@@ -158,15 +162,24 @@
     function step() {
       if (i >= items.length) { busy = false; render(); return; }
       var it = items[i++];
-      var d = dims(it.src), w = d.w, h = d.h;
+      var d = dims(it.src), w = d.w, h = d.h, resized = false;
       if (edge && Math.max(w, h) > edge) {
         var s = edge / Math.max(w, h);
         w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+        resized = w !== d.w || h !== d.h;
       }
+      var sameType = (it.file.type || "") === type;
       var c = drawTo(it.src, w, h, type, "#ffffff");
       fit(c, type, maxKB, S.q).then(function (r) {
         if (r && r.blob) {
-          it.out = {
+          /* Never hand back a bigger file: keep the original when no resize was asked
+             for, the format is unchanged and the re-encode is not smaller. */
+          var underTarget = !!maxKB && it.file.size <= maxKB * 1024;
+          var keep = sameType && !resized && (underTarget || r.blob.size >= it.file.size);
+          it.out = keep ? {
+            name: it.file.name, blob: it.file, size: it.file.size,
+            w: d.w, h: d.h, fits: true, keep: underTarget ? 1 : 2
+          } : {
             name: slug(it.file.name) + "-web." + ext(type),
             blob: r.blob, size: r.blob.size, w: w, h: h,
             fits: !maxKB || type === "image/png" ? true : r.fits !== false
@@ -245,11 +258,11 @@
       if (items.some(function (x) { return x.out; })) {
         var all = el("button", "pc-t", T.dl); all.type = "button";
         all.onclick = function () {
-          var outs = items.filter(function (x) { return x.out; }).map(function (x) { return { name: x.out.name, blob: x.out.blob }; });
+          var outs = items.filter(function (x) { return x.out; }).map(function (x) { return { name: x.out.name, blob: x.out.blob, raw: !!x.out.keep }; });
           if (!outs.length) return;
           if (window.BZCREDIT) outs.push({ name: "CREDITS.txt", blob: new Blob([BZCREDIT.zipEntry("This web pack")], { type: "text/plain" }) });
           all.disabled = true;
-          Promise.all(outs.map(function (f) { return window.BZCREDIT && /^image\//.test(f.blob.type || "") ? BZCREDIT.stampAny(f.blob, f.name).then(function (b) { return { name: f.name, blob: b }; }) : f; })).then(function (list) { return zip(list); }).then(function (b) { rawDownload(b, "web-pack.zip"); all.disabled = false; });
+          Promise.all(outs.map(function (f) { return f.raw ? f : (window.BZCREDIT && /^image\//.test(f.blob.type || "") ? BZCREDIT.stampAny(f.blob, f.name).then(function (b) { return { name: f.name, blob: b }; }) : f); })).then(function (list) { return zip(list); }).then(function (b) { rawDownload(b, "web-pack.zip"); all.disabled = false; });
         };
         acts.appendChild(all);
       }
@@ -269,21 +282,26 @@
         line.appendChild(ltr("span", "sz-iso", kb(it.file.size)));
         m.appendChild(line);
         if (it.out) {
-          var l2 = el("span", "sz-mrow");
-          l2.appendChild(ltr("span", "sz-iso", num(it.out.w) + " × " + num(it.out.h)));
-          l2.appendChild(document.createTextNode(" " + T.after + " · "));
-          l2.appendChild(ltr("span", "sz-iso", kb(it.out.size)));
-          if (it.file.size > it.out.size) {
-            l2.appendChild(document.createTextNode(" · " + T.saved + " "));
-            l2.appendChild(ltr("b", "sz-iso", Math.round((1 - it.out.size / it.file.size) * 100) + "%"));
+          if (it.out.keep) {
+            m.appendChild(el("span", "sz-hint", it.out.keep === 1 ? T.same : T.keep));
+          } else {
+            var l2 = el("span", "sz-mrow");
+            l2.appendChild(ltr("span", "sz-iso", num(it.out.w) + " × " + num(it.out.h)));
+            l2.appendChild(document.createTextNode(" " + T.after + " · "));
+            l2.appendChild(ltr("span", "sz-iso", kb(it.out.size)));
+            if (it.file.size > it.out.size) {
+              l2.appendChild(document.createTextNode(" · " + T.saved + " "));
+              l2.appendChild(ltr("b", "sz-iso", Math.round((1 - it.out.size / it.file.size) * 100) + "%"));
+            }
+            m.appendChild(l2);
+            if (!it.out.fits) m.appendChild(el("span", "sz-warn", T.over));
+            else if (it.out.size >= it.file.size) m.appendChild(el("span", "sz-hint", T.grow));
           }
-          m.appendChild(l2);
-          if (!it.out.fits) m.appendChild(el("span", "sz-warn", T.over));
         }
         row.appendChild(m);
         if (it.out) {
           var dl = el("button", "pc-mini", T.dlOne); dl.type = "button";
-          dl.onclick = function () { download(it.out.blob, it.out.name); };
+          dl.onclick = function () { if (it.out.keep) rawDownload(it.out.blob, it.out.name); else download(it.out.blob, it.out.name); };
           row.appendChild(dl);
         }
         list.appendChild(row);
