@@ -173,22 +173,74 @@
   }
   function loadPdfLib() { if (window.PDFLib) return Promise.resolve(window.PDFLib); return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js"; s.onload = function () { window.PDFLib ? res(window.PDFLib) : rej(new Error("pdflib")); }; s.onerror = function () { rej(new Error("pdflib")); }; document.head.appendChild(s); }); }
   function latin(t) { t = String(t || ""); var o = t.replace(/[^\x20-\x7e]/g, ""); return o === t ? o : (o + " [non-Latin text omitted]").trim(); }
+  /* Arabic in the print sheet: embedded IBM Plex Sans Arabic (SIL OFL 1.1), whole font, no subsetting. */
+  var MF = null;
+  function mFonts() {
+    if (MF) return MF;
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "/assets/vendor/fontkit.umd.min.js";
+      sc.onload = function () { res(window.fontkit); }; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); }); };
+    MF = Promise.all([kit, get("/assets/fonts/IBMPlexSansArabic-Regular.ttf"), get("/assets/fonts/IBMPlexSansArabic-Bold.ttf")])
+      .then(function (a) { return { kit: a[0], reg: new Uint8Array(a[1]), bold: new Uint8Array(a[2]) }; });
+    return MF;
+  }
+  var MRR = /[\u0590-\u05FF\u0600-\u065F\u066A-\u06FF\u0700-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var MLL = /[A-Za-z0-9\u00C0-\u024F\u0660-\u0669\u06F0-\u06F9]/;
+  var MMIR = { "(": ")", ")": "(", "[": "]", "]": "[", "<": ">", ">": "<", "{": "}", "}": "{" };
+  function mMirror(s) { return s.replace(/[()\[\]<>{}]/g, function (c) { return MMIR[c]; }); }
+  function mRuns(s, baseR) {
+    var ch = Array.from(String(s)), ty = ch.map(function (c, i) {
+      if (MRR.test(c)) return "R";
+      if (MLL.test(c)) return "L";
+      if ((c === "+" || c === "#") && ch[i + 1] && MLL.test(ch[i + 1])) return "L";
+      if (c === "%" && ch[i - 1] && MLL.test(ch[i - 1])) return "L";
+      return "N";
+    }), base = baseR ? "R" : "L", i = 0, n = ch.length;
+    while (i < n) {
+      if (ty[i] !== "N") { i++; continue; }
+      var j = i; while (j < n && ty[j] === "N") j++;
+      var pr = i > 0 ? ty[i - 1] : base, q = j < n ? ty[j] : base, r = pr === q ? pr : base;
+      for (var k = i; k < j; k++) ty[k] = r;
+      i = j;
+    }
+    var out = [];
+    ch.forEach(function (c, k) { var t = ty[k]; if (out.length && out[out.length - 1].r === (t === "R")) out[out.length - 1].s += c; else out.push({ s: c, r: t === "R" }); });
+    return baseR ? out.reverse() : out;
+  }
   function exportPdf() {
     if (!art) return Promise.reject(new Error("noart"));
     var PRODEN = { shirt: "T-shirt front", mug: "Mug wrap", banner: "Roll-up banner" };
     return loadPdfLib().then(function (PL) {
-      var b = bleedMM(), pt = 72 / 25.4, W = pw(), H = ph(), M = b + 18;
+      var b = bleedMM(), pt = 72 / 25.4, W = pw(), H = ph(), M = b + 18, ar = !en;
+      var PRODAR = { shirt: "تي شيرت من الأمام", mug: "لف المج", banner: "بانر رول أب" };
+      var MS = { title: "ملف طباعة: التصميم فقط", job: "المشروع", prod: "المنتج", area: "مساحة الطباعة", bleed: "الصَّدْر", scale: "مقياس التصميم", date: "التاريخ", notSet: "(غير محدد)", note: "الموك أب المسطح ليس في هذا الملف. التصميم كما أُرسل، بدون تحويل ألوان." };
       var info = [["Job", S.job || "(not set)"], ["Product", PRODEN[S.prod]], ["Print area", r2(W) + " x " + r2(H) + " mm (1:1)"], ["Bleed", r2(b) + " mm"], ["Artwork scale", (S.scale || 100) + "%"], ["Date", new Date().toISOString().slice(0, 10)]];
+      var infoAr = [[MS.job, S.job || MS.notSet], [MS.prod, PRODAR[S.prod] || PRODEN[S.prod]], [MS.area, r2(W) + " × " + r2(H) + " مم (1:1)"], [MS.bleed, r2(b) + " مم"], [MS.scale, (S.scale || 100) + "%"], [MS.date, new Date().toISOString().slice(0, 10)]];
       var sepMM = H + Math.max(9, b + 5), titleMM = sepMM + 7;
       var rowMM = function (i) { return titleMM + 6.5 + i * 5.5; };
       var noteMM = rowMM(info.length - 1) + 7, creditMM = noteMM + 6;
       var pwmm = W + 2 * M, phmm = creditMM + 14;
       return PL.PDFDocument.create().then(function (doc) {
         return Promise.all([doc.embedFont(PL.StandardFonts.HelveticaBold), doc.embedFont(PL.StandardFonts.Helvetica)]).then(function (f) {
-          return (window.BZCREDIT ? BZCREDIT.embedLogo(doc) : Promise.resolve(null)).then(function (lg) { return [doc, f[0], f[1], lg]; });
+          var af = ar ? mFonts().then(function (B) {
+            doc.registerFontkit(B.kit);
+            return Promise.all([doc.embedFont(B.reg, { subset: false }), doc.embedFont(B.bold, { subset: false })]);
+          }).catch(function () { return null; }) : Promise.resolve(null);
+          return af.then(function (ff) {
+            return (window.BZCREDIT ? BZCREDIT.embedLogo(doc) : Promise.resolve(null)).then(function (lg) { return { doc: doc, fb: f[0], fr: f[1], AF: ff ? ff[0] : null, AB: ff ? ff[1] : null, logo: lg }; });
+          });
         });
       }).then(function (dd) {
-        var doc = dd[0], fb = dd[1], fr = dd[2], logo = dd[3], page = doc.addPage([pwmm * pt, phmm * pt]);
+        var doc = dd.doc, fb = dd.fb, fr = dd.fr, logo = dd.logo, AF = dd.AF, AB = dd.AB, page = doc.addPage([pwmm * pt, phmm * pt]);
+        var rtlOk = ar && AF && AB;
+        function drawT(t, x, y, size, bold, color) {
+          var s = String(t == null ? "" : t); if (!s) return;
+          var font = bold ? AB : AF, runs = mRuns(s, true), ws = runs.map(function (r) { var g = r.r ? mMirror(r.s) : r.s; return font.widthOfTextAtSize(g, size); });
+          var tw = ws.reduce(function (z, v) { return z + v; }, 0), x0 = x - tw;
+          runs.forEach(function (r, i) { var g = r.r ? mMirror(r.s) : r.s; if (g.trim()) page.drawText(g, { x: x0, y: y, size: size, font: font, color: color }); x0 += ws[i]; });
+        }
         var mark = PL.cmyk(1, 1, 1, 1), ink = PL.cmyk(0, 0, 0, 0.85), grey = PL.cmyk(0, 0, 0, 0.62), red = PL.cmyk(0, 1, 1, 0.2);
         function X(mm) { return (M + mm) * pt; }
         function YM(mm) { return (phmm - mm) * pt; }
@@ -213,9 +265,15 @@
               page.drawLine({ start: { x: cx2, y: cy2 - q[3] * gap * pt }, end: { x: cx2, y: cy2 - q[3] * (gap + len) * pt }, thickness: 0.25, color: mark });
             });
             page.drawLine({ start: { x: 10 * pt, y: YM(sepMM) }, end: { x: pwmm * pt - 10 * pt, y: YM(sepMM) }, thickness: 0.5, color: ink });
-            page.drawText("PRINT FILE: ARTWORK ONLY", { x: 10 * pt, y: YM(titleMM), size: 8, font: fb, color: ink });
-            info.forEach(function (r, i) { page.drawText(r[0] + ": " + latin(r[1]), { x: 10 * pt, y: YM(rowMM(i)), size: 6.5, font: fr, color: ink }); });
-            page.drawText("Flat mockup is not in this file. Artwork is placed as supplied, no colour conversion.", { x: 10 * pt, y: YM(noteMM), size: 6, font: fr, color: red });
+            if (rtlOk) {
+              drawT(MS.title, (pwmm - 10) * pt, YM(titleMM), 8, true, ink);
+              infoAr.forEach(function (r, i) { drawT(r[0] + ": " + r[1], (pwmm - 10) * pt, YM(rowMM(i)), 6.5, false, ink); });
+              drawT(MS.note, (pwmm - 10) * pt, YM(noteMM), 6, false, red);
+            } else {
+              page.drawText("PRINT FILE: ARTWORK ONLY", { x: 10 * pt, y: YM(titleMM), size: 8, font: fb, color: ink });
+              info.forEach(function (r, i) { page.drawText(r[0] + ": " + latin(r[1]), { x: 10 * pt, y: YM(rowMM(i)), size: 6.5, font: fr, color: ink }); });
+              page.drawText("Flat mockup is not in this file. Artwork is placed as supplied, no colour conversion.", { x: 10 * pt, y: YM(noteMM), size: 6, font: fr, color: red });
+            }
             var tx = 10;
             if (logo) {
               var lh = 5, lw = lh * (logo.width / logo.height);
