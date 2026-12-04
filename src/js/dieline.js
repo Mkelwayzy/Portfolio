@@ -15,7 +15,7 @@
     tTagD: "A rectangle with a round hang hole near the top edge, cut out on the cut layer.",
     tWrapD: "A wrap label with a glue strip on one end. The strip folds under the label and is not printed.",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", hole: "Hole diameter", glueStrip: "Glue strip", mm: "mm",
-    job: "Job name", printerName: "Printer name",
+    job: "Job name", printerName: "Printer name", jobHint: "Job and printer names print as typed. Arabic is set in an embedded Arabic font, in its own reading direction.",
     d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
     pHole: "Hole diameter must be a number of at least 1 mm.", holeArt: "covers the hang hole", d3tpl: "3D preview is built for the straight tuck-end, reverse tuck-end and sleeve templates. This template is flat only.",
     pWidth: "Width must be a number of at least 5 mm.", pHeight: "Height must be a number of at least 5 mm.", pDepth: "Depth must be at least 1 mm. A box needs depth.", pTuck: "Tuck flap is not a valid number.", pGlue: "Glue tab is not a valid number.", pBleed: "Bleed is not a valid number.", pBig: "The flat size with bleed is over 1500 mm. Reduce the size.", pBlock: "Fix the size above before exporting. Nothing was exported.",
@@ -48,7 +48,7 @@
     tTagD: "مستطيل بفتحة تعليق دائرية قريبة من الحرف العلوي، تُقص على طبقة القص.",
     tWrapD: "ليبل لف بلسان غراء على طرفه. الشريط يُطوى تحت الليبل ولا يُطبع.",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", hole: "قطر الفتحة", glueStrip: "شريط الغراء", mm: "مم",
-    job: "اسم الشغل", printerName: "اسم المطبعة",
+    job: "اسم الشغل", printerName: "اسم المطبعة", jobHint: "اسم الشغل واسم المطبعة يُطبعان كما تكتبهما. العربي يُكتب بخط عربي مضمَّن داخل الملف وباتجاه قراءته.",
     d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
     pHole: "قطر الفتحة لازم يكون رقماً لا يقل عن 1 مم.", holeArt: "يغطي فتحة التعليق", d3tpl: "معاينة 3D مبنية لقوالب العلبة بلسان طي والسليف. هذا القالب مسطح فقط.",
     pWidth: "العرض لازم يكون رقماً لا يقل عن 5 مم.", pHeight: "الارتفاع لازم يكون رقماً لا يقل عن 5 مم.", pDepth: "العمق لازم يكون 1 مم على الأقل. العلبة تحتاج عمقاً.", pTuck: "لسان الإغلاق ليس رقماً صحيحاً.", pGlue: "لسان الغراء ليس رقماً صحيحاً.", pBleed: "الصَّدْر ليس رقماً صحيحاً.", pBig: "المقاس المسطح مع الصَّدْر يتجاوز 1500 مم. صغّر المقاس.", pBlock: "صحّح المقاس أعلاه قبل التصدير. لم يُصدَّر شيء.",
@@ -420,24 +420,69 @@
     return new Promise(function (res) { c.toBlob(function (bl) { bl.arrayBuffer().then(function (ab) { res(new Uint8Array(ab)); }); }, "image/png"); });
   }
 
+  /* ---------- Arabic text in the PDF: embedded IBM Plex Sans Arabic (SIL OFL 1.1) ---------- */
+  /* pdf-lib + fontkit shape and order a pure Arabic run correctly on its own, but they reverse
+     digits and Latin runs too, so mixed text is split into runs and placed right to left by hand. */
+  function arIsAr(cp) { return (cp >= 0x0600 && cp <= 0x06FF) || (cp >= 0xFB50 && cp <= 0xFDFF) || (cp >= 0xFE70 && cp <= 0xFEFF); }
+  function arKind(cp) { if (arIsAr(cp)) return "ar"; if ((cp >= 0x30 && cp <= 0x39) || (cp >= 0x41 && cp <= 0x5A) || (cp >= 0x61 && cp <= 0x7A) || cp === 0x2F || cp === 0x2D || cp === 0x2E) return "ltr"; return "n"; }
+  function arHas(t) { return /[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(t || "")); }
+  function arSegments(txt) {
+    var cps = Array.from(String(txt)), runs = [], cur = null;
+    cps.forEach(function (ch) {
+      var cp = ch.codePointAt(0), k = arKind(cp);
+      if (k === "n" && cur) { cur.text += ch; return; }
+      if (!cur || cur.ar !== (k === "ar")) { cur = { ar: k === "ar", text: ch }; runs.push(cur); } else cur.text += ch;
+    });
+    return runs;
+  }
+  var ARF = null;
+  function loadArabic() {
+    if (ARF) return Promise.resolve(ARF);
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : loadScript("/assets/vendor/fontkit.umd.min.js").then(function () { return window.fontkit; });
+    return Promise.all([kit,
+      fetch("/assets/fonts/IBMPlexSansArabic-Regular.ttf").then(function (r) { return r.arrayBuffer(); })
+    ]).then(function (a) { ARF = { kit: a[0], reg: new Uint8Array(a[1]) }; return ARF; });
+  }
+
   function latin(t) { t = String(t || ""); var o = t.replace(/[^\x20-\x7e]/g, ""); return o === t ? o : (o + " [non-Latin text omitted]").trim(); }
   function exportPdf() {
     if (problems().length) return Promise.reject(new Error("invalid"));
     var g = geometry(), b = bleedMM(), L = null;
+    var AR = null;
     return loadPdfLib().then(function (lib) {
       L = lib;
+      return loadArabic().catch(function () { return null; });
+    }).then(function (ar) {
+      AR = ar;
       return Promise.all([rasterPrinter()].concat(items.map(bmpBytes)));
     }).then(function (all) {
       var pr = all[0], imgs = all.slice(1), PL = L, pt = 72 / 25.4, mark = PL.cmyk(1, 1, 1, 1), ink = PL.cmyk(0, 0, 0, 0.85), grey = PL.cmyk(0, 0, 0, 0.6);
       return PL.PDFDocument.create().then(function (doc) {
-        return Promise.all([doc.embedFont(PL.StandardFonts.HelveticaBold), doc.embedFont(PL.StandardFonts.Helvetica)]).then(function (f) { return [doc, f[0], f[1]]; });
+        if (AR && AR.kit) doc.registerFontkit(AR.kit);
+        var jobs = [doc.embedFont(PL.StandardFonts.HelveticaBold), doc.embedFont(PL.StandardFonts.Helvetica)];
+        if (AR && (arHas(S.job) || arHas(S.printer))) jobs.push(doc.embedFont(AR.reg));
+        return Promise.all(jobs).then(function (f) { return [doc, f[0], f[1], f[2] || null]; });
       }).then(function (dd) {
-        var doc = dd[0], fb = dd[1], fr = dd[2];
+        var doc = dd[0], fb = dd[1], fr = dd[2], arR = dd[3];
+        function segFont(sg) { return sg.ar && arR ? arR : fr; }
+        function vWidth(v) {
+          if (!arHas(v) || !arR) { try { return fr.widthOfTextAtSize(latin(v), 6.5); } catch (e) { return 0; } }
+          return arSegments(v).reduce(function (t, sg) { return t + segFont(sg).widthOfTextAtSize(sg.text, 6.5); }, 0);
+        }
+        function drawVal(v, xLeft, y, col) {
+          if (!arHas(v) || !arR) { tx(latin(v), xLeft, y, 6.5, fr, col); return; }
+          var segs = arSegments(v), x = xLeft + vWidth(v);
+          segs.forEach(function (sg) {
+            var f2 = segFont(sg), w = f2.widthOfTextAtSize(sg.text, 6.5);
+            x -= w;
+            page.drawText(sg.text, { x: x, y: y, size: 6.5, font: f2, color: col || ink });
+          });
+        }
         var M = b + 20, pwmm = Math.max(130, g.w + 2 * M), margin = S.margin === "" ? null : num(S.margin, 0);
         var today = new Date().toISOString().slice(0, 10), tplName = TN[S.tpl];
         var sizeTxt = !hasDepth(S.tpl) ? r2(raw("W")) + " x " + r2(raw("H")) + " mm" : "W " + r2(raw("W")) + " x H " + r2(raw("H")) + " x D " + r2(raw("D")) + " mm";
         var info = [
-          ["Job", latin(S.job) || "(not set)"], ["Printer", latin(S.printer) || "(not set)"], ["Template", tplName + " (simplified)"], ["Size", sizeTxt],
+          ["Job", S.job || "(not set)"], ["Printer", S.printer || "(not set)"], ["Template", tplName + " (simplified)"], ["Size", sizeTxt],
           ["Flat size", r2(g.w) + " x " + r2(g.h) + " mm  (scale 1:1, units mm)"], ["Bleed", r2(b) + " mm"],
           ["Safe margin", margin == null ? "not set (not checked)" : r2(margin) + " mm"], ["Date", today]
         ];
@@ -454,8 +499,9 @@
         WARNALL.split(" ").forEach(function (w) { var t = cur ? cur + " " + w : w; if (fr.widthOfTextAtSize(t, 6.5) > innerW && cur) { lines.push(cur); cur = w; } else cur = t; });
         if (cur) lines.push(cur);
         var colW0 = (pwmm * pt - 20 * pt) / 2;
-        var longRows = info.filter(function (r) { return fr.widthOfTextAtSize(r[1], 6.5) > colW0 - 60; });
-        var shortRows = info.filter(function (r) { return fr.widthOfTextAtSize(r[1], 6.5) <= colW0 - 60; });
+        var rowW = function (r) { return vWidth(r[1]); };
+        var longRows = info.filter(function (r) { return rowW(r) > colW0 - 60; });
+        var shortRows = info.filter(function (r) { return rowW(r) <= colW0 - 60; });
         var infoRows = Math.ceil(shortRows.length / 2) + longRows.length;
         var infoH = 12 + infoRows * 9 / pt * 1 + 4 + lines.length * 8.5 / pt + 8;
         var topM = M + 8, pw = pwmm * pt, phmm = topM + g.h + M + infoH, ph = phmm * pt;
@@ -548,9 +594,9 @@
           ln(bx, top, pw - 10 * pt, top, 0.5, ink);
           tx("DIELINE JOB SHEET", bx, top - 11, 8, fb, ink);
           var colW = (pw - 20 * pt) / 2;
-          shortRows.forEach(function (r, k) { var cx = bx + (k % 2) * colW, cy = top - 22 - Math.floor(k / 2) * 9; tx(r[0] + ":", cx, cy, 6.5, fb, ink); tx(r[1], cx + 54, cy, 6.5, fr, ink); });
+          shortRows.forEach(function (r, k) { var cx = bx + (k % 2) * colW, cy = top - 22 - Math.floor(k / 2) * 9; tx(r[0] + ":", cx, cy, 6.5, fb, ink); drawVal(r[1], cx + 54, cy, ink); });
           var ly0 = top - 22 - Math.ceil(shortRows.length / 2) * 9;
-          longRows.forEach(function (r, k) { var cy = ly0 - k * 9; tx(r[0] + ":", bx, cy, 6.5, fb, ink); tx(r[1], bx + 54, cy, 6.5, fr, ink); });
+          longRows.forEach(function (r, k) { var cy = ly0 - k * 9; tx(r[0] + ":", bx, cy, 6.5, fb, ink); drawVal(r[1], bx + 54, cy, ink); });
           var wy = ly0 - longRows.length * 9 - 4;
           lines.forEach(function (l, k) { tx(l, bx, wy - k * 8.5, 6.5, fr, PL.cmyk(0, 1, 1, 0.2)); });
           var ly = wy - lines.length * 8.5 - 2;
@@ -753,6 +799,7 @@
       var rw = el("div", "sz-row"); rw.appendChild(el("span", "sz-lbl", f[1])); var ti = document.createElement("input"); ti.className = "sz-num"; ti.style.width = "170px"; ti.maxLength = 40; ti.value = S[f[0]] || "";
       ti.addEventListener("input", function () { S[f[0]] = ti.value; save(); }); rw.appendChild(ti); card2.appendChild(rw);
     });
+    card2.appendChild(el("p", "co-note", T.jobHint));
     card2.appendChild(el("p", "co-note", T.marginHint));
 
     var card3 = el("div", "sz-card"); box.appendChild(card3);
