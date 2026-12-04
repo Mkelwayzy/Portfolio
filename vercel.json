@@ -1,17 +1,83 @@
 {
   "images": {
-    "sizes": [320, 480, 640, 828, 1080, 1440],
-    "qualities": [60, 68, 70, 75],
-    "formats": ["image/webp"],
+    "sizes": [
+      320,
+      480,
+      640,
+      828,
+      1080,
+      1440
+    ],
+    "qualities": [
+      60,
+      68,
+      70,
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
     "minimumCacheTTL": 31536000,
     "remotePatterns": [
-      { "protocol": "https", "hostname": "anvadgrhanqewgxygisg.supabase.co", "pathname": "/storage/v1/object/public/portfolio-assets/**" }
+      {
+        "protocol": "https",
+        "hostname": "anvadgrhanqewgxygisg.supabase.co",
+        "pathname": "/storage/v1/object/public/portfolio-assets/**"
+      }
     ]
   },
   "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0, must-revalidate" }, { "key": "Service-Worker-Allowed", "value": "/" }] },
-    { "source": "/assets/cdn/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/assets/blog/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/assets/(icon-.*|favicon.svg|marketing-logo.svg)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/assets/cdn/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/blog/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(icon-.*|favicon.svg|marketing-logo.svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
+      "destination": "/articles/prada-group-1913-group-corporate-rename-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
+      "destination": "/en/articles/prada-group-1913-group-corporate-rename-2026.html",
+      "statusCode": 301
+    }
   ]
 }
