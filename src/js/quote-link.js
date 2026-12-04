@@ -242,7 +242,7 @@
     box.appendChild(el("p", "pc-pn", T.hint)); out.appendChild(box);
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
     if (window.BZP && BZP.sendData) {
-      var fb = el("button", "pc-lnk", T.fu); fb.type = "button"; fb.style.marginTop = "10px";
+      var fb = el("button", "pc-t", T.fu); fb.type = "button"; fb.style.display = "flex"; fb.style.width = "100%"; fb.style.marginTop = "12px";
       fb.onclick = function () { BZP.sendData("quote-followup", { t: "quote", c: o.c, p: (o.i[0] && o.i[0][0]) || "", price: tot(o), u: o.u, d: o.d, x: o.x || "" }); };
       box.appendChild(fb);
     }
