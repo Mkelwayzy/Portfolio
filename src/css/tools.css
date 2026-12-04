@@ -1351,3 +1351,11 @@ body.nofab .mfab, body.nofab .toolback, body.nofab .tb-sp { display: none; }
 @media (max-width: 860px) { body.nofab { padding-bottom: 0; } }
 /* the footer keeps its own 32px; add the notch/home-indicator inset back so the credit line clears it */
 html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+
+/* income tracker: a payment that came from the payment schedule */
+.inc-src {
+  display: block; margin-top: 4px; padding: 2px 7px; width: fit-content; max-width: 100%;
+  border: 1px solid var(--tk-line); border-radius: 999px;
+  font: 600 10.5px/1.45 var(--tk-font); letter-spacing: .01em;
+  color: var(--tk-mut); white-space: normal;
+}

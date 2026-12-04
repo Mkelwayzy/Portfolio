@@ -7,7 +7,7 @@
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
     copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments",
-    clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "Added from your payment schedule"
+    clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
     month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
@@ -79,7 +79,7 @@
       if (!obj(x) || !str(x.id, 100) || !x.id || ids[x.id] || !str(x.c, 60) || !x.c.trim() || !safe(x.c) || typeof x.a !== "number" || !isFinite(x.a) || x.a <= 0 || !str(x.cur, 8) || !x.cur || !safe(x.cur) || !str(x.d, 10) || !/^\d{4}-\d{2}-\d{2}$/.test(x.d) || (x.s !== "paid" && x.s !== "pending") || (x.n != null && !str(x.n, 80))) bad();
       var date = new Date(x.d + "T12:00:00Z"); if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== x.d) bad();
       ids[x.id] = true;
-      return { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" };
+      var r2 = { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" }; if (x.src === "plan") { r2.src = "plan"; if (str(x.k, 160)) r2.k = x.k; } return r2;
     });
     var rates = Object.create(null), keys = Object.keys(o.rates); if (keys.length > 100) bad();
     keys.forEach(function (k) {
@@ -183,7 +183,7 @@
       var rows = P.filter(inM).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
       if (!rows.length) out.appendChild(el("p", "pc-pn", T.none));
       else { var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
-        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", x.c + (x.n ? " (" + x.n + ")" : ""))); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
+        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
           var td = el("td"), m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
           var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
           td.appendChild(m); td.appendChild(d); tr.appendChild(td); tb.appendChild(tr); });

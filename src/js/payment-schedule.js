@@ -4,12 +4,14 @@
   var T = en ? {
     client: "Client name", project: "Project name", price: "Project price", cur: "Currency", dep: "Deposit (%)", fin: "Final payment (%)", ms: "Milestone payments in between", start: "Start date", gap: "Days between payments",
     rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
-    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", toInc: "Add to income tracker", incDone: "Added. Open the income tracker", incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
+    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", toInc: "Add to income tracker", incDone: "Open the income tracker",
+    incN: function (n) { return n + (n === 1 ? " payment added to the income tracker" : " payments added to the income tracker"); }, incDup: function (n) { return n === 1 ? "One was already there." : n + " were already there."; }, incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
     hi: function (c) { return "Hi" + (c ? " " + c : "") + ","; }, intro: function (p) { return "Here is the payment schedule for " + (p || "the project") + ":"; }, tot: "Total", out: "Please confirm and I will send the first invoice details.", due: "due", lc: "en-GB"
   } : {
     client: "اسم العميل", project: "اسم المشروع", price: "سعر المشروع", cur: "العملة", dep: "العربون (%)", fin: "الدفعة النهائية (%)", ms: "عدد الدفعات بينهما", start: "تاريخ البدء", gap: "الأيام بين الدفعات",
     rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
-    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", toInc: "أضف إلى كشف الدخل", incDone: "تمت الإضافة. افتح كشف الدخل", incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
+    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل",
+    incN: function (n) { return n === 1 ? "أُضيفت دفعة واحدة إلى كشف الدخل" : n === 2 ? "أُضيفت دفعتان إلى كشف الدخل" : n >= 3 && n <= 10 ? "أُضيفت " + n + " دفعات إلى كشف الدخل" : "أُضيفت " + n + " دفعة إلى كشف الدخل"; }, incDup: function (n) { return n === 1 ? "وواحدة كانت موجودة بالفعل." : "و" + n + " كانت موجودة بالفعل."; }, incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
   var today = new Date(); function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -61,9 +63,26 @@
     var ib = el("button", "pc-t", T.toInc); ib.type = "button"; ib.onclick = function () {
       var P = []; try { P = JSON.parse(localStorage.getItem("mk_income_v1") || "[]"); if (!Array.isArray(P)) P = []; } catch (e) { P = []; }
       var base = new Date(S.start + "T12:00:00"); if (isNaN(base)) base = new Date(); var gp = Math.max(0, n(S.gap));
-      r.forEach(function (x, i) { if (!(x.a > 0)) return; P.unshift({ id: Date.now() + "p" + i, c: (S.client.trim() || S.project.trim() || "-").slice(0, 60), a: x.a, cur: (S.cur.trim().toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF.]/g, "").slice(0, 8)) || "EGP", d: iso(new Date(base.getTime() + i * gp * 86400000)), s: "pending", n: (x.l + (S.project.trim() ? " - " + S.project.trim() : "")).slice(0, 80) }); });
+      var cl = (S.client.trim() || S.project.trim() || "-").slice(0, 60), cu = (S.cur.trim().toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF.]/g, "").slice(0, 8)) || "EGP";
+      var added = 0, dup = 0, seen = {};
+      r.forEach(function (x, i) {
+        if (!(x.a > 0)) return;
+        var d = iso(new Date(base.getTime() + i * gp * 86400000));
+        var note = (x.l + (S.project.trim() ? " - " + S.project.trim() : "")).slice(0, 80);
+        var key = "plan|" + cl + "|" + d + "|" + x.a + "|" + Math.round((Number(x.p) || 0) * 100);
+        if (seen[key]) { dup++; return; }
+        seen[key] = 1;
+        var there = P.some(function (y) { return y && (y.k === key || (!y.k && y.c === cl && y.d === d && Math.abs((Number(y.a) || 0) - x.a) < 0.005)); });
+        if (there) { dup++; return; }
+        P.unshift({ id: Date.now() + "p" + i + Math.floor(Math.random() * 1000), c: cl, a: x.a, cur: cu, d: d, s: "pending", n: note, src: "plan", k: key });
+        added++;
+      });
       try { localStorage.setItem("mk_income_v1", JSON.stringify(P)); } catch (e) {}
-      ib.replaceWith(Object.assign(document.createElement("a"), { href: T.incHref, className: "pc-t", textContent: T.incDone }));
+      var wrap = el("div");
+      var msg = el("p", "pc-pn", added ? T.incN(added) + (dup ? " " + T.incDup(dup) : "") : T.incDup(dup || 1));
+      msg.style.fontWeight = "600"; wrap.appendChild(msg);
+      var ln = el("a", "pc-t", T.incDone); ln.href = T.incHref; ln.style.marginTop = "8px"; wrap.appendChild(ln);
+      ib.replaceWith(wrap);
     };
     bt.appendChild(c); bt.appendChild(d); bt.appendChild(ib); res.appendChild(bt);
   }
