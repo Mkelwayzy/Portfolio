@@ -161,6 +161,7 @@
 
   function view(o) {
     CUR = o;
+    document.documentElement.classList.add("ql-open");
     var box = el("div", "pc-c ql-doc");
     var d = el("div", "ql-top"); d.appendChild(el("h2", "", T.qt)); d.appendChild(el("span", "ql-d", T.date + ": " + fd(o.d))); box.appendChild(d);
     box.appendChild(el("p", "ql-m", T.by + ": " + o.f + (o.c ? "   |   " + T.to + ": " + o.c : "")));
@@ -194,6 +195,7 @@
   var s = { f: "", e: "", c: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
   var out = el("div", "ql-out");
   function build() {
+    document.documentElement.classList.remove("ql-open");
     root.textContent = ""; var box = el("div", "pc-c");
     box.appendChild(field(T.from, s.f, "", "text", function (v) { s.f = v; }));
     box.appendChild(field(T.email, s.e, "", "email", function (v) { s.e = v; }));

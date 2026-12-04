@@ -1342,3 +1342,6 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
   .ql-t th { font-size: 12px; padding: 8px 3px; }
   .ql-t td { padding: 8px 3px; }
 }
+
+/* while a shared quote is open, the floating menu and the All tools pill would sit over the approve and PDF buttons */
+html.ql-open .mfab, html.ql-open .toolback { display: none; }
