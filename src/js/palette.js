@@ -24,7 +24,7 @@
     pairs: "النص على أزواج الألوان", pairsHint: "كل لون في اللوحة كنص فوق كل لون آخر.", textOn: "نص", on: "على",
     printNote: "قيم الطباعة (CMYK وبانتون) تظهر فقط حيث كتبتها أنت. لا يُحوَّل شيء من لون الشاشة.",
     exp: "التصدير", pdf: "حمّل PDF صفحة واحدة", css: "انسخ متغيرات CSS", json: "حمّل JSON للقيم", copied: "تم النسخ", cssDl: "حمّل CSS",
-    docTitle: "لوحة الألوان", brandName: "اسم العلامة", brandPh: "اسم العلامة (اختياري)", wcagNote: "التباين حسب WCAG 2.x (AA: 4.5:1 للنص العادي و3:1 للنص الكبير).",
+    docTitle: "لوحة الألوان", brandName: "اسم العلامة", brandPh: "اسم العلامة (اختياري)", wcagNote: "التباين حسب معيار WCAG 2.x. الحد الأدنى للمستوى AA هو 4.5 إلى 1 للنص العادي و3 إلى 1 للنص الكبير.",
     working: "جارٍ بناء PDF...", fail: "تعذّرت قراءة هذه الصورة.", ratio: "النسبة"
   };
   var KEY = "mk-palette-v1";
@@ -52,6 +52,7 @@
   var img = null, cv = null;
   function addColor(hex, name) {
     if (S.colors.length >= 8) return false; hex = normHex(hex); if (!hex) return false;
+    if (S.colors.some(function (c) { var x = rgbOf(c.hex), y = rgbOf(hex); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 24; })) return false;
     S.colors.push({ hex: hex, name: name || "", cmyk: "", pms: "" }); save(); return true;
   }
 
@@ -76,7 +77,7 @@
     var out = [];
     cols.forEach(function (c) {
       var ok = out.every(function (o) { var dr = o.rgb[0] - c.rgb[0], dg = o.rgb[1] - c.rgb[1], db = o.rgb[2] - c.rgb[2]; return Math.sqrt(dr * dr + dg * dg + db * db) > 38; });
-      if (ok && out.length < 6) out.push(c);
+      if (ok && c.n >= px.length * 0.02 && out.length < 6) out.push(c);
     });
     return out.map(function (c) { return hexOf(c.rgb[0], c.rgb[1], c.rgb[2]); });
   }
@@ -89,7 +90,7 @@
 
     var c1 = el("div", "sz-card"); box.appendChild(c1);
     c1.appendChild(el("b", "", T.img));
-    var fl = el("label", "sz-btn pl-add", T.add); var fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; fl.appendChild(fi); c1.appendChild(fl);
+    var fl = el("label", "sz-pick pl-add", T.add); var fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; fl.appendChild(fi); c1.appendChild(fl);
     c1.appendChild(el("p", "co-note", T.addHint));
     var vw = el("div", "pl-view"); c1.appendChild(vw);
     if (img) {
@@ -102,7 +103,7 @@
       }
       cv.addEventListener("click", pick);
       c1.appendChild(el("p", "co-note", T.tapHint));
-      var ex = el("button", "sz-btn", T.extract); ex.type = "button";
+      var ex = el("button", "sz-pick", T.extract); ex.type = "button";
       ex.addEventListener("click", function () { extract(img).forEach(function (h) { if (!S.colors.some(function (c) { return c.hex === h; })) addColor(h); }); renderPal(); });
       c1.appendChild(ex);
     } else vw.appendChild(el("p", "co-note", T.noImg));
@@ -121,11 +122,11 @@
     var c2 = document.getElementById("plPal"); if (!c2) return; c2.innerHTML = "";
     c2.appendChild(el("b", "", T.pal));
     var br = el("div", "sz-row"); br.appendChild(el("span", "sz-lbl", T.brandName));
-    var bi = document.createElement("input"); bi.className = "sz-txt"; bi.value = S.brand || ""; bi.placeholder = T.brandPh; bi.maxLength = 40;
+    var bi = document.createElement("input"); bi.className = "sz-num pl-txt"; bi.value = S.brand || ""; bi.placeholder = T.brandPh; bi.maxLength = 40;
     bi.addEventListener("input", function () { S.brand = bi.value; save(); }); br.appendChild(bi); c2.appendChild(br);
     var ar = el("div", "sz-row"); ar.appendChild(el("span", "sz-lbl", T.addHex));
     var hi = document.createElement("input"); hi.className = "sz-num"; hi.setAttribute("dir", "ltr"); hi.placeholder = "#B4472A"; hi.maxLength = 7; hi.id = "plHex";
-    var ab = el("button", "sz-btn", T.addBtn); ab.type = "button";
+    var ab = el("button", "sz-pick", T.addBtn); ab.type = "button";
     ab.addEventListener("click", function () { if (addColor(hi.value)) renderPal(); else hi.focus(); });
     ar.appendChild(hi); ar.appendChild(ab); c2.appendChild(ar);
     c2.appendChild(el("p", "co-note", T.max + " " + T.printNote));
@@ -134,9 +135,9 @@
       var it = el("div", "pl-item"); c2.appendChild(it);
       var top = el("div", "pl-top"); it.appendChild(top);
       var sw = el("div", "pl-sw"); sw.style.background = c.hex; top.appendChild(sw);
-      var nm = document.createElement("input"); nm.className = "sz-txt"; nm.value = c.name; nm.placeholder = T.name + " " + (i + 1); nm.maxLength = 30;
+      var nm = document.createElement("input"); nm.className = "sz-num pl-txt"; nm.value = c.name; nm.placeholder = T.name + " " + (i + 1); nm.maxLength = 30;
       nm.addEventListener("input", function () { c.name = nm.value; save(); renderOut(); }); top.appendChild(nm);
-      var rm = el("button", "sz-btn pl-rm", T.remove); rm.type = "button"; rm.addEventListener("click", function () { S.colors.splice(i, 1); save(); renderPal(); }); top.appendChild(rm);
+      var rm = el("button", "pc-mini pl-rm", T.remove); rm.type = "button"; rm.addEventListener("click", function () { S.colors.splice(i, 1); save(); renderPal(); }); top.appendChild(rm);
       var rgb = rgbOf(c.hex), hsl = hslOf(c.hex);
       var vals = el("div", "pl-vals"); it.appendChild(vals);
       var hx = document.createElement("input"); hx.className = "sz-num"; hx.setAttribute("dir", "ltr"); hx.value = c.hex; hx.maxLength = 7;
@@ -146,7 +147,7 @@
       var hh = el("div", "pl-val", "HSL " + hsl[0] + ", " + hsl[1] + "%, " + hsl[2] + "%"); hh.setAttribute("dir", "ltr"); vals.appendChild(hh);
       var pr = el("div", "dl-grid"); it.appendChild(pr);
       [["cmyk", T.cmyk, "C0 M80 Y90 K10"], ["pms", T.pms, "PANTONE ..."]].forEach(function (f) {
-        var lb = el("label", "dl-f", f[1]); var inp = document.createElement("input"); inp.className = "sz-txt"; inp.setAttribute("dir", "ltr"); inp.maxLength = 40; inp.value = c[f[0]] || ""; inp.placeholder = f[2];
+        var lb = el("label", "dl-f", f[1]); var inp = document.createElement("input"); inp.className = "sz-num pl-txt"; inp.setAttribute("dir", "ltr"); inp.maxLength = 40; inp.value = c[f[0]] || ""; inp.placeholder = f[2];
         inp.addEventListener("input", function () { c[f[0]] = inp.value; save(); }); lb.appendChild(inp); pr.appendChild(lb);
       });
       var ct = el("div", "pl-ct"); it.appendChild(ct);
@@ -187,7 +188,7 @@
     }); });
     c4.innerHTML = ""; c4.appendChild(el("b", "", T.exp)); c4.appendChild(el("p", "co-note", T.wcagNote));
     var msg = el("p", "co-note", ""); msg.id = "plMsg";
-    function btn(t, fn) { var b = el("button", "sz-btn", t); b.type = "button"; b.disabled = !S.colors.length; b.addEventListener("click", fn); c4.appendChild(b); return b; }
+    function btn(t, fn) { var b = el("button", "sz-pick", t); b.type = "button"; b.disabled = !S.colors.length; b.addEventListener("click", fn); c4.appendChild(b); return b; }
     btn(T.pdf, function () { exportPdf(msg); });
     btn(T.css, function () { var t = cssText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { msg.textContent = T.copied; }, function () { dl(new Blob([t], { type: "text/css" }), "palette.css"); }); });
     btn(T.cssDl, function () { dl(new Blob([cssText()], { type: "text/css" }), "palette.css"); });
@@ -208,29 +209,29 @@
     function txt(t, px, py, size, wt, col, align) { x.font = (wt || 400) + " " + size + "px " + FONT; x.fillStyle = col || "#111214"; x.textAlign = align || "left"; x.textBaseline = "alphabetic"; x.direction = /[\u0600-\u06FF]/.test(t) ? "rtl" : "ltr"; x.fillText(t, px, py); }
     txt(S.brand || T.docTitle, 90, 140, 64, 700); if (S.brand) txt(T.docTitle, 90, 195, 34, 400, "#666");
     txt(new Date().toISOString().slice(0, 10), W - 90, 140, 30, 400, "#666", "right");
-    var n = S.colors.length, cw = 730, ch = 470, gx = 54, y0 = 250;
+    var n = S.colors.length, cw = 730, ch = 480, gx = 54, y0 = 240;
     S.colors.forEach(function (col, i) {
-      var cx = 90 + (i % 2) * (cw + gx), cy = y0 + Math.floor(i / 2) * (ch + 30);
+      var cx = 90 + (en ? (i % 2) : 1 - (i % 2)) * (cw + gx), cy = y0 + Math.floor(i / 2) * (ch + 24);
       x.fillStyle = "#fff"; x.strokeStyle = "#d8d9dd"; x.lineWidth = 2; x.fillRect(cx, cy, cw, ch); x.strokeRect(cx, cy, cw, ch);
-      x.fillStyle = col.hex; x.fillRect(cx, cy, cw, 150);
+      x.fillStyle = col.hex; x.fillRect(cx, cy, cw, 130); x.strokeStyle = "#d8d9dd"; x.strokeRect(cx, cy, cw, 130);
       var wr = ratio("#FFFFFF", col.hex), kr = ratio("#000000", col.hex);
-      x.font = "700 40px " + FONT; var tc = wr >= kr ? "#fff" : "#000"; txt(cname(col, i), cx + 28, cy + 90, 40, 700, tc);
-      var rgb = rgbOf(col.hex), hsl = hslOf(col.hex), yy = cy + 205;
-      txt("HEX  " + col.hex, cx + 28, yy, 30, 700); yy += 44;
-      txt("RGB  " + rgb.join(", "), cx + 28, yy, 28); yy += 40;
-      txt("HSL  " + hsl[0] + ", " + hsl[1] + "%, " + hsl[2] + "%", cx + 28, yy, 28); yy += 40;
-      if (String(col.cmyk || "").trim()) { txt("CMYK  " + col.cmyk.trim(), cx + 28, yy, 28); yy += 40; }
-      if (String(col.pms || "").trim()) { txt(col.pms.trim(), cx + 28, yy, 28); yy += 40; }
-      var by = cy + ch - 128;
+      x.font = "700 40px " + FONT; var tc = wr >= kr ? "#fff" : "#000"; txt(cname(col, i), cx + 28, cy + 80, 40, 700, tc);
+      var rgb = rgbOf(col.hex), hsl = hslOf(col.hex), yy = cy + 178;
+      txt("HEX  " + col.hex, cx + 28, yy, 30, 700); yy += 40;
+      txt("RGB  " + rgb.join(", "), cx + 28, yy, 28); yy += 34;
+      txt("HSL  " + hsl[0] + ", " + hsl[1] + "%, " + hsl[2] + "%", cx + 28, yy, 28); yy += 34;
+      if (String(col.cmyk || "").trim()) { txt("CMYK  " + col.cmyk.trim(), cx + 28, yy, 28); yy += 34; }
+      if (String(col.pms || "").trim()) { txt(col.pms.trim(), cx + 28, yy, 28); yy += 34; }
+      var by = cy + ch - 112;
       [["#FFFFFF", T.onWhite], ["#000000", T.onBlack]].forEach(function (t, k) {
         var r = ratio(t[0], col.hex), ry = by + k * 58;
-        x.fillStyle = col.hex; x.fillRect(cx + 28, ry, 70, 44); txt("Aa", cx + 63, ry + 32, 28, 700, t[0], "center");
+        x.fillStyle = col.hex; x.fillRect(cx + 28, ry, 70, 44); x.strokeStyle = "#d8d9dd"; x.strokeRect(cx + 28, ry, 70, 44); txt("Aa", cx + 63, ry + 32, 28, 700, t[0], "center");
         txt(t[1] + "  " + r2(r), cx + 116, ry + 32, 24);
         var a = verdict(r, 4.5), b = verdict(r, 3);
         txt((en ? "Normal " : "عادي ") + (a === "pass" ? T.pass : T.issue) + "   " + (en ? "Large " : "كبير ") + (b === "pass" ? T.pass : T.issue), cx + cw - 28, ry + 32, 22, 600, a === "pass" && b === "pass" ? "#2f6b4f" : "#a3352a", "right");
       });
     });
-    txt(T.wcagNote, 90, H - 120, 24, 400, "#666"); txt(T.printNote, 90, H - 80, 24, 400, "#666");
+    txt(T.wcagNote, 90, H - 66, 22, 400, "#666"); txt(T.printNote, 90, H - 32, 22, 400, "#666");
     return c;
   }
   function exportPdf(msg) {

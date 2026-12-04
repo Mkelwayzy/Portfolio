@@ -261,6 +261,8 @@ https://mkelwayzy.vercel.app/compress/
 https://mkelwayzy.vercel.app/en/compress/
 https://mkelwayzy.vercel.app/cutout/
 https://mkelwayzy.vercel.app/en/cutout/
+https://mkelwayzy.vercel.app/palette/
+https://mkelwayzy.vercel.app/en/palette/
 https://mkelwayzy.vercel.app/dieline/
 https://mkelwayzy.vercel.app/en/dieline/
 https://mkelwayzy.vercel.app/sizepack/
