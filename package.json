@@ -4,8 +4,7 @@
   "description": "A bilingual portfolio for brand identity, 3D design, and visual work.",
   "scripts": {
     "test": "node scripts/test-pdf-arabic.cjs",
-    "build:pdf": "node scripts/build-pdf-lib.cjs",
-    "build": "sh build.sh"
+    "build:pdf": "node scripts/build-pdf-lib.cjs"
   },
   "repository": {
     "type": "git",

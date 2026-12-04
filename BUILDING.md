@@ -14,6 +14,8 @@ npm test
 
 `npm install` installs the pinned pdf-lib and esbuild dependencies. No global esbuild or machine-specific path is needed. For a reproducible CI install, use `npm ci` instead.
 
+Production hosting serves the committed static output. There is deliberately no npm `build` script: run `sh build.sh` locally and commit the generated output. Adding an npm `build` script changes hosting auto-detection and can make deployment expect a missing `public` directory.
+
 The full build recreates the patched PDF vendor, compiles source JS/CSS, then generates the static pages. The PDF build checks the pinned vendor hash and fails on an unreviewed library change. Do not suppress that error.
 
 ## Page-only build without dependencies
