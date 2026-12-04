@@ -41,6 +41,16 @@
         location.href = "/" + (lang() === "ar" ? "" : "en/") + slug + "/?p=" + id;
       });
     },
+    /* data records (a client, a quote) carry no blob; they ride the same store */
+    putData: function (rec) {
+      rec.kind = "data";
+      return P.put(rec);
+    },
+    sendData: function (slug, rec) {
+      return P.putData(rec).then(function (id) {
+        location.href = "/" + (lang() === "ar" ? "" : "en/") + slug + "/?p=" + id;
+      });
+    },
     /* read ?p=<id> once, strip it from the address bar, hand the record back */
     take: function () {
       var m = /[?&]p=([a-z0-9]+)/i.exec(location.search);
@@ -48,6 +58,13 @@
       var id = m[1];
       try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
       return P.get(id).then(function (r) { return r && r.blob ? r : null; });
+    },
+    takeData: function () {
+      var m = /[?&]p=([a-z0-9]+)/i.exec(location.search);
+      if (!m) return Promise.resolve(null);
+      var id = m[1];
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+      return P.get(id).then(function (r) { return r && r.kind === "data" ? r : null; });
     },
     file: function (rec) {
       try { return new File([rec.blob], rec.name || "artwork.png", { type: rec.blob.type || "image/png" }); } catch (e) { return null; }

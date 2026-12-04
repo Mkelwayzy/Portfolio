@@ -9,7 +9,7 @@
     sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
-    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message",
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", sched: "Payment schedule",
     pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
@@ -19,7 +19,7 @@
     sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
-    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب",
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", sched: "جدول الدفعات",
     pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -188,11 +188,18 @@
       savePdf(o, tot(o)).then(function () { db.disabled = false; dnote.textContent = T.pdfNote; },
         function () { db.disabled = false; dnote.textContent = T.pdfFail; });
     };
-    row.appendChild(db); box.appendChild(row);
+    row.appendChild(db);
+    var sb = el("button", "pc-lnk", T.sched); sb.type = "button";
+    sb.onclick = function () {
+      if (!window.BZP || !BZP.sendData) return;
+      sb.disabled = true;
+      BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: "", price: tot(o), u: o.u || "", d: o.d || "" });
+    };
+    row.appendChild(sb); box.appendChild(row);
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
+  var s = { f: "", e: "", c: "", ce: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
   var out = el("div", "ql-out");
   function build() {
     document.documentElement.classList.remove("ql-open");
@@ -226,7 +233,7 @@
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
     box.appendChild(copyBtn(url, T.copy, T.copied));
     box.appendChild(copyBtn((en ? "Quote from " : "عرض سعر من ") + o.f + (o.c ? (en ? " for " : " لـ ") + o.c : "") + "\n" + url, T.wamsg, T.copied));
-    var m = el("a", "pc-lnk", T.mail); m.href = "mailto:?subject=" + encodeURIComponent(T.qt + " - " + o.f) + "&body=" + encodeURIComponent(url); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
+    var m = el("a", "pc-lnk", T.mail); m.href = "mailto:" + (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.ce) ? s.ce : "") + "?subject=" + encodeURIComponent(T.qt + " - " + o.f) + "&body=" + encodeURIComponent(url); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
     box.appendChild(el("p", "pc-pn", T.hint)); out.appendChild(box);
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
   }
@@ -241,4 +248,13 @@
     build();
   });
   build();
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "client") return;
+    if (rec.c) s.c = rec.c;
+    if (rec.em) s.ce = rec.em;
+    if (rec.cur) s.u = rec.cur;
+    if (rec.note) s.n = rec.note;
+    if (rec.title && rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) >= 0) s.i = [[String(rec.title).slice(0, 80), 1, Number(rec.price)]];
+    build();
+  });
 })();

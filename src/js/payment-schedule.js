@@ -58,4 +58,14 @@
   }
   var g = el("div", "mg-in"); [["client", "text"], ["project", "text"], ["price", "number"], ["cur", "text"], ["dep", "number"], ["fin", "number"], ["ms", "number"], ["start", "date"], ["gap", "number"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
   box.appendChild(g); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "quote") return;
+    if (rec.c) S.client = rec.c;
+    if (rec.p) S.project = rec.p;
+    if (rec.price) S.price = String(rec.price);
+    if (rec.u) S.cur = rec.u;
+    var ins = g.querySelectorAll("input"), keys = ["client", "project", "price", "cur", "dep", "fin", "ms", "start", "gap"];
+    keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });
+    update();
+  });
 })();
