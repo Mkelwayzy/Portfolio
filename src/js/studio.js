@@ -8,7 +8,7 @@
     noProjects: "No projects yet. Pick a client and add the first project.",
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Note",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Due date", status: "Stage",
-    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete",
+    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", follow: "Follow-up", sched: "Schedule",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
     projectWord: "project", projectsWord: "projects",
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
@@ -30,7 +30,7 @@
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
     addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
-    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف",
+    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", follow: "متابعة", sched: "جدول الدفعات",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
     projectWord: "مشروع", projectsWord: "مشاريع",
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
@@ -96,6 +96,10 @@
   function daysFrom(a, b) { return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000); }
   function fd(s) { var d = pd(s); return d ? d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "short", year: "numeric" }) : ""; }
   function days(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوماً"; }
+  function sendToQuote(o) {
+    if (!window.BZP || !BZP.sendData) return;
+    BZP.sendData("quote-link", { t: "client", c: o.c || "", em: o.em || "", cur: o.cur || "", note: o.note || "", title: o.title || "", price: (typeof o.price === "number" && o.price > 0) ? o.price : "" });
+  }
   function clientOf(id) { for (var i = 0; i < ST.clients.length; i++) if (ST.clients[i].id === id) return ST.clients[i]; return null; }
   function projOf(id) { for (var i = 0; i < ST.projects.length; i++) if (ST.projects[i].id === id) return ST.projects[i]; return null; }
   function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "EGP"; }
@@ -244,6 +248,9 @@
         var sub = [c.co && c.n ? c.n : "", ps.length ? ps.length + " " + (ps.length === 1 ? T.projectWord : T.projectsWord) : "", c.phone || "", c.em || ""].filter(Boolean).join(" · ");
         info.appendChild(el("span", "", sub)); row.appendChild(info);
         var acts = el("div", "st-acts");
+        var qc = el("button", "pc-mini", T.quote); qc.type = "button";
+        qc.onclick = function () { sendToQuote({ c: c.co || c.n, em: c.em, cur: c.cur, note: c.note }); };
+        acts.appendChild(qc);
         var ed = el("button", "pc-mini", T.edit); ed.type = "button"; ed.onclick = function () { editing = { client: c }; showClientForm = true; showProjectForm = false; render(); }; acts.appendChild(ed);
         var rm = el("button", "pc-mini", T.del); rm.type = "button";
         rm.onclick = function () {
@@ -282,7 +289,7 @@
           var mline = el("span", "st-proj-m");
           if (p.price) { var mp = el("span", "st-iso", num(p.price) + " " + curOf(p)); mp.setAttribute("dir", "ltr"); mline.appendChild(mp); }
           if (p.price && p.due) mline.appendChild(document.createTextNode(" · "));
-          if (p.due) { var md = el("span", "st-iso", fd(p.due)); md.setAttribute("dir", "rtl"); mline.appendChild(md); }
+          if (p.due) { var md = el("span", "st-iso", fd(p.due)); md.setAttribute("dir", en ? "ltr" : "rtl"); mline.appendChild(md); }
           if (mline.childNodes.length) card.appendChild(mline);
           var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
           if (ix >= 0 && ix < FLOW.length - 1) {
@@ -290,6 +297,15 @@
             nx.onclick = function () { p.status = FLOW[ix + 1]; save(); render(); };
             acts.appendChild(nx);
           }
+          var qp = el("button", "pc-mini", T.quote); qp.type = "button";
+          qp.onclick = function () { var c = clientOf(p.cid); sendToQuote({ c: (c && (c.co || c.n)) || "", em: (c && c.em) || "", cur: curOf(p), title: p.title, price: p.price }); };
+          acts.appendChild(qp);
+          var fp = el("button", "pc-mini", T.follow); fp.type = "button";
+          fp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("quote-followup", { t: "follow", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
+          acts.appendChild(fp);
+          var sp = el("button", "pc-mini", T.sched); sp.type = "button";
+          sp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("payment-schedule", { t: "quote", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
+          acts.appendChild(sp);
           var ed = el("button", "pc-mini", T.edit); ed.type = "button";
           ed.onclick = function () { editing = p.id; showProjectForm = true; showClientForm = false; render(); };
           acts.appendChild(ed);

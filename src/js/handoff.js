@@ -13,7 +13,7 @@
     slots: "What this template expects", found: "found", missing: "missing", wrong: "wrong file type",
     unverif: "found, contents not checked", none: "no file",
     assign: "Put it in", extra: "Extra files", unassigned: "not in the template, goes to 99-extra",
-    guide: "One-page guide", guideNote: "A printable A4 page listing every file and what it is for, drawn at 300dpi and embedded in the pack.",
+    guide: "One-page guide", guideNote: "A printable A4 page listing every file and what it is for, real text you can select and search.",
     dl: "Download the pack (ZIP)", dlHint: "Files keep their folders, so the client sees a tidy structure, not a heap.",
     needName: "Give the project a name first.", needFiles: "Add at least one file.",
     files: "files", check: "Check", all: "All good", privacy: "Files never leave this device. Renaming, checking, the guide and the ZIP all happen in your browser.",
@@ -29,7 +29,7 @@
     slots: "اللي القالب مستنيه", found: "موجود", missing: "ناقص", wrong: "نوع الملف غلط",
     unverif: "موجود، والمحتوى لم يُفحص", none: "لا يوجد ملف",
     assign: "حطه في", extra: "ملفات زيادة", unassigned: "مش في القالب، هيروح على 99-extra",
-    guide: "صفحة الدليل", guideNote: "صفحة A4 للطبع فيها كل ملف ومعناه، مرسومة بدقة 300 ومدموجة جوه الحزمة.",
+    guide: "صفحة الدليل", guideNote: "صفحة A4 للطبع فيها كل ملف ومعناه، نص حقيقي تقدر تحدده وتدوّر عليه.",
     dl: "حمّل الحزمة (ZIP)", dlHint: "الملفات بتحفظ فولدراتها، فالعميل يشوف ترتيب مش كومة.",
     needName: "اكتب اسم المشروع الأول.", needFiles: "أضف ملفاً واحداً على الأقل.",
     files: "ملفات", check: "الفحص", all: "كله تمام", privacy: "الملفات لا تخرج من جهازك. التسمية والفحص والدليل والـZIP كله داخل متصفحك.",
@@ -156,6 +156,8 @@
   }
 
   /* ---- the guide page, drawn at 300dpi and embedded as a PDF image ---- */
+  var CRED_IMG = null;
+  if (window.BZCREDIT) BZCREDIT.logoImage().then(function (im) { CRED_IMG = im; });
   function drawGuide(rows) {
     var W = 2480, H = 3508, c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -201,7 +203,8 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
       extra.forEach(function (it) { text(targetPath(it), 34, 400, soft, 0); y += 44; });
     }
     font(30, 400); x.fillStyle = soft; x.textAlign = "center";
-    x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 120);
+    x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 190);
+    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 120, 30, "#8a8d93", CRED_IMG, H - 74);
     return c;
   }
   function canvasJPEG(c, q) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/jpeg", q); }); }
@@ -266,6 +269,114 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 4000);
   }
 
+  /* ---- the guide page as real embedded text (pdf-lib), same layout as drawGuide ---- */
+  var HP = null, HF = null;
+  function hPdfLib() {
+    if (HP) return HP;
+    HP = new Promise(function (res, rej) {
+      if (window.PDFLib) return res(window.PDFLib);
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
+    });
+    return HP;
+  }
+  function hFonts() {
+    if (HF) return HF;
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "/assets/vendor/fontkit.umd.min.js";
+      sc.onload = function () { res(window.fontkit); }; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); }); };
+    HF = Promise.all([kit, get("/assets/fonts/IBMPlexSansArabic-Regular.ttf"), get("/assets/fonts/IBMPlexSansArabic-Bold.ttf")])
+      .then(function (a) { return { kit: a[0], reg: new Uint8Array(a[1]), bold: new Uint8Array(a[2]) }; });
+    return HF;
+  }
+  var HRR = /[\u0590-\u05FF\u0600-\u065F\u066A-\u06FF\u0700-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var HLL = /[A-Za-z0-9\u00C0-\u024F\u0660-\u0669\u06F0-\u06F9]/;
+  var HMIR = { "(": ")", ")": "(", "[": "]", "]": "[", "<": ">", ">": "<", "{": "}", "}": "{" };
+  function hMirror(s) { return s.replace(/[()\[\]<>{}]/g, function (c) { return HMIR[c]; }); }
+  function hRuns(s, baseR) {
+    var ch = Array.from(String(s)), ty = ch.map(function (c, i) {
+      if (HRR.test(c)) return "R";
+      if (HLL.test(c)) return "L";
+      if ((c === "+" || c === "#") && ch[i + 1] && HLL.test(ch[i + 1])) return "L";
+      if (c === "%" && ch[i - 1] && HLL.test(ch[i - 1])) return "L";
+      return "N";
+    }), base = baseR ? "R" : "L", i = 0, n = ch.length;
+    while (i < n) {
+      if (ty[i] !== "N") { i++; continue; }
+      var j = i; while (j < n && ty[j] === "N") j++;
+      var pr = i > 0 ? ty[i - 1] : base, q = j < n ? ty[j] : base, r = pr === q ? pr : base;
+      for (var k = i; k < j; k++) ty[k] = r;
+      i = j;
+    }
+    var out = [];
+    ch.forEach(function (c, k) { var t = ty[k]; if (out.length && out[out.length - 1].r === (t === "R")) out[out.length - 1].s += c; else out.push({ s: c, r: t === "R" }); });
+    return baseR ? out.reverse() : out;
+  }
+  function pdfGuide(rows) {
+    var k = 595.28 / 2480, W = 595.28, H = 841.89, M = 200 * k, rtl = !en;
+    var ink = "#111214", soft = "#6b6560", rule = "#d9d2c7", accent = "#b4542f", faint = "#efe9df";
+    function col(P, h) { var m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(h); return P.rgb(parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255); }
+    return Promise.all([hPdfLib(), hFonts()]).then(function (a) {
+      var P = a[0], B = a[1];
+      return P.PDFDocument.create().then(function (doc) {
+        doc.registerFontkit(B.kit);
+        return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
+          var F = { regular: ff[0], bold: ff[1] };
+          var page = doc.addPage([W, H]);
+          function draw(t, x, py, size, bold, color, align, forceLtr) {
+            var s = String(t == null ? "" : t); if (!s) return 0;
+            var font = F[bold ? "bold" : "regular"], baseR = forceLtr ? false : rtl, runs = hRuns(s, baseR);
+            var ws = runs.map(function (r) { var g = r.r ? hMirror(r.s) : r.s; return font.widthOfTextAtSize(g, size); });
+            var tw = ws.reduce(function (z, v) { return z + v; }, 0);
+            var x0 = align === "center" ? x - tw / 2 : align === "right" ? x - tw : x;
+            runs.forEach(function (r, i) { var g = r.r ? hMirror(r.s) : r.s; if (g.trim()) page.drawText(g, { x: x0, y: py, size: size, font: font, color: col(P, color || ink) }); x0 += ws[i]; });
+            return tw;
+          }
+          var y = 200, lx = rtl ? W - M : M, al = rtl ? "right" : "left";
+          draw(en ? "Handoff pack" : "حزمة التسليم", lx, H - y * k, 54 * k, true, accent, al); y += 90;
+          draw(S.name || (en ? "Project" : "مشروع"), lx, H - y * k, 108 * k, true, ink, al); y += 90;
+          var iso = new Date().toISOString().slice(0, 10);
+          draw(tplLabel() + "  ·  v" + (S.ver || "1") + "  ·  " + iso, lx, H - y * k, 44 * k, false, soft, al); y += 80;
+          page.drawLine({ start: { x: M, y: H - y * k }, end: { x: W - M, y: H - y * k }, thickness: 0.7, color: col(P, rule) }); y += 70;
+          draw(en ? "What is in this folder" : "اللي جوه الفولدر", lx, H - y * k, 54 * k, true, ink, al); y += 70;
+          rows.forEach(function (r) {
+            if (y > 3508 - 320) return;
+            var s = r.slot, title = en ? s.en : s.ar;
+            var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
+            var purpose = en ? s.pe : s.pa;
+            draw(title, lx, H - y * k, 48 * k, true, ink, al); y += 52;
+            draw(file, lx, H - y * k, 36 * k, false, r.it ? soft : accent, al, true); y += 46;
+            draw(purpose, lx, H - y * k, 36 * k, false, soft, al); y += 66;
+            page.drawLine({ start: { x: M, y: H - (y - 20) * k }, end: { x: W - M, y: H - (y - 20) * k }, thickness: 0.5, color: col(P, faint) }); y += 10;
+          });
+          var extra = items.filter(function (it) { return !it.slot; });
+          if (extra.length) {
+            y += 20;
+            draw(en ? "Also included" : "وموجود كذلك", lx, H - y * k, 44 * k, true, ink, al); y += 56;
+            extra.forEach(function (it) { draw(targetPath(it), lx, H - y * k, 34 * k, false, soft, al, true); y += 44; });
+          }
+          draw(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, 190 * k, 30 * k, false, soft, "center");
+          var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: M, y: 120 * k, arY: 74 * k, size: 30 * k, arSize: 30 * k, font: F.regular }) : Promise.resolve();
+          doc.setTitle((S.name || (en ? "Handoff" : "مشروع")) + " - " + (en ? "handoff guide" : "دليل التسليم"));
+          doc.setAuthor(window.BZCREDIT ? BZCREDIT.brand : "Beige Studio");
+          doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : "Handoff pack guide");
+          doc.setCreator("Beige Studio handoff tool, mkelwayzy.vercel.app");
+          doc.setProducer("Beige Studio");
+          return cr.then(function () { return doc.save(); });
+        });
+      });
+    });
+  }
+  function guideBlob(rows) {
+    return pdfGuide(rows).then(function (u8) { return new Blob([u8], { type: "application/pdf" }); })
+      .catch(function () {
+        var gc = drawGuide(rows);
+        return canvasJPEG(gc, 0.9).then(function (jpeg) { return jpeg.arrayBuffer(); }).then(function (ab) { return imagePDF(new Uint8Array(ab), gc.width, gc.height); });
+      });
+  }
+
   /* ---- build ---- */
   function build() {
     notice = "";
@@ -273,16 +384,13 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     if (!items.length) { notice = T.needFiles; render(); return; }
     busy = true; render();
     var rows = check();
-    var guideCanvas = drawGuide(rows);
-    canvasJPEG(guideCanvas, 0.9).then(function (jpeg) {
-      return jpeg.arrayBuffer().then(function (ab) {
-        var pdf = imagePDF(new Uint8Array(ab), guideCanvas.width, guideCanvas.height);
-        var list = items.map(function (it) { return { name: targetPath(it), blob: it.file }; });
-        list.push({ name: "guide.pdf", blob: pdf });
-        return zip(list).then(function (blob) {
-          out = { blob: blob, rows: rows, guide: pdf, count: items.length };
-          busy = false; render();
-        });
+    guideBlob(rows).then(function (pdf) {
+      var list = items.map(function (it) { return { name: targetPath(it), blob: it.file }; });
+      list.push({ name: "guide.pdf", blob: pdf });
+      if (window.BZCREDIT) list.push({ name: "CREDITS.txt", blob: new Blob([BZCREDIT.zipEntry("This handoff pack")], { type: "text/plain" }) });
+      return zip(list).then(function (blob) {
+        out = { blob: blob, rows: rows, guide: pdf, count: items.length };
+        busy = false; render();
       });
     }).catch(function () { busy = false; notice = T.needFiles; render(); });
   }
