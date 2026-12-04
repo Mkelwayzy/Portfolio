@@ -1316,3 +1316,12 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .dl-tp canvas{width:100%;max-width:150px;height:auto;aspect-ratio:4/3;background:#f6f6f7;border-radius:8px}
 .dl-tp.on{border-color:#111214;box-shadow:0 0 0 2px #111214}
 @media(min-width:640px){.dl-pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* mockups tool */
+.mk-root{display:grid;gap:14px}
+.mk-root .dl-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mk-root .dl-view{background:#f6f6f7}
+.mk-root .dl-view canvas{touch-action:none;cursor:grab;max-width:100%}
+.mk-root input[type=range]{width:100%;min-width:0}
+.mk-root .sz-row input[type=range]{flex:1 1 auto}
+.mk-root .sz-num{width:92px}

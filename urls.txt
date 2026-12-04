@@ -313,5 +313,7 @@ https://mkelwayzy.vercel.app/client-time-zones/
 https://mkelwayzy.vercel.app/en/client-time-zones/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
+https://mkelwayzy.vercel.app/mockups/
+https://mkelwayzy.vercel.app/en/mockups/
 https://mkelwayzy.vercel.app/tools/
 https://mkelwayzy.vercel.app/en/tools/
