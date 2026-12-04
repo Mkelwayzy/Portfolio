@@ -12,7 +12,7 @@
     onWhite: "White text", onBlack: "Black text", normal: "Normal text (4.5:1)", large: "Large text (3:1)", pass: "Pass", issue: "Issue", nc: "Not checked",
     pairs: "Text on colour pairs", pairsHint: "Every palette colour as text on every other colour.", textOn: "text", on: "on",
     printNote: "Print values (CMYK, Pantone) appear only where you typed them. Nothing is converted from screen colour.",
-    exp: "Export", pdf: "Download one-page PDF", css: "Copy CSS variables", json: "Download JSON tokens", copied: "Copied", cssDl: "Download CSS",
+    exp: "Export", sendMk: "Send logo to mockups", needLogo: "Upload a logo first.", pdf: "Download one-page PDF", css: "Copy CSS variables", json: "Download JSON tokens", copied: "Copied", cssDl: "Download CSS",
     docTitle: "Colour palette", brandName: "Brand name", brandPh: "Brand name (optional)", wcagNote: "Contrast follows WCAG 2.x (AA: 4.5:1 normal text, 3:1 large text).",
     working: "Building PDF...", fail: "Could not read this image.", ratio: "Ratio"
   } : {
@@ -23,7 +23,7 @@
     onWhite: "نص أبيض", onBlack: "نص أسود", normal: "نص عادي (4.5:1)", large: "نص كبير (3:1)", pass: "سليم", issue: "مشكلة", nc: "لم يُفحص",
     pairs: "النص على أزواج الألوان", pairsHint: "كل لون في اللوحة كنص فوق كل لون آخر.", textOn: "نص", on: "على",
     printNote: "قيم الطباعة (CMYK وبانتون) تظهر فقط حيث كتبتها أنت. لا يُحوَّل شيء من لون الشاشة.",
-    exp: "التصدير", pdf: "حمّل PDF صفحة واحدة", css: "انسخ متغيرات CSS", json: "حمّل JSON للقيم", copied: "تم النسخ", cssDl: "حمّل CSS",
+    exp: "التصدير", sendMk: "أرسل اللوجو إلى الموك أب", needLogo: "ارفع اللوجو أولاً.", pdf: "حمّل PDF صفحة واحدة", css: "انسخ متغيرات CSS", json: "حمّل JSON للقيم", copied: "تم النسخ", cssDl: "حمّل CSS",
     docTitle: "لوحة الألوان", brandName: "اسم العلامة", brandPh: "اسم العلامة (اختياري)", wcagNote: "التباين حسب معيار WCAG 2.x. الحد الأدنى للمستوى AA هو 4.5 إلى 1 للنص العادي و3 إلى 1 للنص الكبير.",
     working: "جارٍ بناء PDF...", fail: "تعذّرت قراءة هذه الصورة.", ratio: "النسبة"
   };
@@ -49,7 +49,7 @@
   function uniqSlugs() { var seen = {}; return S.colors.map(function (c, i) { var s = slug(c.name, i); if (seen[s]) { seen[s]++; s += "-" + seen[s]; } else seen[s] = 1; return s; }); }
   function cname(c, i) { return c.name || (en ? "Colour " : "لون ") + (i + 1); }
 
-  var img = null, cv = null;
+  var img = null, cv = null, imgFile = null;
   function addColor(hex, name) {
     if (S.colors.length >= 8) return false; hex = normHex(hex); if (!hex) return false;
     if (S.colors.some(function (c) { var x = rgbOf(c.hex), y = rgbOf(hex); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 24; })) return false;
@@ -109,7 +109,7 @@
     } else vw.appendChild(el("p", "co-note", T.noImg));
     fi.addEventListener("change", function () {
       var f = fi.files && fi.files[0]; if (!f) return; var u = URL.createObjectURL(f), im = new Image();
-      im.onload = function () { img = im; render(); renderPal(); }; im.onerror = function () { alert(T.fail); }; im.src = u;
+      im.onload = function () { img = im; imgFile = f; render(); renderPal(); }; im.onerror = function () { alert(T.fail); }; im.src = u;
     });
 
     var c2 = el("div", "sz-card"); box.appendChild(c2); c2.id = "plPal";
@@ -193,6 +193,10 @@
     btn(T.css, function () { var t = cssText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { msg.textContent = T.copied; }, function () { dl(new Blob([t], { type: "text/css" }), "palette.css"); }); });
     btn(T.cssDl, function () { dl(new Blob([cssText()], { type: "text/css" }), "palette.css"); });
     btn(T.json, function () { dl(new Blob([JSON.stringify(jsonObj(), null, 2)], { type: "application/json" }), "palette-tokens.json"); });
+    if (window.BZP) btn(T.sendMk, function () {
+      if (!imgFile) { msg.textContent = T.needLogo; return; }
+      BZP.send("mockups", { kind: "art", name: imgFile.name || "logo.png", blob: imgFile, from: "palette" }).catch(function () { msg.textContent = T.fail; });
+    });
     c4.appendChild(msg);
   }
   function dl(blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
