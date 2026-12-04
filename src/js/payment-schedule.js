@@ -4,12 +4,12 @@
   var T = en ? {
     client: "Client name", project: "Project name", price: "Project price", cur: "Currency", dep: "Deposit (%)", fin: "Final payment (%)", ms: "Milestone payments in between", start: "Start date", gap: "Days between payments",
     rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
-    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", toInc: "Add to income tracker", incDone: "Added. Open the income tracker", incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
+    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", toInc: "Add to income tracker", incDone: "Added. Open the income tracker", incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
     hi: function (c) { return "Hi" + (c ? " " + c : "") + ","; }, intro: function (p) { return "Here is the payment schedule for " + (p || "the project") + ":"; }, tot: "Total", out: "Please confirm and I will send the first invoice details.", due: "due", lc: "en-GB"
   } : {
     client: "اسم العميل", project: "اسم المشروع", price: "سعر المشروع", cur: "العملة", dep: "العربون (%)", fin: "الدفعة النهائية (%)", ms: "عدد الدفعات بينهما", start: "تاريخ البدء", gap: "الأيام بين الدفعات",
     rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
-    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", toInc: "أضف إلى كشف الدخل", incDone: "تمت الإضافة. افتح كشف الدخل", incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
+    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", toInc: "أضف إلى كشف الدخل", incDone: "تمت الإضافة. افتح كشف الدخل", incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
   var today = new Date(); function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -22,9 +22,10 @@
     if (rest < 0) return null; if (k === 0 && rest > 0) { fi += rest; rest = 0; }
     var out = [], base = new Date(S.start + "T12:00:00"); if (isNaN(base)) base = new Date(); var gp = Math.max(0, n(S.gap));
     function dt(i) { var x = new Date(base.getTime() + i * gp * 86400000); return x.toLocaleDateString(T.lc, { day: "numeric", month: "short", year: "numeric" }); }
-    var i = 0; if (d > 0) out.push({ l: T.deposit, p: d, d: dt(i++) });
-    for (var j = 1; j <= k; j++) out.push({ l: T.mile + " " + j, p: rest / k, d: dt(i++) });
-    if (fi > 0) out.push({ l: T.final, p: fi, d: dt(i++) });
+    function dtISO(i) { return iso(new Date(base.getTime() + i * gp * 86400000)); }
+    var i = 0; if (d > 0) { out.push({ l: T.deposit, p: d, d: dt(i), iso: dtISO(i) }); i++; }
+    for (var j = 1; j <= k; j++) { out.push({ l: T.mile + " " + j, p: rest / k, d: dt(i), iso: dtISO(i) }); i++; }
+    if (fi > 0) { out.push({ l: T.final, p: fi, d: dt(i), iso: dtISO(i) }); i++; }
     var sum = 0; out.forEach(function (r) { r.a = Math.round(price * r.p) / 100; sum += r.a; });
     if (out.length) out[out.length - 1].a = Math.round((price - (sum - out[out.length - 1].a)) * 100) / 100;
     return out;
@@ -44,6 +45,16 @@
     var cols = [100, 74, 56, 42, 32, 24, 18, 13, 9, 6].map(function (o) { return "color-mix(in srgb, var(--tk-ink) " + o + "%, var(--tk-surface-3))"; }), bar = el("div", "ps-bar");
     r.forEach(function (x, i) { var tr = el("tr"); tr.appendChild(el("td", "", x.l)); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", f(x.a) + " " + S.cur)); tr.appendChild(el("td", "", f(x.p) + "%")); tb.appendChild(tr); var b = el("i"); b.style.width = x.p + "%"; b.style.background = cols[i % cols.length]; bar.appendChild(b); });
     res.appendChild(bar); res.appendChild(tb);
+    var todayISO = iso(new Date()), od = r.filter(function (x) { return x.iso && x.iso < todayISO; });
+    if (od.length && window.BZP && BZP.sendData) {
+      var lw = el("div", "ps-btns");
+      od.forEach(function (x) {
+        var lb = el("button", "pc-t", T.lf + ": " + x.l); lb.type = "button";
+        lb.onclick = function () { BZP.sendData("late-fee", { t: "late", c: S.client.trim(), amt: x.a, u: (S.cur || "").trim(), due: x.iso }); };
+        lw.appendChild(lb);
+      });
+      res.appendChild(lw);
+    }
     res.appendChild(el("h2", "", T.sumh)); var pre = el("pre", "ps-sum", text(r)); pre.setAttribute("dir", "auto"); res.appendChild(pre);
     var bt = el("div", "ps-btns"), c = el("button", "pc-t", T.copy); c.type = "button"; c.onclick = function () { var t = pre.textContent; var done = function () { c.textContent = T.copied; setTimeout(function () { c.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } };
     var d = el("button", "pc-t", T.dlt); d.type = "button"; d.onclick = function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pre.textContent], { type: "text/plain;charset=utf-8" })); a.download = "payment-schedule.txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };

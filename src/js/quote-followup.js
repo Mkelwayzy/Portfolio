@@ -66,4 +66,13 @@
   } box.appendChild(el("h2", "", T.tone));
   var seg = el("div", "pc-seg"); T.tones.forEach(function (t, i) { var b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === S.tone ? "true" : "false"); b.onclick = function () { S.tone = i; [].forEach.call(seg.children, function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); }); update(); }; seg.appendChild(b); });
   box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || (rec.t !== "follow" && rec.t !== "quote" && rec.t !== "client")) return;
+    if (rec.c) S.client = rec.c;
+    var pj = rec.p || rec.title; if (pj) S.project = String(pj).slice(0, 60);
+    if (rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) > 0) S.price = String(Number(rec.price));
+    var cu = rec.u || rec.cur; if (cu) S.cur = String(cu).slice(0, 8);
+    Object.keys(INP).forEach(function (k) { INP[k].value = S[k]; });
+    update();
+  });
 })();

@@ -8,7 +8,7 @@
     noProjects: "No projects yet. Pick a client and add the first project.",
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Note",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Due date", status: "Stage",
-    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote",
+    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", follow: "Follow-up",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
     projectWord: "project", projectsWord: "projects",
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
@@ -30,7 +30,7 @@
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
     addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
-    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر",
+    save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", follow: "متابعة",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
     projectWord: "مشروع", projectsWord: "مشاريع",
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
@@ -300,6 +300,9 @@
           var qp = el("button", "pc-mini", T.quote); qp.type = "button";
           qp.onclick = function () { var c = clientOf(p.cid); sendToQuote({ c: (c && (c.co || c.n)) || "", em: (c && c.em) || "", cur: curOf(p), title: p.title, price: p.price }); };
           acts.appendChild(qp);
+          var fp = el("button", "pc-mini", T.follow); fp.type = "button";
+          fp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("quote-followup", { t: "follow", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
+          acts.appendChild(fp);
           var ed = el("button", "pc-mini", T.edit); ed.type = "button";
           ed.onclick = function () { editing = p.id; showProjectForm = true; showClientForm = false; render(); };
           acts.appendChild(ed);
