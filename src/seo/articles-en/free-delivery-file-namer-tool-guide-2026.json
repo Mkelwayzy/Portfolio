@@ -83,6 +83,16 @@
    ]
   },
   {
+   "h": "The limits, and what the tool does not do",
+   "p": [
+    "A browser cannot rename your original files on your machine, which is why the tool gives you a script to run yourself. That is a limit of the browser, not of the tool.",
+    "The ZIP is built in memory, so large deliveries need the rename script instead, and the tool warns you when that applies.",
+    "There are only three warnings: a name over 100 characters, a duplicate name, and an empty asset name. Names that are ugly or vague get no warning, because that judgement is yours.",
+    "The tool works with one pattern per delivery. If a project has two kinds of delivery, run it twice with different patterns instead of mixing the logic in one list.",
+    "And everything happens in the browser: no upload, no account, nothing stored on a server. Closing the page clears the list, so export before you close."
+   ]
+  },
+  {
    "h": "The takeaway",
    "p": [
     "The delivery file namer builds each name from client, project, asset, variant, version and date, with three patterns, three letter cases and an Arabic-to-Latin option.",

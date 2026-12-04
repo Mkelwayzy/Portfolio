@@ -38,6 +38,16 @@
    ]
   },
   {
+   "h": "The limits, and what the tool does not do",
+   "p": [
+    "The figure you see is an indicative estimate rounded to the nearest ten, calculated from a price list published on the site multiplied by quantity, turnaround and add-ons. The final price is agreed before work starts, and the tool says so.",
+    "Brand identity is always calculated as one identity, because quantity does not scale correctly for it; the other types accept a quantity.",
+    "The tool does not calculate taxes or other currencies, and it does not calculate your own costs. That is why the brief ends with two links: the margin calculator for your profit, and the hourly rate calculator for what your time earns.",
+    "Saved quotes live in your browser only. Opening the site on another device will not show them, and clearing browser data loses them.",
+    "The tool sends nothing to a server: the brief is copied or sent by you through WhatsApp or email."
+   ]
+  },
+  {
    "h": "From brief to quote",
    "p": [
     "Under the brief there are three routes: a button to request a quote on WhatsApp, a link to send it by email, and a button to copy the brief. The button opens a ready message addressed to Mostafa containing the brief and a line saying it was sent from the pricing calculator on the site. The important point is that the visitor sends the message themselves.",

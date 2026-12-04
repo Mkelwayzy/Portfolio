@@ -11,7 +11,7 @@
   {
    "h": "What comes out of the tool",
    "p": [
-    "The output is a brand guidelines page with a cover and contents, covering: the logo, its versions, clear space, minimum size and misuse; the colour system with HEX, RGB, CMYK and HSL codes and contrast ratios; fonts and a type scale; brand personality and tone of voice; imagery, icons and patterns; application mockups; and social media sizes.",
+    "The output is a brand guidelines page with a cover and contents, covering: the logo, its versions, clear space, minimum size and misuse; the colour system with HEX, RGB, CMYK and HSL codes and contrast ratios; fonts and a type scale; brand personality and tone of voice; imagery, icons and patterns; application mockups; and <a href=\"/en/sizepack/\">social media sizes</a>.",
     "The seven steps are: brand, logo, colours, typography, voice, style, export. Each is filled in one long form with a live preview that updates as you type.",
     "The difference from a short identity handover page is that guidelines explain how the brand is used, while the handover page only shows the logo and colours.",
     "The generator is free and runs in the browser: <a href=\"/en/brand-handover/\">brand guidelines generator</a>, and the logo is never uploaded."
@@ -70,6 +70,23 @@
     "The limits are stated plainly: everything runs in the browser, the logo is never uploaded, and there is no account. The PDF here is a save from the print dialog, not a production print file with crop marks and bleed.",
     "Analysis: that limit should be said to the client clearly. A page-based guide is excellent for quick handover and small to mid-size projects, while a project needing a controlled print file needs a print designer, not a web page.",
     "If the delivery includes the project files and not just the guide, the <a href=\"/en/handoff/\">client handoff pack</a> keeps names and folders in one place."
+   ]
+  },
+  {
+   "h": "How to use it, step by step",
+   "p": [
+    "The tool is one long form in seven steps with a live preview beside it that updates as you type. Here are the steps in order and what you enter in each:",
+    "Step seven is export, where you choose an HTML page, a print view you save as PDF, a ZIP, or a JSON project file. After any step you can move back and forward without losing what you wrote, and the work saves itself in the browser.",
+    "What you end up with is one guidelines page with a cover, contents and eight sections: brand, logo, colours, typography, voice, imagery, mockups and the social kit. What you do not get is a production print file with crop marks and bleed; that needs design software, not a web page."
+   ],
+   "ol": [
+    "Brand: brand name, tagline, industry, mission, vision, values (one per line), then the contact details that appear in the mockups.",
+    "Logo: upload the primary logo, plus a secondary logo and icon if you have them, set the minimum size on screen in pixels and in print in millimetres, and keep the logo background if it is intentional.",
+    "Colours: pick primary, secondary and accent, or press extract colours from the logo, then review the neutrals the tool generates automatically from the primary hue.",
+    "Typography: choose a heading font and a body font from the free Google Fonts list, Arabic included, then check the type scale and the sample.",
+    "Voice: move the four sliders (formal/casual, serious/playful, classic/modern, minimal/expressive) and write what the brand says and never says, one line each.",
+    "Style: choose the imagery style, icon style and pattern, and add your own notes.",
+    "Export: download the HTML page, or open the print view and save it as PDF, or download the ZIP with the logo versions, mockups, social files and a CSS colour file, and save the JSON to continue later."
    ]
   },
   {
