@@ -1359,3 +1359,16 @@ html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom))
   font: 600 10.5px/1.45 var(--tk-font); letter-spacing: .01em;
   color: var(--tk-mut); white-space: normal;
 }
+
+/* income tracker: one payment per card on a phone, where a 5-column table does not fit */
+.inc-list { display: grid; gap: 10px; }
+.inc-item { border: 1px solid var(--tk-line); border-radius: 16px; padding: 12px 14px; background: var(--tk-surface); }
+.inc-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.inc-item-top b { font: 600 15px/1.35 var(--tk-font); }
+.inc-item-amt { font: 600 14px/1.35 var(--tk-font); white-space: nowrap; }
+.inc-item-n { margin: 4px 0 0; color: var(--tk-mut); font: 400 12.5px/1.5 var(--tk-font); }
+.inc-item-m { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--tk-mut); font: 500 12.5px/1.4 var(--tk-font); }
+.inc-item-st { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tk-line); }
+.inc-item-st.ok { color: var(--tk-acc); border-color: color-mix(in srgb, var(--tk-acc) 35%, var(--tk-line)); }
+.inc-item-a { display: flex; gap: 8px; margin-top: 10px; }
+.inc-item-a .pc-t { flex: 1 1 auto; min-height: 40px; font-size: 13.5px; }

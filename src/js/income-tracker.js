@@ -181,13 +181,37 @@
         names.forEach(function (k) { var tr = el("tr"); tr.appendChild(el("td", "", k)); tr.appendChild(el("td", "", Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + "))); tr.appendChild(el("td", "", t.by[k].e ? f(t.by[k].e) : "-")); ot.appendChild(tr); }); out.appendChild(ot); }
       out.appendChild(el("h2", "", T.list));
       var rows = P.filter(inM).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+      function acts(x, host) {
+        var m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
+        var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
+        host.appendChild(m); host.appendChild(d);
+      }
+      var narrow = !!(window.matchMedia && window.matchMedia("(max-width: 560px)").matches);
       if (!rows.length) out.appendChild(el("p", "pc-pn", T.none));
-      else { var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
+      else if (narrow) {
+        var lst = el("div", "inc-list");
+        rows.forEach(function (x) {
+          var card = el("div", "inc-item");
+          var top = el("div", "inc-item-top");
+          top.appendChild(el("b", "", x.c));
+          top.appendChild(el("span", "inc-item-amt", f(x.a) + " " + x.cur));
+          card.appendChild(top);
+          if (x.n) card.appendChild(el("p", "inc-item-n", x.n));
+          if (x.src === "plan") card.appendChild(el("small", "inc-src", T.fromPlan));
+          var meta = el("div", "inc-item-m");
+          meta.appendChild(el("span", "", x.d));
+          meta.appendChild(el("span", "inc-item-st" + (x.s === "paid" ? " ok" : ""), x.s === "paid" ? T.paid : T.pending));
+          card.appendChild(meta);
+          var row = el("div", "inc-item-a"); acts(x, row); card.appendChild(row);
+          lst.appendChild(card);
+        });
+        out.appendChild(lst);
+      } else {
+        var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
         rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
-          var td = el("td"), m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
-          var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
-          td.appendChild(m); td.appendChild(d); tr.appendChild(td); tb.appendChild(tr); });
-        var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap); }
+          var td = el("td"); acts(x, td); tr.appendChild(td); tb.appendChild(tr); });
+        var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap);
+      }
       var bt = el("div", "ps-btns"), c = el("button", "pc-t", T.copy); c.type = "button";
       c.onclick = function () { var s = summary(totals()), done = function () { c.textContent = T.copied; setTimeout(function () { c.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, done); else { var ta = el("textarea"); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } };
       var d2 = el("button", "pc-t", T.csv); d2.type = "button"; d2.onclick = function () { dl("income-" + M + ".csv", csv(), "text/csv;charset=utf-8"); };
