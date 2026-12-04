@@ -503,7 +503,7 @@
         var longRows = info.filter(function (r) { return rowW(r) > colW0 - 60; });
         var shortRows = info.filter(function (r) { return rowW(r) <= colW0 - 60; });
         var infoRows = Math.ceil(shortRows.length / 2) + longRows.length;
-        var infoH = 12 + infoRows * 9 / pt * 1 + 4 + lines.length * 8.5 / pt + 8;
+        var infoH = 12 + infoRows * 9 / pt * 1 + 4 + lines.length * 8.5 / pt + 18;
         var topM = M + 8, pw = pwmm * pt, phmm = topM + g.h + M + infoH, ph = phmm * pt;
         var ox = (pwmm - g.w) / 2, oy = topM;
         var page = doc.addPage([pw, ph]);
@@ -601,9 +601,12 @@
           lines.forEach(function (l, k) { tx(l, bx, wy - k * 8.5, 6.5, fr, PL.cmyk(0, 1, 1, 0.2)); });
           var ly = wy - lines.length * 8.5 - 2;
           tx("Layers: Cut (magenta, solid)  Fold (cyan, dashed)  Glue (green tint)  Bleed line (orange, dotted)  Safe zone (green, dotted)", bx, ly, 5.5, fr, grey);
+          var cr = window.BZCREDIT ? BZCREDIT.pdf(page, PL, { doc: doc, x: bx, y: ly - 10, size: 5.4, font: fr }) : Promise.resolve();
           end();
+          return cr.then(function () {
           doc.setTitle(fname("")); doc.setSubject("NOT A PRODUCTION DIELINE: simplified template, confirm with printer dieline"); doc.setKeywords(["not-production", "simplified-dieline"]); doc.setProducer("mkelwayzy dieline placer"); doc.setCreator("mkelwayzy dieline placer");
           return doc.save();
+          });
         });
       });
     }).then(function (bytes) { download(new Blob([bytes], { type: "application/pdf" }), fname(".pdf")); });

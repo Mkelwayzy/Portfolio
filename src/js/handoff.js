@@ -156,6 +156,8 @@
   }
 
   /* ---- the guide page, drawn at 300dpi and embedded as a PDF image ---- */
+  var CRED_IMG = null;
+  if (window.BZCREDIT) BZCREDIT.logoImage().then(function (im) { CRED_IMG = im; });
   function drawGuide(rows) {
     var W = 2480, H = 3508, c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -202,6 +204,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     }
     font(30, 400); x.fillStyle = soft; x.textAlign = "center";
     x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 120);
+    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 56, 30, "#8a8d93", CRED_IMG);
     return c;
   }
   function canvasJPEG(c, q) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/jpeg", q); }); }
@@ -279,6 +282,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
         var pdf = imagePDF(new Uint8Array(ab), guideCanvas.width, guideCanvas.height);
         var list = items.map(function (it) { return { name: targetPath(it), blob: it.file }; });
         list.push({ name: "guide.pdf", blob: pdf });
+        if (window.BZCREDIT) list.push({ name: "CREDITS.txt", blob: new Blob([BZCREDIT.zipEntry("This handoff pack")], { type: "text/plain" }) });
         return zip(list).then(function (blob) {
           out = { blob: blob, rows: rows, guide: pdf, count: items.length };
           busy = false; render();

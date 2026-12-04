@@ -139,6 +139,10 @@
       });
   }
   function download(blob, name) {
+    if (window.BZCREDIT && blob) { BZCREDIT.stampAny(blob, name).then(function (b) { rawDownload(b, name); }); return; }
+    rawDownload(blob, name);
+  }
+  function rawDownload(blob, name) {
     var a = document.createElement("a"), u = URL.createObjectURL(blob);
     a.href = u; a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 4000);
@@ -243,8 +247,9 @@
         all.onclick = function () {
           var outs = items.filter(function (x) { return x.out; }).map(function (x) { return { name: x.out.name, blob: x.out.blob }; });
           if (!outs.length) return;
+          if (window.BZCREDIT) outs.push({ name: "CREDITS.txt", blob: new Blob([BZCREDIT.zipEntry("This web pack")], { type: "text/plain" }) });
           all.disabled = true;
-          zip(outs).then(function (b) { download(b, "web-pack.zip"); all.disabled = false; });
+          Promise.all(outs.map(function (f) { return window.BZCREDIT && /^image\//.test(f.blob.type || "") ? BZCREDIT.stampAny(f.blob, f.name).then(function (b) { return { name: f.name, blob: b }; }) : f; })).then(function (list) { return zip(list); }).then(function (b) { rawDownload(b, "web-pack.zip"); all.disabled = false; });
         };
         acts.appendChild(all);
       }

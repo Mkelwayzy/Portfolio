@@ -163,13 +163,13 @@
   }
 
   function cssText() {
-    var sl = uniqSlugs(), L = [":root {"];
+    var sl = uniqSlugs(), L = [window.BZCREDIT ? "/* " + BZCREDIT.line() + " */" : "/* Beige Studio */", ":root {"];
     S.colors.forEach(function (c, i) { var r = rgbOf(c.hex); L.push("  --" + sl[i] + ": " + c.hex.toLowerCase() + ";"); L.push("  --" + sl[i] + "-rgb: " + r.join(" ") + ";"); });
     L.push("}"); return L.join("\n");
   }
   function jsonObj() {
     var sl = uniqSlugs();
-    return { name: S.brand || "", generated: new Date().toISOString().slice(0, 10), wcag: "WCAG 2.x; AA normal 4.5, AA large 3", colors: S.colors.map(function (c, i) {
+    return { name: S.brand || "", credit: window.BZCREDIT ? BZCREDIT.line() : "Made by Beige Studio", generated: new Date().toISOString().slice(0, 10), wcag: "WCAG 2.x; AA normal 4.5, AA large 3", colors: S.colors.map(function (c, i) {
       var rgb = rgbOf(c.hex), hsl = hslOf(c.hex), o = { token: sl[i], name: c.name || null, hex: c.hex, rgb: rgb, hsl: { h: hsl[0], s: hsl[1], l: hsl[2] }, contrast: {} };
       [["whiteText", "#FFFFFF"], ["blackText", "#000000"]].forEach(function (t) { var r = ratio(t[0] === "whiteText" ? "#FFFFFF" : "#000000", c.hex); o.contrast[t[0]] = { ratio: Math.floor(r * 100) / 100, aaNormal: verdict(r, 4.5), aaLarge: verdict(r, 3) }; });
       var pr = {}; if (String(c.cmyk || "").trim()) pr.cmyk = c.cmyk.trim(); if (String(c.pms || "").trim()) pr.pantone = c.pms.trim(); if (Object.keys(pr).length) o.print = pr;
@@ -231,16 +231,18 @@
         txt((en ? "Normal " : "عادي ") + (a === "pass" ? T.pass : T.issue) + "   " + (en ? "Large " : "كبير ") + (b === "pass" ? T.pass : T.issue), cx + cw - 28, ry + 32, 22, 600, a === "pass" && b === "pass" ? "#2f6b4f" : "#a3352a", "right");
       });
     });
-    txt(T.wcagNote, 90, H - 66, 22, 400, "#666"); txt(T.printNote, 90, H - 32, 22, 400, "#666");
+    txt(T.wcagNote, 90, H - 100, 22, 400, "#666"); txt(T.printNote, 90, H - 66, 22, 400, "#666");
+    if (window.BZCREDIT) BZCREDIT.canvas(x, 90, H - 26, 19, "#8a8d93", CRED_IMG);
     return c;
   }
+  var CRED_IMG = null;
   function exportPdf(msg) {
     msg.textContent = T.working;
-    loadPdfLib().then(function (P) {
+    (window.BZCREDIT ? BZCREDIT.logoImage().then(function (im) { CRED_IMG = im; }) : Promise.resolve()).then(function () { return loadPdfLib(); }).then(function (P) {
       var c = sheetCanvas(); return P.PDFDocument.create().then(function (doc) {
         return new Promise(function (res) { c.toBlob(res, "image/png"); }).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { return doc.embedPng(buf); }).then(function (im) {
           var pg = doc.addPage([595.28, 841.89]); pg.drawImage(im, { x: 0, y: 0, width: 595.28, height: 841.89 });
-          doc.setTitle((S.brand || "Colour palette")); return doc.save();
+          doc.setTitle((S.brand || "Colour palette")); doc.setAuthor("Beige Studio"); doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : ""); doc.setCreator("Beige Studio palette sheet, mkelwayzy.vercel.app"); return doc.save();
         });
       });
     }).then(function (bytes) { dl(new Blob([bytes], { type: "application/pdf" }), "palette-spec-sheet.pdf"); msg.textContent = ""; }, function () { msg.textContent = T.fail; });

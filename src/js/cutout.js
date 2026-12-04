@@ -225,13 +225,17 @@
     var out = compose(bg !== "t");
     out.toBlob(function (blob) {
       if (!blob) return;
+      if (window.BZCREDIT) { BZCREDIT.stampPng(blob, "transparent PNG cutout").then(function (b) { save(b); }); return; }
+      save(blob);
+    }, "image/png");
+    function save(blob) {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       var base = (imgName || "photo").replace(/\.[a-z0-9]+$/i, "").replace(/[^\w؀-ۿ-]+/g, "-").replace(/^-+|-+$/g, "") || "photo";
       a.download = base + "-cutout.png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    }, "image/png");
+    }
   }
 
   function start(file) {

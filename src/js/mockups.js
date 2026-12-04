@@ -158,7 +158,7 @@
       return new Blob([out], { type: "image/png" });
     });
   }
-  function creditLine() { return "Made by Beige Studio | mkelwayzy.vercel.app | mkelwayzy@gmail.com | WhatsApp +201002779252"; }
+  function creditLine() { return window.BZCREDIT ? BZCREDIT.line() : "Made by Beige Studio | mkelwayzy.vercel.app | mkelwayzy@gmail.com | WhatsApp +201002779252"; }
   function exportPng() {
     var sh = shapes()[S.prod], W = 1600, H = Math.round(W * sh.box[3] / sh.box[2]);
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H + 74;
@@ -185,7 +185,7 @@
       var pwmm = W + 2 * M, phmm = creditMM + 11;
       return PL.PDFDocument.create().then(function (doc) {
         return Promise.all([doc.embedFont(PL.StandardFonts.HelveticaBold), doc.embedFont(PL.StandardFonts.Helvetica)]).then(function (f) {
-          return fetch("/assets/icon-192.png").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (ab) { return ab ? doc.embedPng(new Uint8Array(ab)) : null; }).catch(function () { return null; }).then(function (lg) { return [doc, f[0], f[1], lg]; });
+          return (window.BZCREDIT ? BZCREDIT.embedLogo(doc) : Promise.resolve(null)).then(function (lg) { return [doc, f[0], f[1], lg]; });
         });
       }).then(function (dd) {
         var doc = dd[0], fb = dd[1], fr = dd[2], logo = dd[3], page = doc.addPage([pwmm * pt, phmm * pt]);
