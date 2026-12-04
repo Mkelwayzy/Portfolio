@@ -203,8 +203,8 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
       extra.forEach(function (it) { text(targetPath(it), 34, 400, soft, 0); y += 44; });
     }
     font(30, 400); x.fillStyle = soft; x.textAlign = "center";
-    x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 120);
-    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 64, 30, "#8a8d93", CRED_IMG, H - 30);
+    x.fillText(en ? "Beige Studio · Mostafa Khaled · mkelwayzy.vercel.app" : "استوديو بيج · مصطفى خالد · mkelwayzy.vercel.app", W / 2, H - 190);
+    if (window.BZCREDIT) BZCREDIT.canvas(x, M, H - 120, 30, "#8a8d93", CRED_IMG, H - 74);
     return c;
   }
   function canvasJPEG(c, q) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/jpeg", q); }); }
