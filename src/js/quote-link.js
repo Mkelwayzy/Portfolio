@@ -28,7 +28,7 @@
   function fd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return String(s || ""); var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return String(s); } }
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
-  function copyBtn(text, label, done) { var b = el("button", "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
+  function copyBtn(text, label, done, cls) { var b = el("button", cls || "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
   var CUR = null;
   root._dbg = { quote: function () { return CUR; }, pdf: function () { return CUR ? pdfQuote(CUR, tot(CUR)) : null; } };
   var q = null, hash = location.hash.replace(/^#q=/, "");
@@ -176,7 +176,7 @@
     var hasMail = o.e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e);
     if (hasMail) {
       var a = el("a", "pc-cta", T.appr2); a.href = "mailto:" + o.e + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); row.appendChild(a);
-      row.appendChild(copyBtn(body, T.copyr, T.copied));
+      row.appendChild(copyBtn(body, T.copyr, T.copied, "pc-lnk"));
     } else {
       row.appendChild(copyBtn(body, T.copyNoMail, T.copied));
     }
