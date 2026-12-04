@@ -21,7 +21,8 @@
    "p": [
     "The tool page describes itself this way: unlimited revisions eat your profit; add the project, the agreed number of revision rounds and the price of an extra round, and log every round that arrives; the tool shows what is left and the cost of the excess, and writes you a polite message reminding the client of the agreement. Data is stored in your browser only.",
     "In practice it is a small form with five fields: project name, client name, agreed rounds (default 2), price per extra round, and currency (default USD). Press Add project and it appears in a list below the form.",
-    "Each project in the list shows its name and client, a line saying rounds left or extra rounds, a row of dots equal to the agreed rounds, and a line reading Used: 1 / 2 plus the extra count and the extra cost when there is one."
+    "Each project in the list shows its name and client, a line saying rounds left or extra rounds, a row of dots equal to the agreed rounds, and a line reading Used: 1 / 2 plus the extra count and the extra cost when there is one.",
+    "The tool is free: the <a href=\"/en/revision-counter/\">revision counter</a> counts extra rounds, their cost and the boundary message."
    ]
   },
   {
@@ -60,7 +61,8 @@
     "The tool's own tip says: write the number of rounds in your quote, define a round as one consolidated batch of feedback, and price the extra round with your real hourly rate.",
     "The practical method: estimate the usual time for one round in hours, then multiply by your hourly rate. If a round takes three hours and your real hourly rate is 20 dollars, the round costs 60, and that number should be in the quote before work starts.",
     "The tool points to the real hourly rate calculator on this site for the number to start from. That link is not a detail: most people who misprice an extra round use the rate they wish they earned rather than the one their income and unpaid hours actually produce.",
-    "Analysis: the price written in the quote changes client behaviour more than any message does. Once a client knows the fourth round costs a specific amount, grouping notes into one batch becomes a habit rather than an exception."
+    "Analysis: the price written in the quote changes client behaviour more than any message does. Once a client knows the fourth round costs a specific amount, grouping notes into one batch becomes a habit rather than an exception.",
+    "Because every round is unpaid hours, your <a href=\"/en/hourly-rate/\">real hourly rate</a> is what shows its effect on the project."
    ]
   },
   {

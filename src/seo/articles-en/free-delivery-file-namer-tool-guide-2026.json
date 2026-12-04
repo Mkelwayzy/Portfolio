@@ -13,7 +13,8 @@
    "p": [
     "Files arrive from different places: an export from Illustrator, an image from Photoshop, a PDF from InDesign, a font from a supplier. Each source names things its own way, and the result is a delivery folder where nothing matches.",
     "The damage does not stop at appearance. The client opens the wrong copy, or asks for a change to a file you no longer remember, or sends something back under a new name and the copies multiply. Every minute of that loop is unpaid time.",
-    "A consistent name fixes it because it answers four questions in one line: whose file this is, which project, what kind of asset, and which version."
+    "A consistent name fixes it because it answers four questions in one line: whose file this is, which project, what kind of asset, and which version.",
+    "The tool itself is free and runs in the browser: <a href=\"/en/file-namer/\">delivery file namer</a>, no upload and no account."
    ]
   },
   {
@@ -66,7 +67,8 @@
     "The tool gives four outputs: copy the name list as text, download a CSV, download a rename script for Windows (.bat) or Mac and Linux (.sh), and download a ZIP of renamed copies.",
     "The script is the cleanest route, because a browser cannot rename your original files for security reasons. The script runs on your machine and you run it yourself after reading it.",
     "The ZIP helps when you want to send the delivery ready to open. It has an option to sort files into folders by type, such as Vector, Raster, Source, PDF and Fonts, so the client lands in one organised folder.",
-    "The site states one practical limit: the ZIP is built in memory, so for large files it recommends the rename script instead."
+    "The site states one practical limit: the ZIP is built in memory, so for large files it recommends the rename script instead.",
+    "Before sending, check the file passes email or WhatsApp: <a href=\"/en/send-size/\">send size</a> compares your file against each service's limit."
    ]
   },
   {
@@ -76,7 +78,8 @@
     "Second, add every delivery file in one go rather than in batches. The full list is what reveals duplicates and long names before sending.",
     "Third, review the variant field on each file. The automation catches dark and light, but it cannot tell logo-horizontal from logo-stacked if the file name never said so.",
     "Fourth, read the warnings, download the script or the ZIP, then send the client one folder with consistent names.",
-    "Analysis: that order is the tool's real value. Naming is not cosmetic work at the end of a project but a decision taken before export that saves hours of correspondence afterwards."
+    "Analysis: that order is the tool's real value. Naming is not cosmetic work at the end of a project but a decision taken before export that saves hours of correspondence afterwards.",
+    "When the delivery also needs versioning, a checklist and folders, the <a href=\"/en/handoff/\">client handoff pack</a> puts them in one page."
    ]
   },
   {

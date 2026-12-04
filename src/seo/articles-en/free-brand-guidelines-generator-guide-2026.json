@@ -13,7 +13,8 @@
    "p": [
     "The output is a brand guidelines page with a cover and contents, covering: the logo, its versions, clear space, minimum size and misuse; the colour system with HEX, RGB, CMYK and HSL codes and contrast ratios; fonts and a type scale; brand personality and tone of voice; imagery, icons and patterns; application mockups; and social media sizes.",
     "The seven steps are: brand, logo, colours, typography, voice, style, export. Each is filled in one long form with a live preview that updates as you type.",
-    "The difference from a short identity handover page is that guidelines explain how the brand is used, while the handover page only shows the logo and colours."
+    "The difference from a short identity handover page is that guidelines explain how the brand is used, while the handover page only shows the logo and colours.",
+    "The generator is free and runs in the browser: <a href=\"/en/brand-handover/\">brand guidelines generator</a>, and the logo is never uploaded."
    ]
   },
   {
@@ -31,7 +32,8 @@
     "You choose a primary, secondary and accent colour, or extract them from the logo. The tool also generates neutral colours automatically from the primary hue, in five steps from darkest to lightest.",
     "Every colour appears in four codes: HEX for the web, RGB for screens, CMYK for print and HSL for manual adjustment. That matters in practice, because a printer asks for CMYK and a web developer asks for HEX, and a guide that gives only one code creates endless correspondence.",
     "Most importantly, the guide shows each colour's contrast ratio on white and on black, against the WCAG measure. Contrast is not a cosmetic detail but a condition of reading: text in a low-contrast brand colour disappears on screen and in sunlight.",
-    "The guide also states a proportion rule: neutrals lead, primary supports, secondary and accent are used sparingly. That rule protects the client from using the brand colour on everything."
+    "The guide also states a proportion rule: neutrals lead, primary supports, secondary and accent are used sparingly. That rule protects the client from using the brand colour on everything.",
+    "To build a palette on its own or pull colours from a logo first, the <a href=\"/en/palette/\">palette tool</a> gives HEX, RGB, HSL, WCAG contrast and CSS variables."
    ]
   },
   {
@@ -66,7 +68,8 @@
     "There are four exports: a full HTML page, a print view you save as PDF from the browser's print dialog, a ZIP containing the logo as PNG versions, application mockups, social media files and a CSS colour file, and a JSON project file.",
     "The JSON matters because it lets you reopen and edit the project later instead of re-entering everything. Work is also saved automatically in the browser.",
     "The limits are stated plainly: everything runs in the browser, the logo is never uploaded, and there is no account. The PDF here is a save from the print dialog, not a production print file with crop marks and bleed.",
-    "Analysis: that limit should be said to the client clearly. A page-based guide is excellent for quick handover and small to mid-size projects, while a project needing a controlled print file needs a print designer, not a web page."
+    "Analysis: that limit should be said to the client clearly. A page-based guide is excellent for quick handover and small to mid-size projects, while a project needing a controlled print file needs a print designer, not a web page.",
+    "If the delivery includes the project files and not just the guide, the <a href=\"/en/handoff/\">client handoff pack</a> keeps names and folders in one place."
    ]
   },
   {

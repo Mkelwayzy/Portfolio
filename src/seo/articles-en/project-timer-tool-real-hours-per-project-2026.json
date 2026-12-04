@@ -21,7 +21,8 @@
    "p": [
     "The tool page describes itself this way: add a project and your hourly rate, press start when you work and stop when you finish; the tool shows time logged and the estimated value per project and in total; data is stored in your browser only; and after the project, check your real hourly rate against the actual numbers.",
     "In practice it is a three-field form: project name, hourly rate, and currency (default USD). Press Add project and it appears as a card with a digital clock, an estimated value and control buttons.",
-    "Below the list the tool shows two totals: total tracked time, and total estimated value across projects, each computed at the rate you entered for that project."
+    "Below the list the tool shows two totals: total tracked time, and total estimated value across projects, each computed at the rate you entered for that project.",
+    "The tool is free: the <a href=\"/en/project-timer/\">project timer</a> logs time per project and keeps running after you close the page."
    ]
   },
   {
@@ -68,7 +69,8 @@
     "The example below is mine, to show the arithmetic, not a figure from the tool. A project takes forty hours at a twenty dollar rate, so the estimated value is eight hundred dollars. If the agreed project price was six hundred, the two hundred difference is what you paid out of your own pocket without noticing.",
     "That gap is what makes recorded hours valuable. The number alone says nothing, but compared with the project price it shows whether the price was right or was a favour.",
     "The tool page points to the real hourly rate calculator for exactly this: after delivery you enter the project price and the actual hours, and learn your hourly rate as it is rather than as you wish it were.",
-    "Analysis: anyone who measures time across three projects starts to see a pattern: the kind of work that consumes most, the client who needs more follow-up, the stage where hours inflate. That knowledge does not come from any pricing tool. It comes from measurement."
+    "Analysis: anyone who measures time across three projects starts to see a pattern: the kind of work that consumes most, the client who needs more follow-up, the stage where hours inflate. That knowledge does not come from any pricing tool. It comes from measurement.",
+    "Once the hours are known, your <a href=\"/en/hourly-rate/\">real hourly rate</a> turns them into one figure you can compare and decide on."
    ]
   },
   {

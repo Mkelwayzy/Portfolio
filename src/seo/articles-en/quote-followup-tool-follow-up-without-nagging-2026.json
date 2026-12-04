@@ -21,7 +21,8 @@
    "p": [
     "The tool page describes itself this way: many quotes are lost because nobody followed up; enter the client name, project and price and you get four polite messages, a follow-up after two days, after five days and after ten days, plus a closing message; copy the one that fits and send it yourself, and the tool never opens WhatsApp or sends anything.",
     "In practice it is a small form: client name, your name, project name, quote price, currency (default USD), and a tone choice, formal or friendly.",
-    "As you type, four messages appear in a Your messages section under the headings After 2 days, After 5 days, After 10 days and Polite close. Each has a copy button."
+    "As you type, four messages appear in a Your messages section under the headings After 2 days, After 5 days, After 10 days and Polite close. Each has a copy button.",
+    "The tool is free: <a href=\"/en/quote-followup/\">quote follow-up messages</a> gives you four messages with a suggested timing."
    ]
   },
   {

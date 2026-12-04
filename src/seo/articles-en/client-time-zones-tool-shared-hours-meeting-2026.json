@@ -21,7 +21,8 @@
    "p": [
     "The tool page introduces itself like this: working with clients in different countries means confusing appointments; pick your time zone and your client's, set both working hours, and the tool shows the shared hours on a clear strip and converts the meeting time while accounting for daylight saving on today's date.",
     "In practice it shows four things at once: the current time in your zone and the client's, the difference in hours with a note on who is ahead, a 24-cell strip representing the whole day in your time, and the meeting time converted to the client's zone.",
-    "The strip is the important part. Each cell is coloured by state: your working hours only, the client's only, shared, or outside working hours for both. Below it comes a text list of the shared hours, or a message saying there are no shared hours with these settings."
+    "The strip is the important part. Each cell is coloured by state: your working hours only, the client's only, shared, or outside working hours for both. Below it comes a text list of the shared hours, or a message saying there are no shared hours with these settings.",
+    "The tool is free: <a href=\"/en/client-time-zones/\">client time zones</a> shows the shared hours and converts the meeting time with daylight saving handled."
    ]
   },
   {

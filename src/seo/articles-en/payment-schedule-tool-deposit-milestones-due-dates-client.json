@@ -17,7 +17,8 @@
   {
    "h": "What the tool does",
    "p": [
-    "The tool calculates a schedule that splits the project price into a deposit, milestone payments and a final payment, giving each its amount, due date and percentage. It writes a text summary you can copy or download as a text file and send to the client. The page states that it does not collect payments: it only calculates the schedule and writes the summary, and payment happens between you and the client by whatever method you agree."
+    "The tool calculates a schedule that splits the project price into a deposit, milestone payments and a final payment, giving each its amount, due date and percentage. It writes a text summary you can copy or download as a text file and send to the client. The page states that it does not collect payments: it only calculates the schedule and writes the summary, and payment happens between you and the client by whatever method you agree.",
+    "The tool is free: the <a href=\"/en/payment-schedule/\">payment schedule</a> builds the deposit, milestones, dates and one message to the client."
    ]
   },
   {

@@ -18,7 +18,8 @@
    "h": "What the tool does",
    "p": [
     "The tool page introduces itself like this: enter your line items and prices and get a link to send to your client. The link opens the quote with its date and total, and the client taps approve to prepare a reply email they send themselves.",
-    "The tool asks for your name or studio, your email so the client's reply reaches you, the client's name, the currency and an optional note or terms. Then you enter line items: description, quantity and unit price. It accepts up to 30 items, and it computes the total by multiplying quantity by unit price for each item and adding the results."
+    "The tool asks for your name or studio, your email so the client's reply reaches you, the client's name, the currency and an optional note or terms. Then you enter line items: description, quantity and unit price. It accepts up to 30 items, and it computes the total by multiplying quantity by unit price for each item and adding the results.",
+    "The tool is free and runs in the browser: the <a href=\"/en/quote-link/\">quote link</a> fixes the price and date in one link."
    ]
   },
   {

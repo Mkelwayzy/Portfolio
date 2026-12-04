@@ -21,7 +21,8 @@
    "p": [
     "The tool page introduces itself like this: long lists exhaust and do not get done; pick three tasks only for today, the most important first, and tick each one as you finish it. It adds that the tool keeps today's tasks in your browser, shows the number of consecutive days where all your tasks were done, and lets you carry over what is left from yesterday.",
     "In practice there is a field to add a task, a list showing up to three, a checkbox per task, a remove button beside it, a progress bar filling to the proportion of three completed, and a message reading all done, well played when the three are complete.",
-    "Try to add a fourth and a message appears: three tasks is the limit, finish one or remove one to make room. The limit is not a suggestion, it is enforced by the tool."
+    "Try to add a fourth and a message appears: three tasks is the limit, finish one or remove one to make room. The limit is not a suggestion, it is enforced by the tool.",
+    "The tool is free: the <a href=\"/en/three-task-day/\">3-task day</a> cuts the list to three and carries the rest to the next day."
    ]
   },
   {

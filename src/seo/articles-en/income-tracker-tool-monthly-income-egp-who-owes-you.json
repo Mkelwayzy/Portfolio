@@ -17,7 +17,8 @@
   {
    "h": "What the tool does",
    "p": [
-    "According to the tool page, you record each payment with the client, amount, currency and date, and type the exchange rate you actually got. The tool then shows what you received and what is still owed for each month in Egyptian pounds, plus a list of who owes you. The page also says you can add payments from the payment schedule tool in one click."
+    "According to the tool page, you record each payment with the client, amount, currency and date, and type the exchange rate you actually got. The tool then shows what you received and what is still owed for each month in Egyptian pounds, plus a list of who owes you. The page also says you can add payments from the payment schedule tool in one click.",
+    "The tool is free: the <a href=\"/en/income-tracker/\">income tracker</a> collects your payments in their currencies and shows who has not paid."
    ]
   },
   {

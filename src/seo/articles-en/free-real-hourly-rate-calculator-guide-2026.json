@@ -13,7 +13,8 @@
    "p": [
     "The usual pricing model is an agreed price against the work. But a project does not only consume work: it consumes meetings, messages, files, waiting and revisions that never end.",
     "Those hours are not paid separately, but they come out of your rate. A project that takes 20 hours of work and 12 hours of correspondence and revisions is not a 20-hour project but a 32-hour one.",
-    "So the right question is not what you were paid for the project but what you were paid per hour, and that is what the tool calculates."
+    "So the right question is not what you were paid for the project but what you were paid per hour, and that is what the tool calculates.",
+    "The calculator is free and runs in the browser: <a href=\"/en/hourly-rate/\">real hourly rate</a>, and your numbers are neither stored nor sent."
    ]
   },
   {
@@ -50,7 +51,8 @@
     "The tool does not calculate your target; it asks you for it. A target is built from three things: the monthly income you want, your costs and taxes, and the hours you can realistically sell in a month.",
     "The third part is where most people go wrong: you cannot count 160 hours a month, because part of the month goes to marketing, admin, learning and waiting.",
     "The tool's page notes the difference from the discount and margin calculator: this one measures what your time earns on a project, that one measures the profit of a product or service after a discount. The two figures are different and neither substitutes for the other.",
-    "Analysis: keeping the measures apart matters. A designer who works out a product margin and treats it as an hourly rate is mixing profit on work with profit on time, and that leads to wrong pricing decisions in both directions."
+    "Analysis: keeping the measures apart matters. A designer who works out a product margin and treats it as an hourly rate is mixing profit on work with profit on time, and that leads to wrong pricing decisions in both directions.",
+    "To build a project price from the start rather than measure it afterwards, the <a href=\"/en/pricing/\">pricing calculator</a> starts from a project brief, not a number in your head."
    ]
   },
   {
@@ -59,7 +61,8 @@
     "Before accepting a new project, enter the offered price and estimate the hours honestly, then read the result. If it is below your target you have three options and no fourth: raise the price, cut the hours, or decline.",
     "After the project ends, enter the real hours rather than the estimate. The gap between the two is the most useful lesson for your next quote.",
     "Use the revisions-double scenario as a test before signing: does the project still hold up if the revision rounds double? If the answer is no, the agreement needs a clear limit on revisions before it starts.",
-    "Analysis: this tool does not raise your income; it stops you accepting work that lowers it. That is usually the biggest difference between a freelancer who works a lot and earns little and one who works less and earns more."
+    "Analysis: this tool does not raise your income; it stops you accepting work that lowers it. That is usually the biggest difference between a freelancer who works a lot and earns little and one who works less and earns more.",
+    "Because the calculation needs a real record, the <a href=\"/en/project-timer/\">project timer</a> logs hours while you work instead of estimating them later."
    ]
   },
   {

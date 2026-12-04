@@ -18,7 +18,8 @@
    "h": "What the tool does",
    "p": [
     "The ranker is a page on this site that runs in your browser. You type each project's name and rate it from 1 to 5 on four criteria: idea, execution, story and client type. For each criterion it asks a short question: how fresh and clever is the concept, how polished is the final work, can you tell the problem and the result, and how strong is the client for the work you are targeting.",
-    "The four ratings add up to a score out of 20 per project. It accepts up to 12 projects, names can be 60 characters long, and it needs at least two projects to show a ranking. Every rating starts at 3, so you begin mid-scale and move only what deserves it."
+    "The four ratings add up to a score out of 20 per project. It accepts up to 12 projects, names can be 60 characters long, and it needs at least two projects to show a ranking. Every rating starts at 3, so you begin mid-scale and move only what deserves it.",
+    "The tool is free: the <a href=\"/en/portfolio-ranker/\">portfolio ranker</a> helps you pick your strongest six projects and order them."
    ]
   },
   {
