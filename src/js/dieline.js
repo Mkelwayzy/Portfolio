@@ -15,7 +15,7 @@
     tTagD: "A rectangle with a round hang hole near the top edge, cut out on the cut layer.",
     tWrapD: "A wrap label with a glue strip on one end. The strip folds under the label and is not printed.",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", hole: "Hole diameter", glueStrip: "Glue strip", mm: "mm",
-    fromTool: "Artwork received from another tool in this browser.", job: "Job name", printerName: "Printer name", jobHint: "Job and printer names print as typed. Arabic is set in an embedded Arabic font, in its own reading direction.",
+    fromTool: "Artwork received from another tool in this browser.", sendCutout: "Send art to cutout", job: "Job name", printerName: "Printer name", jobHint: "Job and printer names print as typed. Arabic is set in an embedded Arabic font, in its own reading direction.",
     d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
     pHole: "Hole diameter must be a number of at least 1 mm.", holeArt: "covers the hang hole", d3tpl: "3D preview is built for the straight tuck-end, reverse tuck-end and sleeve templates. This template is flat only.",
     pWidth: "Width must be a number of at least 5 mm.", pHeight: "Height must be a number of at least 5 mm.", pDepth: "Depth must be at least 1 mm. A box needs depth.", pTuck: "Tuck flap is not a valid number.", pGlue: "Glue tab is not a valid number.", pBleed: "Bleed is not a valid number.", pBig: "The flat size with bleed is over 1500 mm. Reduce the size.", pBlock: "Fix the size above before exporting. Nothing was exported.",
@@ -48,7 +48,7 @@
     tTagD: "مستطيل بفتحة تعليق دائرية قريبة من الحرف العلوي، تُقص على طبقة القص.",
     tWrapD: "ليبل لف بلسان غراء على طرفه. الشريط يُطوى تحت الليبل ولا يُطبع.",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", hole: "قطر الفتحة", glueStrip: "شريط الغراء", mm: "مم",
-    fromTool: "وصل تصميم من أداة أخرى في نفس المتصفح.", job: "اسم الشغل", printerName: "اسم المطبعة", jobHint: "اسم الشغل واسم المطبعة يُطبعان كما تكتبهما. العربي يُكتب بخط عربي مضمَّن داخل الملف وباتجاه قراءته.",
+    fromTool: "وصل تصميم من أداة أخرى في نفس المتصفح.", sendCutout: "أرسل التصميم إلى قص الخلفية", job: "اسم الشغل", printerName: "اسم المطبعة", jobHint: "اسم الشغل واسم المطبعة يُطبعان كما تكتبهما. العربي يُكتب بخط عربي مضمَّن داخل الملف وباتجاه قراءته.",
     d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
     pHole: "قطر الفتحة لازم يكون رقماً لا يقل عن 1 مم.", holeArt: "يغطي فتحة التعليق", d3tpl: "معاينة 3D مبنية لقوالب العلبة بلسان طي والسليف. هذا القالب مسطح فقط.",
     pWidth: "العرض لازم يكون رقماً لا يقل عن 5 مم.", pHeight: "الارتفاع لازم يكون رقماً لا يقل عن 5 مم.", pDepth: "العمق لازم يكون 1 مم على الأقل. العلبة تحتاج عمقاً.", pTuck: "لسان الإغلاق ليس رقماً صحيحاً.", pGlue: "لسان الغراء ليس رقماً صحيحاً.", pBleed: "الصَّدْر ليس رقماً صحيحاً.", pBig: "المقاس المسطح مع الصَّدْر يتجاوز 1500 مم. صغّر المقاس.", pBlock: "صحّح المقاس أعلاه قبل التصدير. لم يُصدَّر شيء.",
@@ -838,6 +838,16 @@
     var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/png,image/jpeg,image/webp"; inp.multiple = true; inp.style.display = "none";
     var bAdd = el("button", "sz-pick", T.add); bAdd.type = "button"; bAdd.addEventListener("click", function () { inp.click(); });
     card4.appendChild(bAdd); card4.appendChild(inp);
+    if (window.BZP) {
+      var bSc = el("button", "pc-mini", T.sendCutout); bSc.type = "button";
+      bSc.addEventListener("click", function () {
+        if (!items.length) { msg = T.none; render(); return; }
+        var it0 = items[0], bl = new Blob([it0.bytes], { type: it0.mime || "image/png" });
+        bSc.disabled = true;
+        BZP.send("cutout", { kind: "art", name: it0.name || "artwork.png", blob: bl, from: "dieline" }).catch(function () { bSc.disabled = false; });
+      });
+      card4.appendChild(bSc);
+    }
     inp.addEventListener("change", function () {
       var fs = Array.prototype.slice.call(inp.files || []); msg = "";
       var p = Promise.resolve();

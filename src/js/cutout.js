@@ -13,7 +13,7 @@
     cutting: "Cutting the person out…",
     before: "Before", after: "After",
     bgLbl: "Background", bgT: "Transparent", bgW: "White",
-    dl: "Download PNG",
+    dl: "Download PNG", sendMk: "Send to mockups", sendDl: "Send to dieline", sendNote: "The cutout goes to the next tool in this browser as a transparent PNG. Nothing is uploaded.",
     dims: "Same dimensions as the original",
     again: "Choose another photo",
     noPerson: "No clear person was found in this photo. The tool is tuned for people, so check the preview before downloading.",
@@ -29,7 +29,7 @@
     cutting: "جارٍ قص الشخص من الخلفية…",
     before: "قبل", after: "بعد",
     bgLbl: "الخلفية", bgT: "شفافة", bgW: "بيضاء",
-    dl: "حمّل PNG",
+    dl: "حمّل PNG", sendMk: "أرسل إلى الموك أب", sendDl: "أرسل إلى الداي لاين", sendNote: "الصورة المقصوصة تنتقل للأداة التالية داخل نفس المتصفح كـPNG شفاف. لا شيء يُرفع.",
     dims: "نفس أبعاد الصورة الأصلية",
     again: "اختر صورة أخرى",
     noPerson: "لم يُعثر على شخص واضح في هذه الصورة. الأداة مضبوطة على صور الأشخاص، فراجع المعاينة قبل التحميل.",
@@ -43,7 +43,7 @@
 
   var CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
   var segmenter = null, engineP = null;
-  var img = null, imgName = "", maskCanvas = null, warn = "";
+  var img = null, imgName = "", maskCanvas = null, warn = "", srcFile = null;
   var view = "after", bg = "t", bgColor = "#ffffff", busy = false;
 
   var box = el("div", "co");
@@ -198,6 +198,23 @@
     bAgain.addEventListener("click", function () { img = null; maskCanvas = null; warn = ""; view = "after"; renderIdle(); });
     rowA.appendChild(bDl); rowA.appendChild(bAgain);
     card.appendChild(rowA);
+    if (window.BZP) {
+      var rowS = el("div", "row");
+      [["mockups", T.sendMk], ["dieline", T.sendDl]].forEach(function (o) {
+        var b2 = el("button", "pc-mini", o[1]); b2.type = "button";
+        b2.addEventListener("click", function () {
+          b2.disabled = true;
+          new Promise(function (res) { compose(bg !== "t").toBlob(function (bl) { res(bl); }, "image/png"); }).then(function (bl) {
+            if (!bl) { b2.disabled = false; return null; }
+            var nm = (imgName || "photo").replace(/\.[a-z0-9]+$/i, "") + "-cutout.png";
+            return BZP.send(o[0], { kind: "art", name: nm, blob: bl, from: "cutout" }).catch(function () { b2.disabled = false; });
+          });
+        });
+        rowS.appendChild(b2);
+      });
+      card.appendChild(rowS);
+      card.appendChild(el("p", "co-note", T.sendNote));
+    }
     card.appendChild(el("p", "co-note", T.privacy));
 
     stage.appendChild(card);
@@ -244,7 +261,7 @@
     var stage = "read";
     renderBusy(T.loading);
     readImage(file).then(function (r) {
-      img = r; imgName = file.name || "photo";
+      img = r; imgName = file.name || "photo"; srcFile = file;
       stage = "engine";
       return ensureEngine();
     }).then(function () {
@@ -267,4 +284,10 @@
   }
 
   renderIdle();
+
+  if (window.BZP) BZP.take().then(function (rec) {
+    if (!rec) return;
+    var f = BZP.file(rec);
+    if (f) start(f);
+  }).catch(function () {});
 })();

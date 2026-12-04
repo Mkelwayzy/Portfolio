@@ -10,7 +10,7 @@
     mugD: "A wrap panel on a flat mug shape. The panel is the part of the mug the print covers.",
     bannerD: "A flat banner panel with its stand. The panel is the printed area, not the whole stand.",
     size: "Print area", w: "Width", h: "Height", mm: "mm",
-    art: "Artwork", sendDieline: "Send to dieline", sendPalette: "Send to palette", sendNote: "The artwork goes to the next tool in this browser with its file. Nothing is uploaded.", add: "Add artwork", addHint: "PNG, JPG or WebP. Drag it inside the print area, or use the slider.",
+    art: "Artwork", sendDieline: "Send to dieline", sendPalette: "Send to palette", sendCutout: "Send to cutout", sendNote: "The artwork goes to the next tool in this browser with its file. Nothing is uploaded.", add: "Add artwork", addHint: "PNG, JPG or WebP. Drag it inside the print area, or use the slider.",
     scale: "Artwork scale", fit: "Fill area", centre: "Centre", remove: "Remove artwork",
     none: "No artwork yet. Add an image to see it on the product.",
     preview: "Mockup preview", showArea: "Show print area outline",
@@ -30,7 +30,7 @@
     mugD: "وجه لف على شكل مج مسطح. الوجه هو الجزء الذي تغطيه الطبعة من المج.",
     bannerD: "وجه بانر مسطح مع حامله. الوجه هو المساحة المطبوعة، وليس الحامل كله.",
     size: "مساحة الطباعة", w: "العرض", h: "الارتفاع", mm: "مم",
-    art: "التصميم", sendDieline: "أرسل إلى الداي لاين", sendPalette: "أرسل إلى ورقة الألوان", sendNote: "التصميم ينتقل للأداة التالية داخل نفس المتصفح مع ملفه. لا شيء يُرفع.", add: "أضف تصميماً", addHint: "PNG أو JPG أو WebP. اسحبه داخل مساحة الطباعة أو استخدم المنزلق.",
+    art: "التصميم", sendDieline: "أرسل إلى الداي لاين", sendPalette: "أرسل إلى ورقة الألوان", sendCutout: "أرسل إلى قص الخلفية", sendNote: "التصميم ينتقل للأداة التالية داخل نفس المتصفح مع ملفه. لا شيء يُرفع.", add: "أضف تصميماً", addHint: "PNG أو JPG أو WebP. اسحبه داخل مساحة الطباعة أو استخدم المنزلق.",
     scale: "مقاس التصميم", fit: "املأ المساحة", centre: "في المنتصف", remove: "احذف التصميم",
     none: "لا يوجد تصميم بعد. أضف صورة لتراها على المنتج.",
     preview: "معاينة الموك أب", showArea: "أظهر حدود مساحة الطباعة",
@@ -283,7 +283,7 @@
     c2.appendChild(add); c2.appendChild(fi);
     if (window.BZP) {
       var sendRow = el("div", "row");
-      [["dieline", T.sendDieline], ["palette", T.sendPalette]].forEach(function (o) {
+      [["dieline", T.sendDieline], ["palette", T.sendPalette], ["cutout", T.sendCutout]].forEach(function (o) {
         var b = el("button", "pc-mini", o[1]); b.type = "button";
         b.addEventListener("click", function () {
           if (!artFile) { alert(T.none); return; }
