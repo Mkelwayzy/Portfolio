@@ -1,0 +1,23 @@
+{
+  "name": "pf",
+  "version": "1.0.0",
+  "description": "A bilingual portfolio for brand identity, 3D design, and visual work.",
+  "scripts": {
+    "test": "node scripts/test-pdf-arabic.cjs",
+    "build:pdf": "node scripts/build-pdf-lib.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mkelwayzy/Portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/Mkelwayzy/Portfolio/issues"
+  },
+  "homepage": "https://github.com/Mkelwayzy/Portfolio#readme",
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  },
+  "private": true
+}

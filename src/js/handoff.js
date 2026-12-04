@@ -294,7 +294,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
     if (HP) return HP;
     HP = new Promise(function (res, rej) {
       if (window.PDFLib) return res(window.PDFLib);
-      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js?v=arabic-cmap-1";
       s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
     });
     return HP;
@@ -342,6 +342,7 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
       return P.PDFDocument.create().then(function (doc) {
         doc.registerFontkit(B.kit);
         return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
+        if (!en) { P.BZArabicCMap.enable(ff[0]); P.BZArabicCMap.enable(ff[1]); }
           var F = { regular: ff[0], bold: ff[1] };
           var page = doc.addPage([W, H]);
           function draw(t, x, py, size, bold, color, align, forceLtr) {

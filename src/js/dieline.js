@@ -384,7 +384,7 @@
   function loadPdfLib() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     return new Promise(function (res, rej) {
-      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js?v=arabic-cmap-1";
       s.onload = function () { window.PDFLib ? res(window.PDFLib) : rej(new Error("pdflib")); };
       s.onerror = function () { rej(new Error("pdflib")); };
       document.head.appendChild(s);
@@ -464,6 +464,7 @@
         return Promise.all(jobs).then(function (f) { return [doc, f[0], f[1], f[2] || null]; });
       }).then(function (dd) {
         var doc = dd[0], fb = dd[1], fr = dd[2], arR = dd[3];
+        if (arR) PL.BZArabicCMap.enable(arR);
         function segFont(sg) { return sg.ar && arR ? arR : fr; }
         function vWidth(v) {
           if (!arHas(v) || !arR) { try { return fr.widthOfTextAtSize(latin(v), 6.5); } catch (e) { return 0; } }

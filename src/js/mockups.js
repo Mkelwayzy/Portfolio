@@ -171,7 +171,7 @@
     c.fillText(en ? "Flat mockup, not a photo. Print area as typed." : "موك أب مسطح، ليس صورة. مساحة الطباعة كما كُتبت.", 30, H + 58);
     cv.toBlob(function (bl) { if (bl) stampPng(bl, creditLine() + " | flat mockup PNG, print area " + r2(pw()) + "x" + r2(ph()) + " mm").then(function (o) { download(o, fname("-mockup.png")); }); }, "image/png");
   }
-  function loadPdfLib() { if (window.PDFLib) return Promise.resolve(window.PDFLib); return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js"; s.onload = function () { window.PDFLib ? res(window.PDFLib) : rej(new Error("pdflib")); }; s.onerror = function () { rej(new Error("pdflib")); }; document.head.appendChild(s); }); }
+  function loadPdfLib() { if (window.PDFLib) return Promise.resolve(window.PDFLib); return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js?v=arabic-cmap-1"; s.onload = function () { window.PDFLib ? res(window.PDFLib) : rej(new Error("pdflib")); }; s.onerror = function () { rej(new Error("pdflib")); }; document.head.appendChild(s); }); }
   function latin(t) { t = String(t || ""); var o = t.replace(/[^\x20-\x7e]/g, ""); return o === t ? o : (o + " [non-Latin text omitted]").trim(); }
   /* Arabic in the print sheet: embedded IBM Plex Sans Arabic (SIL OFL 1.1), whole font, no subsetting. */
   var MF = null;
@@ -240,6 +240,7 @@
       }).then(function (dd) {
         var doc = dd.doc, fb = dd.fb, fr = dd.fr, logo = dd.logo, AF = dd.AF, AB = dd.AB, page = doc.addPage([pwmm * pt, phmm * pt]);
         var rtlOk = ar && AF && AB;
+        if (rtlOk) { PL.BZArabicCMap.enable(AF); PL.BZArabicCMap.enable(AB); }
         function drawT(t, x, y, size, bold, color) {
           var s = String(t == null ? "" : t); if (!s) return;
           var font = bold ? AB : AF, runs = mRuns(s, true), ws = runs.map(function (r) { var g = r.r ? mMirror(r.s) : r.s; return font.widthOfTextAtSize(g, size); });

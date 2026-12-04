@@ -67,7 +67,7 @@
   function loadPdfLib() {
     return new Promise(function (res, rej) {
       if (window.PDFLib) return res(window.PDFLib);
-      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js?v=arabic-cmap-1";
       s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
     });
   }
@@ -101,6 +101,7 @@
         doc.registerFontkit(B.kit);
         return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
         var F = { regular: ff[0], bold: ff[1] };
+        if (rtl) { P.BZArabicCMap.enable(F.regular); P.BZArabicCMap.enable(F.bold); }
         var page = doc.addPage([W, H]);
         function measure(t, size, bold) { return F[bold ? "bold" : "regular"].widthOfTextAtSize(String(t), size); }
         function draw(t, x, y, size, bold, color, align) {

@@ -204,7 +204,7 @@
   function loadPdfLib() {
     return new Promise(function (res, rej) {
       if (window.PDFLib) return res(window.PDFLib);
-      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js"; s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js?v=arabic-cmap-1"; s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
     });
   }
   /* ---------- real text PDF: the sheet is drawn with pdf-lib, so every HEX value can be
@@ -254,6 +254,7 @@
         doc.registerFontkit(B.kit);
         return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
           var F = { regular: ff[0], bold: ff[1] }, page = doc.addPage([W, H]);
+          if (!en) { P.BZArabicCMap.enable(F.regular); P.BZArabicCMap.enable(F.bold); }
           function measure(t, px, bold) { return F[bold ? "bold" : "regular"].widthOfTextAtSize(String(t), px * K); }
           function draw(t, x, yc, px, bold, color, align) {
             var s = String(t == null ? "" : t); if (!s) return 0;
