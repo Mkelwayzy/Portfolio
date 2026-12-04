@@ -10,7 +10,7 @@
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
     expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
-    pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
+    acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
@@ -20,7 +20,7 @@
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
     expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
-    pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
+    acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -181,6 +181,21 @@
           draw(T.note.replace(/ \(اختياري\)| \(optional\)/g, ""), rtl ? W - M : M, H - ry, 7.2, true, grey, rtl ? "right" : "left");
           wrapP(o.n, 7.7, span).slice(0, 12).forEach(function (ln, i) { draw(ln, rtl ? W - M : M, H - (ry + (52 + i * 46) * k), 7.7, false, ink, rtl ? "right" : "left"); });
         }
+        /* acceptance block, anchored to the bottom of the page; skipped when the quote runs long */
+        var nl = o.n ? wrapP(o.n, 7.7, span).slice(0, 12).length : 0;
+        var contentY = H - (ry + (o.n ? 52 + Math.max(0, nl - 1) * 46 : 0));
+        if (contentY > 195) {
+          var sigW = span * 0.42, dtW = span * 0.30;
+          var sigA = rtl ? W - M - sigW : M, sigB = rtl ? W - M : M + sigW;
+          var dtA = rtl ? M : W - M - dtW, dtB = rtl ? M + dtW : W - M;
+          page.drawLine({ start: { x: M, y: 168 }, end: { x: W - M, y: 168 }, thickness: 0.7, color: col(P, line) });
+          draw(T.acc, rtl ? W - M : M, 150, 7.2, true, grey, rtl ? "right" : "left");
+          draw(T.accSub, rtl ? W - M : M, 134, 7.7, false, ink, rtl ? "right" : "left");
+          page.drawLine({ start: { x: sigA, y: 104 }, end: { x: sigB, y: 104 }, thickness: 0.6, color: col(P, line) });
+          page.drawLine({ start: { x: dtA, y: 104 }, end: { x: dtB, y: 104 }, thickness: 0.6, color: col(P, line) });
+          draw(T.sig, rtl ? sigB : sigA, 90, 7.2, false, grey, rtl ? "right" : "left");
+          draw(T.dt, rtl ? dtB : dtA, 90, 7.2, false, grey, rtl ? "right" : "left");
+        }
         var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: 28, y: 30, arY: 20, size: 5.6, arSize: 5.6, font: F.regular }) : Promise.resolve();
         doc.setTitle(T.qt + (o.c ? " - " + o.c : " - " + o.f));
         doc.setAuthor(o.f);
@@ -290,6 +305,22 @@
       txt(T.note.replace(/ \(اختياري\)| \(optional\)/g, ""), midX, ry, 30, 700, grey);
       wrap(o.n, span, 32, 400).slice(0, 12).forEach(function (ln, i) { txt(ln, midX, ry + 52 + i * 46, 32, 400); });
     }
+    var nlc = o.n ? wrap(o.n, span, 32, 400).slice(0, 12).length : 0;
+    var contentYc = ry + (o.n ? 52 + Math.max(0, nlc - 1) * 46 : 0);
+    if (contentYc < 2690) {
+      var sigWc = span * 0.42, dtWc = span * 0.30;
+      var sigA2 = rtl ? W - M - sigWc : M, sigB2 = rtl ? W - M : M + sigWc;
+      var dtA2 = rtl ? M : W - M - dtWc, dtB2 = rtl ? M + dtWc : W - M;
+      x2.strokeStyle = line; x2.lineWidth = 3;
+      x2.beginPath(); x2.moveTo(M, 2808); x2.lineTo(W - M, 2808); x2.stroke();
+      txt(T.acc, midX, 2883, 30, 700, grey);
+      txt(T.accSub, midX, 2950, 32, 400);
+      x2.lineWidth = 2.5; x2.strokeStyle = line;
+      x2.beginPath(); x2.moveTo(sigA2, 3075); x2.lineTo(sigB2, 3075); x2.stroke();
+      x2.beginPath(); x2.moveTo(dtA2, 3075); x2.lineTo(dtB2, 3075); x2.stroke();
+      txt(T.sig, rtl ? sigB2 : sigA2, 3133, 30, 400, grey, rtl ? "right" : "left");
+      txt(T.dt, rtl ? dtB2 : dtA2, 3133, 30, 400, grey, rtl ? "right" : "left");
+    }
     return new Promise(function (res) { c.toBlob(res, "image/png"); }).then(function (b) {
       if (!b) throw new Error("no png");
       return Promise.all([loadPdfLib(), b.arrayBuffer()]);
@@ -348,7 +379,7 @@
     var pb = el("button", "pc-lnk", T.print); pb.type = "button";
     pb.onclick = function () { var w = window.open("", "_blank"); if (!w) return;
       var rows = o.i.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + money(Number(r[2]) || 0) + "</td><td>" + money((Number(r[1]) || 0) * (Number(r[2]) || 0)) + "</td></tr>"; }).join("");
-      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table>" + (taxPct(o) > 0 ? "<p class='tot2'>" + T.sub + ": " + money(tot(o), o.u) + "<br>" + T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u) + "</p>" : "") + "<p class='tot'>" + T.total + ": " + total + "</p>" + (o.ps ? "<p class='note'><b>" + T.psh + "</b><br>" + o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).join("<br>") + "</p>" : "") + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "</body></html>";
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table>" + (taxPct(o) > 0 ? "<p class='tot2'>" + T.sub + ": " + money(tot(o), o.u) + "<br>" + T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u) + "</p>" : "") + "<p class='tot'>" + T.total + ": " + total + "</p>" + (o.ps ? "<p class='note'><b>" + T.psh + "</b><br>" + o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).join("<br>") + "</p>" : "") + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "<div style='margin-top:40px;border-top:1px solid #e6e6e6;padding-top:12px;max-width:640px'><p style='font-weight:700;font-size:13px;color:#666;margin:0 0 4px'>" + T.acc + "</p><p style='font-size:13px;margin:0 0 28px'>" + T.accSub + "</p><p style='display:flex;gap:28px;font-size:12px;color:#666;margin:0'><span style='flex:0 0 58%;border-top:1px solid #bbb;padding-top:6px'>" + T.sig + "</span><span style='flex:0 0 30%;border-top:1px solid #bbb;padding-top:6px'>" + T.dt + "</span></p></div>" + "</body></html>";
       w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350); };
     row.appendChild(pb);
     var db = el("button", "pc-lnk", T.pdf); db.type = "button";
