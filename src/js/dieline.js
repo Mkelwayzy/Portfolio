@@ -10,9 +10,14 @@
     tRteD: "Same one-piece carton, but the top tuck is on one face and the bottom tuck on the opposite face.",
     tSleeveD: "A tube with no tuck flaps, open at both ends. Slides over a tray or an inner box.",
     tLabelD: "A single rectangle with bleed and safe margin, for a jar, bottle or sticker sheet.",
-    w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
+    tCarton: "Shipping carton (RSC-style)", tTag: "Hang tag (hole)", tWrap: "Bottle or can wrap label",
+    tCartonD: "Regular slotted carton: four body panels, a top and a bottom flap on each panel that meet in the middle, and a glue tab on one edge. The slots between neighbouring flaps are cuts, not folds.",
+    tTagD: "A rectangle with a round hang hole near the top edge, cut out on the cut layer.",
+    tWrapD: "A wrap label with a glue strip on one end. The strip folds under the label and is not printed.",
+    w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", hole: "Hole diameter", glueStrip: "Glue strip", mm: "mm",
     job: "Job name", printerName: "Printer name",
     d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
+    pHole: "Hole diameter must be a number of at least 1 mm.", holeArt: "covers the hang hole", d3tpl: "3D preview is built for the straight tuck-end, reverse tuck-end and sleeve templates. This template is flat only.",
     pWidth: "Width must be a number of at least 5 mm.", pHeight: "Height must be a number of at least 5 mm.", pDepth: "Depth must be at least 1 mm. A box needs depth.", pTuck: "Tuck flap is not a valid number.", pGlue: "Glue tab is not a valid number.", pBleed: "Bleed is not a valid number.", pBig: "The flat size with bleed is over 1500 mm. Reduce the size.", pBlock: "Fix the size above before exporting. Nothing was exported.",
     prodNote: "NOT A PRODUCTION DIELINE. Simplified: flaps are plain rectangles (no dust flaps, no curved tucks, no lock tabs). The fold preview is a flat oblique sketch, not a 3D render. Cut and fold are CMYK lines on named layers, not spot colours. Artwork is placed as-is, with no colour conversion. Panel sizes are used exactly as typed: no board thickness, tuck gap or glue taper is added. Send your printer's own dieline for production.",
     prof: "Printer profile", bleed: "Bleed (mm)", margin: "Safe margin (mm)", marginHint: "Distance art must keep from folds and cuts. Leave empty if you have no profile yet.",
@@ -38,9 +43,14 @@
     tRteD: "نفس العلبة، لكن لسان الأعلى على وجه ولسان الأسفل على الوجه المقابل.",
     tSleeveD: "أنبوب بلا ألسنة طي، مفتوح من الجهتين، ينزلق على صينية أو علبة داخلية.",
     tLabelD: "مستطيل واحد بهوامش قص وأمان، لبرطمان أو زجاجة أو ورقة استيكرات.",
-    w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
+    tCarton: "كرتونة شحن بألسنة علوية وسفلية", tTag: "تاج تعليق بفتحة", tWrap: "ليبل لف لزجاجة أو علبة صفيح",
+    tCartonD: "كرتونة بأربعة أوجه، ولكل وجه لسان علوي ولسان سفلي يتقابلان في المنتصف، ولسان غراء على أحد الجانبين. الفراغات بين الألسنة قص وليست طيّات.",
+    tTagD: "مستطيل بفتحة تعليق دائرية قريبة من الحرف العلوي، تُقص على طبقة القص.",
+    tWrapD: "ليبل لف بلسان غراء على طرفه. الشريط يُطوى تحت الليبل ولا يُطبع.",
+    w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", hole: "قطر الفتحة", glueStrip: "شريط الغراء", mm: "مم",
     job: "اسم الشغل", printerName: "اسم المطبعة",
     d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
+    pHole: "قطر الفتحة لازم يكون رقماً لا يقل عن 1 مم.", holeArt: "يغطي فتحة التعليق", d3tpl: "معاينة 3D مبنية لقوالب العلبة بلسان طي والسليف. هذا القالب مسطح فقط.",
     pWidth: "العرض لازم يكون رقماً لا يقل عن 5 مم.", pHeight: "الارتفاع لازم يكون رقماً لا يقل عن 5 مم.", pDepth: "العمق لازم يكون 1 مم على الأقل. العلبة تحتاج عمقاً.", pTuck: "لسان الإغلاق ليس رقماً صحيحاً.", pGlue: "لسان الغراء ليس رقماً صحيحاً.", pBleed: "الصَّدْر ليس رقماً صحيحاً.", pBig: "المقاس المسطح مع الصَّدْر يتجاوز 1500 مم. صغّر المقاس.", pBlock: "صحّح المقاس أعلاه قبل التصدير. لم يُصدَّر شيء.",
     prodNote: "هذا ليس داي لاين للإنتاج. مبسّط: الألسنة مستطيلات عادية (بدون أجنحة غبار ولا أطراف مقوسة ولا ألسنة قفل). معاينة الطي رسم مائل مسطح وليست 3D. القص والطي خطوط CMYK على طبقات مسماة وليست ألواناً خاصة. التصميم يوضع كما هو بدون تحويل ألوان. أبعاد الأوجه تُستخدم كما كتبتها تماماً: لا يُضاف سُمك كرتون ولا فراغ للسان ولا تدريج للغراء. أرسل للمطبعة الداي لاين الخاص بها للإنتاج.",
     prof: "إعدادات المطبعة", bleed: "الصَّدْر (مم)", margin: "الهامش الآمن (مم)", marginHint: "المسافة التي يلزم أن يبتعدها التصميم عن الطيات والقص. اتركه فارغاً لو ما عندك إعدادات المطبعة.",
@@ -96,6 +106,7 @@
     if (!(w >= 5)) P.push(T.pWidth); if (!(h >= 5)) P.push(T.pHeight);
     if (box && !(d >= 1)) P.push(T.pDepth);
     if (hasTuck(S.tpl) && !isFinite(raw("T"))) P.push(T.pTuck);
+    if (hasHole(S.tpl) && !(raw("T") >= 1)) P.push(T.pHole);
     if (hasGlue(S.tpl) && !isFinite(raw("G"))) P.push(T.pGlue);
     if (!isFinite(raw("bleed"))) P.push(T.pBleed);
     if (isFinite(w) && isFinite(h)) { var gg = geometry(); if (gg.w + 2 * (bleedMM() + 8) > 1500 || gg.h + 2 * (bleedMM() + 8) > 1500) P.push(T.pBig); }
@@ -104,16 +115,41 @@
   function r2(n) { return Math.round(n * 100) / 100; }
 
   /* ---------- geometry ---------- */
-  var TN = { box: "Straight tuck-end box", rte: "Reverse tuck-end box", sleeve: "Sleeve (open ends)", label: "Flat label" };
-  var TPLS = ["box", "rte", "sleeve", "label"];
-  function hasDepth(t) { return t === "box" || t === "rte" || t === "sleeve"; }
+  var TN = { box: "Straight tuck-end box", rte: "Reverse tuck-end box", sleeve: "Sleeve (open ends)", label: "Flat label", carton: "Shipping carton (RSC-style)", tag: "Hang tag (hole)", wrap: "Bottle or can wrap label" };
+  var TPLS = ["box", "rte", "sleeve", "label", "carton", "tag", "wrap"];
+  function hasDepth(t) { return t === "box" || t === "rte" || t === "sleeve" || t === "carton"; }
   function hasTuck(t) { return t === "box" || t === "rte"; }
-  function hasGlue(t) { return t === "box" || t === "rte" || t === "sleeve"; }
+  function hasGlue(t) { return t === "box" || t === "rte" || t === "sleeve" || t === "carton" || t === "wrap"; }
+  function hasHole(t) { return t === "tag"; }
+  function has3d(t) { return t === "box" || t === "rte" || t === "sleeve"; }
   function geometry() { return geomFor(S.tpl, Math.max(5, num(S.W, 80)), Math.max(5, num(S.H, 120)), Math.max(5, num(S.D, 40)), num(S.T, 15), num(S.G, 15)); }
   function geomFor(tpl, W, H, D, Tk, G) {
-    var P = [];
+    var P = [], holes = [];
     if (tpl === "label") {
       P.push({ id: "label", name: "LABEL", x: 0, y: 0, w: W, h: H, row: true, col: true });
+    } else if (tpl === "wrap") {
+      P.push({ id: "wrap", name: "LABEL", x: 0, y: 0, w: W, h: H, row: true, col: true });
+      if (G > 0) P.push({ id: "glue", name: "GLUE", x: W, y: 0, w: G, h: H, glue: true, row: true });
+    } else if (tpl === "tag") {
+      var hr = Math.max(0.5, Tk / 2);
+      P.push({ id: "tag", name: "TAG", x: 0, y: 0, w: W, h: H, row: true, col: true });
+      holes.push({ x: W / 2, y: 5 + hr, r: hr });
+    } else if (tpl === "carton") {
+      var fl = Math.max(1, D / 2);
+      var cbx = [0, W, W + D, 2 * W + D, 2 * W + 2 * D, 2 * W + 2 * D + G];
+      P.push({ id: "back", name: "BACK", x: cbx[0], y: fl, w: W, h: H, row: true, col: true });
+      P.push({ id: "sideA", name: "SIDE A", x: cbx[1], y: fl, w: D, h: H, row: true });
+      P.push({ id: "front", name: "FRONT", x: cbx[2], y: fl, w: W, h: H, row: true });
+      P.push({ id: "sideB", name: "SIDE B", x: cbx[3], y: fl, w: D, h: H, row: true });
+      if (G > 0) P.push({ id: "glue", name: "GLUE TAB", x: cbx[4], y: fl, w: G, h: H, glue: true, row: true });
+      P.push({ id: "flapTb", name: "TOP B", x: cbx[0], y: 0, w: W, h: fl, col: true, cuts: ["r"] });
+      P.push({ id: "flapTa", name: "TOP A", x: cbx[1], y: 0, w: D, h: fl, col: true, cuts: ["l", "r"] });
+      P.push({ id: "flapTf", name: "TOP F", x: cbx[2], y: 0, w: W, h: fl, col: true, cuts: ["l", "r"] });
+      P.push({ id: "flapTs", name: "TOP S", x: cbx[3], y: 0, w: D, h: fl, col: true, cuts: ["l"] });
+      P.push({ id: "flapBb", name: "BOT B", x: cbx[0], y: fl + H, w: W, h: fl, col: true, cuts: ["r"] });
+      P.push({ id: "flapBa", name: "BOT A", x: cbx[1], y: fl + H, w: D, h: fl, col: true, cuts: ["l", "r"] });
+      P.push({ id: "flapBf", name: "BOT F", x: cbx[2], y: fl + H, w: W, h: fl, col: true, cuts: ["l", "r"] });
+      P.push({ id: "flapBs", name: "BOT S", x: cbx[3], y: fl + H, w: D, h: fl, col: true, cuts: ["l"] });
     } else {
       var bx = [0, W, W + D, 2 * W + D, 2 * W + 2 * D, 2 * W + 2 * D + G];
       var tk = hasTuck(tpl) ? Tk : 0, lidH = hasTuck(tpl) ? D : 0;
@@ -138,10 +174,12 @@
       p.ek = {};
       Object.keys(es).forEach(function (s) { var k = key(es[s]); p.ek[s] = k; cnt[k] = (cnt[k] || 0) + 1; segs[k] = es[s]; });
     });
+    var forceCut = {};
+    P.forEach(function (p) { (p.cuts || []).forEach(function (e) { if (p.ek[e]) forceCut[p.ek[e]] = 1; }); });
     var cut = [], fold = [];
-    Object.keys(cnt).forEach(function (k) { (cnt[k] > 1 ? fold : cut).push(segs[k]); });
+    Object.keys(cnt).forEach(function (k) { (forceCut[k] ? cut : cnt[k] > 1 ? fold : cut).push(segs[k]); });
     var x2 = 0, y2 = 0; P.forEach(function (p) { x2 = Math.max(x2, p.x + p.w); y2 = Math.max(y2, p.y + p.h); });
-    return { panels: P, cut: cut, fold: fold, cnt: cnt, w: x2, h: y2 };
+    return { panels: P, cut: cut, fold: fold, cnt: cnt, w: x2, h: y2, holes: holes };
   }
   function bleedMM() { return S.bleed === "" ? 0 : num(S.bleed, 0); }
   function fillRect(g, p) {
@@ -215,6 +253,10 @@
         if (best > maxOut) maxOut = best;
       }
       if (maxOut > b + 1) { issues++; rows.push({ st: "issue", t: nm + " " + T.pastBleed + " " + r2(maxOut - b) + " " + T.mm }); }
+      (g.holes || []).forEach(function (h) {
+        var nx = Math.max(a.x1, h.x - h.r), ny = Math.max(a.y1, h.y - h.r);
+        if (nx < Math.min(a.x2, h.x + h.r) - EPS && ny < Math.min(a.y2, h.y + h.r) - EPS) { issues++; rows.push({ st: "issue", t: nm + " " + T.holeArt }); }
+      });
       if (!issues) rows.push({ st: "ok", t: nm + ": " + T.ok });
     });
     if (m === null) rows.push({ st: "nc", t: T.noMargin });
@@ -247,7 +289,7 @@
       });
     }
     if (o.fold) { ctx.save(); ctx.strokeStyle = "#0aa6d6"; ctx.lineWidth = lw; ctx.setLineDash([sc * 2.2, sc * 1.6]); g.fold.forEach(seg); ctx.restore(); }
-    if (o.cut) { ctx.save(); ctx.strokeStyle = "#e0187c"; ctx.lineWidth = lw * 1.2; g.cut.forEach(seg); ctx.restore(); }
+    if (o.cut) { ctx.save(); ctx.strokeStyle = "#e0187c"; ctx.lineWidth = lw * 1.2; g.cut.forEach(seg); (g.holes || []).forEach(function (h) { ctx.beginPath(); ctx.arc(h.x * sc, h.y * sc, h.r * sc, 0, Math.PI * 2); ctx.stroke(); }); ctx.restore(); }
     if (o.bleed) {
       ctx.save(); ctx.strokeStyle = "rgba(17,18,20,.35)"; ctx.lineWidth = Math.max(1, sc * 0.15); ctx.setLineDash([sc * 1, sc * 1]);
       ctx.strokeRect(-b * sc, -b * sc, (g.w + 2 * b) * sc, (g.h + 2 * b) * sc); ctx.restore();
@@ -280,8 +322,12 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
+  function sizeText() {
+    if (!hasDepth(S.tpl)) return r2(raw("W")) + " x " + r2(raw("H")) + " mm";
+    return "W " + r2(raw("W")) + " x H " + r2(raw("H")) + " x D " + r2(raw("D")) + " mm";
+  }
   function fname(ext) {
-    var base = (S.tpl === "label" ? "label-" + S.W + "x" + S.H : S.tpl + "-" + S.W + "x" + S.H + "x" + S.D);
+    var base = hasDepth(S.tpl) ? S.tpl + "-" + S.W + "x" + S.H + "x" + S.D : S.tpl + "-" + S.W + "x" + S.H;
     return "dieline-" + base + "mm" + ext;
   }
 
@@ -294,7 +340,7 @@
     c.width = W; c.height = Math.round(top + isoH + fh * flatSc + 70);
     ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = "#111214"; ctx.font = "700 40px sans-serif"; ctx.textAlign = "left"; ctx.direction = "ltr";
-    var title = S.tpl === "label" ? "Label " + S.W + " x " + S.H + " mm" : TN[S.tpl] + " " + S.W + " x " + S.H + " x " + S.D + " mm";
+    var title = TN[S.tpl] + " " + sizeText();
     ctx.fillText(title, 50, 62);
     ctx.fillStyle = "#6b6e74"; ctx.font = "400 24px sans-serif"; ctx.fillText("Fold preview. NOT A PRODUCTION FILE. Simplified flat sketch, not 3D. Bleed " + r2(bleedMM()) + " mm.", 50, 98);
     if (hasIso) drawIso(ctx, g, 50, top, W - 100, isoH);
@@ -395,11 +441,23 @@
           ["Flat size", r2(g.w) + " x " + r2(g.h) + " mm  (scale 1:1, units mm)"], ["Bleed", r2(b) + " mm"],
           ["Safe margin", margin == null ? "not set (not checked)" : r2(margin) + " mm"], ["Date", today]
         ];
+        if (hasHole(S.tpl)) info.splice(4, 0, ["Hole", r2(raw("T")) + " mm diameter, top edge 5 mm from the top cut"]);
+        if (S.tpl === "wrap") info.splice(4, 0, ["Glue strip", r2(raw("G")) + " mm wide, not printed"]);
+        var TWARN = {
+          carton: "Carton notes: the flaps are half the depth each, so the two flaps on one edge meet in the middle. The slot lines between neighbouring flaps are drawn as cuts on the cut layer, not as folds. There are no dust flaps, no hand holes, no lock tabs and no manufacturer's joint beyond the glue tab.",
+          tag: "Hang tag notes: the hole is a cut circle, centred horizontally, with its top edge 5 mm below the top cut edge. No eyelet, reinforcement or string slot is drawn.",
+          wrap: "Wrap label notes: the glue strip is a fold-off area that is not printed. Keep artwork on the label panel and stop it at the fold line. The wrap length is the circumference exactly as typed; it is not calculated from a diameter."
+        };
         var WARN = "NOT A PRODUCTION DIELINE. Simplified template: flaps are plain rectangles, no dust flaps, no curved tucks, no lock tabs. Cut and fold are process CMYK lines on named layers, not spot colours. Artwork is placed as supplied, with no colour conversion or ICC profile. Panel sizes are used exactly as typed (no board thickness, tuck gap or glue taper added). The bleed line is an offset of the cut edges. Confirm every dimension against your printer's own dieline before print.";
+        var WARNALL = WARN + (TWARN[S.tpl] ? " " + TWARN[S.tpl] : "");
         var innerW = pwmm * pt - 24 * pt, lines = [], cur = "";
-        WARN.split(" ").forEach(function (w) { var t = cur ? cur + " " + w : w; if (fr.widthOfTextAtSize(t, 6.5) > innerW && cur) { lines.push(cur); cur = w; } else cur = t; });
+        WARNALL.split(" ").forEach(function (w) { var t = cur ? cur + " " + w : w; if (fr.widthOfTextAtSize(t, 6.5) > innerW && cur) { lines.push(cur); cur = w; } else cur = t; });
         if (cur) lines.push(cur);
-        var infoH = 12 + Math.ceil(info.length / 2) * 9 / pt * 1 + 4 + lines.length * 8.5 / pt + 8;
+        var colW0 = (pwmm * pt - 20 * pt) / 2;
+        var longRows = info.filter(function (r) { return fr.widthOfTextAtSize(r[1], 6.5) > colW0 - 60; });
+        var shortRows = info.filter(function (r) { return fr.widthOfTextAtSize(r[1], 6.5) <= colW0 - 60; });
+        var infoRows = Math.ceil(shortRows.length / 2) + longRows.length;
+        var infoH = 12 + infoRows * 9 / pt * 1 + 4 + lines.length * 8.5 / pt + 8;
         var topM = M + 8, pw = pwmm * pt, phmm = topM + g.h + M + infoH, ph = phmm * pt;
         var ox = (pwmm - g.w) / 2, oy = topM;
         var page = doc.addPage([pw, ph]);
@@ -439,7 +497,9 @@
           g.panels.forEach(function (p) { if (!p.glue) return; page.drawRectangle({ x: X(p.x), y: Y(p.y + p.h), width: p.w * pt, height: p.h * pt, color: PL.cmyk(0.35, 0, 0.7, 0), opacity: 0.25 }); });
           end();
           begin("Fold"); g.fold.forEach(function (s) { ln(X(s[0]), Y(s[1]), X(s[2]), Y(s[3]), 0.5, PL.cmyk(1, 0, 0, 0), [4, 2.5]); }); end();
-          begin("Cut"); g.cut.forEach(function (s) { ln(X(s[0]), Y(s[1]), X(s[2]), Y(s[3]), 0.75, PL.cmyk(0, 1, 0, 0)); }); end();
+          begin("Cut"); g.cut.forEach(function (s) { ln(X(s[0]), Y(s[1]), X(s[2]), Y(s[3]), 0.75, PL.cmyk(0, 1, 0, 0)); });
+          (g.holes || []).forEach(function (h) { page.drawCircle({ x: X(h.x), y: Y(h.y), size: h.r * pt, borderColor: PL.cmyk(0, 1, 0, 0), borderWidth: 0.75 }); });
+          end();
           begin("Bleed line");
           if (b > 0) g.panels.forEach(function (p) {
             [["t", p.x, p.y - b, p.x + p.w, p.y - b], ["b", p.x, p.y + p.h + b, p.x + p.w, p.y + p.h + b], ["l", p.x - b, p.y, p.x - b, p.y + p.h], ["r", p.x + p.w + b, p.y, p.x + p.w + b, p.y + p.h]].forEach(function (e) {
@@ -488,8 +548,10 @@
           ln(bx, top, pw - 10 * pt, top, 0.5, ink);
           tx("DIELINE JOB SHEET", bx, top - 11, 8, fb, ink);
           var colW = (pw - 20 * pt) / 2;
-          info.forEach(function (r, k) { var cx = bx + (k % 2) * colW, cy = top - 22 - Math.floor(k / 2) * 9; tx(r[0] + ":", cx, cy, 6.5, fb, ink); tx(r[1], cx + 54, cy, 6.5, fr, ink); });
-          var wy = top - 22 - Math.ceil(info.length / 2) * 9 - 4;
+          shortRows.forEach(function (r, k) { var cx = bx + (k % 2) * colW, cy = top - 22 - Math.floor(k / 2) * 9; tx(r[0] + ":", cx, cy, 6.5, fb, ink); tx(r[1], cx + 54, cy, 6.5, fr, ink); });
+          var ly0 = top - 22 - Math.ceil(shortRows.length / 2) * 9;
+          longRows.forEach(function (r, k) { var cy = ly0 - k * 9; tx(r[0] + ":", bx, cy, 6.5, fb, ink); tx(r[1], bx + 54, cy, 6.5, fr, ink); });
+          var wy = ly0 - longRows.length * 9 - 4;
           lines.forEach(function (l, k) { tx(l, bx, wy - k * 8.5, 6.5, fr, PL.cmyk(0, 1, 1, 0.2)); });
           var ly = wy - lines.length * 8.5 - 2;
           tx("Layers: Cut (magenta, solid)  Fold (cyan, dashed)  Glue (green tint)  Bleed line (orange, dotted)  Safe zone (green, dotted)", bx, ly, 5.5, fr, grey);
@@ -621,6 +683,7 @@
   function make3dCard() {
     var card = el("div", "sz-card"); card.appendChild(el("b", "", T.d3title));
     if (!hasDepth(S.tpl)) { card.appendChild(el("p", "co-note", T.d3box)); return card; }
+    if (!has3d(S.tpl)) { card.appendChild(el("p", "co-note", T.d3tpl)); return card; }
     if (!V3.wrap) {
       var w = el("div", "dl-3d"); V3.holder = el("div", "dl-3dview"); w.appendChild(V3.holder);
       V3.msg = el("p", "co-note", ""); w.appendChild(V3.msg);
@@ -638,7 +701,11 @@
   }
 
   function drawThumb(c, id) {
-    var g = id === "label" ? geomFor(id, 90, 60, 0, 0, 0) : geomFor(id, 60, 90, 30, 12, 12), x = c.getContext("2d"), pad = 8;
+    var g = id === "label" ? geomFor(id, 90, 60, 0, 0, 0)
+      : id === "tag" ? geomFor(id, 90, 55, 0, 10, 0)
+      : id === "wrap" ? geomFor(id, 90, 55, 0, 0, 14)
+      : id === "carton" ? geomFor(id, 55, 70, 34, 0, 12)
+      : geomFor(id, 60, 90, 30, 12, 12), x = c.getContext("2d"), pad = 8;
     var k = Math.min((c.width - 2 * pad) / g.w, (c.height - 2 * pad) / g.h), ox = (c.width - g.w * k) / 2, oy = (c.height - g.h * k) / 2;
     x.clearRect(0, 0, c.width, c.height);
     g.panels.forEach(function (p) { x.fillStyle = p.glue ? "#e8f3dc" : "#ffffff"; x.fillRect(ox + p.x * k, oy + p.y * k, p.w * k, p.h * k); });
@@ -646,6 +713,7 @@
     g.fold.forEach(function (sg) { x.beginPath(); x.moveTo(ox + sg[0] * k, oy + sg[1] * k); x.lineTo(ox + sg[2] * k, oy + sg[3] * k); x.stroke(); });
     x.setLineDash([]); x.lineWidth = 1.6; x.strokeStyle = "#d4167f";
     g.cut.forEach(function (sg) { x.beginPath(); x.moveTo(ox + sg[0] * k, oy + sg[1] * k); x.lineTo(ox + sg[2] * k, oy + sg[3] * k); x.stroke(); });
+    (g.holes || []).forEach(function (h) { x.beginPath(); x.arc(ox + h.x * k, oy + h.y * k, h.r * k, 0, Math.PI * 2); x.stroke(); });
   }
   function render() {
     root.innerHTML = "";
@@ -654,15 +722,17 @@
 
     card.appendChild(el("b", "", T.tpl)); card.appendChild(el("p", "co-note", T.tHint));
     var pk = el("div", "dl-pick");
-    var tName = function (id) { return id === "box" ? T.tBox : id === "rte" ? T.tRte : id === "sleeve" ? T.tSleeve : T.tLabel; };
-    var tDesc = function (id) { return id === "box" ? T.tBoxD : id === "rte" ? T.tRteD : id === "sleeve" ? T.tSleeveD : T.tLabelD; };
+    var tNames = { box: T.tBox, rte: T.tRte, sleeve: T.tSleeve, label: T.tLabel, carton: T.tCarton, tag: T.tTag, wrap: T.tWrap };
+    var tDescs = { box: T.tBoxD, rte: T.tRteD, sleeve: T.tSleeveD, label: T.tLabelD, carton: T.tCartonD, tag: T.tTagD, wrap: T.tWrapD };
+    var tName = function (id) { return tNames[id] || id; };
+    var tDesc = function (id) { return tDescs[id] || ""; };
     TPLS.forEach(function (id) {
       var bt = el("button", "dl-tp" + (S.tpl === id ? " on" : ""), ""); bt.type = "button"; bt.setAttribute("aria-pressed", S.tpl === id ? "true" : "false");
       bt.setAttribute("aria-label", tName(id) + ". " + tDesc(id));
       bt.title = tName(id) + ". " + tDesc(id);
       var tc = document.createElement("canvas"); tc.width = 160; tc.height = 120; tc.setAttribute("aria-hidden", "true"); drawThumb(tc, id); bt.appendChild(tc);
       bt.appendChild(el("span", "", tName(id)));
-      bt.addEventListener("click", function () { S.tpl = id; save(); render(); });
+      bt.addEventListener("click", function () { if (id === "tag" && (!S.T || S.T === "15")) S.T = "8"; S.tpl = id; save(); render(); });
       pk.appendChild(bt);
     });
     card.appendChild(pk);
@@ -670,7 +740,10 @@
 
     card.appendChild(field(T.w + " (" + T.mm + ")", "W"));
     card.appendChild(field(T.h + " (" + T.mm + ")", "H"));
-    if (hasDepth(S.tpl)) { card.appendChild(field(T.d + " (" + T.mm + ")", "D")); if (hasTuck(S.tpl)) card.appendChild(field(T.tuck + " (" + T.mm + ")", "T")); if (hasGlue(S.tpl)) card.appendChild(field(T.glue + " (" + T.mm + ")", "G")); }
+    if (hasDepth(S.tpl)) card.appendChild(field(T.d + " (" + T.mm + ")", "D"));
+    if (hasTuck(S.tpl)) card.appendChild(field(T.tuck + " (" + T.mm + ")", "T"));
+    if (hasHole(S.tpl)) card.appendChild(field(T.hole + " (" + T.mm + ")", "T"));
+    if (hasGlue(S.tpl)) card.appendChild(field((S.tpl === "wrap" ? T.glueStrip : T.glue) + " (" + T.mm + ")", "G"));
 
     var card2 = el("div", "sz-card"); box.appendChild(card2);
     card2.appendChild(el("b", "", T.prof));
