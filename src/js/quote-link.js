@@ -9,7 +9,7 @@
     sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
-    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
     pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
@@ -19,7 +19,7 @@
     sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
-    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
     pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -60,6 +60,10 @@
   if (location.hash.indexOf("#q=") === 0) { q = dec(hash); if (!q) { root.appendChild(el("p", "pc-pn", T.bad)); root.appendChild(link()); return; } view(q); return; }
   function link() { var a = el("a", "pc-lnk", T.newq); a.href = location.pathname; return a; }
   function tot(o) { return o.i.reduce(function (a, r) { return a + (Number(r[1]) || 0) * (Number(r[2]) || 0); }, 0); }
+  function taxPct(o) { var t = Number(o.t); return t > 0 ? Math.min(100, t) : 0; }
+  function taxAmt(o) { return Math.round(tot(o) * taxPct(o)) / 100; }
+  function grand(o) { return tot(o) + taxAmt(o); }
+  function num(v) { return String(Math.round(v * 100) / 100); }
   function loadPdfLib() {
     return new Promise(function (res, rej) {
       if (window.PDFLib) return res(window.PDFLib);
@@ -152,8 +156,21 @@
         });
         page.drawLine({ start: { x: M, y: H - ry }, end: { x: W - M, y: H - ry }, thickness: 0.7, color: col(P, line) });
         ry += 92 * k;
+        if (taxPct(o) > 0) {
+          draw(T.sub + ": " + money(tot(o), o.u), rtl ? W - M : M, H - ry, 8.6, false, grey, rtl ? "right" : "left");
+          ry += 52 * k;
+          draw(T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u), rtl ? W - M : M, H - ry, 8.6, false, grey, rtl ? "right" : "left");
+          ry += 72 * k;
+        }
         draw(T.total + ": " + money(total, o.u), rtl ? W - M : M, H - ry, 14.9, true, ink, rtl ? "right" : "left");
         ry += 70 * k;
+        if (o.ps) {
+          var sl = o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6);
+          ry += 20 * k;
+          draw(T.psh, rtl ? W - M : M, H - ry, 7.2, true, grey, rtl ? "right" : "left");
+          sl.forEach(function (ln, i) { draw(fit(ln, 8.2, false, span), rtl ? W - M : M, H - (ry + (50 + i * 46) * k), 8.2, false, ink, rtl ? "right" : "left"); });
+          ry += (50 + sl.length * 46) * k;
+        }
         if (o.x) {
           var expd = new Date(o.x) < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
           draw(T.exp + ": " + fd(o.x) + (expd ? " - " + T.expired : ""), rtl ? W - M : M, H - ry, 7.7, expd, expd ? "#a3352b" : grey, rtl ? "right" : "left");
@@ -248,8 +265,21 @@
     });
     x2.strokeStyle = line; x2.beginPath(); x2.moveTo(M, ry); x2.lineTo(W - M, ry); x2.stroke();
     ry += 92;
+    if (taxPct(o) > 0) {
+      txt(T.sub + ": " + money(tot(o), o.u), midX, ry, 32, 400, grey);
+      ry += 52;
+      txt(T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u), midX, ry, 32, 400, grey);
+      ry += 80;
+    }
     txt(T.total + ": " + money(total, o.u), midX, ry, 62, 700);
     ry += 70;
+    if (o.ps) {
+      var sl2 = o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6);
+      ry += 20;
+      txt(T.psh, midX, ry, 30, 700, grey);
+      sl2.forEach(function (ln, i) { txt(ln, midX, ry + 52 + i * 46, 32, 400); });
+      ry += 52 + sl2.length * 46;
+    }
     if (o.x) {
       var expd = new Date(o.x) < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
       txt(T.exp + ": " + fd(o.x) + (expd ? " - " + T.expired : ""), midX, ry, 32, expd ? 700 : 400, expd ? "#a3352b" : grey);
@@ -301,7 +331,9 @@
     var tb = el("table", "ql-t"), hd = el("tr"); [T.desc, T.qty, T.price, T.total].forEach(function (h) { hd.appendChild(el("th", "", h)); }); tb.appendChild(hd);
     o.i.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", String(r[0]))); tr.appendChild(el("td", "", String(r[1]))); tr.appendChild(el("td", "", money(Number(r[2]) || 0))); tr.appendChild(el("td", "", money((Number(r[1]) || 0) * (Number(r[2]) || 0)))); tb.appendChild(tr); });
     box.appendChild(tb);
-    var total = money(tot(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
+    if (taxPct(o) > 0) { box.appendChild(el("p", "ql-sub", T.sub + ": " + money(tot(o), o.u))); box.appendChild(el("p", "ql-sub", T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u))); }
+    var total = money(grand(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
+    if (o.ps) { box.appendChild(el("h3", "ql-h3", T.psh)); o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).forEach(function (l) { box.appendChild(el("p", "ql-ps", l)); }); }
     if (o.x) { var ex = fd(o.x), td = new Date(), expd = new Date(o.x) < new Date(td.getFullYear(), td.getMonth(), td.getDate()); box.appendChild(el("p", "ql-exp" + (expd ? " ql-exp-bad" : ""), T.exp + ": " + ex + (expd ? " - " + T.expired : ""))); }
     if (o.n) box.appendChild(el("p", "pc-pn", o.n));
     var body = T.abody(o, total), subj = T.qt + " - " + o.f + " - " + o.d;
@@ -316,14 +348,14 @@
     var pb = el("button", "pc-lnk", T.print); pb.type = "button";
     pb.onclick = function () { var w = window.open("", "_blank"); if (!w) return;
       var rows = o.i.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + money(Number(r[2]) || 0) + "</td><td>" + money((Number(r[1]) || 0) * (Number(r[2]) || 0)) + "</td></tr>"; }).join("");
-      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table><p class='tot'>" + T.total + ": " + total + "</p>" + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "</body></html>";
+      var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table>" + (taxPct(o) > 0 ? "<p class='tot2'>" + T.sub + ": " + money(tot(o), o.u) + "<br>" + T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u) + "</p>" : "") + "<p class='tot'>" + T.total + ": " + total + "</p>" + (o.ps ? "<p class='note'><b>" + T.psh + "</b><br>" + o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).join("<br>") + "</p>" : "") + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "</body></html>";
       w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350); };
     row.appendChild(pb);
     var db = el("button", "pc-lnk", T.pdf); db.type = "button";
     var dnote = el("p", "pc-pn", "");
     db.onclick = function () {
       db.disabled = true; dnote.textContent = "";
-      savePdf(o, tot(o)).then(function () { db.disabled = false; dnote.textContent = T.pdfNote; },
+      savePdf(o, grand(o)).then(function () { db.disabled = false; dnote.textContent = T.pdfNote; },
         function () { db.disabled = false; dnote.textContent = T.pdfFail; });
     };
     row.appendChild(db);
@@ -331,13 +363,13 @@
     sb.onclick = function () {
       if (!window.BZP || !BZP.sendData) return;
       sb.disabled = true;
-      BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: "", price: tot(o), u: o.u || "", d: o.d || "" });
+      BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: "", price: grand(o), u: o.u || "", d: o.d || "" });
     };
     row.appendChild(sb); box.appendChild(row);
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", ce: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
+  var s = { f: "", e: "", c: "", ce: "", u: en ? "USD" : "EGP", n: "", x: "", t: "", ps: "", i: [["", 1, ""], ["", 1, ""]] };
   var out = el("div", "ql-out");
   function build() {
     document.documentElement.classList.remove("ql-open");
@@ -357,6 +389,8 @@
       line.appendChild(a); line.appendChild(b); line.appendChild(c); line.appendChild(x); box.appendChild(line);
     });
     var ab = el("button", "pc-t", T.add); ab.type = "button"; ab.onclick = function () { if (s.i.length < 30) { s.i.push(["", 1, ""]); build(); } }; box.appendChild(ab);
+    box.appendChild(field(T.taxf, s.t, "0", "number", function (v) { s.t = v; }));
+    box.appendChild(field(T.psf, s.ps, "", "ta", function (v) { s.ps = v; }));
     box.appendChild(field(T.note, s.n, "", "ta", function (v) { s.n = v; }));
     var mk = el("button", "pc-cta", T.make); mk.type = "button"; mk.style.marginTop = "12px"; mk.onclick = make; box.appendChild(mk);
     root.appendChild(box); out = el("div", "ql-out"); root.appendChild(out);
@@ -365,7 +399,7 @@
     out.textContent = "";
     var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) { return [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])]; });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
-    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), x: s.x, d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
+    var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), u: s.u.trim(), n: s.n.trim(), x: s.x, t: Number(s.t) > 0 ? Math.min(100, Number(s.t)) : 0, ps: s.ps.trim().slice(0, 300), d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
@@ -376,7 +410,7 @@
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
     if (window.BZP && BZP.sendData) {
       var fb = el("button", "pc-t", T.fu); fb.type = "button"; fb.style.display = "flex"; fb.style.width = "100%"; fb.style.marginTop = "12px";
-      fb.onclick = function () { BZP.sendData("quote-followup", { t: "quote", c: o.c, p: (o.i[0] && o.i[0][0]) || "", price: tot(o), u: o.u, d: o.d, x: o.x || "" }); };
+      fb.onclick = function () { BZP.sendData("quote-followup", { t: "quote", c: o.c, p: (o.i[0] && o.i[0][0]) || "", price: grand(o), u: o.u, d: o.d, x: o.x || "" }); };
       box.appendChild(fb);
     }
   }

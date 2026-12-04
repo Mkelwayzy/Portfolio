@@ -667,6 +667,9 @@ html[dir="rtl"] .ps-t th { letter-spacing: 0; font-size: 12px; }
 .ql-out, .ql-doc { border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); background: var(--tk-surface-2); padding: 14px 16px; }
 .ql-line { font-size: 13.5px; line-height: 1.9; }
 .ql-tot { font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.ql-sub { font-size: 13.5px; color: var(--muted, #6b7076); font-variant-numeric: tabular-nums; margin: 2px 0; }
+.ql-h3 { font-size: 14px; font-weight: 750; margin: 14px 0 4px; }
+.ql-ps { font-size: 13.5px; margin: 2px 0; color: var(--fg); }
 
 /* ============================================================
    Hero — hub and tool pages
