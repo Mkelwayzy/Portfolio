@@ -4,7 +4,8 @@
   "description": "A bilingual portfolio for brand identity, 3D design, and visual work.",
   "scripts": {
     "test": "node scripts/test-pdf-arabic.cjs",
-    "build:pdf": "node scripts/build-pdf-lib.cjs"
+    "build:pdf": "node scripts/build-pdf-lib.cjs",
+    "build": "sh build.sh"
   },
   "repository": {
     "type": "git",
@@ -19,5 +20,8 @@
   "dependencies": {
     "pdf-lib": "1.17.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }
