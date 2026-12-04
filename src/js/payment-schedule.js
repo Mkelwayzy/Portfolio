@@ -59,7 +59,7 @@
     }
     res.appendChild(el("h2", "", T.sumh)); var pre = el("pre", "ps-sum", text(r)); pre.setAttribute("dir", "auto"); res.appendChild(pre);
     var bt = el("div", "ps-btns"), c = el("button", "pc-t", T.copy); c.type = "button"; c.onclick = function () { var t = pre.textContent; var done = function () { c.textContent = T.copied; setTimeout(function () { c.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } };
-    var d = el("button", "pc-t", T.dlt); d.type = "button"; d.onclick = function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pre.textContent], { type: "text/plain;charset=utf-8" })); a.download = "payment-schedule.txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
+    var d = el("button", "pc-t", T.dlt); d.type = "button"; d.onclick = function () { var cr = window.BZCREDIT ? "\n\n" + BZCREDIT.line() + "\n" + BZCREDIT.arLine : ""; var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pre.textContent + cr], { type: "text/plain;charset=utf-8" })); a.download = "payment-schedule.txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); };
     var ib = el("button", "pc-t", T.toInc); ib.type = "button"; ib.onclick = function () {
       var P = []; try { P = JSON.parse(localStorage.getItem("mk_income_v1") || "[]"); if (!Array.isArray(P)) P = []; } catch (e) { P = []; }
       var base = new Date(S.start + "T12:00:00"); if (isNaN(base)) base = new Date(); var gp = Math.max(0, n(S.gap));
