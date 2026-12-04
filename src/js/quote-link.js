@@ -29,6 +29,31 @@
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
   function copyBtn(text, label, done, cls) { var b = el("button", cls || "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
+  /* ---------- bidi runs, the same rules the CV builder uses ---------- */
+  var RR = /[\u0590-\u05FF\u0600-\u065F\u066A-\u06FF\u0700-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var LL = /[A-Za-z0-9\u00C0-\u024F\u0660-\u0669\u06F0-\u06F9]/;
+  var MIR = { "(": ")", ")": "(", "[": "]", "]": "[", "<": ">", ">": "<", "{": "}", "}": "{" };
+  function mirror(s) { return s.replace(/[()\[\]<>{}]/g, function (c) { return MIR[c]; }); }
+  function visualRuns(s, baseR) {
+    var ch = Array.from(String(s)), ty = ch.map(function (c, i) {
+      if (RR.test(c)) return "R";
+      if (LL.test(c)) return "L";
+      if ((c === "+" || c === "#") && ch[i + 1] && LL.test(ch[i + 1])) return "L";
+      if (c === "%" && ch[i - 1] && LL.test(ch[i - 1])) return "L";
+      return "N";
+    }), base = baseR ? "R" : "L", i = 0, n = ch.length;
+    while (i < n) {
+      if (ty[i] !== "N") { i++; continue; }
+      var j = i; while (j < n && ty[j] === "N") j++;
+      var p = i > 0 ? ty[i - 1] : base, q = j < n ? ty[j] : base, r = p === q ? p : base;
+      for (var k = i; k < j; k++) ty[k] = r;
+      i = j;
+    }
+    var out = [];
+    ch.forEach(function (c, k) { var t = ty[k]; if (out.length && out[out.length - 1].r === (t === "R")) out[out.length - 1].s += c; else out.push({ s: c, r: t === "R" }); });
+    return baseR ? out.reverse() : out;
+  }
+
   var CUR = null;
   root._dbg = { quote: function () { return CUR; }, pdf: function () { return CUR ? pdfQuote(CUR, tot(CUR)) : null; } };
   var q = null, hash = location.hash.replace(/^#q=/, "");
@@ -43,8 +68,116 @@
     });
   }
 
-  /* A4 at 300 dpi: the page is drawn on a canvas so Arabic shapes correctly, then embedded in the PDF. */
+
+  /* ---------- the quote PDF: real embedded text, so it can be selected and searched ---------- */
+  var QF = null;
+  /* Font bytes and fontkit are cached once; the fonts are embedded into each new document,
+     because a subset font object belongs to the document it was embedded in. */
+  function loadQuoteFonts() {
+    if (QF) return Promise.resolve(QF);
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "/assets/vendor/fontkit.umd.min.js";
+      sc.onload = function () { res(window.fontkit); }; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); }); };
+    return Promise.all([kit, get("/assets/fonts/IBMPlexSansArabic-Regular.ttf"), get("/assets/fonts/IBMPlexSansArabic-Bold.ttf")])
+      .then(function (a) { QF = { kit: a[0], reg: new Uint8Array(a[1]), bold: new Uint8Array(a[2]) }; return QF; });
+  }
   function pdfQuote(o, total) {
+    var k = 595.28 / 2480, rtl = !en;
+    var M = 200 * k, W = 595.28, H = 841.89;
+    var ink = "#14161a", grey = "#6b7076", line = "#d9dce0", soft = "#f2f3f5";
+    function col(P, hexv) { var m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hexv); return P.rgb(parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255); }
+    return loadPdfLib().then(function (P) { return loadQuoteFonts().then(function (B) { return { P: P, B: B }; }); })
+      .catch(function () { return null; })
+      .then(function (a) {
+      if (!a) return pdfQuoteImage(o, total);
+      var P = a.P, B = a.B;
+      return P.PDFDocument.create().then(function (doc) {
+        doc.registerFontkit(B.kit);
+        return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
+        var F = { regular: ff[0], bold: ff[1] };
+        var page = doc.addPage([W, H]);
+        function measure(t, size, bold) { return F[bold ? "bold" : "regular"].widthOfTextAtSize(String(t), size); }
+        function draw(t, x, y, size, bold, color, align) {
+          var s = String(t == null ? "" : t); if (!s) return 0;
+          var font = F[bold ? "bold" : "regular"], runs = visualRuns(s, rtl);
+          var ws = runs.map(function (r) { var g = r.r ? mirror(r.s) : r.s; return font.widthOfTextAtSize(g, size); });
+          var tw = ws.reduce(function (z, v) { return z + v; }, 0);
+          var x0 = align === "center" ? x - tw / 2 : align === "right" ? x - tw : x;
+          runs.forEach(function (r, i) { var g = r.r ? mirror(r.s) : r.s; if (g.trim()) page.drawText(g, { x: x0, y: y, size: size, font: font, color: col(P, color || ink) }); x0 += ws[i]; });
+          return tw;
+        }
+        function fit(t, size, bold, maxW) { var s = String(t); while (s.length > 4 && measure(s + "…", size, bold) > maxW) s = s.slice(0, -1); return measure(String(t), size, bold) > maxW ? s + "…" : String(t); }
+        function wrapP(t, size, maxW) { var words = String(t).split(/\s+/), lines = [], cur = ""; words.forEach(function (w) { var t2 = cur ? cur + " " + w : w; if (measure(t2, size) > maxW && cur) { lines.push(cur); cur = w; } else cur = t2; }); if (cur) lines.push(cur); return lines; }
+        var midX = rtl ? W - M : M, ax = function (align) { return align === "center" ? midX : align === "right" ? (rtl ? W - M : M) : (rtl ? M : W - M); };
+        /* header */
+        draw(T.qt, rtl ? W - M : M, H - 300 * k, 25, true, ink, rtl ? "right" : "left");
+        draw(T.date + ": " + fd(o.d), rtl ? W - M : M, H - 372 * k, 8.2, false, grey, rtl ? "right" : "left");
+        page.drawLine({ start: { x: M, y: H - 430 * k }, end: { x: W - M, y: H - 430 * k }, thickness: 0.7, color: col(P, line) });
+        /* parties */
+        var yy = 520 * k, lx = rtl ? W - M : M;
+        draw(T.by, lx, H - yy, 7.2, true, grey, rtl ? "right" : "left");
+        draw(o.f, lx, H - (yy + 54 * k), 10, true, ink, rtl ? "right" : "left");
+        if (o.e) draw(o.e, lx, H - (yy + 104 * k), 7.2, false, grey, rtl ? "right" : "left");
+        if (o.c) {
+          draw(T.to, lx, H - (yy + 186 * k), 7.2, true, grey, rtl ? "right" : "left");
+          draw(o.c, lx, H - (yy + 240 * k), 10, true, ink, rtl ? "right" : "left");
+        }
+        /* table */
+        var top = o.c ? yy + 330 * k : yy + 190 * k;
+        var cols = [{ w: 0.46, a: "start" }, { w: 0.14, a: "end" }, { w: 0.20, a: "end" }, { w: 0.20, a: "end" }];
+        var heads = [T.desc, T.qty, T.price, T.total];
+        if (rtl) { cols = cols.slice().reverse(); heads = heads.slice().reverse(); }
+        var span = W - 2 * M, xs = [], acc = M;
+        cols.forEach(function (cl) { xs.push(acc); acc += span * cl.w; });
+        var rowH = 74 * k;
+        page.drawRectangle({ x: M, y: H - top - rowH, width: span, height: rowH, color: col(P, soft) });
+        heads.forEach(function (h, i) {
+          var cl = cols[i], xr = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 * k : xs[i] + 16 * k) : (rtl ? xs[i] + 16 * k : xs[i] + span * cl.w - 16 * k);
+          draw(h, xr, H - (top + 50 * k), 7.2, true, grey, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
+        });
+        var ry = top + rowH;
+        o.i.forEach(function (r, idx) {
+          var qty = Number(r[1]) || 0, pr = Number(r[2]) || 0, amt = qty * pr;
+          var vals = [String(r[0]), String(qty), money(pr), money(amt)];
+          if (rtl) vals = vals.slice().reverse();
+          if (idx % 2 === 1) page.drawRectangle({ x: M, y: H - ry - rowH, width: span, height: rowH, color: col(P, "#fafbfc") });
+          vals.forEach(function (v, i) {
+            var cl = cols[i], xr = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 * k : xs[i] + 16 * k) : (rtl ? xs[i] + 16 * k : xs[i] + span * cl.w - 16 * k);
+            var isName = i === (rtl ? 3 : 0), sz = isName ? 8.2 : 7.7, txtv = isName ? fit(v, sz, true, span * cl.w - 32 * k) : v;
+            draw(txtv, xr, H - (ry + 50 * k), sz, isName, ink, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
+          });
+          ry += rowH;
+        });
+        page.drawLine({ start: { x: M, y: H - ry }, end: { x: W - M, y: H - ry }, thickness: 0.7, color: col(P, line) });
+        ry += 92 * k;
+        draw(T.total + ": " + money(total, o.u), rtl ? W - M : M, H - ry, 14.9, true, ink, rtl ? "right" : "left");
+        ry += 70 * k;
+        if (o.x) {
+          var expd = new Date(o.x) < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+          draw(T.exp + ": " + fd(o.x) + (expd ? " - " + T.expired : ""), rtl ? W - M : M, H - ry, 7.7, expd, expd ? "#a3352b" : grey, rtl ? "right" : "left");
+          ry += 60 * k;
+        }
+        if (o.n) {
+          ry += 40 * k;
+          draw(T.note.replace(/ \(اختياري\)| \(optional\)/g, ""), rtl ? W - M : M, H - ry, 7.2, true, grey, rtl ? "right" : "left");
+          wrapP(o.n, 7.7, span).slice(0, 12).forEach(function (ln, i) { draw(ln, rtl ? W - M : M, H - (ry + (52 + i * 46) * k), 7.7, false, ink, rtl ? "right" : "left"); });
+        }
+        var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: 28, y: 30, arY: 20, size: 5.6, arSize: 5.6, font: F.regular }) : Promise.resolve();
+        doc.setTitle(T.qt + (o.c ? " - " + o.c : " - " + o.f));
+        doc.setAuthor(o.f);
+        doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : "Quote");
+        doc.setKeywords(["quote", T.qt, o.f, o.c || "", "Beige Studio"]);
+        doc.setCreator("Beige Studio quote tool, mkelwayzy.vercel.app");
+        doc.setProducer("Beige Studio");
+        return cr.then(function () { return doc.save(); });
+        });
+      });
+    });
+  }
+  /* A4 at 300 dpi fallback: the page is drawn on a canvas and embedded as one image. */
+  function pdfQuoteImage(o, total) {
     var W = 2480, H = 3508, M = 200, rtl = !en;
     var c = document.createElement("canvas"); c.width = W; c.height = H;
     var x2 = c.getContext("2d");
