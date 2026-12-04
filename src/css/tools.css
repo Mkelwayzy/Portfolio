@@ -1281,3 +1281,8 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .dl-f .sz-num{width:100%}
 .dl-nudge{display:flex;gap:8px}
 .dl-nudge .pc-mini{min-width:44px}
+.dl-3d{display:grid;gap:8px}
+.dl-3dview{border:1px solid rgba(17,18,20,.1);border-radius:12px;overflow:hidden;background:#f1f1f3;min-height:60px}
+.dl-3dview canvas{display:block;touch-action:none}
+.dl-3dctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dl-3dctl input[type=range]{flex:1 1 140px;min-width:0}

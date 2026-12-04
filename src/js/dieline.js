@@ -8,6 +8,7 @@
     tpl: "Template", tBox: "Straight tuck-end box", tLabel: "Flat label",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
     job: "Job name", printerName: "Printer name",
+    d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
     pWidth: "Width must be a number of at least 5 mm.", pHeight: "Height must be a number of at least 5 mm.", pDepth: "Depth must be at least 1 mm. A box needs depth.", pTuck: "Tuck flap is not a valid number.", pGlue: "Glue tab is not a valid number.", pBleed: "Bleed is not a valid number.", pBig: "The flat size with bleed is over 1500 mm. Reduce the size.", pBlock: "Fix the size above before exporting. Nothing was exported.",
     prodNote: "NOT A PRODUCTION DIELINE. Simplified: flaps are plain rectangles (no dust flaps, no curved tucks, no lock tabs). The fold preview is a flat oblique sketch, not a 3D render. Cut and fold are CMYK lines on named layers, not spot colours. Artwork is placed as-is, with no colour conversion. Send your printer's own dieline for production.",
     prof: "Printer profile", bleed: "Bleed (mm)", margin: "Safe margin (mm)", marginHint: "Distance art must keep from folds and cuts. Leave empty if you have no profile yet.",
@@ -31,6 +32,7 @@
     tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tLabel: "ليبل مسطح",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
     job: "اسم الشغل", printerName: "اسم المطبعة",
+    d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
     pWidth: "العرض لازم يكون رقماً لا يقل عن 5 مم.", pHeight: "الارتفاع لازم يكون رقماً لا يقل عن 5 مم.", pDepth: "العمق لازم يكون 1 مم على الأقل. العلبة تحتاج عمقاً.", pTuck: "لسان الإغلاق ليس رقماً صحيحاً.", pGlue: "لسان الغراء ليس رقماً صحيحاً.", pBleed: "الصَّدْر ليس رقماً صحيحاً.", pBig: "المقاس المسطح مع الصَّدْر يتجاوز 1500 مم. صغّر المقاس.", pBlock: "صحّح المقاس أعلاه قبل التصدير. لم يُصدَّر شيء.",
     prodNote: "هذا ليس داي لاين للإنتاج. مبسّط: الألسنة مستطيلات عادية (بدون أجنحة غبار ولا أطراف مقوسة ولا ألسنة قفل). معاينة الطي رسم مائل مسطح وليست 3D. القص والطي خطوط CMYK على طبقات مسماة وليست ألواناً خاصة. التصميم يوضع كما هو بدون تحويل ألوان. أرسل للمطبعة الداي لاين الخاص بها للإنتاج.",
     prof: "إعدادات المطبعة", bleed: "الصَّدْر (مم)", margin: "الهامش الآمن (مم)", marginHint: "المسافة التي يلزم أن يبتعدها التصميم عن الطيات والقص. اتركه فارغاً لو ما عندك إعدادات المطبعة.",
@@ -511,6 +513,113 @@
     inp.addEventListener("input", function () { S[key] = clean(inp.value); inp.value = S[key]; save(); render2(); });
     row.appendChild(inp); return row;
   }
+  /* ---------- 3D fold preview (three.js, self-hosted, lazy) ---------- */
+  var V3 = { wrap: null, ready: false, loading: false, renderer: null, scene: null, cam: null, ctrl: null, group: null, t: 1, raf: 0, timer: 0, msg: null, slider: null, anim: 0 };
+  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function load3d() {
+    if (window.THREE && THREE.OrbitControls) return Promise.resolve();
+    return loadScript("/assets/vendor/three.min.js").then(function () { return loadScript("/assets/vendor/OrbitControls.js"); });
+  }
+  function panelTexture(p) {
+    var ppm = Math.min(14, 2048 / Math.max(p.w, p.h)), c = document.createElement("canvas");
+    c.width = Math.max(2, Math.round(p.w * ppm)); c.height = Math.max(2, Math.round(p.h * ppm));
+    var x = c.getContext("2d"); x.fillStyle = "#fbfaf7"; x.fillRect(0, 0, c.width, c.height);
+    items.forEach(function (it) {
+      var d = drawn(it); x.save(); x.beginPath(); x.rect((it.x - p.x) * ppm, (it.y - p.y) * ppm, it.w * ppm, it.h * ppm); x.clip();
+      x.drawImage(it.bmp, (d.dx - p.x) * ppm, (d.dy - p.y) * ppm, d.dw * ppm, d.dh * ppm); x.restore();
+    });
+    var tex = new THREE.CanvasTexture(c); tex.anisotropy = 4; if ("encoding" in tex) tex.encoding = THREE.sRGBEncoding; return tex;
+  }
+  function build3d() {
+    if (!V3.ready) return;
+    var g = geometry(), THREEj = THREE;
+    if (V3.group) { V3.scene.remove(V3.group); V3.group.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+    var byId = {}; g.panels.forEach(function (p) { byId[p.id] = p; });
+    var root3 = new THREEj.Group(); V3.group = root3; V3.pivots = {};
+    var spec = [["back", null, 0, 0, null, 0], ["sideA", "back", "sideA", "top", "y", 1], ["front", "sideA", "front", "top", "y", 1], ["sideB", "front", "sideB", "top", "y", 1], ["glue", "sideB", "glue", "top", "y", 1],
+      ["lid", "back", "lid", "lidhinge", "x", -1], ["tuckT", "lid", "tuckT", "tuckThinge", "x", -1], ["bottom", "back", "bottom", "top", "x", 1], ["tuckB", "bottom", "tuckB", "top", "x", 1]];
+    var hinge = {};
+    function hingeOf(id) {
+      var p = byId[id], b = byId.back;
+      if (id === "back") return [p.x, p.y];
+      if (id === "lid") return [p.x, p.y + p.h];
+      if (id === "tuckT") return [p.x, p.y + p.h];
+      return [p.x, p.y];
+    }
+    var made = {};
+    spec.forEach(function (s) {
+      var id = s[0], p = byId[id]; if (!p) return;
+      var pv = new THREEj.Group(), h = hingeOf(id); hinge[id] = h;
+      var par = s[1] ? made[s[1]] : null, ph = s[1] ? hinge[s[1]] : [0, 0];
+      if (par) pv.position.set(h[0] - ph[0], -(h[1] - ph[1]), 0);
+      var geo = new THREEj.PlaneGeometry(p.w, p.h);
+      var tex = panelTexture(p);
+      var mFront = new THREEj.Mesh(geo, new THREEj.MeshBasicMaterial({ map: tex, side: THREEj.FrontSide }));
+      var mBack = new THREEj.Mesh(geo.clone(), new THREEj.MeshBasicMaterial({ color: 0xe9e6df, side: THREEj.BackSide }));
+      var zoff = (id === "glue" || id === "tuckT" || id === "tuckB") ? -0.5 : 0;
+      [mFront, mBack].forEach(function (m) { m.position.set(p.x + p.w / 2 - h[0], -(p.y + p.h / 2 - h[1]), zoff); pv.add(m); });
+      var edges = new THREEj.LineSegments(new THREEj.EdgesGeometry(geo), new THREEj.LineBasicMaterial({ color: 0x555555 })); edges.position.copy(mFront.position); pv.add(edges);
+      pv.userData = { axis: s[4], sign: s[5] };
+      (par || root3).add(pv); made[id] = pv; V3.pivots[id] = pv;
+    });
+    var bk = byId.back; V3.center = new THREEj.Vector3(0, 0, 0);
+    root3.position.set(-(bk.x + bk.w / 2 + 0), (bk.y + bk.h / 2), 0);
+    V3.scene.add(root3); applyFold();
+    V3.size = Math.max(g.w, g.h);
+  }
+  function applyFold() {
+    if (!V3.group) return; var a = V3.t * Math.PI / 2;
+    Object.keys(V3.pivots).forEach(function (id) { var pv = V3.pivots[id], u = pv.userData; if (!u.axis) return; pv.rotation.set(0, 0, 0); if (u.axis === "y") pv.rotation.y = u.sign * a; else pv.rotation.x = u.sign * a; });
+    // keep the model centred as it folds
+    var g = geometry(), bk = g.panels.filter(function (p) { return p.id === "back"; })[0];
+    if (bk) { var D = S.tpl === "box" ? num(S.D, 0) : 0; V3.group.position.set(-(bk.w / 2) , (bk.h / 2), V3.t * D / 2); }
+  }
+  function renderLoop() {
+    V3.raf = requestAnimationFrame(renderLoop);
+    if (!V3.renderer || !document.body.contains(V3.renderer.domElement)) return;
+    if (V3.anim) { V3.t += V3.anim * 0.012; if (V3.t >= 1) { V3.t = 1; V3.anim = 0; } if (V3.t <= 0) { V3.t = 0; V3.anim = 0; } if (V3.slider) V3.slider.value = Math.round(V3.t * 100); applyFold(); }
+    V3.ctrl.update(); V3.renderer.render(V3.scene, V3.cam);
+  }
+  function fit3d() {
+    if (!V3.renderer) return; var w = V3.holder.clientWidth || 320, h = Math.round(Math.min(480, Math.max(260, w * 0.8)));
+    V3.renderer.setSize(w, h, false); V3.renderer.domElement.style.width = "100%"; V3.renderer.domElement.style.height = h + "px"; V3.cam.aspect = w / h; V3.cam.updateProjectionMatrix();
+  }
+  function init3d() {
+    if (V3.ready || V3.loading) return; V3.loading = true; V3.msg.textContent = T.d3loading;
+    load3d().then(function () {
+      var r;
+      try { r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); } catch (e) { V3.msg.textContent = T.d3none; V3.loading = false; return; }
+      r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setClearColor(0xf1f1f3, 1); V3.renderer = r; V3.holder.appendChild(r.domElement);
+      V3.scene = new THREE.Scene(); V3.cam = new THREE.PerspectiveCamera(35, 1, 1, 8000);
+      var ctrl = new THREE.OrbitControls(V3.cam, r.domElement); ctrl.enableDamping = true; ctrl.dampingFactor = 0.12; V3.ctrl = ctrl;
+      V3.ready = true; V3.loading = false; V3.msg.textContent = ""; fit3d(); build3d(); frame3d(); renderLoop();
+      window.addEventListener("resize", fit3d);
+    }, function () { V3.msg.textContent = T.d3none; V3.loading = false; });
+  }
+  function frame3d() {
+    var g = geometry(), s = Math.max(g.w, g.h) || 200, D = num(S.D, 40);
+    V3.cam.position.set(s * 0.35, s * 0.25, s * 1.55); V3.ctrl.target.set(0, 0, 0); V3.ctrl.update();
+  }
+  function update3d() { if (!V3.ready) return; clearTimeout(V3.timer); V3.timer = setTimeout(function () { if (problems().length) return; build3d(); }, 120); }
+  function make3dCard() {
+    var card = el("div", "sz-card"); card.appendChild(el("b", "", T.d3title));
+    if (S.tpl !== "box") { card.appendChild(el("p", "co-note", T.d3box)); return card; }
+    if (!V3.wrap) {
+      var w = el("div", "dl-3d"); V3.holder = el("div", "dl-3dview"); w.appendChild(V3.holder);
+      V3.msg = el("p", "co-note", ""); w.appendChild(V3.msg);
+      var row = el("div", "dl-3dctl"); var sl = document.createElement("input"); sl.type = "range"; sl.min = 0; sl.max = 100; sl.value = 100; sl.setAttribute("aria-label", T.d3fold); V3.slider = sl;
+      sl.addEventListener("input", function () { V3.anim = 0; V3.t = sl.value / 100; applyFold(); });
+      var b1 = el("button", "pc-mini", T.d3fold0); b1.type = "button"; b1.addEventListener("click", function () { V3.t = 0; V3.anim = 0; sl.value = 0; applyFold(); });
+      var b2 = el("button", "pc-mini", T.d3play); b2.type = "button"; b2.addEventListener("click", function () { if (!V3.ready) return; V3.t = 0; sl.value = 0; V3.anim = 1; });
+      var b3 = el("button", "pc-mini", T.d3fold1); b3.type = "button"; b3.addEventListener("click", function () { V3.t = 1; V3.anim = 0; sl.value = 100; applyFold(); });
+      row.appendChild(b1); row.appendChild(b2); row.appendChild(b3); row.appendChild(sl); w.appendChild(row);
+      w.appendChild(el("p", "co-note", T.d3note)); V3.wrap = w;
+    }
+    card.appendChild(V3.wrap);
+    if (!V3.ready && !V3.loading) { var bo = el("button", "sz-go", T.d3open); bo.type = "button"; bo.addEventListener("click", function () { bo.remove(); init3d(); }); card.insertBefore(bo, V3.wrap); }
+    return card;
+  }
+
   function render() {
     root.innerHTML = "";
     var box = el("div", "dl"); root.appendChild(box);
@@ -546,6 +655,7 @@
       lb.appendChild(cb); lb.appendChild(el("span", "", l[1])); lay.appendChild(lb);
     });
     card3.appendChild(lay);
+    box.appendChild(make3dCard());
 
     var card4 = el("div", "sz-card"); box.appendChild(card4);
     card4.appendChild(el("b", "", T.art));
@@ -646,7 +756,7 @@
       var r = el("div", "hf-row missing"); r.appendChild(el("b", "", T.pBlock)); r.appendChild(el("span", "hf-state", T.nc)); rep.appendChild(r);
       return;
     }
-    drawPreview(cv, g);
+    drawPreview(cv, g); update3d();
     if (!rep) return;
     rep.innerHTML = "";
     checks(g).forEach(function (r) {
@@ -659,5 +769,5 @@
 
   render();
   window.addEventListener("resize", function () { refresh(); });
-  root._dbg = { drawn: function (i) { return drawn(items[i]); }, geometry: geometry, checks: function () { return checks(geometry()); }, items: function () { return items; } };
+  root._dbg = { v3: function () { return V3; }, setFold: function (t) { V3.t = t; V3.anim = 0; applyFold(); }, drawn: function (i) { return drawn(items[i]); }, geometry: geometry, checks: function () { return checks(geometry()); }, items: function () { return items; } };
 })();
