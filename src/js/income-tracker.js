@@ -94,8 +94,8 @@
   function backupUI() {
     var b = el("section", "pc-c"); b.id = "incomeBackup"; b.appendChild(el("h2", "", B.title)); b.appendChild(el("p", "pc-pn", B.hint));
     var down = el("button", "pc-t", B.download); down.type = "button"; down.onclick = function () { dl("income-backup-" + iso(new Date()) + ".json", JSON.stringify(backup(), null, 2), "application/json"); }; b.appendChild(down);
-    var label = el("label", "ql-f"); label.style.marginTop = "16px"; label.appendChild(el("span", "", B.choose));
-    var input = el("input"); input.type = "file"; input.accept = ".json,application/json"; input.id = "incomeRestoreFile"; label.appendChild(input); b.appendChild(label);
+    var label = el("label", "pc-t"); label.style.cssText = "position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:16px;cursor:pointer;overflow:hidden"; label.appendChild(el("span", "", B.choose));
+    var input = el("input"); input.type = "file"; input.accept = ".json,application/json"; input.id = "incomeRestoreFile"; input.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"; label.appendChild(input); b.appendChild(label);
     var stage = el("div"), result = el("p", "pc-pn"); result.setAttribute("role", "status"); b.appendChild(stage); b.appendChild(result);
     var generation = 0;
     input.onchange = function () {

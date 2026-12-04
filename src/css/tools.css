@@ -246,6 +246,8 @@ html[data-theme="dark"] .pc input[type="date"]::-webkit-calendar-picker-indicato
 }
 .pc-t:hover { background: var(--tk-surface-2); border-color: var(--tk-line-2); }
 .pc-t:active { transform: scale(.98); }
+.pc-t[disabled], .pc-t:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.pc-t[disabled]:hover, .pc-t:disabled:hover { background: var(--tk-surface); border-color: var(--tk-line); }
 .pc-t[aria-pressed="true"], .pc-t.on { background: var(--tk-ink); color: var(--tk-surface); border-color: var(--tk-ink); }
 .pc-t:focus-visible { outline: none; box-shadow: var(--tk-ring); }
 
