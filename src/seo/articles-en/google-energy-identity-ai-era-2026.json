@@ -1,0 +1,122 @@
+{
+ "slug": "google-energy-identity-ai-era-2026",
+ "title": "Google explains the logic of its AI-era identity: energy as colour and motion",
+ "desc": "Google details its biggest identity overhaul in a decade: the energy metaphor, a hand-built colour palette, single-hue icons and a measured wordmark change.",
+ "kw": "Google identity redesign, brand identity analysis, gradient design system, icon design, design tokens, Arabic typography",
+ "imgAlt": "Article cover: vertical colour gradient pills on a dark background representing Google's new identity",
+ "cat": "Identity analysis",
+ "accent": "#4285f4",
+ "lead": "After more than a decade without touching its wordmark, Google this week explained the logic behind its identity for the AI era: one metaphor called energy, carried from colour to icons to motion. It is not decoration. It is an attempt to turn something invisible, the computation inside the model, into a visual cue a person can read in a moment.",
+ "sections": [
+  {
+   "h": "What Google actually announced",
+   "p": [
+    "Google Design published a long account this week of what it calls its most comprehensive design overhaul in a decade, and independent tech coverage followed. The write-up is the real material: the team describes decisions rather than showing pictures, from how saturated a colour should be to how a letter curves in the wordmark.",
+    "The thread that ties it together is that software changed. The interface is no longer a static surface waiting for a command; it reasons, synthesises and generates in real time. That puts a question to the identity: how does a familiar tool show that it is doing fundamentally different work behind the scenes without losing the trust people already place in it?"
+   ],
+   "ul": [
+    "The new identity rests on a single metaphor: energy",
+    "The wordmark had not been touched in over a decade, and the change is measured",
+    "Icons dropped the four-colour treatment for a single dominant hue",
+    "The colour palette was rebuilt by hand, then codified into design tokens"
+   ]
+  },
+  {
+   "h": "One metaphor, many products",
+   "p": [
+    "A single metaphor solves a learning problem. Instead of learning how each product behaves with AI, a person learns one language and reapplies it everywhere. Energy appears as translucent layers, luminous colour and responsive gradients, signalling that the system is listening, reasoning or ready.",
+    "The application changes with the product's job. In utility-first tools such as Search and Workspace, energy appears only when it is useful, for example while drafting in Docs and Gmail. Gemini is the inverse case: when conversation is the product, energy becomes an expression of capability, with surface containers stripped back, lighter iconography and a muted grayscale frame."
+   ]
+  },
+  {
+   "h": "Colour: from formula to hand",
+   "p": [
+    "The most instructive change is in how the colour itself is built. Digital systems are usually constructed mathematically: take a base value, interpolate along a linear curve, generate the tints and shades. It is efficient, and on screen it goes flat, with chalky tints and lifeless gradients.",
+    "Google's team reversed the order. Designers paired core brand colours with hand-picked high-luminance counterparts and rotated hues into neighbouring spectrums as they gained luminance: reds bend toward warm pinks, blues toward electric cyans. Only after the visual harmony was settled did the relationships become design tokens. The raw numbers look messier; the result looks better.",
+    "Independent coverage reports that in Gmail evaluations the hue-shifted blues scored better on visual appeal, drawing attention and legibility."
+   ],
+   "p2": [
+    "Analysis: this is the difference between a colour system built in a file and one built on a screen. Tokens still need a rule, but here the rule followed the visual judgement instead of preceding it, which is the right order and the opposite of how most identity manuals are written."
+   ]
+  },
+  {
+   "h": "Icons: one dominant hue instead of four-colour clutter",
+   "p": [
+    "The bigger icon decision was to stop forcing the four-colour treatment onto every app. Each tool claims a single dominant hue, and the full spectrum is reserved for foundational platforms. The first benefit is practical: scanning is faster and a tool is easier to recognise inside a grid of dozens of tiles.",
+    "Colour can also disappear entirely. With Android dynamic theming and monochrome iOS layouts, a user's palette may carry no colour at all, so the team made the silhouettes stand on their own: a dog-eared corner for Docs, overlapping sheets for Calendar, a speech tail for Chat, with contours that echo Pixel hardware and the Search bar.",
+    "Where translucent layers overlap, a third hue appears at the intersection: Calendar's blue sheets cross into violet, and Keep blooms warm pink at the centre of the bulb. That third colour is the activation signal, not a shadow."
+   ],
+   "p2": [
+    "Analysis: the strength of this decision is that it addresses a real risk in large identity systems, the risk that colour becomes the identity. When recognition rests on shape, the system survives dark mode, personalisation and single-colour print."
+   ]
+  },
+  {
+   "h": "Motion reveals detail rather than adding it",
+   "p": [
+    "In motion, icon details appear as a byproduct rather than an extra layer: the Chat smile, the Sheets grid lines and the Tasks check mark write themselves onto the screen the moment the core shapes meet. The team's own description borrows from nature, comparing it to bioluminescence, where motion is what lights the surface."
+   ]
+  },
+  {
+   "h": "The wordmark: ten years, then a measured change",
+   "p": [
+    "The wordmark is the fixed point in a moving system. The team says the mark had not been touched in over a decade and that the update comes through Google Sans Flex, which succeeds Google Sans, with hand-drawn adjustments to the terminals, loops and bowls of the G and o for more presence and sharpness. The four brand colours remain, brightened to match today's interfaces."
+   ],
+   "p2": [
+    "Analysis: the wordmark is the hardest part of an overhaul this size, because every small change is multiplied by billions of impressions. A measured shape change plus the same four colours is a communications decision as much as a drawing decision: it signals movement without breaking recognition."
+   ]
+  },
+  {
+   "h": "The Arabic angle: does this language of gradients travel?",
+   "p": [
+    "For anyone designing in Arabic, the practical question is whether a system built on gradients and translucent layers has room to breathe. Arabic letterforms curve and connect more than Latin ones, and any glow or gradient behind Arabic text lowers the contrast at the stroke edges and hurts reading before anything else.",
+    "The transferable lesson is not to copy the gradients but to separate the layers: energy stays in the icon, the state and the motion, while Arabic text sits on a clean, high-contrast surface. That is what Google itself does in its utility tools, keeping the signal away from the content.",
+    "A second issue is direction. The speech tail on a chat icon, the direction a transition travels and even where an activation point sits all need to be rethought for right-to-left interfaces, not flipped by default."
+   ]
+  },
+  {
+   "h": "What I want to see, and what worries me",
+   "p": [
+    "I want to see this system at its smallest size: a 16px icon in a bookmarks bar, and a gradient on an OLED phone in daylight. Systems built on luminance are tested there, not in large presentation stills.",
+    "What worries me is generalisation: gradients becoming an ornament added to every surface, which would return the system to the clutter it tried to escape, only in new colours. The real test of this identity will be the places where energy does not appear at all."
+   ]
+  },
+  {
+   "h": "Bottom line",
+   "p": [
+    "What Google revealed is not a new logo. It is a new ordering of colour, shape and motion around one learnable metaphor. The verdict will come from daily use rather than from the announcement: is a tool faster to recognise, is text still readable, does the system hold together now that each team owns its own hue? Those are the questions that separate an identity update from a rename."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Did Google change its logo in this update?",
+   "Yes, but the change is measured: hand-drawn adjustments to the G and o with a new typeface called Google Sans Flex, while the four brand colours stay and are brightened."
+  ],
+  [
+   "What does energy mean in the new identity?",
+   "It is a single metaphor that uses translucent layers, luminous colour and responsive gradients to signal that the system is listening, reasoning or ready to help."
+  ],
+  [
+   "Why did the icons drop the four colours?",
+   "Because one dominant hue per tool makes scanning faster inside a grid of dozens of icons, while the full spectrum is kept for foundational platforms."
+  ],
+  [
+   "How was the colour palette built?",
+   "By pairing core colours with hand-picked high-luminance counterparts and rotating hues into neighbouring spectrums, then codifying the relationships as design tokens once the visual harmony was settled."
+  ],
+  [
+   "Can this approach work for Arabic design?",
+   "Partly. Keeping the energy layers off the text surface is essential, because gradients behind Arabic text lower stroke-edge contrast, and motion direction and chat icons need rethinking for right-to-left interfaces."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Google Design — Designing Google for the AI Era",
+   "u": "https://design.google/library/google-ai-era-visual-identity"
+  },
+  {
+   "t": "9to5Google — Google explains how its gradient redesign is focused on 'energy'",
+   "u": "https://9to5google.com/2026/12/02/google-gradient-redesign/"
+  }
+ ]
+}

@@ -82,13 +82,3 @@ The admin dashboard's **Marketing / التسويق** tab currently has no design
 If sign-in fails, the login form displays Supabase's error message. “Invalid login credentials” means the email/password was rejected or the user was not created in **Authentication → Users**; “not authorized” means the account still needs to be added to `portfolio_admins` using step 3.
 
 Row-level security limits content writes and media uploads to IDs in `portfolio_admins`; visitors can only read the published content and images. Do not remove these policies. CMS content is stored centrally and shared with site visitors, rather than only in one browser. Previous browser-saved CMS content is used as a fallback and is migrated when the first remote save succeeds.
-
-## Third-party files in `assets/vendor/`
-
-- `pdf-lib.min.js` — PDF creation, MIT licence.
-- `three.min.js`, `OrbitControls.js` — 3D preview, MIT licence.
-- `fontkit.umd.min.js` — font subsetting for the Arabic credit line, MIT licence.
-- `selfie_segmenter.tflite` — Google MediaPipe selfie segmentation, Apache-2.0 licence. Used by the background cutout tool for people.
-- `u2netp.onnx` — U-2-Net small, Apache-2.0 licence (https://github.com/xuebinqin/U-2-Net). Used by the background cutout tool for objects and products. Weights come from the rembg release that redistributes the same model.
-
-Browser runtimes for those models (`@mediapipe/tasks-vision`, `onnxruntime-web`) load from jsDelivr on first use; the model files themselves are served from this repo.

@@ -317,9 +317,6 @@
         });
         var nm = (St.p.name || "CV").trim();
         doc.setTitle((St.cl === "ar" ? "السيرة الذاتية - " : "CV - ") + nm); doc.setAuthor(nm); doc.setCreator("mkelwayzy.vercel.app CV builder"); doc.setProducer("pdf-lib");
-        if (window.BZCREDIT) { doc.setSubject(BZCREDIT.line()); doc.setKeywords(["CV", "resume", "Beige Studio", "mkelwayzy.vercel.app", "mkelwayzy@gmail.com", "+201002779252"]); }
-        doc.setSubject("Made with the free CV builder at mkelwayzy.vercel.app (Beige Studio) | mkelwayzy@gmail.com | WhatsApp +201002779252");
-        doc.setKeywords(["cv", "mkelwayzy.vercel.app", "Beige Studio"]);
         try { doc.setLanguage(St.cl); } catch (e) {}
         return doc.save();
       });

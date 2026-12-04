@@ -58,14 +58,4 @@
     var vl = el("a", "pc-lnk", T.vat); vl.href = en ? "/en/vat-calc/" : "/vat-calc/"; vl.style.display = "inline-block"; vl.style.marginTop = "10px"; out.appendChild(vl);
   }
   update();
-  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
-    if (!rec || rec.t !== "late") return;
-    if (rec.amt) S.amt = String(rec.amt);
-    var cu = rec.u || rec.cur; if (cu) S.cur = String(cu).slice(0, 8);
-    if (rec.due) S.due = String(rec.due);
-    if (rec.c) S.client = String(rec.c).slice(0, 40);
-    var ins = g.querySelectorAll("input,select"), keys = ["amt", "cur", "due", "chk", "type", "rate", "grace", "client", "inv"];
-    keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });
-    update();
-  });
 })();

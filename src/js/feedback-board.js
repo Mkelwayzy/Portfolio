@@ -44,9 +44,8 @@
     return c;
   }
   function blob(cb) { draw().toBlob(cb, "image/png"); }
-  function stamped(cb) { blob(function (b) { (window.BZCREDIT && BZCREDIT.stampAny ? BZCREDIT.stampAny(b, "Feedback notes") : Promise.resolve(b)).then(cb); }); }
-  function savePng() { stamped(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "feedback-notes.png"; document.body.appendChild(a); a.click(); a.remove(); }); }
-  function share() { stamped(function (b) { var f = new File([b], "feedback-notes.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: T.title, text: textOut() }).catch(function () {}); else savePng(); }); }
+  function savePng() { blob(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "feedback-notes.png"; document.body.appendChild(a); a.click(); a.remove(); }); }
+  function share() { blob(function (b) { var f = new File([b], "feedback-notes.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: T.title, text: textOut() }).catch(function () {}); else savePng(); }); }
   function render() {
     root.textContent = "";
     if (!img) {

@@ -667,9 +667,6 @@ html[dir="rtl"] .ps-t th { letter-spacing: 0; font-size: 12px; }
 .ql-out, .ql-doc { border: 1px solid var(--tk-line); border-radius: var(--tk-r-2); background: var(--tk-surface-2); padding: 14px 16px; }
 .ql-line { font-size: 13.5px; line-height: 1.9; }
 .ql-tot { font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; }
-.ql-sub { font-size: 13.5px; color: var(--muted, #6b7076); font-variant-numeric: tabular-nums; margin: 2px 0; }
-.ql-h3 { font-size: 14px; font-weight: 750; margin: 14px 0 4px; }
-.ql-ps { font-size: 13.5px; margin: 2px 0; color: var(--fg); }
 
 /* ============================================================
    Hero — hub and tool pages
@@ -1319,63 +1316,3 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .dl-tp canvas{width:100%;max-width:150px;height:auto;aspect-ratio:4/3;background:#f6f6f7;border-radius:8px}
 .dl-tp.on{border-color:#111214;box-shadow:0 0 0 2px #111214}
 @media(min-width:640px){.dl-pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-/* mockups tool */
-.mk-root{display:grid;gap:14px}
-.mk-root .dl-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mk-root .dl-view{background:#f6f6f7}
-.mk-root .dl-view canvas{touch-action:none;cursor:grab;max-width:100%}
-.mk-root input[type=range]{width:100%;min-width:0}
-.mk-root .sz-row input[type=range]{flex:1 1 auto}
-.mk-root .sz-num{width:92px}
-
-/* quote link: the two secondary actions read as buttons, 44px tap target */
-.ql-acts .pc-lnk {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--tk-line-2); border-radius: 999px;
-  background: var(--tk-surface); color: var(--tk-ink);
-  font: 600 15px/1.2 var(--tk-font); text-align: center;
-}
-.ql-acts .pc-lnk:hover, .ql-acts .pc-lnk:focus-visible { border-color: var(--tk-acc); color: var(--tk-acc); }
-.ql-acts .pc-lnk[disabled] { opacity: .5; cursor: not-allowed; border-color: var(--tk-line); color: var(--tk-mut); }
-
-/* quote link: keep the 4-column table headers on one line on small phones */
-@media (max-width: 430px) {
-  .ql-t th { font-size: 12px; padding: 8px 3px; }
-  .ql-t td { padding: 8px 3px; }
-}
-
-/* while a shared quote is open, the floating menu and the All tools pill would sit over the approve and PDF buttons */
-html.ql-open .mfab, html.ql-open .toolback, html.ql-open .tb-sp { display: none; }
-@media (max-width: 860px) { html.ql-open body { padding-bottom: 0; } }
-/* the three business form pages: the floating menu and the All tools pill sit over fields, labels and tips, so they stay off there too */
-body.nofab .mfab, body.nofab .toolback, body.nofab .tb-sp { display: none; }
-@media (max-width: 860px) { body.nofab { padding-bottom: 0; } }
-/* the footer keeps its own 32px; add the notch/home-indicator inset back so the credit line clears it */
-html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
-
-/* income tracker: a payment that came from the payment schedule */
-.inc-src {
-  display: block; margin-top: 4px; padding: 2px 7px; width: fit-content; max-width: 100%;
-  border: 1px solid var(--tk-line); border-radius: 999px;
-  font: 600 10.5px/1.45 var(--tk-font); letter-spacing: .01em;
-  color: var(--tk-mut); white-space: normal;
-}
-
-/* income tracker: one payment per card on a phone, where a 5-column table does not fit */
-.inc-list { display: grid; gap: 10px; }
-.inc-item { border: 1px solid var(--tk-line); border-radius: 16px; padding: 12px 14px; background: var(--tk-surface); }
-.inc-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.inc-item-top b { font: 600 15px/1.35 var(--tk-font); }
-.inc-item-amt { font: 600 14px/1.35 var(--tk-font); white-space: nowrap; }
-.inc-item-n { margin: 4px 0 0; color: var(--tk-mut); font: 400 12.5px/1.5 var(--tk-font); }
-.inc-item-m { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: var(--tk-mut); font: 500 12.5px/1.4 var(--tk-font); }
-.inc-item-st { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--tk-line); }
-.inc-item-st.ok { color: var(--tk-acc); border-color: color-mix(in srgb, var(--tk-acc) 35%, var(--tk-line)); }
-.inc-item-a { display: flex; gap: 8px; margin-top: 10px; }
-.inc-item-a .pc-t { flex: 1 1 auto; min-height: 40px; font-size: 13.5px; }
-
-/* income tracker: the late warning carries its own reminder button */
-.pc-smart.warn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.inc-late-i { display: block; margin-top: 2px; }

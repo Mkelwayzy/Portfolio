@@ -220,10 +220,6 @@
     });
   }
   function download(blob, name) {
-    if (window.BZCREDIT && blob) { BZCREDIT.stampAny(blob, name).then(function (b) { rawDownload(b, name); }); return; }
-    rawDownload(blob, name);
-  }
-  function rawDownload(blob, name) {
     var a = document.createElement("a"), u = URL.createObjectURL(blob);
     a.href = u; a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 4000);
@@ -408,12 +404,7 @@
       all.type = "button";
       all.onclick = function () {
         all.disabled = true;
-        var pkg = results.map(function (r) { return { name: r.name, blob: r.blob }; });
-        if (window.BZCREDIT) {
-          pkg.push({ name: "CREDITS.txt", blob: new Blob([BZCREDIT.zipEntry("This size pack")], { type: "text/plain" }) });
-          pkg = pkg.map(function (f) { return /png$/i.test(f.name) ? { name: f.name, blob: f.blob } : f; });
-        }
-        Promise.all(pkg.map(function (f) { return window.BZCREDIT && /^(image)\//.test(f.blob.type || "") ? BZCREDIT.stampAny(f.blob, f.name).then(function (b) { return { name: f.name, blob: b }; }) : f; })).then(function (list) { return zip(list); }).then(function (b) {
+        zip(results.map(function (r) { return { name: r.name, blob: r.blob }; })).then(function (b) {
           download(b, slug(file.name) + "-pack.zip");
           all.disabled = false;
         });

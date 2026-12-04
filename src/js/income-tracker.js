@@ -7,7 +7,7 @@
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
     copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments",
-    clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
+    clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "Added from your payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
     month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
@@ -31,7 +31,6 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
-  function daysWord(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; }
   function rate(c) { if (c === "EGP") return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
   P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
   var F = { c: "", a: "", cur: "EGP", d: iso(new Date()), s: "paid", n: "" }, M = iso(new Date()).slice(0, 7), err = "";
@@ -80,7 +79,7 @@
       if (!obj(x) || !str(x.id, 100) || !x.id || ids[x.id] || !str(x.c, 60) || !x.c.trim() || !safe(x.c) || typeof x.a !== "number" || !isFinite(x.a) || x.a <= 0 || !str(x.cur, 8) || !x.cur || !safe(x.cur) || !str(x.d, 10) || !/^\d{4}-\d{2}-\d{2}$/.test(x.d) || (x.s !== "paid" && x.s !== "pending") || (x.n != null && !str(x.n, 80))) bad();
       var date = new Date(x.d + "T12:00:00Z"); if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== x.d) bad();
       ids[x.id] = true;
-      var r2 = { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" }; if (x.src === "plan") { r2.src = "plan"; if (str(x.k, 160)) r2.k = x.k; } return r2;
+      return { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" };
     });
     var rates = Object.create(null), keys = Object.keys(o.rates); if (keys.length > 100) bad();
     keys.forEach(function (k) {
@@ -157,22 +156,7 @@
       out.appendChild(grid);
       var od = [], tnow = new Date();
       P.forEach(function (x) { if (x.s !== "pending") return; var dd = new Date(x.d + "T00:00:00"); var days = Math.floor((tnow - dd) / 86400000); if (days >= 14) od.push({ x: x, days: days }); });
-      if (od.length) {
-        od.sort(function (a, b) { return b.days - a.days; });
-        var ob = el("div", "pc-smart warn");
-        if (en) ob.appendChild(el("span", "", "Late: " + od.slice(0, 3).map(function (o) { return o.x.c + " (" + daysWord(o.days) + ")"; }).join(" · ") + (od.length > 3 ? " +" + (od.length - 3) : "")));
-        else {
-          ob.appendChild(el("span", "", "متأخر:"));
-          od.slice(0, 3).forEach(function (o) { var ln = el("span", "inc-late-i", o.x.c + " · " + daysWord(o.days)); ln.setAttribute("dir", "auto"); ob.appendChild(ln); });
-          if (od.length > 3) ob.appendChild(el("span", "inc-late-i", "+" + (od.length - 3)));
-        }
-        if (window.BZP && BZP.sendData) {
-          var rem = el("button", "pc-t", en ? "Send a payment reminder" : "أرسل تذكير سداد"); rem.type = "button"; rem.style.marginTop = "10px";
-          rem.onclick = function () { var o0 = od[0].x; BZP.sendData("late-fee", { t: "late", c: o0.c, amt: o0.a, u: o0.cur, due: o0.d }); };
-          ob.appendChild(rem);
-        }
-        out.appendChild(ob);
-      }
+      if (od.length) { od.sort(function (a, b) { return b.days - a.days; }); var ob = el("p", "pc-smart warn", (en ? "Late: " : "متأخر: ") + od.slice(0, 3).map(function (o) { return o.x.c + " (" + o.days + (en ? " days" : " يوم") + ")"; }).join(" · ") + (od.length > 3 ? " +" + (od.length - 3) : "") + (en ? " — send a reminder from the follow-up messages tool." : " — أرسل تذكيراً من أداة رسائل المتابعة.")); out.appendChild(ob); }
       var chm = months().filter(function (m) { return m !== "all"; }).slice(0, 6).reverse();
       if (P.length) {
         var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += x.a * r; else pend += x.a * r; }); return { m: m, rec: rec, pend: pend }; });
@@ -197,37 +181,13 @@
         names.forEach(function (k) { var tr = el("tr"); tr.appendChild(el("td", "", k)); tr.appendChild(el("td", "", Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + "))); tr.appendChild(el("td", "", t.by[k].e ? f(t.by[k].e) : "-")); ot.appendChild(tr); }); out.appendChild(ot); }
       out.appendChild(el("h2", "", T.list));
       var rows = P.filter(inM).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
-      function acts(x, host) {
-        var m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
-        var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
-        host.appendChild(m); host.appendChild(d);
-      }
-      var narrow = !!(window.matchMedia && window.matchMedia("(max-width: 560px)").matches);
       if (!rows.length) out.appendChild(el("p", "pc-pn", T.none));
-      else if (narrow) {
-        var lst = el("div", "inc-list");
-        rows.forEach(function (x) {
-          var card = el("div", "inc-item");
-          var top = el("div", "inc-item-top");
-          top.appendChild(el("b", "", x.c));
-          top.appendChild(el("span", "inc-item-amt", f(x.a) + " " + x.cur));
-          card.appendChild(top);
-          if (x.n) card.appendChild(el("p", "inc-item-n", x.n));
-          if (x.src === "plan") card.appendChild(el("small", "inc-src", T.fromPlan));
-          var meta = el("div", "inc-item-m");
-          meta.appendChild(el("span", "", x.d));
-          meta.appendChild(el("span", "inc-item-st" + (x.s === "paid" ? " ok" : ""), x.s === "paid" ? T.paid : T.pending));
-          card.appendChild(meta);
-          var row = el("div", "inc-item-a"); acts(x, row); card.appendChild(row);
-          lst.appendChild(card);
-        });
-        out.appendChild(lst);
-      } else {
-        var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
-        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
-          var td = el("td"); acts(x, td); tr.appendChild(td); tb.appendChild(tr); });
-        var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap);
-      }
+      else { var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
+        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", x.c + (x.n ? " (" + x.n + ")" : ""))); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
+          var td = el("td"), m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
+          var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
+          td.appendChild(m); td.appendChild(d); tr.appendChild(td); tb.appendChild(tr); });
+        var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap); }
       var bt = el("div", "ps-btns"), c = el("button", "pc-t", T.copy); c.type = "button";
       c.onclick = function () { var s = summary(totals()), done = function () { c.textContent = T.copied; setTimeout(function () { c.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, done); else { var ta = el("textarea"); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } };
       var d2 = el("button", "pc-t", T.csv); d2.type = "button"; d2.onclick = function () { dl("income-" + M + ".csv", csv(), "text/csv;charset=utf-8"); };

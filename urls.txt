@@ -105,6 +105,8 @@ https://mkelwayzy.vercel.app/en/p/ic4.html
 https://mkelwayzy.vercel.app/en/p/ic5.html
 https://mkelwayzy.vercel.app/en/p/ic6.html
 https://mkelwayzy.vercel.app/en/blog/
+https://mkelwayzy.vercel.app/articles/google-energy-identity-ai-era-2026.html
+https://mkelwayzy.vercel.app/en/articles/google-energy-identity-ai-era-2026.html
 https://mkelwayzy.vercel.app/articles/free-social-size-pack-tool-guide-2026.html
 https://mkelwayzy.vercel.app/en/articles/free-social-size-pack-tool-guide-2026.html
 https://mkelwayzy.vercel.app/articles/free-background-cutout-tool-guide-2026.html
@@ -313,7 +315,5 @@ https://mkelwayzy.vercel.app/client-time-zones/
 https://mkelwayzy.vercel.app/en/client-time-zones/
 https://mkelwayzy.vercel.app/brand-handover/
 https://mkelwayzy.vercel.app/en/brand-handover/
-https://mkelwayzy.vercel.app/mockups/
-https://mkelwayzy.vercel.app/en/mockups/
 https://mkelwayzy.vercel.app/tools/
 https://mkelwayzy.vercel.app/en/tools/
