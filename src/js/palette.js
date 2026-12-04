@@ -207,6 +207,107 @@
       var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js"; s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
     });
   }
+  /* ---------- real text PDF: the sheet is drawn with pdf-lib, so every HEX value can be
+     selected and copied. The canvas version below stays as the fallback. ---------- */
+  var PF = null;
+  /* Font bytes and fontkit are cached once; the fonts are embedded into each new document,
+     because an embedded font belongs to the document it was embedded in. */
+  function loadPalFonts() {
+    if (PF) return Promise.resolve(PF);
+    var kit = window.fontkit ? Promise.resolve(window.fontkit) : new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "/assets/vendor/fontkit.umd.min.js";
+      sc.onload = function () { res(window.fontkit); }; sc.onerror = rej; document.head.appendChild(sc);
+    });
+    var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); }); };
+    return Promise.all([kit, get("/assets/fonts/IBMPlexSansArabic-Regular.ttf"), get("/assets/fonts/IBMPlexSansArabic-Bold.ttf")])
+      .then(function (a) { PF = { kit: a[0], reg: new Uint8Array(a[1]), bold: new Uint8Array(a[2]) }; return PF; });
+  }
+  /* bidi runs, the same rules the quote and CV sheets use */
+  var RR = /[\u0590-\u05FF\u0600-\u065F\u066A-\u06FF\u0700-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+  var LL = /[A-Za-z0-9\u00C0-\u024F\u0660-\u0669\u06F0-\u06F9]/;
+  var MIR = { "(": ")", ")": "(", "[": "]", "]": "[", "<": ">", ">": "<", "{": "}", "}": "{" };
+  function mirror(s) { return s.replace(/[()\[\]<>{}]/g, function (c) { return MIR[c]; }); }
+  function visualRuns(s, baseR) {
+    var ch = Array.from(String(s)), ty = ch.map(function (c, i) {
+      if (RR.test(c)) return "R";
+      if (LL.test(c)) return "L";
+      if ((c === "+" || c === "#") && ch[i + 1] && LL.test(ch[i + 1])) return "L";
+      if (c === "%" && ch[i - 1] && LL.test(ch[i - 1])) return "L";
+      return "N";
+    }), base = baseR ? "R" : "L", i = 0, n = ch.length;
+    while (i < n) {
+      if (ty[i] !== "N") { i++; continue; }
+      var j = i; while (j < n && ty[j] === "N") j++;
+      var p = i > 0 ? ty[i - 1] : base, q = j < n ? ty[j] : base, r = p === q ? p : base;
+      for (var k = i; k < j; k++) ty[k] = r;
+      i = j;
+    }
+    var out = [];
+    ch.forEach(function (c, k) { var t = ty[k]; if (out.length && out[out.length - 1].r === (t === "R")) out[out.length - 1].s += c; else out.push({ s: c, r: t === "R" }); });
+    return baseR ? out.reverse() : out;
+  }
+  function pdfPalette(P) {
+    var K = 595.28 / 1654, W = 595.28, H = 841.89;
+    function col(hexv) { var m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hexv); return P.rgb(parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255); }
+    return loadPalFonts().then(function (B) {
+      return P.PDFDocument.create().then(function (doc) {
+        doc.registerFontkit(B.kit);
+        return Promise.all([doc.embedFont(B.reg), doc.embedFont(B.bold)]).then(function (ff) {
+          var F = { regular: ff[0], bold: ff[1] }, page = doc.addPage([W, H]);
+          function measure(t, px, bold) { return F[bold ? "bold" : "regular"].widthOfTextAtSize(String(t), px * K); }
+          function draw(t, x, yc, px, bold, color, align) {
+            var s = String(t == null ? "" : t); if (!s) return 0;
+            var font = F[bold ? "bold" : "regular"], size = px * K, rtl = RR.test(s), runs = visualRuns(s, rtl);
+            var ws = runs.map(function (r) { var g = r.r ? mirror(r.s) : r.s; return font.widthOfTextAtSize(g, size); });
+            var tw = ws.reduce(function (z, v) { return z + v; }, 0);
+            var x0 = align === "right" ? x - tw / K : align === "center" ? x - tw / (2 * K) : x;
+            runs.forEach(function (r, i) { var g = r.r ? mirror(r.s) : r.s; if (g.trim()) page.drawText(g, { x: x0 * K, y: H - yc * K, size: size, font: font, color: col(color || "#111214") }); x0 += ws[i] / K; });
+            return tw;
+          }
+          function rect(x, yc, w, h, fill, stroke) {
+            var o = { x: x * K, y: H - (yc + h) * K, width: w * K, height: h * K };
+            if (fill) o.color = col(fill);
+            if (stroke) { o.borderColor = col(stroke); o.borderWidth = 2 * K; }
+            page.drawRectangle(o);
+          }
+          draw(S.brand || T.docTitle, 90, 140, 64, true);
+          if (S.brand) draw(T.docTitle, 90, 195, 34, false, "#666666");
+          draw(new Date().toISOString().slice(0, 10), 1654 - 90, 140, 30, false, "#666666", "right");
+          var cw = 730, ch = 480, gx = 54, y0 = 240;
+          S.colors.forEach(function (c, i) {
+            var cx = 90 + (en ? (i % 2) : 1 - (i % 2)) * (cw + gx), cy = y0 + Math.floor(i / 2) * (ch + 24);
+            rect(cx, cy, cw, ch, "#FFFFFF", "#D8D9DD");
+            rect(cx, cy, cw, 130, c.hex, "#D8D9DD");
+            var wr = ratio("#FFFFFF", c.hex), kr = ratio("#000000", c.hex);
+            draw(cname(c, i), cx + 28, cy + 80, 40, true, wr >= kr ? "#FFFFFF" : "#000000");
+            var rgb = rgbOf(c.hex), hsl = hslOf(c.hex), yy = cy + 178;
+            draw("HEX  " + c.hex, cx + 28, yy, 30, true); yy += 40;
+            draw("RGB  " + rgb.join(", "), cx + 28, yy, 28); yy += 34;
+            draw("HSL  " + hsl[0] + ", " + hsl[1] + "%, " + hsl[2] + "%", cx + 28, yy, 28); yy += 34;
+            if (String(c.cmyk || "").trim()) { draw("CMYK  " + c.cmyk.trim(), cx + 28, yy, 28); yy += 34; }
+            if (String(c.pms || "").trim()) { draw(c.pms.trim(), cx + 28, yy, 28); yy += 34; }
+            var by = cy + ch - 112;
+            [["#FFFFFF", T.onWhite], ["#000000", T.onBlack]].forEach(function (t, k) {
+              var r = ratio(t[0], c.hex), ry = by + k * 58;
+              rect(cx + 28, ry, 70, 44, c.hex, "#D8D9DD");
+              draw("Aa", cx + 63, ry + 32, 28, true, t[0], "center");
+              draw(t[1] + "  " + r2(r), cx + 116, ry + 32, 24, false);
+              var a = verdict(r, 4.5), b = verdict(r, 3);
+              draw((en ? "Normal " : "عادي ") + (a === "pass" ? T.pass : T.issue) + "   " + (en ? "Large " : "كبير ") + (b === "pass" ? T.pass : T.issue), cx + cw - 28, ry + 32, 22, true, a === "pass" && b === "pass" ? "#2F6B4F" : "#A3352A", "right");
+            });
+          });
+          draw(T.wcagNote, 90, 2339 - 130, 22, false, "#666666");
+          draw(T.printNote, 90, 2339 - 96, 22, false, "#666666");
+          var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: 90 * K, y: 56 * K, arY: 26 * K, size: 19 * K, arSize: 19 * K, font: F.regular }) : Promise.resolve();
+          doc.setTitle(S.brand || "Colour palette"); doc.setAuthor("Beige Studio");
+          doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : "");
+          doc.setKeywords(["colour palette", "HEX", "RGB", "HSL", "WCAG", S.brand || "", "Beige Studio"]);
+          doc.setCreator("Beige Studio palette sheet, mkelwayzy.vercel.app"); doc.setProducer("Beige Studio");
+          return cr.then(function () { return doc.save(); });
+        });
+      });
+    });
+  }
   function sheetCanvas() {
     var W = 1654, H = 2339, c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
     var FONT = "Helvetica, Arial, 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif"; x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
@@ -240,16 +341,22 @@
     return c;
   }
   var CRED_IMG = null;
-  function exportPdf(msg) {
-    msg.textContent = T.working;
-    (window.BZCREDIT ? BZCREDIT.logoImage().then(function (im) { CRED_IMG = im; }) : Promise.resolve()).then(function () { return loadPdfLib(); }).then(function (P) {
+  function canvasPdf() {
+    return loadPdfLib().then(function (P) {
       var c = sheetCanvas(); return P.PDFDocument.create().then(function (doc) {
         return new Promise(function (res) { c.toBlob(res, "image/png"); }).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { return doc.embedPng(buf); }).then(function (im) {
           var pg = doc.addPage([595.28, 841.89]); pg.drawImage(im, { x: 0, y: 0, width: 595.28, height: 841.89 });
           doc.setTitle((S.brand || "Colour palette")); doc.setAuthor("Beige Studio"); doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : ""); doc.setCreator("Beige Studio palette sheet, mkelwayzy.vercel.app"); return doc.save();
         });
       });
-    }).then(function (bytes) { dl(new Blob([bytes], { type: "application/pdf" }), "palette-spec-sheet.pdf"); msg.textContent = ""; }, function () { msg.textContent = T.fail; });
+    });
+  }
+  function exportPdf(msg) {
+    msg.textContent = T.working;
+    (window.BZCREDIT ? BZCREDIT.logoImage().then(function (im) { CRED_IMG = im; }) : Promise.resolve()).then(function () { return loadPdfLib(); })
+      .then(function (P) { return pdfPalette(P).catch(function () { return null; }); })
+      .then(function (bytes) { return bytes || canvasPdf(); })
+      .then(function (bytes) { dl(new Blob([bytes], { type: "application/pdf" }), "palette-spec-sheet.pdf"); msg.textContent = ""; }, function () { msg.textContent = T.fail; });
   }
 
   root._dbg = { state: function () { return S; }, css: cssText, json: jsonObj, extract: function () { return img ? extract(img) : []; } };
