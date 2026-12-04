@@ -10,7 +10,7 @@
     logoUrl: "/assets/icon-192.png"
   };
   C.line = function () { return "Made by Beige Studio | " + C.site + " | " + C.email + " | WhatsApp " + C.wa; };
-  C.arLine = "\u0635\u064f\u0646\u0639 \u0628\u0648\u0627\u0633\u0637\u0629 \u0628\u064a\u062c \u0633\u062a\u0648\u062f\u064a\u0648";
+  C.arLine = "\u0635\u064f\u0646\u0639 \u0628\u0648\u0627\u0633\u0637\u0629 \u0628\u064a\u062c \u0627\u0633\u062a\u0648\u062f\u064a\u0648";
   C.logoImage = function () {
     if (!C._p) C._p = new Promise(function (res) {
       var im = new Image();

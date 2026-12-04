@@ -9,7 +9,8 @@
     sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
-    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message"
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message",
+    pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
@@ -18,7 +19,8 @@
     sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
-    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب"
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب",
+    pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
@@ -27,11 +29,138 @@
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
   function copyBtn(text, label, done) { var b = el("button", "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
+  var CUR = null;
+  root._dbg = { quote: function () { return CUR; }, pdf: function () { return CUR ? pdfQuote(CUR, tot(CUR)) : null; } };
   var q = null, hash = location.hash.replace(/^#q=/, "");
   if (location.hash.indexOf("#q=") === 0) { q = dec(hash); if (!q) { root.appendChild(el("p", "pc-pn", T.bad)); root.appendChild(link()); return; } view(q); return; }
   function link() { var a = el("a", "pc-lnk", T.newq); a.href = location.pathname; return a; }
   function tot(o) { return o.i.reduce(function (a, r) { return a + (Number(r[1]) || 0) * (Number(r[2]) || 0); }, 0); }
+  function loadPdfLib() {
+    return new Promise(function (res, rej) {
+      if (window.PDFLib) return res(window.PDFLib);
+      var s = document.createElement("script"); s.src = "/assets/vendor/pdf-lib.min.js";
+      s.onload = function () { res(window.PDFLib); }; s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+
+  /* A4 at 300 dpi: the page is drawn on a canvas so Arabic shapes correctly, then embedded in the PDF. */
+  function pdfQuote(o, total) {
+    var W = 2480, H = 3508, M = 200, rtl = !en;
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var x2 = c.getContext("2d");
+    var FONT = "Helvetica, Arial, 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif";
+    var ink = "#14161a", grey = "#6b7076", line = "#d9dce0", soft = "#f2f3f5";
+    x2.fillStyle = "#fff"; x2.fillRect(0, 0, W, H);
+    function txt(t, px, py, size, wt, col, align) {
+      t = String(t == null ? "" : t);
+      x2.font = (wt || 400) + " " + size + "px " + FONT;
+      x2.fillStyle = col || ink;
+      x2.textAlign = align || (rtl ? "right" : "left");
+      x2.textBaseline = "alphabetic";
+      x2.direction = /[\u0600-\u06FF]/.test(t) ? "rtl" : "ltr";
+      x2.fillText(t, px, py);
+    }
+    function wrap(t, maxW, size, wt) {
+      x2.font = (wt || 400) + " " + size + "px " + FONT;
+      var words = String(t).split(/\s+/), lines = [], cur = "";
+      words.forEach(function (w) {
+        var t2 = cur ? cur + " " + w : w;
+        if (x2.measureText(t2).width > maxW && cur) { lines.push(cur); cur = w; } else { cur = t2; }
+      });
+      if (cur) lines.push(cur);
+      return lines;
+    }
+    var L = rtl ? W - M : M, R = rtl ? M : W - M, midX = rtl ? W - M : M;
+    /* header */
+    txt(T.qt, midX, 300, 104, 700);
+    txt(T.date + ": " + fd(o.d), midX, 372, 34, 400, grey);
+    x2.strokeStyle = line; x2.lineWidth = 3;
+    x2.beginPath(); x2.moveTo(M, 430); x2.lineTo(W - M, 430); x2.stroke();
+    /* parties */
+    var yy = 520;
+    txt(T.by, midX, yy, 30, 700, grey);
+    txt(o.f, midX, yy + 54, 42, 700);
+    if (o.e) txt(o.e, midX, yy + 104, 30, 400, grey);
+    if (o.c) {
+      txt(T.to, midX, yy + 186, 30, 700, grey);
+      txt(o.c, midX, yy + 240, 42, 700);
+    }
+    /* table */
+    var top = (o.c ? yy + 330 : yy + 190);
+    var cols = [{ w: 0.46, a: "start" }, { w: 0.14, a: "end" }, { w: 0.20, a: "end" }, { w: 0.20, a: "end" }];
+    var heads = [T.desc, T.qty, T.price, T.total];
+    if (rtl) { cols = cols.slice().reverse(); heads = heads.slice().reverse(); }
+    var span = W - 2 * M, xs = [], acc = M;
+    cols.forEach(function (cl) { xs.push(acc); acc += span * cl.w; });
+    var rowH = 74;
+    x2.fillStyle = soft; x2.fillRect(M, top, span, rowH);
+    heads.forEach(function (h, i) {
+      var cl = cols[i], ax = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 : xs[i] + 16) : (rtl ? xs[i] + 16 : xs[i] + span * cl.w - 16);
+      txt(h, ax, top + 50, 30, 700, grey, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
+    });
+    var ry = top + rowH;
+    o.i.forEach(function (r, k) {
+      var qty = Number(r[1]) || 0, pr = Number(r[2]) || 0, amt = qty * pr;
+      var vals = [String(r[0]), String(qty), money(pr), money(amt)];
+      if (rtl) vals = vals.slice().reverse();
+      if (k % 2 === 1) { x2.fillStyle = "#fafbfc"; x2.fillRect(M, ry, span, rowH); }
+      vals.forEach(function (v, i) {
+        var cl = cols[i];
+        var ax = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 : xs[i] + 16) : (rtl ? xs[i] + 16 : xs[i] + span * cl.w - 16);
+        var t3 = v;
+        if (i === (rtl ? 3 : 0)) { var maxw = span * cl.w - 32; if (x2.measureText(t3).width > maxw) { x2.font = "400 34px " + FONT; while (t3.length > 4 && x2.measureText(t3 + "…").width > maxw) t3 = t3.slice(0, -1); t3 += "…"; } }
+        txt(t3, ax, ry + 50, i === (rtl ? 3 : 0) ? 34 : 32, i === (rtl ? 3 : 0) ? 600 : 400, ink, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
+      });
+      ry += rowH;
+    });
+    x2.strokeStyle = line; x2.beginPath(); x2.moveTo(M, ry); x2.lineTo(W - M, ry); x2.stroke();
+    ry += 92;
+    txt(T.total + ": " + money(total, o.u), midX, ry, 62, 700);
+    ry += 70;
+    if (o.x) {
+      var expd = new Date(o.x) < new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+      txt(T.exp + ": " + fd(o.x) + (expd ? " - " + T.expired : ""), midX, ry, 32, expd ? 700 : 400, expd ? "#a3352b" : grey);
+      ry += 60;
+    }
+    if (o.n) {
+      ry += 40;
+      txt(T.note.replace(/ \(اختياري\)| \(optional\)/g, ""), midX, ry, 30, 700, grey);
+      wrap(o.n, span, 32, 400).slice(0, 12).forEach(function (ln, i) { txt(ln, midX, ry + 52 + i * 46, 32, 400); });
+    }
+    return new Promise(function (res) { c.toBlob(res, "image/png"); }).then(function (b) {
+      if (!b) throw new Error("no png");
+      return Promise.all([loadPdfLib(), b.arrayBuffer()]);
+    }).then(function (a) {
+      var P = a[0];
+      return P.PDFDocument.create().then(function (doc) {
+        return Promise.all([doc.embedPng(new Uint8Array(a[1])), doc.embedFont(P.StandardFonts.Helvetica)]).then(function (f) {
+          var page = doc.addPage([595.28, 841.89]);
+          page.drawImage(f[0], { x: 0, y: 0, width: 595.28, height: 841.89 });
+          var cr = window.BZCREDIT ? BZCREDIT.pdf(page, P, { doc: doc, x: 28, y: 30, arY: 20, size: 5.6, arSize: 5.6, font: f[1] }) : Promise.resolve();
+          doc.setTitle(T.qt + (o.c ? " - " + o.c : " - " + o.f));
+          doc.setAuthor(o.f);
+          doc.setSubject(window.BZCREDIT ? BZCREDIT.line() : "Quote");
+          doc.setKeywords(["quote", T.qt, o.f, o.c || "", "Beige Studio"]);
+          doc.setCreator("Beige Studio quote tool, mkelwayzy.vercel.app");
+          doc.setProducer("Beige Studio");
+          return cr.then(function () { return doc.save(); });
+        });
+      });
+    });
+  }
+  function savePdf(o, total) {
+    return pdfQuote(o, total).then(function (bytes) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      var base = (o.c || o.f || "quote").replace(/[^\w\u0600-\u06FF-]+/g, "-").replace(/^-+|-+$/g, "") || "quote";
+      a.download = "quote-" + base + "-" + (o.d || "") + ".pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
+  }
+
   function view(o) {
+    CUR = o;
     var box = el("div", "pc-c ql-doc");
     var d = el("div", "ql-top"); d.appendChild(el("h2", "", T.qt)); d.appendChild(el("span", "ql-d", T.date + ": " + fd(o.d))); box.appendChild(d);
     box.appendChild(el("p", "ql-m", T.by + ": " + o.f + (o.c ? "   |   " + T.to + ": " + o.c : "")));
@@ -50,7 +179,16 @@
       var rows = o.i.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + money(Number(r[2]) || 0) + "</td><td>" + money((Number(r[1]) || 0) * (Number(r[2]) || 0)) + "</td></tr>"; }).join("");
       var h = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + (T.qt + " - " + o.f) + "</title><style>body{font:15px/1.7 system-ui,Segoe UI,Arial;padding:36px;color:#111}h1{font-size:21px;margin:0 0 6px}table{border-collapse:collapse;width:100%;max-width:640px;margin-top:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid #e6e6e6;font-size:14px}th{color:#666;font-weight:600}.tot{font-size:20px;font-weight:800;margin-top:12px}.note{color:#666;font-size:13px;max-width:640px}</style></head><body><h1>" + T.qt + "</h1><p>" + T.by + ": " + o.f + (o.c ? " · " + T.to + ": " + o.c : "") + "<br>" + T.date + ": " + fd(o.d) + (o.x ? " · " + T.exp + ": " + fd(o.x) : "") + "</p><table><tr><th>" + T.desc + "</th><th>" + T.qty + "</th><th>" + T.price + "</th><th>" + T.total + "</th></tr>" + rows + "</table><p class='tot'>" + T.total + ": " + total + "</p>" + (o.n ? "<p class='note'>" + o.n + "</p>" : "") + "</body></html>";
       w.document.write(h); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350); };
-    row.appendChild(pb); box.appendChild(row);
+    row.appendChild(pb);
+    var db = el("button", "pc-lnk", T.pdf); db.type = "button";
+    var dnote = el("p", "pc-pn", "");
+    db.onclick = function () {
+      db.disabled = true; dnote.textContent = "";
+      savePdf(o, tot(o)).then(function () { db.disabled = false; dnote.textContent = T.pdfNote; },
+        function () { db.disabled = false; dnote.textContent = T.pdfFail; });
+    };
+    row.appendChild(db); box.appendChild(row);
+    box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
   var s = { f: "", e: "", c: "", u: en ? "USD" : "EGP", n: "", x: "", i: [["", 1, ""], ["", 1, ""]] };
