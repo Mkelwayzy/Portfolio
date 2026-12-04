@@ -5,7 +5,7 @@
   var root = document.getElementById("dl"); if (!root) return;
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
-    tpl: "Template", tBox: "Straight tuck-end box", tLabel: "Flat label",
+    tpl: "Template", tBox: "Straight tuck-end box", tRte: "Reverse tuck-end box", tSleeve: "Sleeve (open ends)", tLabel: "Flat label", tHint: "Pick a template. Each picture is the real flat shape of that template.",
     w: "Width", h: "Height", d: "Depth", tuck: "Tuck flap", glue: "Glue tab", mm: "mm",
     job: "Job name", printerName: "Printer name",
     d3title: "3D fold preview", d3open: "Open 3D preview", d3loading: "Loading 3D...", d3none: "3D is not available in this browser. The flat preview and the PDF still work.", d3box: "3D preview is available for the box template.", d3fold: "Fold", d3fold0: "Flat", d3fold1: "Closed", d3play: "Fold it", d3note: "Drag to rotate, pinch or scroll to zoom. Your art is drawn from the same numbers as the flat file. Simplified: tucks and glue tab are plain rectangles, no thickness, no dust flaps.",
@@ -29,7 +29,7 @@
     crossFold: "crosses the fold", nearFold: "is near the fold", nearCut: "is near the cut", pastBleed: "goes past the bleed by", outside: "is outside the dieline",
     ppi: "effective resolution", lowRes: "below 200 ppi, will print soft", small: "no art placed", printerNC: "Printer dieline is loaded as a reference. Its lines were not measured."
   } : {
-    tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tLabel: "ليبل مسطح",
+    tpl: "القالب", tBox: "علبة مستقيمة بلسان إغلاق", tRte: "علبة بلسان عكسي", tSleeve: "سليف (غلاف مفتوح الطرفين)", tLabel: "ليبل مسطح", tHint: "اختر قالباً. كل صورة هي الشكل المسطح الحقيقي لذلك القالب.",
     w: "العرض", h: "الارتفاع", d: "العمق", tuck: "لسان الإغلاق", glue: "لسان الغراء", mm: "مم",
     job: "اسم الشغل", printerName: "اسم المطبعة",
     d3title: "معاينة الطي 3D", d3open: "افتح معاينة 3D", d3loading: "جارٍ تحميل 3D...", d3none: "3D غير متاح في هذا المتصفح. المعاينة المسطحة والـPDF يعملان.", d3box: "معاينة 3D متاحة لقالب العلبة.", d3fold: "الطي", d3fold0: "مسطح", d3fold1: "مغلقة", d3play: "اطوِها", d3note: "اسحب للتدوير والمس بإصبعين أو مرّر للتكبير. التصميم يُرسم من نفس أرقام الملف المسطح. مبسّط: الألسنة ولسان الغراء مستطيلات بدون سُمك وبدون أجنحة غبار.",
@@ -68,7 +68,7 @@
       var r = JSON.parse(localStorage.getItem(KEY) || "null");
       if (!r || r.v !== 1) return o;
       ["W", "H", "D", "T", "G", "bleed", "margin"].forEach(function (k) { if (typeof r[k] === "string") o[k] = r[k].replace(/[^0-9.]/g, "").slice(0, 6); });
-      if (r.tpl === "label" || r.tpl === "box") o.tpl = r.tpl;
+      if (TPLS.indexOf(r.tpl) >= 0) o.tpl = r.tpl;
     } catch (e) { return blank(); }
     return o;
   }
@@ -84,11 +84,11 @@
   }
   function raw(k) { var v = parseFloat(S[k]); return isFinite(v) ? v : NaN; }
   function problems() {
-    var P = [], box = S.tpl !== "label", w = raw("W"), h = raw("H"), d = raw("D");
+    var P = [], box = hasDepth(S.tpl), w = raw("W"), h = raw("H"), d = raw("D");
     if (!(w >= 5)) P.push(T.pWidth); if (!(h >= 5)) P.push(T.pHeight);
     if (box && !(d >= 1)) P.push(T.pDepth);
-    if (box && !isFinite(raw("T"))) P.push(T.pTuck);
-    if (box && !isFinite(raw("G"))) P.push(T.pGlue);
+    if (hasTuck(S.tpl) && !isFinite(raw("T"))) P.push(T.pTuck);
+    if (hasGlue(S.tpl) && !isFinite(raw("G"))) P.push(T.pGlue);
     if (!isFinite(raw("bleed"))) P.push(T.pBleed);
     if (isFinite(w) && isFinite(h)) { var gg = geometry(); if (gg.w + 2 * (bleedMM() + 8) > 1500 || gg.h + 2 * (bleedMM() + 8) > 1500) P.push(T.pBig); }
     return P;
@@ -96,23 +96,32 @@
   function r2(n) { return Math.round(n * 100) / 100; }
 
   /* ---------- geometry ---------- */
-  function geometry() {
-    var W = Math.max(5, num(S.W, 80)), H = Math.max(5, num(S.H, 120)), D = Math.max(5, num(S.D, 40)), Tk = num(S.T, 15), G = num(S.G, 15);
+  var TN = { box: "Straight tuck-end box", rte: "Reverse tuck-end box", sleeve: "Sleeve (open ends)", label: "Flat label" };
+  var TPLS = ["box", "rte", "sleeve", "label"];
+  function hasDepth(t) { return t === "box" || t === "rte" || t === "sleeve"; }
+  function hasTuck(t) { return t === "box" || t === "rte"; }
+  function hasGlue(t) { return t === "box" || t === "rte" || t === "sleeve"; }
+  function geometry() { return geomFor(S.tpl, Math.max(5, num(S.W, 80)), Math.max(5, num(S.H, 120)), Math.max(5, num(S.D, 40)), num(S.T, 15), num(S.G, 15)); }
+  function geomFor(tpl, W, H, D, Tk, G) {
     var P = [];
-    if (S.tpl === "label") {
-      P.push({ id: "label", name: "LABEL", x: 0, y: 0, w: W, h: H });
+    if (tpl === "label") {
+      P.push({ id: "label", name: "LABEL", x: 0, y: 0, w: W, h: H, row: true, col: true });
     } else {
       var bx = [0, W, W + D, 2 * W + D, 2 * W + 2 * D, 2 * W + 2 * D + G];
-      var yb = Tk + D;
-      P.push({ id: "back", name: "BACK", x: bx[0], y: yb, w: W, h: H });
-      P.push({ id: "sideA", name: "SIDE A", x: bx[1], y: yb, w: D, h: H });
-      P.push({ id: "front", name: "FRONT", x: bx[2], y: yb, w: W, h: H });
-      P.push({ id: "sideB", name: "SIDE B", x: bx[3], y: yb, w: D, h: H });
-      if (G > 0) P.push({ id: "glue", name: "GLUE TAB", x: bx[4], y: yb, w: G, h: H, glue: true });
-      P.push({ id: "lid", name: "TOP", x: 0, y: Tk, w: W, h: D });
-      if (Tk > 0) P.push({ id: "tuckT", name: "TOP TUCK", x: 0, y: 0, w: W, h: Tk });
-      P.push({ id: "bottom", name: "BOTTOM", x: 0, y: yb + H, w: W, h: D });
-      if (Tk > 0) P.push({ id: "tuckB", name: "BOTTOM TUCK", x: 0, y: yb + H + D, w: W, h: Tk });
+      var tk = hasTuck(tpl) ? Tk : 0, lidH = hasTuck(tpl) ? D : 0;
+      var yb = tk + lidH;
+      P.push({ id: "back", name: "BACK", x: bx[0], y: yb, w: W, h: H, row: true, col: true });
+      P.push({ id: "sideA", name: "SIDE A", x: bx[1], y: yb, w: D, h: H, row: true });
+      P.push({ id: "front", name: "FRONT", x: bx[2], y: yb, w: W, h: H, row: true });
+      P.push({ id: "sideB", name: "SIDE B", x: bx[3], y: yb, w: D, h: H, row: true });
+      if (G > 0) P.push({ id: "glue", name: "GLUE TAB", x: bx[4], y: yb, w: G, h: H, glue: true, row: true });
+      if (hasTuck(tpl)) {
+        P.push({ id: "lid", name: "TOP", x: 0, y: tk, w: W, h: D, col: true });
+        if (Tk > 0) P.push({ id: "tuckT", name: "TOP TUCK", x: 0, y: 0, w: W, h: Tk, col: true });
+        var bxo = tpl === "rte" ? bx[2] : 0, onBack = tpl !== "rte";
+        P.push({ id: "bottom", name: "BOTTOM", x: bxo, y: yb + H, w: W, h: D, col: onBack });
+        if (Tk > 0) P.push({ id: "tuckB", name: "BOTTOM TUCK", x: bxo, y: yb + H + D, w: W, h: Tk, col: onBack });
+      }
     }
     var cnt = {}, segs = {};
     function key(a) { return a.map(function (v) { return r2(v); }).join(","); }
@@ -264,20 +273,20 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
   function fname(ext) {
-    var base = S.tpl === "label" ? "label-" + S.W + "x" + S.H : "box-" + S.W + "x" + S.H + "x" + S.D;
+    var base = (S.tpl === "label" ? "label-" + S.W + "x" + S.H : S.tpl + "-" + S.W + "x" + S.H + "x" + S.D);
     return "dieline-" + base + "mm" + ext;
   }
 
   function exportPng() {
     var g = geometry(), W = 2000, flatSc, c = document.createElement("canvas"), ctx;
     var b = bleedMM(), pad = b + 6;
-    var hasIso = S.tpl === "box";
+    var hasIso = S.tpl === "box" || S.tpl === "rte";
     var flatW = W - 100, fw = g.w + 2 * pad, fh = g.h + 2 * pad; flatSc = flatW / fw;
     var isoH = hasIso ? 1000 : 0, top = 110;
     c.width = W; c.height = Math.round(top + isoH + fh * flatSc + 70);
     ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = "#111214"; ctx.font = "700 40px sans-serif"; ctx.textAlign = "left"; ctx.direction = "ltr";
-    var title = S.tpl === "label" ? "Label " + S.W + " x " + S.H + " mm" : "Box " + S.W + " x " + S.H + " x " + S.D + " mm";
+    var title = S.tpl === "label" ? "Label " + S.W + " x " + S.H + " mm" : TN[S.tpl] + " " + S.W + " x " + S.H + " x " + S.D + " mm";
     ctx.fillText(title, 50, 62);
     ctx.fillStyle = "#6b6e74"; ctx.font = "400 24px sans-serif"; ctx.fillText("Fold preview. NOT A PRODUCTION FILE. Simplified flat sketch, not 3D. Bleed " + r2(bleedMM()) + " mm.", 50, 98);
     if (hasIso) drawIso(ctx, g, 50, top, W - 100, isoH);
@@ -371,8 +380,8 @@
       }).then(function (dd) {
         var doc = dd[0], fb = dd[1], fr = dd[2];
         var M = b + 20, pwmm = Math.max(130, g.w + 2 * M), margin = S.margin === "" ? null : num(S.margin, 0);
-        var today = new Date().toISOString().slice(0, 10), tplName = S.tpl === "label" ? "Flat label" : "Straight tuck-end box";
-        var sizeTxt = S.tpl === "label" ? r2(raw("W")) + " x " + r2(raw("H")) + " mm" : "W " + r2(raw("W")) + " x H " + r2(raw("H")) + " x D " + r2(raw("D")) + " mm";
+        var today = new Date().toISOString().slice(0, 10), tplName = TN[S.tpl];
+        var sizeTxt = !hasDepth(S.tpl) ? r2(raw("W")) + " x " + r2(raw("H")) + " mm" : "W " + r2(raw("W")) + " x H " + r2(raw("H")) + " x D " + r2(raw("D")) + " mm";
         var info = [
           ["Job", latin(S.job) || "(not set)"], ["Printer", latin(S.printer) || "(not set)"], ["Template", tplName + " (simplified)"], ["Size", sizeTxt],
           ["Flat size", r2(g.w) + " x " + r2(g.h) + " mm  (scale 1:1, units mm)"], ["Bleed", r2(b) + " mm"],
@@ -442,7 +451,7 @@
           function dimH(x1, x2, label) { var y = Y(0) + (b + 10) * pt; ln(X(x1), y, X(x2), y, 0.25, dc); ln(X(x1), y - 2, X(x1), y + 2, 0.25, dc); ln(X(x2), y - 2, X(x2), y + 2, 0.25, dc); var w = fr.widthOfTextAtSize(label, 6); tx(label, (X(x1) + X(x2)) / 2 - w / 2, y + 2.5, 6, fr, dc); }
           function dimV(y1, y2, label) { var x = X(0) - (b + 10) * pt; ln(x, Y(y1), x, Y(y2), 0.25, dc); ln(x - 2, Y(y1), x + 2, Y(y1), 0.25, dc); ln(x - 2, Y(y2), x + 2, Y(y2), 0.25, dc); var w = fr.widthOfTextAtSize(label, 6); tx(label, x - 2.5, (Y(y1) + Y(y2)) / 2 - w / 2, 6, fr, dc, 90); }
           var xs = [0], ys = [0];
-          g.panels.forEach(function (p) { [p.x, p.x + p.w].forEach(function (v) { if (xs.indexOf(r2(v)) < 0 && p.id !== "tuckT" && p.id !== "tuckB" && p.id !== "lid" && p.id !== "bottom") xs.push(r2(v)); }); [p.y, p.y + p.h].forEach(function (v) { if (ys.indexOf(r2(v)) < 0 && (p.id === "back" || p.id === "lid" || p.id === "tuckT" || p.id === "bottom" || p.id === "tuckB" || p.id === "label")) ys.push(r2(v)); }); });
+          g.panels.forEach(function (p) { [p.x, p.x + p.w].forEach(function (v) { if (xs.indexOf(r2(v)) < 0 && p.row) xs.push(r2(v)); }); [p.y, p.y + p.h].forEach(function (v) { if (ys.indexOf(r2(v)) < 0 && p.col) ys.push(r2(v)); }); });
           xs.sort(function (a, c) { return a - c; }); ys.sort(function (a, c) { return a - c; });
           for (var i = 0; i < xs.length - 1; i++) dimH(xs[i], xs[i + 1], r2(xs[i + 1] - xs[i]) + "");
           for (var j = 0; j < ys.length - 1; j++) dimV(ys[j], ys[j + 1], r2(ys[j + 1] - ys[j]) + "");
@@ -537,7 +546,7 @@
     var byId = {}; g.panels.forEach(function (p) { byId[p.id] = p; });
     var root3 = new THREEj.Group(); V3.group = root3; V3.pivots = {};
     var spec = [["back", null, 0, 0, null, 0], ["sideA", "back", "sideA", "top", "y", 1], ["front", "sideA", "front", "top", "y", 1], ["sideB", "front", "sideB", "top", "y", 1], ["glue", "sideB", "glue", "top", "y", 1],
-      ["lid", "back", "lid", "lidhinge", "x", -1], ["tuckT", "lid", "tuckT", "tuckThinge", "x", -1], ["bottom", "back", "bottom", "top", "x", 1], ["tuckB", "bottom", "tuckB", "top", "x", 1]];
+      ["lid", "back", "lid", "lidhinge", "x", -1], ["tuckT", "lid", "tuckT", "tuckThinge", "x", -1], ["bottom", S.tpl === "rte" ? "front" : "back", "bottom", "top", "x", 1], ["tuckB", "bottom", "tuckB", "top", "x", 1]];
     var hinge = {};
     function hingeOf(id) {
       var p = byId[id], b = byId.back;
@@ -572,7 +581,7 @@
     Object.keys(V3.pivots).forEach(function (id) { var pv = V3.pivots[id], u = pv.userData; if (!u.axis) return; pv.rotation.set(0, 0, 0); if (u.axis === "y") pv.rotation.y = u.sign * a; else pv.rotation.x = u.sign * a; });
     // keep the model centred as it folds
     var g = geometry(), bk = g.panels.filter(function (p) { return p.id === "back"; })[0];
-    if (bk) { var D = S.tpl === "box" ? num(S.D, 0) : 0; V3.group.position.set(-(bk.w / 2) , (bk.h / 2), V3.t * D / 2); }
+    if (bk) { var D = hasDepth(S.tpl) ? num(S.D, 0) : 0; V3.group.position.set(-(bk.w / 2) , (bk.h / 2), V3.t * D / 2); }
   }
   function renderLoop() {
     V3.raf = requestAnimationFrame(renderLoop);
@@ -603,7 +612,7 @@
   function update3d() { if (!V3.ready) return; clearTimeout(V3.timer); V3.timer = setTimeout(function () { if (problems().length) return; build3d(); }, 120); }
   function make3dCard() {
     var card = el("div", "sz-card"); card.appendChild(el("b", "", T.d3title));
-    if (S.tpl !== "box") { card.appendChild(el("p", "co-note", T.d3box)); return card; }
+    if (!hasDepth(S.tpl)) { card.appendChild(el("p", "co-note", T.d3box)); return card; }
     if (!V3.wrap) {
       var w = el("div", "dl-3d"); V3.holder = el("div", "dl-3dview"); w.appendChild(V3.holder);
       V3.msg = el("p", "co-note", ""); w.appendChild(V3.msg);
@@ -620,20 +629,35 @@
     return card;
   }
 
+  function drawThumb(c, id) {
+    var g = id === "label" ? geomFor(id, 90, 60, 0, 0, 0) : geomFor(id, 60, 90, 30, 12, 12), x = c.getContext("2d"), pad = 8;
+    var k = Math.min((c.width - 2 * pad) / g.w, (c.height - 2 * pad) / g.h), ox = (c.width - g.w * k) / 2, oy = (c.height - g.h * k) / 2;
+    x.clearRect(0, 0, c.width, c.height);
+    g.panels.forEach(function (p) { x.fillStyle = p.glue ? "#e8f3dc" : "#ffffff"; x.fillRect(ox + p.x * k, oy + p.y * k, p.w * k, p.h * k); });
+    x.lineWidth = 1; x.strokeStyle = "#1aa7d6"; x.setLineDash([3, 2]);
+    g.fold.forEach(function (sg) { x.beginPath(); x.moveTo(ox + sg[0] * k, oy + sg[1] * k); x.lineTo(ox + sg[2] * k, oy + sg[3] * k); x.stroke(); });
+    x.setLineDash([]); x.lineWidth = 1.6; x.strokeStyle = "#d4167f";
+    g.cut.forEach(function (sg) { x.beginPath(); x.moveTo(ox + sg[0] * k, oy + sg[1] * k); x.lineTo(ox + sg[2] * k, oy + sg[3] * k); x.stroke(); });
+  }
   function render() {
     root.innerHTML = "";
     var box = el("div", "dl"); root.appendChild(box);
     var card = el("div", "sz-card"); box.appendChild(card);
 
-    var r0 = el("div", "sz-row"); r0.appendChild(el("span", "sz-lbl", T.tpl));
-    var sel = el("select", "sz-sel");
-    [["box", T.tBox], ["label", T.tLabel]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; if (S.tpl === o[0]) op.selected = true; sel.appendChild(op); });
-    sel.addEventListener("change", function () { S.tpl = sel.value; save(); items.forEach(function () {}); render(); });
-    r0.appendChild(sel); card.appendChild(r0);
+    card.appendChild(el("b", "", T.tpl)); card.appendChild(el("p", "co-note", T.tHint));
+    var pk = el("div", "dl-pick");
+    TPLS.forEach(function (id) {
+      var bt = el("button", "dl-tp" + (S.tpl === id ? " on" : ""), ""); bt.type = "button"; bt.setAttribute("aria-pressed", S.tpl === id ? "true" : "false");
+      var tc = document.createElement("canvas"); tc.width = 160; tc.height = 120; tc.setAttribute("aria-hidden", "true"); drawThumb(tc, id); bt.appendChild(tc);
+      bt.appendChild(el("span", "", id === "box" ? T.tBox : id === "rte" ? T.tRte : id === "sleeve" ? T.tSleeve : T.tLabel));
+      bt.addEventListener("click", function () { S.tpl = id; save(); render(); });
+      pk.appendChild(bt);
+    });
+    card.appendChild(pk);
 
     card.appendChild(field(T.w + " (" + T.mm + ")", "W"));
     card.appendChild(field(T.h + " (" + T.mm + ")", "H"));
-    if (S.tpl === "box") { card.appendChild(field(T.d + " (" + T.mm + ")", "D")); card.appendChild(field(T.tuck + " (" + T.mm + ")", "T")); card.appendChild(field(T.glue + " (" + T.mm + ")", "G")); }
+    if (hasDepth(S.tpl)) { card.appendChild(field(T.d + " (" + T.mm + ")", "D")); if (hasTuck(S.tpl)) card.appendChild(field(T.tuck + " (" + T.mm + ")", "T")); if (hasGlue(S.tpl)) card.appendChild(field(T.glue + " (" + T.mm + ")", "G")); }
 
     var card2 = el("div", "sz-card"); box.appendChild(card2);
     card2.appendChild(el("b", "", T.prof));

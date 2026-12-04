@@ -1311,3 +1311,8 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .pl-chip.issue{background:#f9e4e0;color:#a3352a}
 .pl-chip.nc{background:#ececee;color:#555}
 @media(max-width:480px){.pl-vals{grid-template-columns:1fr 1fr}.pl-vals>label{grid-column:1/-1}}
+.dl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dl-tp{display:grid;gap:6px;justify-items:center;padding:8px;border:1px solid rgba(17,18,20,.14);border-radius:12px;background:#fff;font:inherit;font-size:.78rem;line-height:1.3;cursor:pointer;text-align:center;min-width:0}
+.dl-tp canvas{width:100%;max-width:150px;height:auto;aspect-ratio:4/3;background:#f6f6f7;border-radius:8px}
+.dl-tp.on{border-color:#111214;box-shadow:0 0 0 2px #111214}
+@media(min-width:640px){.dl-pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
