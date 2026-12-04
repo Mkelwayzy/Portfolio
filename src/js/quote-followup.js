@@ -8,17 +8,23 @@
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
     days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: ""
   };
-  var S = { client: "", me: "", project: "", price: "", cur: "USD", tone: 0 };
+  var S = { client: "", me: "", project: "", price: "", cur: "USD", tone: 0, qd: "", qx: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function f(x) { var v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : ""; }
+  function fmtD(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); if (!m) return ""; var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function msgs() {
     var c = S.client.trim(), me = S.me.trim(), p = S.project.trim(), pr = f(S.price), cur = (S.cur || "").trim(), money = pr ? pr + " " + cur : "";
+    var qd = fmtD(S.qd), qx = fmtD(S.qx), qxPast = !!(S.qx && S.qx < todayISO());
+    var enQd = qd ? " on " + qd : "", arQd = qd ? " بتاريخ " + qd : "";
+    var enQx = qx ? (qxPast ? " The quote's validity ended on " + qx + ", so I'd need to check the price again." : " The price holds until " + qx + ".") : "";
+    var arQx = qx ? (qxPast ? " انتهت صلاحية العرض في " + qx + "، فسأحتاج لمراجعة السعر." : " السعر ساري حتى " + qx + ".") : "";
     var pj = p || T.sample, F = S.tone === 1, sign = me ? "\n" + me : "";
     if (en) {
       var hi = F ? "Hi " + (c || "there") + "," : "Dear " + (c || "Sir/Madam") + ",", q = money ? " (" + money + ")" : "";
       return [
-        hi + "\n\nI hope you're doing well. I wanted to follow up on the quote I sent for " + pj + q + ". Did you get a chance to look at it? I'm happy to answer any question." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
-        hi + "\n\nJust a gentle reminder about the quote for " + pj + q + ". If something needs adjusting, such as scope, timing or budget, tell me and I'll see what I can do. If it's easier, we can talk for 10 minutes." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nI hope you're doing well. I wanted to follow up on the quote I sent" + enQd + " for " + pj + q + ". Did you get a chance to look at it? I'm happy to answer any question." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nJust a gentle reminder about the quote for " + pj + q + ". If something needs adjusting, such as scope, timing or budget, tell me and I'll see what I can do. If it's easier, we can talk for 10 minutes." + enQx + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
         hi + "\n\nI'm checking in one more time on " + pj + q + ". I'm planning my schedule for the coming weeks and want to know if I should keep a slot for you. A quick yes, no or not now helps a lot." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
         hi + "\n\nI haven't heard back, so I'll assume the timing isn't right for " + pj + " and I'll close the quote for now. If things change, message me anytime and we'll pick it up. Wishing you all the best with it." + (F ? "\n\nTake care!" : "\n\nKind regards,") + sign
       ];
@@ -26,8 +32,8 @@
     var h2 = F ? "أهلاً " + (c || "") + "،" : "السلام عليكم " + (c ? "أستاذ/ة " + c : "") + "،", q2 = money ? " (" + money + ")" : "", end = F ? "\n\nتسلم!" : "\n\nمع خالص التحية،";
     h2 = h2.replace(/\s+،/, "،");
     return [
-      h2 + "\n\nأتمنى تكون بخير. حبيت أتابع معاك بخصوص عرض السعر اللي بعتهولك عن " + pj + q2 + ". هل قدرت تشوفه؟ وأنا جاهز لأي سؤال." + end + (me ? "\n" + me : ""),
-      h2 + "\n\nتذكير بسيط بعرض سعر " + pj + q2 + ". لو في أي حاجة محتاجة تتعدل، زي النطاق أو الموعد أو الميزانية، قولّي وأشوف إيه الممكن. ولو أسهل نتكلم عشر دقايق، أنا موجود." + end + (me ? "\n" + me : ""),
+      h2 + "\n\nأتمنى تكون بخير. حبيت أتابع معاك بخصوص عرض السعر اللي بعتهولك" + arQd + " عن " + pj + q2 + ". هل قدرت تشوفه؟ وأنا جاهز لأي سؤال." + end + (me ? "\n" + me : ""),
+      h2 + "\n\nتذكير بسيط بعرض سعر " + pj + q2 + ". لو في أي حاجة محتاجة تتعدل، زي النطاق أو الموعد أو الميزانية، قولّي وأشوف إيه الممكن. ولو أسهل نتكلم عشر دقايق، أنا موجود." + arQx + end + (me ? "\n" + me : ""),
       h2 + "\n\nباطمّن عليك مرة أخيرة بخصوص " + pj + q2 + ". بنظّم جدولي للأسابيع الجاية وعايز أعرف لو أحجز لك مكان. كلمة سريعة، آه أو لأ أو مش دلوقتي، هتفيدني جداً." + end + (me ? "\n" + me : ""),
       h2 + "\n\nلسه ماوصلنيش رد، فهفترض إن التوقيت مش مناسب بخصوص " + pj + " وهقفل العرض مؤقتاً. لو الظروف اتغيرت كلمني في أي وقت ونكمل من عند ما وقفنا. بتمنالك التوفيق." + (F ? "\n\nتسلم!" : "\n\nمع خالص التقدير،") + (me ? "\n" + me : "")
     ];
@@ -37,6 +43,7 @@
   function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } i.value = S[key]; i.maxLength = 60; i.oninput = function () { S[key] = i.value; update(); }; INP[key] = i; w.appendChild(i); return w; }
   function cp(t, b) { var done = function () { b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); } }
   function update() {
+    if (typeof note === "function") note();
     res.textContent = ""; msgs().forEach(function (m, i) {
       var w = el("div", "fu-m"); w.appendChild(el("h3", "", T.days[i])); var pre = el("pre", "", m); pre.setAttribute("dir", "auto"); w.appendChild(pre);
       var b = el("button", "pc-t", T.copy); b.type = "button"; b.onclick = function () { cp(pre.textContent, b); }; w.appendChild(b); res.appendChild(w);
@@ -65,13 +72,23 @@
     box.appendChild(qrow);
   } box.appendChild(el("h2", "", T.tone));
   var seg = el("div", "pc-seg"); T.tones.forEach(function (t, i) { var b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === S.tone ? "true" : "false"); b.onclick = function () { S.tone = i; [].forEach.call(seg.children, function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); }); update(); }; seg.appendChild(b); });
-  box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
+  box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip));
+  var noteEl = el("p", "pc-pn", ""); noteEl.style.fontWeight = "600"; box.appendChild(noteEl);
+  box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box);
+  function note() {
+    var d = fmtD(S.qd), x = fmtD(S.qx);
+    if (!d && !x) { noteEl.textContent = ""; noteEl.style.display = "none"; return; }
+    noteEl.style.display = "";
+    noteEl.textContent = en ? ("Quote dated " + (d || "-") + (x ? " · valid until " + x : "")) : ("عرض سعر بتاريخ " + (d || "-") + (x ? " · ساري حتى " + x : ""));
+  }
+  update();
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || (rec.t !== "follow" && rec.t !== "quote" && rec.t !== "client")) return;
     if (rec.c) S.client = rec.c;
     var pj = rec.p || rec.title; if (pj) S.project = String(pj).slice(0, 60);
     if (rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) > 0) S.price = String(Number(rec.price));
     var cu = rec.u || rec.cur; if (cu) S.cur = String(cu).slice(0, 8);
+    if (rec.d) S.qd = String(rec.d); if (rec.x) S.qx = String(rec.x);
     Object.keys(INP).forEach(function (k) { INP[k].value = S[k]; });
     update();
   });
