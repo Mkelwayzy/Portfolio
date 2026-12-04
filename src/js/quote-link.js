@@ -9,7 +9,7 @@
     sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
-    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", sched: "Payment schedule",
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
     pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
@@ -19,7 +19,7 @@
     sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
-    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", sched: "جدول الدفعات",
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
     pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -173,8 +173,13 @@
     if (o.n) box.appendChild(el("p", "pc-pn", o.n));
     var body = T.abody(o, total), subj = T.qt + " - " + o.f + " - " + o.d;
     var row = el("div", "ql-acts");
-    if (o.e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e)) { var a = el("a", "pc-cta", T.appr2); a.href = "mailto:" + o.e + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); row.appendChild(a); }
-    row.appendChild(copyBtn(body, T.copyr, T.copied));
+    var hasMail = o.e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e);
+    if (hasMail) {
+      var a = el("a", "pc-cta", T.appr2); a.href = "mailto:" + o.e + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); row.appendChild(a);
+      row.appendChild(copyBtn(body, T.copyr, T.copied));
+    } else {
+      row.appendChild(copyBtn(body, T.copyNoMail, T.copied));
+    }
     var pb = el("button", "pc-lnk", T.print); pb.type = "button";
     pb.onclick = function () { var w = window.open("", "_blank"); if (!w) return;
       var rows = o.i.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + money(Number(r[2]) || 0) + "</td><td>" + money((Number(r[1]) || 0) * (Number(r[2]) || 0)) + "</td></tr>"; }).join("");
