@@ -1325,3 +1325,20 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .mk-root input[type=range]{width:100%;min-width:0}
 .mk-root .sz-row input[type=range]{flex:1 1 auto}
 .mk-root .sz-num{width:92px}
+
+/* quote link: the two secondary actions read as buttons, 44px tap target */
+.ql-acts .pc-lnk {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--tk-line-2); border-radius: 999px;
+  background: var(--tk-surface); color: var(--tk-ink);
+  font: 600 15px/1.2 var(--tk-font); text-align: center;
+}
+.ql-acts .pc-lnk:hover, .ql-acts .pc-lnk:focus-visible { border-color: var(--tk-acc); color: var(--tk-acc); }
+.ql-acts .pc-lnk[disabled] { opacity: .5; cursor: not-allowed; border-color: var(--tk-line); color: var(--tk-mut); }
+
+/* quote link: keep the 4-column table headers on one line on small phones */
+@media (max-width: 430px) {
+  .ql-t th { font-size: 12px; padding: 8px 3px; }
+  .ql-t td { padding: 8px 3px; }
+}
