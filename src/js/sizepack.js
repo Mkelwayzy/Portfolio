@@ -289,7 +289,7 @@
     pick.type = "button";
     pick.onclick = function () { input.click(); };
     dz.appendChild(pick);
-    var input = el("input"); input.type = "file"; input.accept = "image/*"; input.className = "sz-input";
+    var input = el("input"); input.type = "file"; input.accept = "image/*"; input.className = "sz-input"; input.setAttribute("aria-label", T.pick);
     input.onchange = function () {
       var f = input.files && input.files[0]; if (!f) return;
       loadFile(f);
@@ -335,8 +335,8 @@
     // custom size
     var cf = el("div", "sz-custom");
     cf.appendChild(el("span", "sz-lbl", T.custom));
-    var wi = el("input"); wi.type = "number"; wi.min = "1"; wi.max = "12000"; wi.placeholder = T.width; wi.className = "sz-num";
-    var hi = el("input"); hi.type = "number"; hi.min = "1"; hi.max = "12000"; hi.placeholder = T.height; hi.className = "sz-num";
+    var wi = el("input"); wi.type = "number"; wi.min = "1"; wi.max = "12000"; wi.placeholder = T.width; wi.className = "sz-num"; wi.setAttribute("aria-label", T.width);
+    var hi = el("input"); hi.type = "number"; hi.min = "1"; hi.max = "12000"; hi.placeholder = T.height; hi.className = "sz-num"; hi.setAttribute("aria-label", T.height);
     var add = el("button", "pc-mini", T.addCustom); add.type = "button";
     add.onclick = function () {
       var w = parseInt(wi.value, 10), h = parseInt(hi.value, 10);

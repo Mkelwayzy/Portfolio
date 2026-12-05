@@ -302,7 +302,7 @@
   /* ---------- UI ---------- */
   function field(lbl, key) {
     var row = el("div", "sz-row"); row.appendChild(el("span", "sz-lbl", lbl));
-    var inp = document.createElement("input"); inp.className = "sz-num"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("dir", "ltr");
+    var inp = document.createElement("input"); inp.className = "sz-num"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("dir", "ltr"); inp.setAttribute("aria-label", lbl);
     inp.value = S[key]; inp.addEventListener("input", function () { var v = inp.value.replace(/[^0-9.]/g, ""); S[key] = v; inp.value = v; save(); refresh(); });
     row.appendChild(inp); return row;
   }
@@ -384,7 +384,7 @@
     c4.appendChild(el("b", "", T.prof));
     c4.appendChild(field(T.bleed, "bleed"));
     var jr = el("div", "sz-row"); jr.appendChild(el("span", "sz-lbl", T.job));
-    var ji = document.createElement("input"); ji.className = "sz-num"; ji.style.width = "170px"; ji.maxLength = 40; ji.value = S.job || "";
+    var ji = document.createElement("input"); ji.className = "sz-num"; ji.style.width = "170px"; ji.maxLength = 40; ji.value = S.job || ""; ji.setAttribute("aria-label", T.job);
     ji.addEventListener("input", function () { S.job = ji.value; save(); }); jr.appendChild(ji); c4.appendChild(jr);
     c4.appendChild(el("p", "co-note", T.jobHint));
 

@@ -22,7 +22,7 @@
   function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; i.maxLength = 60; i.oninput = function () { S[key] = i.value; msg(); }; w.appendChild(i); g.appendChild(w); }
   field(T.client, "client", "text"); field(T.me, "me", "text"); field(T.dl, "dl", "date"); box.appendChild(g);
   box.appendChild(el("h2", "", T.items)); box.appendChild(list);
-  var ar = el("div", "fr-add"), ai = el("input"); ai.type = "text"; ai.maxLength = 100; ai.placeholder = T.add; var ab = el("button", "pc-t", T.addb); ab.type = "button";
+  var ar = el("div", "fr-add"), ai = el("input"); ai.type = "text"; ai.maxLength = 100; ai.placeholder = T.add; ai.setAttribute("aria-label", T.add); var ab = el("button", "pc-t", T.addb); ab.type = "button";
   ab.onclick = function () { var v = ai.value.trim(); if (v) { S.custom.push({ t: v, on: true }); ai.value = ""; draw(); } }; ai.onkeydown = function (e) { if (e.key === "Enter") ab.onclick(); }; ar.appendChild(ai); ar.appendChild(ab); box.appendChild(ar);
   box.appendChild(el("h2", "", T.msg)); box.appendChild(out); root.appendChild(box);
   function chosen() { var a = T.L[S.type].filter(function (x, i) { return S.items[i]; }); return a.concat(S.custom.filter(function (c) { return c.on; }).map(function (c) { return c.t; })); }

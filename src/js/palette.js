@@ -122,10 +122,10 @@
     var c2 = document.getElementById("plPal"); if (!c2) return; c2.innerHTML = "";
     c2.appendChild(el("b", "", T.pal));
     var br = el("div", "sz-row"); br.appendChild(el("span", "sz-lbl", T.brandName));
-    var bi = document.createElement("input"); bi.className = "sz-num pl-txt"; bi.value = S.brand || ""; bi.placeholder = T.brandPh; bi.maxLength = 40;
+    var bi = document.createElement("input"); bi.className = "sz-num pl-txt"; bi.value = S.brand || ""; bi.placeholder = T.brandPh; bi.maxLength = 40; bi.setAttribute("aria-label", T.brandName);
     bi.addEventListener("input", function () { S.brand = bi.value; save(); }); br.appendChild(bi); c2.appendChild(br);
     var ar = el("div", "sz-row"); ar.appendChild(el("span", "sz-lbl", T.addHex));
-    var hi = document.createElement("input"); hi.className = "sz-num"; hi.setAttribute("dir", "ltr"); hi.placeholder = "#B4472A"; hi.maxLength = 7; hi.id = "plHex";
+    var hi = document.createElement("input"); hi.className = "sz-num"; hi.setAttribute("dir", "ltr"); hi.placeholder = "#B4472A"; hi.maxLength = 7; hi.id = "plHex"; hi.setAttribute("aria-label", T.addHex);
     var ab = el("button", "sz-pick", T.addBtn); ab.type = "button";
     ab.addEventListener("click", function () { if (addColor(hi.value)) renderPal(); else hi.focus(); });
     ar.appendChild(hi); ar.appendChild(ab); c2.appendChild(ar);
@@ -135,7 +135,7 @@
       var it = el("div", "pl-item"); c2.appendChild(it);
       var top = el("div", "pl-top"); it.appendChild(top);
       var sw = el("div", "pl-sw"); sw.style.background = c.hex; top.appendChild(sw);
-      var nm = document.createElement("input"); nm.className = "sz-num pl-txt"; nm.value = c.name; nm.placeholder = T.name + " " + (i + 1); nm.maxLength = 30;
+      var nm = document.createElement("input"); nm.className = "sz-num pl-txt"; nm.value = c.name; nm.placeholder = T.name + " " + (i + 1); nm.maxLength = 30; nm.setAttribute("aria-label", T.name + " " + (i + 1));
       nm.addEventListener("input", function () { c.name = nm.value; save(); renderOut(); }); top.appendChild(nm);
       var rm = el("button", "pc-mini pl-rm", T.remove); rm.type = "button"; rm.addEventListener("click", function () { S.colors.splice(i, 1); save(); renderPal(); }); top.appendChild(rm);
       var rgb = rgbOf(c.hex), hsl = hslOf(c.hex);
