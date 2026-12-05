@@ -1198,7 +1198,7 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .sz-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sz-color{width:42px;height:30px;border:1px solid rgba(17,18,20,.16);border-radius:8px;background:none;padding:2px}
 .sz-sel{padding:7px 9px;border:1px solid rgba(17,18,20,.16);border-radius:9px;font:inherit;font-size:.85rem;background:#fff}
-.sz-range{flex:1;accent-color:#b4542f}
+.sz-range{flex:1;min-width:0;accent-color:#b4542f}
 .sz-qv{font-size:.8rem;min-width:3.2em;text-align:end}
 .sz-hint{font-size:.75rem;color:rgba(17,18,20,.55);margin:0;line-height:1.5}
 .sz-go{border:0;background:#b4542f;color:#fff;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
@@ -1236,6 +1236,7 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .hf-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 9px;border-radius:9px;background:#f7f7f8}
 .hf-row b{font-size:.8rem}
 .hf-state{font-size:.72rem;color:rgba(17,18,20,.6);white-space:nowrap}
+@media (max-width: 420px) { .hf-state { white-space: normal; } }
 .hf-row.missing{background:#fdf3ef}
 .hf-row.missing .hf-state{color:#a3352a}
 .hf-row.wrong .hf-state,.hf-row.bad .hf-state{color:#a3352a}
