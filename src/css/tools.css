@@ -1464,3 +1464,14 @@ html[data-theme="dark"] .tz-st i { color: var(--tk-mut); }
 html[data-theme="dark"] .tz-st i,
 html[data-theme="dark"] .tz-st i.both { background: var(--tk-surface-3); color: var(--tk-mut); }
 html[data-theme="dark"] .sz-num { background: rgba(255,255,255,.08); color: var(--tk-ink); border-color: rgba(255,255,255,.16); }
+
+/* a11y: 44px thumb targets for in-tool controls on phones only; desktop and the panels' density stay as they are */
+@media (max-width: 640px) {
+  .pc-seg button, .pr-crit .pc-seg button { min-height: 44px; }
+  .pc-lnk { min-width: 44px; justify-content: center; }
+  .cvb-t button { min-height: 44px; }
+  .cvb-seg button { min-height: 44px; }
+  /* swatch keeps its 34px dot, the extra 10px is invisible tap area */
+  .cvb-sw button { min-width: 44px; min-height: 44px; border: 5px solid transparent; background-clip: content-box; }
+  .dl-lay, .cvb-save, .pc-ad { min-height: 44px; }
+}
