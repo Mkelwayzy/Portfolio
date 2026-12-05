@@ -206,3 +206,12 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
   footer.f .fc h2{font-size:10px}
   footer.f .fc a{font-size:14px;padding:5px 0}
 }
+
+/* a11y: 44px thumb targets in the site chrome on phones only, so desktop keeps its current layout */
+@media (max-width: 640px) {
+  header.top .tbtn { min-width: 44px; min-height: 44px; }
+  header.top .tbtn.tl { min-height: 44px; padding: 0 14px; }
+  header.top a.logo { display: inline-flex; align-items: center; min-height: 44px; }
+  main .bc a { display: inline-flex; align-items: center; min-height: 44px; }
+  footer.f .fb a.logo, footer.f .fc a { display: inline-flex; align-items: center; min-height: 44px; }
+}
