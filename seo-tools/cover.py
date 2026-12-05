@@ -1,5 +1,9 @@
 import json,subprocess,sys,os
 ART={
+'rbl-bank-all-blue-emirates-nbd-identity-2026':'<g><circle cx="200" cy="200" r="66" fill="#1256a0"/><rect x="150" y="292" width="100" height="14" rx="7" fill="#7fb2e8"/></g>',
+'odalys-city-urbanity-identity-2026':'<g><path d="M246 168 A64 64 0 1 0 246 252" fill="none" stroke="#1d6f8c" stroke-width="26" stroke-linecap="round"/><path d="M256 210 L300 210" stroke="#f4f4f1" stroke-width="10" stroke-linecap="round"/><path d="M284 194 L302 210 L284 226" fill="none" stroke="#f4f4f1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>',
+'shapeways-rebrand-manufacturing-partner-2026':'<g><rect x="120" y="136" width="160" height="160" rx="30" fill="#0b2a4a"/><path d="M206 158 L176 214 L198 214 L192 258 L226 198 L202 198 Z" fill="#00b8d4"/></g>',
+
 'credit-mutuel-new-identity-2026':'<g><rect x="72" y="150" width="256" height="196" rx="42" fill="#1c3f94"/><g fill="#f4f4f1"><circle cx="200" cy="248" r="30"/><circle cx="152" cy="304" r="30"/><circle cx="248" cy="304" r="30"/></g></g>',
 'nevada-wolf-pack-rebrand-cost-2026':'<g><path d="M154 186 L146 128 L186 164 Z" fill="#0b3d6b"/><path d="M246 186 L254 128 L214 164 Z" fill="#0b3d6b"/><path d="M200 152 L244 188 L250 250 L224 304 L200 328 L176 304 L150 250 L156 188 Z" fill="#f4f4f1"/><g fill="#0b3d6b"><path d="M176 214 L196 208 L196 224 Z"/><path d="M224 214 L204 208 L204 224 Z"/><path d="M200 246 L214 268 L200 282 L186 268 Z"/></g></g>',
 'lnt-realty-emotion-meets-engineering-2026':'<g><rect x="86" y="196" width="228" height="30" rx="15" fill="#1a5fa8"/><rect x="86" y="238" width="150" height="12" rx="6" fill="#f4f4f1" opacity=".55"/><rect x="86" y="168" width="64" height="10" rx="5" fill="#f4f4f1" opacity=".35"/></g>',
