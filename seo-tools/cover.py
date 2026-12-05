@@ -1,5 +1,10 @@
 import json,subprocess,sys,os
 ART={
+'westfield-group-rename-logo-2026':'<g><rect x="106" y="182" width="188" height="46" rx="23" fill="#c8102e"/><rect x="152" y="248" width="96" height="18" rx="4" fill="#f4f4f1"/></g>',
+'bethesda-softworks-rename-logo-animation-2026':'<g><rect x="96" y="164" width="208" height="34" rx="8" fill="#e01b24"/><rect x="118" y="216" width="164" height="30" rx="7" fill="#e01b24" opacity=".85"/><rect x="140" y="264" width="120" height="26" rx="6" fill="#e01b24" opacity=".55"/></g>',
+'sato-group-brand-direction-2027-logo':'<g><circle cx="200" cy="212" r="74" fill="#e8542f"/><circle cx="252" cy="212" r="30" fill="#f4f4f1" opacity=".9"/></g>',
+'central-avenue-next-weekend-type-reissue-2026':'<g><rect x="120" y="150" width="40" height="180" fill="#b8d94a"/><rect x="180" y="150" width="40" height="110" fill="#b8d94a"/><rect x="240" y="150" width="40" height="180" fill="#b8d94a"/></g>',
+
 'rbl-bank-all-blue-emirates-nbd-identity-2026':'<g><circle cx="200" cy="200" r="66" fill="#1256a0"/><rect x="150" y="292" width="100" height="14" rx="7" fill="#7fb2e8"/></g>',
 'odalys-city-urbanity-identity-2026':'<g><path d="M246 168 A64 64 0 1 0 246 252" fill="none" stroke="#1d6f8c" stroke-width="26" stroke-linecap="round"/><path d="M256 210 L300 210" stroke="#f4f4f1" stroke-width="10" stroke-linecap="round"/><path d="M284 194 L302 210 L284 226" fill="none" stroke="#f4f4f1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>',
 'shapeways-rebrand-manufacturing-partner-2026':'<g><rect x="120" y="136" width="160" height="160" rx="30" fill="#0b2a4a"/><path d="M206 158 L176 214 L198 214 L192 258 L226 198 L202 198 Z" fill="#00b8d4"/></g>',

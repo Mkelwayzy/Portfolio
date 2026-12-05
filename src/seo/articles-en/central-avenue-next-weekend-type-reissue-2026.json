@@ -1,0 +1,103 @@
+{
+ "slug": "central-avenue-next-weekend-type-reissue-2026",
+ "title": "Central Avenue returns with a lowercase: why designers reissue an old typeface instead of making a new one",
+ "desc": "A British designer redraws a 2009 typeface, adds a lowercase, a stencil and a shadow rather than launching something new. A decision that says the market has more typefaces than it needs.",
+ "kw": "type design, Central Avenue, Weekend Type, typography, brand identity, design analysis",
+ "imgAlt": "Cover: heavy white letterforms on a dark ground standing for the Central Avenue Next typeface",
+ "cat": "Identity analysis",
+ "accent": "#b8d94a",
+ "service": [
+  "brand-identity"
+ ],
+ "related": [
+  "sato-group-brand-direction-2027-logo",
+  "bethesda-softworks-rename-logo-animation-2026"
+ ],
+ "lead": "On 3 December, It's Nice That reported on a new typeface that does not carry a new name: Central Avenue Next, a redraw of a face first made in 2009 for an exhibition identity in Birmingham. Designer Hamish Makgill did not add another typeface to the market. He added what the old one was missing: a lowercase, a stencil and a shadow. The decision looks small, but it says something about the state of type design right now.",
+ "sections": [
+  {
+   "h": "What was released",
+   "p": [
+    "Weekend Type released the face in three styles: Bold, Stencil and Shadow, with the shadow working alongside either of the other two, according to the typeface page on the studio's site, The Font News on 12 November and It's Nice That on 3 December.",
+    "The original was made in 2009 for the identity of the Made In Birmingham exhibition, run by Makgill's studio, and drew on archive photographs of the city's 1886 exhibition of Local Manufacturers and Natural History. What caught his eye was the wayfinding: simple hand-painted panels in a workhorse grotesque. He gathered 12 to 14 letters from the images and built the face from them.",
+    "The gaps were obvious from the start: no lowercase, and no complete stencil. The new version is redrawn from scratch, with new punctuation, symbols, circled and lozenged numerals, Latin Extended encoding and OTF, WOFF and WOFF2 formats."
+   ]
+  },
+  {
+   "h": "Why a lowercase is hard in a display face",
+   "p": [
+    "Heavy display faces live on capitals. Add a lowercase and spacing problems appear that never show up in headlines: glyphs with unusually open apertures, like C, S and G, sit fine beside other capitals but create unbalanced gaps next to new lowercase letters.",
+    "Makgill says he started with small corrections, then found himself redrawing everything. That is a familiar pattern in type development: an addition exposes flaws that were hidden, because the new use puts letters into combinations that were never tested.",
+    "The result is that the face is no longer only a headline face. It can set a short text, a wayfinding sign, or packaging that needs two lines. That makes the new release a different product rather than a cosmetic update."
+   ]
+  },
+  {
+   "h": "Stencil and shadow: from a steel bench to a family",
+   "p": [
+    "The stencil was not added for variety. It existed in the 2009 exhibition, when the exhibition design agency wanted words watercut into a circular steel bench, which required a stencil. It stayed incomplete and unpublished.",
+    "The shadow is new, described by the designer as the obvious complement to both. In practice a shadow solves an old problem in heavy faces: adding depth to a flat mark without drawing a separate three-dimensional version.",
+    "This kind of expansion makes the family usable across a whole identity: the headline in Bold, details in Stencil, markers in Shadow. That is exactly what identities need when they want one voice with several registers."
+   ]
+  },
+  {
+   "h": "Analysis: a crowded market and typefaces nobody needs",
+   "p": [
+    "The designer says in the report that the volume of new typefaces is staggering, and that designers he knows feel overwhelmed by it. So he put his energy into an existing project instead of a new one. His comparison is direct: do we need more chair designs? No, but they are interesting cultural objects with a market.",
+    "That is a practical position rather than an aesthetic one. A new typeface takes years to become known and used; an existing one already has memory with the people who used it. Adding a lowercase to a known face gives you something a new release cannot: existing demand.",
+    "The decision carries a risk too. Typefaces built for one identity carry that identity's character. Reissuing one makes it available to everyone, which can loosen its tie to the place it was born in, or give it a longer life than being locked inside an exhibition that ended."
+   ]
+  },
+  {
+   "h": "A disagreement over the date",
+   "p": [
+    "The sources do not agree on when the original was first released. The studio's page says it came out sixteen years ago as a single-style condensed headline face, which points to around 2010. The Font News says Colophon released it in 2011 as a single style. It's Nice That says it was made for the 2009 exhibition and released the following year.",
+    "The difference is one year and does not change the story, but it shows how small details accumulate in type history: each source tracks a different date, commercial release versus design. Better to give both than to pick one.",
+    "What is clear is that the first version came from Colophon, and the new release is designed by Hamish Makgill through Weekend Type."
+   ]
+  },
+  {
+   "h": "What this teaches anyone working on a visual identity",
+   "p": [
+    "First, if you have a shape that works, the right question is not whether to make a new one but what the existing one lacks to work in another context. Extension is usually cheaper than starting over, and stronger in memory.",
+    "Second, test any typeface in text, not only in a headline. Most faces that look great in headlines fail in small paragraphs, usually for spacing reasons that only appear in long settings.",
+    "Third, keep more than one version of a shape. Families built over years, bold then stencil then shadow, give a project more flexibility than one beautiful face that cannot do anything else."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Central Avenue Next?",
+   "A redraw of Central Avenue, designed in 2009 for a Birmingham exhibition identity, released as a three-style family: Bold, Stencil and Shadow."
+  ],
+  [
+   "Who designed it?",
+   "Hamish Makgill through Weekend Type. The original was released by Colophon."
+  ],
+  [
+   "What is new in it?",
+   "A full lowercase, a stencil, a shadow that works with either, and redrawn letters, punctuation, symbols and numerals."
+  ],
+  [
+   "When was the original released?",
+   "The sources differ: the studio points to around 2010, The Font News says 2011, and It's Nice That says the year after the 2009 exhibition."
+  ],
+  [
+   "Why not make a new typeface instead?",
+   "The designer sees the market as crowded, and argues that extending a known face gives you demand and memory that already exist."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "It's Nice That — Weekend Type reissues Central Avenue with a new lowercase and stencil",
+   "u": "https://www.itsnicethat.com/articles/weekend-type-central-avenue-next-typography-graphic-design-project-031226"
+  },
+  {
+   "t": "The Font News — Weekend Type redraws Central Avenue as Central Avenue Next",
+   "u": "https://www.thefontnews.com/news/weekend-type-releases-central-avenue-next-2026-11-12"
+  },
+  {
+   "t": "Weekend Type — Central Avenue Next",
+   "u": "https://weekendtype.xyz/typefaces/wt-central-avenue-next"
+  }
+ ]
+}
