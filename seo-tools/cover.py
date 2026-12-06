@@ -1,5 +1,9 @@
 import json,subprocess,sys,os
 ART={
+'wichita-turbo-tubs-primary-identity-2027':'<g><rect x="106" y="176" width="188" height="80" rx="26" fill="#00a3a3"/><circle cx="140" cy="272" r="18" fill="#f28c28"/><circle cx="260" cy="272" r="18" fill="#f28c28"/><rect x="176" y="150" width="48" height="30" rx="8" fill="#f4f4f1"/></g>',
+'allo-variable-typeface-roundness-2026':'<g><rect x="112" y="168" width="80" height="80" fill="#7c5cff"/><circle cx="248" cy="208" r="44" fill="#7c5cff" opacity=".75"/><rect x="112" y="262" width="176" height="12" rx="6" fill="#f4f4f1" opacity=".5"/></g>',
+'valfrutta-rebrand-500-referenze-2026':'<g><rect x="128" y="146" width="144" height="180" rx="18" fill="#2e8b3d"/><circle cx="200" cy="196" r="26" fill="#e03b2f"/><rect x="156" y="240" width="88" height="10" rx="5" fill="#f4f4f1" opacity=".85"/><rect x="156" y="262" width="60" height="10" rx="5" fill="#f4f4f1" opacity=".55"/></g>',
+
 'google-gradient-icon-redesign-energy-2026':'<g fill="none" stroke-width="26" stroke-linecap="butt"><path d="M200 150 A62 62 0 0 1 262 212" stroke="#4285f4"/><path d="M262 212 A62 62 0 0 1 200 274" stroke="#ea4335"/><path d="M200 274 A62 62 0 0 1 138 212" stroke="#fbbc05"/><path d="M138 212 A62 62 0 0 1 200 150" stroke="#34a853"/></g>',
 'macba-mucho-30th-identity-2026':'<g><rect x="104" y="140" width="86" height="86" fill="#f4f4f1"/><rect x="210" y="212" width="86" height="86" fill="#f4f4f1"/></g>',
 'ruhrtriennale-studio-dumbar-identity-2026':'<g><rect x="104" y="176" width="160" height="42" fill="#d7ff3e"/><rect x="140" y="224" width="160" height="42" fill="#d7ff3e"/></g>',

@@ -1,0 +1,92 @@
+{
+ "slug": "allo-variable-typeface-roundness-2026",
+ "title": "Allo is free, and it puts a roundness dial on the alphabet",
+ "desc": "An interface designer releases an open-source typeface with three variable axes: weight, optical size, and a roundness setting that turns sharp corners soft. A typeface built for screens first.",
+ "kw": "type design, Allo, variable font, typography, open source fonts, design analysis",
+ "imgAlt": "Cover: two letterforms, one sharp and one rounded, on a dark ground, standing for the Allo typeface",
+ "cat": "Identity analysis",
+ "accent": "#7c5cff",
+ "lead": "On 3 December, Point Sift wrote about a free typeface called Allo, designed by Josh Puckett for screens and interfaces. It is not just pleasant to look at. It carries an odd idea: three variable axes, one of which is roundness, a dial that turns sharp corners soft by degrees. The dial means a designer no longer chooses between a sharp face and a friendly one, but picks the setting.",
+ "sections": [
+  {
+   "h": "What was released",
+   "p": [
+    "Josh Puckett released Allo, a free, open-source typeface built for screens and interfaces, with three variable axes: weight, optical size and roundness. It covers more than 70 languages including Russian, Ukrainian, Belarusian, Bulgarian and Macedonian, according to Point Sift on 3 December and the typeface's own site.",
+    "Roundness is the unusual one: at zero the letters are sharp, at 50 they are friendly, at 100 fully round, and even the dots and comma heads change, sitting square at zero.",
+    "Optical size follows the font size automatically, opening spacing for small text and switching to forms drawn for headlines at large sizes. Weight runs from Thin 100 to Black 900, and every weight has a true oblique, drawn at 9 degrees rather than slanted by software."
+   ]
+  },
+  {
+   "h": "Why roundness is an identity decision",
+   "p": [
+    "In most typefaces the character is fixed once: this one is sharp, that one friendly, a third neutral. A designer picks the face that suits the brand's tone and lives with the choice. A variable axis changes that: tone becomes a value you can set.",
+    "In practice that helps design systems serving several brands or several states: a warning screen may want hard corners, a welcome screen may want soft ones, and one typeface serves both.",
+    "But it carries a known risk in variable fonts: ease invites arbitrary use. If every team can pick its own roundness, every team will, and the brand loses its shape. Systems that work define the permitted values rather than leaving the dial open."
+   ]
+  },
+  {
+   "h": "A typeface for interfaces first",
+   "p": [
+    "The details reveal the audience: tabular figures, fractions, punctuation that lifts next to capitals, arrows that appear when you type an arrow. These are not editorial features, they are interface features used in tables, buttons and screens.",
+    "There are 1,022 glyphs in total, and the typeface states that portions are adapted from Inter, a widely used open-source interface face. That disclosure matters: open fonts build on each other, and naming the source is part of their credibility.",
+    "The licence is the SIL Open Font License, allowing use in apps, websites, logos and print including commercial use, with the single restriction that you cannot sell the font files themselves. Version 1.2.3 shipped on 2 December."
+   ]
+  },
+  {
+   "h": "Analysis: does flexibility make an identity?",
+   "p": [
+    "Variable fonts are usually sold as freedom. The truth is that freedom in a typeface creates more work in the system: someone has to decide which weight, which roundness, and where. A typeface does not design an identity, it widens the space of decisions that need judgement.",
+    "So the important thing about Allo is not the axes but what it forces on the people using it: you must decide. Faces that force a clear decision often produce better design than faces that allow everything.",
+    "On the other side, a free typeface at this level of detail changes the economics of small projects: an independent designer or a startup gets a full interface face at no cost, which narrows the gap between large and small projects more than most tools do."
+   ]
+  },
+  {
+   "h": "Free fonts and the old question: who pays?",
+   "p": [
+    "A typeface of this size is not made in a week. Puckett put the source on GitHub in mid-November and shipped version 1.2.3 on 2 December, which is a development rhythm rather than a single release. The practical question for anyone working on identity is who pays for the work, and why.",
+    "With open fonts the motive is usually reputation, an internal tool, or a personal project. The result is that good typefaces become available, but they do not necessarily get long maintenance: an open font whose author stops updating it stays where it is, even when glyph or language problems appear.",
+    "So the professional question is not free versus paid, it is who stands behind the face in two years. Large brands pay for support and a roadmap; small projects pay in time, dealing with problems nobody fixed."
+   ]
+  },
+  {
+   "h": "What this teaches anyone working on a visual identity",
+   "p": [
+    "First, if you use a variable font, define the permitted values in the guidelines: one or two weights, one roundness. A flexible face without rules produces an inconsistent identity.",
+    "Second, test the face in small text first. Faces drawn for headlines fail in tables, and the reverse is also true.",
+    "Third, read the licence before committing. Open fonts usually allow commercial use but forbid selling the files themselves, a distinction that matters if you sell templates or systems."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Allo?",
+   "A free, open-source typeface by Josh Puckett built for screens and interfaces, with three variable axes: weight, optical size and roundness."
+  ],
+  [
+   "What does the roundness axis do?",
+   "It turns corners from sharp at zero to friendly at 50 and fully round at 100, including dots and punctuation."
+  ],
+  [
+   "How many languages does it cover?",
+   "More than 70, including Russian, Ukrainian, Belarusian, Bulgarian and Macedonian."
+  ],
+  [
+   "What is the licence?",
+   "The SIL Open Font License, allowing commercial use in apps, websites, logos and print, but not the sale of the font files."
+  ],
+  [
+   "Is it entirely new?",
+   "No. Portions are adapted from Inter, and the typeface says so in its documentation."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Point Sift — Allo is a free typeface with a roundness slider",
+   "u": "https://pointsift.com/en/finds/allo-font/"
+  },
+  {
+   "t": "Allo — official site",
+   "u": "https://allo.joshpuckett.me/"
+  }
+ ]
+}
