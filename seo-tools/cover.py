@@ -1,5 +1,9 @@
 import json,subprocess,sys,os
 ART={
+'google-gradient-icon-redesign-energy-2026':'<g fill="none" stroke-width="26" stroke-linecap="butt"><path d="M200 150 A62 62 0 0 1 262 212" stroke="#4285f4"/><path d="M262 212 A62 62 0 0 1 200 274" stroke="#ea4335"/><path d="M200 274 A62 62 0 0 1 138 212" stroke="#fbbc05"/><path d="M138 212 A62 62 0 0 1 200 150" stroke="#34a853"/></g>',
+'macba-mucho-30th-identity-2026':'<g><rect x="104" y="140" width="86" height="86" fill="#f4f4f1"/><rect x="210" y="212" width="86" height="86" fill="#f4f4f1"/></g>',
+'ruhrtriennale-studio-dumbar-identity-2026':'<g><rect x="104" y="176" width="160" height="42" fill="#d7ff3e"/><rect x="140" y="224" width="160" height="42" fill="#d7ff3e"/></g>',
+
 'westfield-group-rename-logo-2026':'<g><rect x="106" y="182" width="188" height="46" rx="23" fill="#c8102e"/><rect x="152" y="248" width="96" height="18" rx="4" fill="#f4f4f1"/></g>',
 'bethesda-softworks-rename-logo-animation-2026':'<g><rect x="96" y="164" width="208" height="34" rx="8" fill="#e01b24"/><rect x="118" y="216" width="164" height="30" rx="7" fill="#e01b24" opacity=".85"/><rect x="140" y="264" width="120" height="26" rx="6" fill="#e01b24" opacity=".55"/></g>',
 'sato-group-brand-direction-2027-logo':'<g><circle cx="200" cy="212" r="74" fill="#e8542f"/><circle cx="252" cy="212" r="30" fill="#f4f4f1" opacity=".9"/></g>',

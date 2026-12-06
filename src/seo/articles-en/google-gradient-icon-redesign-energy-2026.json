@@ -1,0 +1,96 @@
+{
+ "slug": "google-gradient-icon-redesign-energy-2026",
+ "title": "Google explains its gradient icons: energy as the metaphor for an AI identity",
+ "desc": "Google details its biggest identity change in a decade: luminous gradients, one dominant hue per app instead of the four colours, and a claim that Workspace apps are now recognised 20% faster. An identity trying to show intelligence without noise.",
+ "kw": "Google identity, icon design, colour gradients, AI branding, interface design, visual identity analysis",
+ "imgAlt": "Cover: four coloured arcs forming a ring on a dark ground, standing for Google's new icons",
+ "cat": "Identity analysis",
+ "accent": "#4285f4",
+ "lead": "Google said this week that what it has done to its identity is its most comprehensive design overhaul in a decade. It began in May 2025 with a gradient G icon, spread across the products, and finished on 5 December with the Workspace icons on Android, where Gmail was the last piece. The whole thing rests on one metaphor: energy. The practical question is whether a company can explain artificial intelligence with a glowing colour without the glow turning into noise.",
+ "sections": [
+  {
+   "h": "What Google announced",
+   "p": [
+    "Google's design team this week published the detail behind what it calls its most comprehensive design overhaul in a decade, as reported by 9to5Google on 2 December. The premise is that interfaces are no longer a static surface waiting for a command but an active collaborator that reasons, synthesises and generates in real time, and the identity has to show that shift.",
+    "The stated metaphor is energy: translucent layers, luminous colour and responsive gradients that signal when software is listening, reasoning or ready to help. Google's examples are opening the Gemini app, the AI Mode loading indicator in Search, and Circle to Search.",
+    "On 5 December the most visible part finished: the new Workspace icons on Android, with Gmail the last app to change, according to PulseTech, citing Android Authority."
+   ]
+  },
+  {
+   "h": "The bigger decision: giving up the four colours",
+   "p": [
+    "The biggest change is not the gradient, it is an old rule being dropped: Google stopped mandating the four-colour treatment for every app. The company says it decided to restore visual order, reserving the full spectrum for foundational platforms and letting each tool claim a single dominant hue.",
+    "As a result Workspace, which was most affected, moved from four colours per icon to one colour per app. Users now recognise an app by its colour before its shape, which is a gain in speed and a loss in variety.",
+    "The company backs the decision with a number: user testing showed that an isolated dominant colour helped people identify Workspace apps 20% faster. If that holds, it is the strongest claim in the announcement, because it is about time rather than taste."
+   ]
+  },
+  {
+   "h": "How the energy is made",
+   "p": [
+    "The technical account is clear: each core brand colour was paired with a high-luminance counterpart, then hue-shifted, meaning colours rotate into neighbouring spectrums as they gain luminance. Reds curve into warm pinks, blues bend toward electric cyans.",
+    "Google says research validated it: in Gmail evaluations, the hue-shifted blues were rated more visually appealing, better at drawing attention and even more legible. That last quality matters most in practice, since better contrast means an easier interface.",
+    "Then there is the gradient itself. In an interface a gradient is not decoration, it is a state signal: it appears while the model works and disappears when it does not. Shown permanently, it loses meaning. That is why Google kept energy in utility apps like Search and Workspace for moments of actual usefulness, while in Gemini it becomes a constant expression of the model's capability."
+   ]
+  },
+  {
+   "h": "Shapes: where the contours come from",
+   "p": [
+    "The stated aim was for silhouettes to be strong enough to stand entirely on their own. So old motifs were kept: a dog-eared corner for Docs, overlapping sheets for Calendar, a speech tail for Chat.",
+    "A new element was added: contours now echo the curves of Pixel hardware and the Search bar, so the icons read as an extension of the device rather than drawings inside it. That kind of unification makes a company look like it designs one system rather than a set of products.",
+    "The wordmark was built on Google Sans Flex, with hand-drawn adjustments to the terminals, loops and bowls of the G and o so that product typography and the wordmark share a posture. The four colours stay, brightened."
+   ]
+  },
+  {
+   "h": "Analysis: is the energy read, or just consumed?",
+   "p": [
+    "The known problem with AI identities is that they look alike: glow, gradient, motion. Google knows this, which is why the glow is tied to a function and appears while the model works. But users do not read the design rationale. They see a moving gradient everywhere, and they adapt to it quickly.",
+    "A gradient users have adapted to becomes a background, and a background carries no information. So the system leans on something else: shape. That is why the colour simplification is the more important decision, because shape can carry meaning once colour stops doing it.",
+    "The other risk is an identity that explains itself more than it gets used. A detailed page about energy is legible to designers, but does a user know the new blue in Gmail is easier to read? No, and they do not need to. The test is not what a company says about its identity but whether people find the app faster, which is exactly what Google measured."
+   ]
+  },
+  {
+   "h": "What this teaches anyone working on a digital identity",
+   "p": [
+    "First, if your system forces a strict colour rule on every element, you are paying for it in speed. Try giving each tool one colour and test whether people recognise it faster.",
+    "Second, do not make a gradient a permanent signal. A signal that is always on becomes a background. Tie it to a state, and define when it appears and when it goes.",
+    "Third, test colour in use rather than in the deck: on an old screen, at low brightness, and at 24 pixels. Good contrast shows up there, not in the brand file."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What did Google announce?",
+   "The detail of its new identity built on the metaphor of energy, described as its most comprehensive design overhaul in a decade, per 9to5Google on 2 December 2026."
+  ],
+  [
+   "When did the change start?",
+   "The gradient G icon arrived in May 2025 and spread gradually; the Workspace icons on Android finished on 5 December 2026 with Gmail."
+  ],
+  [
+   "What is the main icon change?",
+   "Dropping the requirement of four colours per app, giving each tool one dominant hue while the full spectrum is reserved for foundational platforms."
+  ],
+  [
+   "Is there evidence behind it?",
+   "Google says user testing showed the dominant single colour helped people identify Workspace apps 20% faster."
+  ],
+  [
+   "What is hue-shifting?",
+   "Rotating a colour into a neighbouring spectrum as it gains luminance, so reds move toward warm pinks and blues toward electric cyans."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "9to5Google — Google explains how its gradient redesign is focused on 'energy'",
+   "u": "https://9to5google.com/2026/12/02/google-gradient-redesign/"
+  },
+  {
+   "t": "PulseTech — Google's Workspace icon redesign is now complete, and Gmail was the last piece",
+   "u": "https://pulsetech.news/article.php?id=11519"
+  },
+  {
+   "t": "9to5Google — Google Translate rolling out floating bottom bar redesign, new icon",
+   "u": "https://9to5google.com/2026/12/01/google-translate-redesign-icon/"
+  }
+ ]
+}

@@ -563,6 +563,24 @@
       "topic": "Weekend Type reissues Central Avenue Next (lowercase, stencil, shadow)",
       "date": "2026-12-05",
       "status": "published"
+    },
+    {
+      "slug": "google-gradient-icon-redesign-energy-2026",
+      "topic": "Google gradient/Workspace icon redesign explained (energy)",
+      "date": "2026-12-06",
+      "status": "published"
+    },
+    {
+      "slug": "macba-mucho-30th-identity-2026",
+      "topic": "MACBA 30th anniversary identity by Mucho",
+      "date": "2026-12-06",
+      "status": "published"
+    },
+    {
+      "slug": "ruhrtriennale-studio-dumbar-identity-2026",
+      "topic": "Ruhrtriennale identity by Studio Dumbar/DEPT",
+      "date": "2026-12-06",
+      "status": "published"
     }
   ],
   "queue": [

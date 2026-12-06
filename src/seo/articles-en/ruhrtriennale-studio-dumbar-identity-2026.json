@@ -1,0 +1,96 @@
+{
+ "slug": "ruhrtriennale-studio-dumbar-identity-2026",
+ "title": "An identity built to last three years: Ruhrtriennale and a logo that opens like a factory door",
+ "desc": "Studio Dumbar/DEPT designs the Ruhrtriennale identity around a split RT monogram that parts in motion, custom software that dissolves photography into horizontal bands, and industrial sound.",
+ "kw": "festival identity, Ruhrtriennale, Studio Dumbar, motion design, creative coding, visual identity analysis",
+ "imgAlt": "Cover: two yellow bars offset at a sharp seam on a dark ground, standing for the split RT monogram",
+ "cat": "Identity analysis",
+ "accent": "#d7ff3e",
+ "lead": "Germany's Ruhrtriennale runs on an unusual cycle: every three years a new artistic director arrives with a new programme, and the identity has to change with them, or hold its ground against them. Studio Dumbar/DEPT solved it with a monogram split into two letters, R leaning back and T pitching forward, meeting at a sharp seam, then parting in motion like a heavy factory door to reveal what sits behind. This identity is not an image. It is a system that breathes.",
+ "sections": [
+  {
+   "h": "What was designed",
+   "p": [
+    "Studio Dumbar/DEPT was appointed to design the Ruhrtriennale identity, a festival launched in 2002 and staged in decommissioned industrial buildings across the Ruhr Valley, covering musical theatre, dance, live music, performance, installations and visual arts, according to the studio's project page and reports from julianamendes and abduzeedo on 3 December.",
+    "The scope was not a logo: positioning, visual identity, motion design, creative coding and sound design. The studio designed how the mark moves and sounds, not only how it prints.",
+    "The artistic concept for the current cycle is Longing for Tomorrow, and the positioning is built on it: the festival looks forward, questions, provokes and acts, and needs an identity that carries that mood rather than announcing it in a line of copy."
+   ]
+  },
+  {
+   "h": "A split monogram: a portal, not a badge",
+   "p": [
+    "At the core are two letters: R leaning deliberately to the left, T pitching to the right, meeting along a razor-sharp horizontal seam that creates visual tension. The shape is not decoration, it is a metaphor: the festival as a portal to new worlds.",
+    "In motion the letters slide apart like heavy industrial doors, revealing what was hidden, namely performance imagery and essential information, then snap back together, each movement accompanied by industrial sound.",
+    "That solves a practical problem for festivals: a static logo exhausts itself in a fortnight. A mark that opens and closes can carry changing information, today's show, the venue, the time, while staying itself."
+   ]
+  },
+  {
+   "h": "Custom software: the image dissolves instead of cropping",
+   "p": [
+    "The studio built bespoke software that turns photography and colour fields into horizontal blurred or pixelated bands. The performer is never held inside a rigid frame; the edges smear into colour stripes, as if a scene were coming into focus or dissolving into memory.",
+    "This kind of creative coding is not technical vanity. It is what makes the identity generatable: every application produces a slightly different image from the same rule, so the system stays consistent without repeating itself literally.",
+    "The studio describes the intent as blending organic and digital characteristics to hint at new worlds about to be revealed. That serves the theme of longing for tomorrow without writing it into a headline."
+   ]
+  },
+  {
+   "h": "Colour and sound: what makes the industrial feel alive",
+   "p": [
+    "The palette is deliberately broad: teal, magenta, crimson, mint, acid yellow, cobalt. The studio says a broad palette offers freedom of choice and a playfulness suited to a festival, and is used to distinguish venues and formats.",
+    "On the steel-and-glass facade of an industrial hall, an oversized RT in acid yellow spans two glass bays and reads from across the plaza. On transit screens, teal and violet carry the messaging while staying legible as trains pass.",
+    "Sound is part of the identity rather than an add-on: the mark in motion is accompanied by industrial sound design. That lets the identity be recognised by ear as well as by eye, which matters in a festival staged inside former factories, where sound is part of the place."
+   ]
+  },
+  {
+   "h": "Analysis: an identity that has to outlive its artistic director",
+   "p": [
+    "The hardest condition here is not beauty, it is lifespan. Every three years a new artistic director may change the theme, the programme and the tone. An identity built on one theme dies with it; an identity built on structure survives.",
+    "The studio says explicitly that the identity can evolve for each triennial, with core elements keeping its character. Those core elements are the two letters, the seam, the motion logic and the software. Colour and theme are what change.",
+    "The opposite risk is that a system this flexible loses distinctiveness: if everything can be generated, the audience may remember nothing specific. The answer is the hard edge of the monogram. It is the only strict element in a liquid system, which is exactly why it works."
+   ]
+  },
+  {
+   "h": "What this teaches anyone working on a recurring event",
+   "p": [
+    "First, if your event repeats yearly or every three years, design the structure rather than the picture. Define what stays fixed and what changes, and write it down before you draw.",
+    "Second, motion needs rules for duration. A mark that opens in two seconds is fine; at ten seconds it becomes an obstacle in front of the content.",
+    "Third, sound is a full identity element. Test your logo heard rather than seen, especially if it will appear in video or on a screen."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the Ruhrtriennale identity?",
+   "Studio Dumbar/DEPT, with a scope covering positioning, visual identity, motion design, creative coding and sound design."
+  ],
+  [
+   "What is the idea behind the logo?",
+   "Two split letters: R leans back and T pitches forward, meeting at a sharp seam, and they part in motion like a factory door to reveal imagery and information."
+  ],
+  [
+   "What does the custom software do?",
+   "It turns photography and colour fields into horizontal blurred or pixelated bands, so applications come from one rule in many different forms."
+  ],
+  [
+   "How does the identity handle a change of artistic director?",
+   "It rests on a fixed structure, the two letters, the seam and the motion logic, while details change with each three-year cycle."
+  ],
+  [
+   "Where does the mark appear?",
+   "On industrial hall facades, street billboards, transit screens, programme booklets and festival tote bags."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Studio Dumbar — Ruhrtriennale",
+   "u": "https://studiodumbar.com/work/ruhrtriennale"
+  },
+  {
+   "t": "julianamendes — Studio Dumbar/DEPT builds Ruhrtriennale's brand identity around a split RT monogram",
+   "u": "https://julianamendes.com/studio-dumbar-dept-builds-ruhrtriennales-brand-identity-around-a-split-rt-monogram-custom-blur-software-and-bold-color-across-ruhr-venues/"
+  },
+  {
+   "t": "abduzeedo — Ruhrtriennale: Industrial Arts Brand Identity by Studio Dumbar",
+   "u": "https://abduzeedo.com/ruhrtriennale-industrial-arts-brand-identity-studio-dumbar"
+  }
+ ]
+}
