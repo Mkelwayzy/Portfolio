@@ -1474,4 +1474,7 @@ html[data-theme="dark"] .sz-num { background: rgba(255,255,255,.08); color: var(
   /* swatch keeps its 34px dot, the extra 10px is invisible tap area */
   .cvb-sw button { min-width: 44px; min-height: 44px; border: 5px solid transparent; background-clip: content-box; }
   .dl-lay, .cvb-save, .pc-ad { min-height: 44px; }
+  .co-sw button { min-height: 44px; }
+  /* background dots keep their 30px size, the padding is invisible tap area */
+  .co-bg button { min-width: 44px; min-height: 44px; padding: 7px; background-clip: content-box; }
 }
