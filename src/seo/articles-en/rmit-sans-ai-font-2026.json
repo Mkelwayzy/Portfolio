@@ -1,0 +1,85 @@
+{
+ "slug": "rmit-sans-ai-font-2026",
+ "title": "Sans AI: a font humans can read that turns into gibberish for scrapers",
+ "desc": "RMIT University in Melbourne has released a typeface that reads normally to people but leaves automated collectors with meaningless codes. A look at how it works and where it stops.",
+ "kw": "type design, Sans AI, RMIT, content protection, AI scraping, typography, accessibility",
+ "imgAlt": "Cover: a grid of small squares where half dissolve into scrambled blocks, referring to the Sans AI typeface",
+ "cat": "Type analysis",
+ "accent": "#b5121b",
+ "lead": "RMIT University in Melbourne has released a typeface called Sans AI that reads perfectly normally to the human eye, while the text an automated crawler collects from the page comes out as meaningless codes. The idea is simple to describe, hard to build and limited in effect, which is exactly why it is worth reading.",
+ "sections": [
+  {
+   "h": "How it works",
+   "p": [
+    "A writer drafts in any font, highlights the text in the project's Chrome extension, chooses \"obscure\", then pastes the result into a site that loads the Sans AI web font. Each character is swapped for a hidden code that changes every time it is used, and only the document's own copy of the font maps those codes back to the right letter shapes.",
+    "So a tool reading the raw text gets codes, while the browser rendering the font shows ordinary letters. The extension and the PDF converter run entirely on the user's machine, with no servers, accounts or uploads, according to the university.",
+    "The typeface was designed by Eino Korkala and Daniel Coull of Helsinki studio Public Letters, and draws on the IBM monospaced fonts that predated computers. It keeps Courier's character width, so line counts in screenplays and manuscripts do not change when a document is converted."
+   ]
+  },
+  {
+   "h": "Who it is for",
+   "p": [
+    "The project was built with TBWA Melbourne and the Australian Writers' Guild. Its main target is writers and screenwriters whose work is collected at scale without permission.",
+    "The font supports 395 characters, including the Indigenous Australian languages Pitjantjatjara, Yankunytjatjara and Yolŋu Matha. That detail is not decoration: protecting text in less widely spoken languages was a stated aim.",
+    "Professor Lisa Waller, associate dean of communication at RMIT, said the font \"isn't about rejecting AI\" and targets passive mass scraping. Claire Pullen of the Australian Writers' Guild said protecting Australian stories and cultural sovereignty is central to members."
+   ]
+  },
+  {
+   "h": "The limits: what it does not do",
+   "p": [
+    "The university lists the constraints itself. Systems that read text from images can still read the visible words, so the tool targets mass scraping rather than someone screenshotting a page. Updating a page does not remove copies bots have already scraped or archived.",
+    "More importantly, because the stored text is scrambled, copying, searching and automatic translation may break, and RMIT advises users to test those against their own tools. Designboom noted that accessibility tools relying on readable text may be affected too.",
+    "That is the core tension. A font that protects text from machines also protects it from screen readers, search engines and translation. It redistributes who can read the content rather than preventing reading outright."
+   ]
+  },
+  {
+   "h": "Context: not the first attempt",
+   "p": [
+    "In July, Amsterdam studio Seneda & Abrucio released ShieldFont, which swaps about a quarter of a page's words for other words of the same grammatical type; its makers also said it would not stop OCR or a determined scraper that downloads the font.",
+    "Before that, in 2018, RMIT released Sans Forgetica, designed to help students remember what they read. The university is building a tradition of using type as a behavioural tool, not only a reading tool.",
+    "The difference is that Sans AI works at the level of encoding inside the font itself, which is technically deeper than swapping words, and also more fragile against anyone who downloads the file and takes it apart."
+   ]
+  },
+  {
+   "h": "Analysis: design or policy?",
+   "p": [
+    "In substance the font is a policy position dressed as design. The public argument about training models on published work becomes, here, a tool an individual writer can use today, with no legislation and no waiting for platforms.",
+    "That gives the project more symbolic force than practical force. A tool that protects one article from one crawler is not a systemic fix, but it makes the position visible, and visibility is pressure on the companies doing the collecting.",
+    "From a type design angle, the idea is elegant: the font stops being only a way to display text and becomes a layer of control over who reads it. That direction is worth watching, because its natural end is fonts as part of the access fight.",
+    "The practical question for anyone running a site: can you afford to break machine translation and search inside your own text? For most news sites the answer is no, which will keep the tool's use narrow until a version separates protecting text from staying indexable."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Sans AI?",
+   "A typeface released by RMIT University in Melbourne that reads normally to humans but returns meaningless codes to automated collectors."
+  ],
+  [
+   "Who designed it?",
+   "Eino Korkala and Daniel Coull of Helsinki studio Public Letters, with TBWA Melbourne and the Australian Writers' Guild."
+  ],
+  [
+   "Does it stop all scraping?",
+   "No. Systems that read text from images can still read the words, and updating a page does not remove archived copies."
+  ],
+  [
+   "What about accessibility?",
+   "Tools that depend on readable text may be affected, along with copying, search and machine translation; RMIT advises testing them."
+  ],
+  [
+   "How many characters does it support?",
+   "395, including the Indigenous Australian languages Pitjantjatjara, Yankunytjatjara and Yolŋu Matha."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "MLQ.ai — RMIT's Sans AI font turns scraped web text into gibberish",
+   "u": "https://mlq.ai/news/rmits-sans-ai-font-turns-scraped-web-text-into-gibberish/"
+  },
+  {
+   "t": "Archyde — RMIT's Sans AI Font Hides Text From AI Scrapers While Remaining Readable to Humans",
+   "u": "https://www.archyde.com/rmits-sans-ai-font-hides-text-from-ai-scrapers-while-remaining-readable-to-humans/"
+  }
+ ]
+}

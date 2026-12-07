@@ -1,0 +1,77 @@
+{
+ "slug": "tetra-pak-tetra-reva-carton-2026",
+ "title": "A square yogurt carton: how Tetra Reva reshapes the dairy shelf",
+ "desc": "Tetra Pak has shown a square-bottomed paper carton for spoonable foods, claiming up to 57% more units per pallet. A look at the design, the numbers, and where it stops.",
+ "kw": "packaging design, Tetra Pak, Tetra Reva, sustainable packaging, industrial design",
+ "imgAlt": "Cover: square-bottomed cartons packed flush beside circles, referring to Tetra Reva",
+ "cat": "Packaging analysis",
+ "accent": "#1c6b5a",
+ "lead": "Tetra Pak has announced a square-bottomed paper carton called Tetra Reva, built for foods eaten with a spoon: yogurt, desserts and soft cheese. The point is not only the shape of the pack but what the shape means in a truck, in a warehouse and on a shelf. The published numbers deserve a careful read.",
+ "sections": [
+  {
+   "h": "What was announced",
+   "p": [
+    "The carton was shown at Pack Expo International and is, according to the company, the first paper-based package designed specifically for spoonable foods, a category covering thick, semi-solid or creamy products eaten with a spoon. Target applications include yogurt, desserts with fruit pieces, plant-based foods and soft or spreadable cheeses such as cottage cheese, ricotta and mascarpone.",
+    "The design uses a square base with rounded, spoon-friendly corners and a full-top opening with a pull-ring that opens the whole top so people can eat straight from the carton. Tetra Pak says the pull-ring differs from conventional foil lids, which are harder to open cleanly.",
+    "The flat surfaces offer more room for clear brand messaging than round containers, which matters directly to designers: a round pack wastes display space, a square one gives four flat faces."
+   ]
+  },
+  {
+   "h": "The numbers: two sources, two figures",
+   "p": [
+    "A discrepancy worth noting. Fast Company reported that a pallet of Tetra Reva cartons holds about 50% more packs than standard plastic pots and paper cups of a comparable size. Packaging Digest gave a higher figure: up to 57% more units per pallet.",
+    "The gap may come from the reference pack size or the calculation method, but the picture is clear: flat sides remove the gaps between packs on a pallet. Packaging Digest also reported that the carton is up to 93% renewable.",
+    "Raghu Chakravarthi, vice president of portfolio for Tetra Pak US and Canada, said plastic cups have been the industry standard for decades because they work with the particular filling and sealing challenges of spoonable foods, and that changing the format means the packaging has to work with the product, the filling process, hygiene requirements and the consumer experience at once."
+   ]
+  },
+  {
+   "h": "Analysis: where the real difficulty sits",
+   "p": [
+    "The design here is not a question of looks but of supply chain. Every gain in pallet density means fewer trucks and smaller warehouses, and that is what makes dairy companies absorb the cost of changing a whole filling line.",
+    "The bigger obstacle is not the carton but the lines. A plant built around a plastic pot has filling and sealing equipment designed for it; switching to paper needs new equipment, training and shelf-life testing. That is why Tetra Pak launched a companion filling system, and why this kind of innovation takes years.",
+    "Second, the environmental gain needs independent scrutiny. The 93% renewable figure concerns the package, not the whole system, and actual recycling depends on local infrastructure in each market. The numbers are accurate in context, not final verdicts.",
+    "Third, the design solves space and creates a new problem: consumers expect yogurt in a round tub. Changing that visual expectation is half the battle; the other half is persuading retailers to give a new shape shelf space."
+   ]
+  },
+  {
+   "h": "What this teaches packaging designers",
+   "p": [
+    "Start from the shape before the graphics. A square pack gives your brand four faces instead of one curved one, which changes how much a shopper can read in a second.",
+    "Then test the shape in the supply chain, not in the studio. What looks elegant on screen can fail in stacking or storage, and what looks plain on screen can be the best design in a warehouse.",
+    "Finally, give your numbers their context. \"57% more per pallet\" is a strong line, but its credibility depends on naming the reference pack and its size, which press material usually does not do."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Tetra Reva?",
+   "A square-bottomed paper carton announced by Tetra Pak for spoonable foods such as yogurt, desserts and soft cheese."
+  ],
+  [
+   "How much more fits on a pallet?",
+   "Fast Company reported about 50% more; Packaging Digest said up to 57% more units, a gap that may come from the reference pack and method."
+  ],
+  [
+   "What is new about the opening?",
+   "A full-top opening with a pull-ring that opens in one movement, instead of a conventional foil lid, so people can eat from the carton."
+  ],
+  [
+   "Is it recyclable?",
+   "Tetra Pak says it is up to 93% renewable; actual recycling depends on infrastructure in each market."
+  ],
+  [
+   "When does it launch?",
+   "It was shown at Pack Expo International, with no detailed commercial dates announced per market."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Fast Company — Your next yogurt could come in square packaging",
+   "u": "https://www.fastcompany.com/91650576/your-next-yogurt-could-come-in-square-packaging"
+  },
+  {
+   "t": "Packaging Digest — New Tetra Pak Reva Carton Squares Off Against Round Plastic Cups",
+   "u": "https://www.packagingdigest.com/food-beverage/new-tetra-pak-reva-carton-squares-off-against-round-plastic-cups"
+  }
+ ]
+}
