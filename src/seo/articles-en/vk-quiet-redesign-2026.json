@@ -1,0 +1,89 @@
+{
+ "slug": "vk-quiet-redesign-2026",
+ "title": "'Quiet design': how VK rebuilt its apps with squares instead of circles",
+ "desc": "VK and VK Video have shipped their biggest visual update in years: squares instead of circles, an interface that recedes while you read, one design system for both apps, and an opt-in with a way back. Its design director explains the thinking.",
+ "kw": "interface design, VK, quiet design, product design, design systems, user experience",
+ "imgAlt": "Cover: a grid of rounded squares fading in opacity, referring to the new VK design",
+ "cat": "Interface analysis",
+ "accent": "#0077ff",
+ "lead": "On 4 December VK and VK Video announced their biggest visual update in years. The first change looks trivial: circles became squares. What follows matters more: an interface that gets out of the way while you read, one design system across both apps, and an opt-in that lets you go back. The company's design director calls the approach quiet design.",
+ "sections": [
+  {
+   "h": "What changed in the interface",
+   "p": [
+    "Round shapes were replaced with squares, letting elements pack tighter so more posts, photos and videos fit on screen with larger previews. That is a decision about density before beauty: a square uses the space a circle throws away.",
+    "The interface is now adaptive: controls appear when needed and recede while someone is messaging or watching, and actions come with motion and haptic feedback when switching sections or reacting.",
+    "The two apps now run on a single design system, giving a consistent experience across platforms and faster updates. The profile became a media wall for photos and video, follow buttons appear on entry and hide while browsing, messages turned translucent with reactions on top, clips and stories fill the screen, and the VK Video player supports pinch-to-zoom."
+   ]
+  },
+  {
+   "h": "The rollout: opt-in, with a way back",
+   "p": [
+    "The updated apps are available for Android through RuStore, with an iOS link inside the installed app and the web version. The new interface is switched on by choice for now, and users can return to the previous design in settings.",
+    "That detail matters at a time when other companies impose changes with no choice, as Firefox is doing with its Nova design on 8 December. A temporary choice gives users time to adapt, lowers frustration, and hands the team real usage data.",
+    "But it creates the double-maintenance problem, the very argument companies use to force a new design. So the opt-in is a phase, not a policy, and the open question is when it closes."
+   ]
+  },
+  {
+   "h": "Quiet design, as the design director explains it",
+   "p": [
+    "In an interview with setters.media, Konstantin Zamurenko, design director for VK, VK Video and VK Music, says the problem is not that people are tired of technology in general but of the competition for their attention: if someone opens the app to read a post and buttons, notifications and text glitter around it, that is a real competition for attention, and it is exhausting.",
+    "He says the designer's job is to make the post the main thing on screen, and to make the action someone wants easy to find when they want it. In the profile, the photo moved from a small circle to half the first screen, because a small picture cannot convey someone's mood or a change of look.",
+    "He describes what he calls visual sugar: adding animation, graphics and game mechanics unrelated to why people came. That does not create an emotional bond, because people arrive to get something done. That is why navigation bars became translucent and blurred instead of covering photos and video."
+   ]
+  },
+  {
+   "h": "How they tested it",
+   "p": [
+    "Zamurenko lists three methods: perception, meaning the impression the product leaves; UX research, meaning how people use it and what confuses them; and product testing, meaning measuring what happens in real use. These answer different questions, he says, so they should be combined rather than chosen between.",
+    "He adds a practical point: even if all three look good, habit still matters. Someone who has used a product for years performs many actions automatically, so they need time to settle in and a way back if that is more comfortable for now.",
+    "That is the difference between good design and a good decision. The design may be measurably better, but an abrupt change makes the user feel something was taken rather than given."
+   ]
+  },
+  {
+   "h": "Analysis: what is worth carrying over",
+   "p": [
+    "First, the visual decision followed a product decision: the company says it is moving from a social network to social media, with content at the centre. Squares and density are not taste; they follow from that shift.",
+    "Second, one design system across two apps cuts development cost over time, which makes visual unity an economic decision as much as an aesthetic one.",
+    "Third, the opt-in with a way back is the smartest part of the case, and the opposite of what other products do. Its value depends on whether the team measures who reverts and why, and uses that before closing the door.",
+    "The bigger risk is that quiet design becomes an excuse for design with no character: a neutral interface that could belong to any app and that nobody remembers. An unmemorable interface can be comfortable, but it does not build a brand. That is the tension the next phase will settle."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What changed in VK's apps?",
+   "Square shapes instead of circles for more density, an adaptive interface that recedes while reading, a media-wall profile, and one design system for VK and VK Video."
+  ],
+  [
+   "Is the change mandatory?",
+   "No. The new interface is opt-in for now, and users can return to the previous design in settings."
+  ],
+  [
+   "Who is the design director?",
+   "Konstantin Zamurenko, design director for VK, VK Video and VK Music."
+  ],
+  [
+   "What is quiet design?",
+   "Reducing visual noise so content is the main thing on screen, with controls appearing only when needed."
+  ],
+  [
+   "How was it tested?",
+   "Three ways: perception, UX research, and product testing against metrics in real use."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "quokka.media — VK and VK Video updated their mobile app design",
+   "u": "https://quokka.media/novosti/internet-ekonomika/vkontakte-i-vk-video-obnovili-dizajn/"
+  },
+  {
+   "t": "setters.media — Interview with VK's design director on quiet design",
+   "u": "https://www.setters.media/post/konstantin-zamurenko-dizajn-vkontakte"
+  },
+  {
+   "t": "sovetreklama.org — VK and VK Video showed the new product design",
+   "u": "https://sovetreklama.org/2026/12/vkontakte-i-vk-video-pokazali-novyj-dizajn-produkta/"
+  }
+ ]
+}
