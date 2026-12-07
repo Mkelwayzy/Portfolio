@@ -1203,6 +1203,8 @@ html[dir="rtl"] .hub-cat { font-family: var(--tk-font); font-size: 12.5px; lette
 .sz-hint{font-size:.75rem;color:rgba(17,18,20,.55);margin:0;line-height:1.5}
 .sz-go{border:0;background:#b4542f;color:#fff;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
 .sz-go:disabled{opacity:.6;cursor:default}
+/* a disabled control must not advertise a click: these keep the pointer cursor otherwise */
+.sz-pick:disabled, .dl-tp:disabled, .co-sw button:disabled { cursor: default; }
 .sz-notice{font-size:.82rem;color:#a3352a;margin:0}
 .sz-results{display:grid;gap:10px}
 .sz-res{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center}
