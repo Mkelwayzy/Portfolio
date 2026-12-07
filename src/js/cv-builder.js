@@ -440,6 +440,41 @@
     a.href = u; a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 4000);
   }
+  /* pdf-lib builds each font's ToUnicode map from the shaped glyphs it draws, so text copied
+     out of the PDF comes back as presentation forms ("المهين" for "المهني"). Rewrite every map
+     so each entry points at the letters the reader actually typed. */
+  function hexToStr(h) { var s = ""; for (var i = 0; i + 4 <= h.length; i += 4) s += String.fromCharCode(parseInt(h.substr(i, 4), 16)); return s; }
+  function strToHex(s) { var o = ""; for (var i = 0; i < s.length; i++) o += ("0000" + s.charCodeAt(i).toString(16).toUpperCase()).slice(-4); return o; }
+  function inflate(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("deflate"))).text(); }
+  function deflateStr(txt) { return new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+  function fixToUnicode(bytes) {
+    if (!window.DecompressionStream || !window.CompressionStream) return Promise.resolve(bytes);
+    return PDFLib.PDFDocument.load(bytes).then(function (d) {
+      var jobs = [];
+      d.context.enumerateIndirectObjects().forEach(function (pair) {
+        var obj = pair[1];
+        if (!obj || !obj.dict || !obj.contents) return;
+        var filter = obj.dict.get(PDFLib.PDFName.of("Filter"));
+        if (!filter || String(filter).replace(/^\//, "") !== "FlateDecode") return;
+        jobs.push(inflate(obj.contents).then(function (txt) {
+          if (txt.indexOf("beginbfchar") < 0) return;
+          var out = txt.replace(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g, function (m, a, b) {
+            var u = hexToStr(b);
+            if (!u) return m;
+            u = u.normalize("NFKC");
+            if (u.length > 1 && /[\u0600-\u06FF]/.test(u)) u = u.split("").reverse().join("");
+            return "<" + a + "> <" + strToHex(u) + ">";
+          });
+          if (out === txt) return;
+          return deflateStr(out).then(function (raw) {
+            obj.contents = raw;
+            obj.dict.set(PDFLib.PDFName.of("Length"), PDFLib.PDFNumber.of(raw.length));
+          });
+        }).catch(function () {}));
+      });
+      return Promise.all(jobs).then(function () { return d.save(); });
+    }).catch(function () { return bytes; });
+  }
   function fname(ext) { var n = (S.p.name || "CV").trim().replace(/[\\\/:*?"<>|]+/g, "").replace(/\s+/g, "-").slice(0, 60) || "CV"; return (S.cl === "ar" ? "CV-" : "CV-") + n + "." + ext; }
   function busy(btn, p) {
     var t = btn.textContent; btn.disabled = true; btn.textContent = T_.building;
@@ -496,7 +531,7 @@
     root.querySelector("#cvbClear").onclick = function () { S = empty(S.cl, S.tpl, S.accent, S.accentCustom); dirty = true; try { localStorage.removeItem(KEY); } catch (e) {} setNote(T_.cleared); renderForm(); syncTop(); sched(); };
     root.querySelector("#cvbSave").onchange = function (e) { saveOn = e.target.checked; try { if (saveOn) { localStorage.setItem(KSAVE, "1"); localStorage.setItem(KEY, JSON.stringify(S)); } else { localStorage.removeItem(KSAVE); localStorage.removeItem(KEY); } } catch (x) {} };
     root.querySelector("#cvbZoom").onclick = function (e) { var z = root.classList.toggle("zoomed"); e.currentTarget.setAttribute("aria-pressed", z ? "true" : "false"); sched(); };
-    root.querySelector("#cvbPdf").onclick = function (e) { busy(e.currentTarget, buildPdf(S).then(function (b) { dl(b, fname("pdf"), "application/pdf"); })); };
+    root.querySelector("#cvbPdf").onclick = function (e) { busy(e.currentTarget, buildPdf(S).then(fixToUnicode).then(function (b) { dl(b, fname("pdf"), "application/pdf"); })); };
     root.querySelector("#cvbDocx").onclick = function (e) { busy(e.currentTarget, Promise.resolve().then(function () { dl(buildDocx(S), fname("docx"), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"); })); };
     window.addEventListener("resize", sched);
     loadFonts().then(function () { fontsReady = true; render(); }).catch(function () { fontsReady = true; render(); });
