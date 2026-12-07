@@ -1,0 +1,84 @@
+{
+ "slug": "love-money-different-brand-2026",
+ "title": "Four weeks to brand a company that markets to marketers: the story of Different",
+ "desc": "Melbourne studio Love + Money built a full identity for an AI marketing platform in four weeks: a mark built on the not-equal sign, a display serif, tonal colour worlds, and illustrations from a children's book artist.",
+ "kw": "visual identity, brand design, Different, Love and Money, typography, tech branding",
+ "imgAlt": "Cover: a serifed not-equal sign inside a frame, referring to the Different identity",
+ "cat": "Identity analysis",
+ "accent": "#d24b3e",
+ "lead": "Different is an AI marketing system founded by Ajeet Singh, who previously co-founded Nutanix and ThoughtSpot. When it decided to launch, Melbourne studio Love + Money had four weeks to build a whole identity, from strategy to illustration, before the first launch asset. The result is a rare look at how design decisions get made under time pressure.",
+ "sections": [
+  {
+   "h": "Constraints before design",
+   "p": [
+    "Founding marketer Utkarsh Yadav described the problem as selling marketing to marketers: \"Our audience judges a brand more critically than almost anyone, so it had to be exceptional.\" He joined six weeks before launch, found a refresh already underway that he was not happy with, and brought in a new studio weeks from the date.",
+    "The name was already set. The founders spent months on it, dropping Node and Decimal as too technical, and choosing Different because it is memorable and opens a question: what is different about you?",
+    "That detail matters: the studio did not choose the name. It was handed a word with no meaning and the job of giving it one, which is usually harder than naming from scratch, because the letters cannot change."
+   ]
+  },
+  {
+   "h": "How time zones were used",
+   "p": [
+    "Love + Money's North American team spent the first week with the company in San Jose to complete the strategy, then summarised each day's insights for the team in Australia, who could start visual work before North America woke up. The point, lead designer Zoe Hu explains, was that strategy and visual direction evolved at the same time rather than one after the other.",
+    "The second week was a creative sprint focused only on the applications needed for launch, not on a system meant to last years. That is a practical call: a complete identity system in four weeks is impossible, but building enough to launch and then extending it is not."
+   ]
+  },
+  {
+   "h": "The mark: a not-equal sign becomes a letter",
+   "p": [
+    "The shape did not come from a tech logo. The team tried minimal sans serif options that \"didn't feel, well, different in the tech space\", then turned to the not-equal sign. Hu says the symbol is \"a bit brutalist and difficult to refine\", but adding serifs made it elevated and ownable, and the fact that it could also become an F felt like \"a typographic gift\".",
+    "That move is the heart of the design: a mark that reads as a mathematical symbol and as a message at once, then folds into the wordmark. The company gets an icon that scales down to an app tile and an element that works inside text.",
+    "The hero typeface is Feature Display by Commercial Type, a balanced serif with a classic storybook feel, supported by Pangram Pangram's PP Neue Montreal. Colour is organised into tonal worlds: in the red world, only shades of red, which allows a vibrant palette that still feels considered."
+   ]
+  },
+  {
+   "h": "Illustration: when the artist said yes",
+   "p": [
+    "The Worlds Apart idea needed pictures, and the reference was the work of Chris Wormell, an English printmaker known for illustrated children's books. The team was not sure they could secure an illustrator at short notice, so they developed a backup direction without illustration. Then he was available.",
+    "Wormell delivered three scenes: a hot-air balloon over red mountains, a figure in a tree with a treehouse, and a figure at a cafe table overlooking a city. Because of the turnaround they were made digitally while keeping his wood engraving and linocut style, with black-and-white sketches first so compositions could be reviewed.",
+    "Yadav describes their effect: \"They ground the whole brand: small teams exploring huge worlds, with no words needed.\""
+   ]
+  },
+  {
+   "h": "Analysis: is four weeks a strength or a risk?",
+   "p": [
+    "The speed was not improvisation, it was compressed decision-making. The team cut everything that would not appear at launch, and that is why the result works: an identity that functions in video, on the site, in social and in internal decks, rather than a theoretical system with no application.",
+    "But speed has a cost that shows later. Systems built in four weeks usually need documentation after launch, or application drifts into guesswork. The studio itself says the identity is now guiding a visual refresh of the product, which means the work is not finished.",
+    "The main lesson for anyone branding a tech company: a mark that has to read at 32 pixels, in a deck and in video needs one strong idea, not a set of ideas. Here the idea was the not-equal sign, and everything else served it.",
+    "The second lesson is that illustration is not decoration. Three scenes gave the company a visual world that is easy to remember in a market full of near-identical screens and dashboards."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed Different's identity?",
+   "Melbourne studio Love + Money, from strategy through identity and illustration, in about four weeks before launch."
+  ],
+  [
+   "What is the brand idea?",
+   "A serifed not-equal sign that works as a standalone mark and stands in for an F inside the wordmark."
+  ],
+  [
+   "Which typefaces are used?",
+   "Feature Display by Commercial Type as the hero, with PP Neue Montreal by Pangram Pangram for supporting copy."
+  ],
+  [
+   "Who made the illustrations?",
+   "English printmaker and illustrator Chris Wormell, in three scenes made digitally while keeping his printmaking style."
+  ],
+  [
+   "Who founded the company?",
+   "Ajeet Singh, who previously co-founded Nutanix and ThoughtSpot, and leads Different as CEO."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity — Love + Money had four weeks to brand AI marketing system Different",
+   "u": "https://the-brandidentity.com/project/love-money-had-four-weeks-to-brand-ai-marketing-system-different"
+  },
+  {
+   "t": "Different — Introducing Different",
+   "u": "https://www.different.ai/blog/introducing-different"
+  }
+ ]
+}

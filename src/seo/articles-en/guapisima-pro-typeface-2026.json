@@ -1,0 +1,76 @@
+{
+ "slug": "guapisima-pro-typeface-2026",
+ "title": "Guapísima Pro: a heavy baroque face that rereads eighteenth-century Spanish type",
+ "desc": "Romanian designer Sebastian Boroș has released a heavy display typeface drawn from a 1787 Madrid specimen, in two optical sizes with support for more than 350 languages, as the first release from his new foundry.",
+ "kw": "type design, Guapisima Pro, display serif, typography, Abecedarium foundry, type history",
+ "imgAlt": "Cover: a heavy serif G on a dark ground",
+ "cat": "Type analysis",
+ "accent": "#8a1c3b",
+ "lead": "Two years ago Sebastian Boroș was working on a digital revival of the types of the Spanish punch cutter Gerónimo Antonio Gil, and kept returning to one size in the 1787 specimen of the Royal Library in Madrid: the Canon Chico. Guapísima Pro grew out of that side glance: a heavy display face that reads the past and dresses it in the present.",
+ "sections": [
+  {
+   "h": "The idea: two versions from one source",
+   "p": [
+    "Boroș was studying in Dr Frank Blokland's expert class at the Plantin Institute in Antwerp, and his project was a faithful revival of Gil's types. But the Canon Chico kept asking for a second take: a contemporary adaptation in a black weight, emphasising the pronounced pen angle of its lowercase and dropping some antiquated features.",
+    "He started sketching it as a side project alongside the revival, and it quickly got serious. He describes enjoying a long game of ping-pong between faithful revival and exaggerated interpretation. Two years later Guapísima Pro is out, and the faithful revival itself, Hispanica, follows in 2027.",
+    "The order is worth noting: the free interpretation shipped before the faithful one, because it could reach a market that wants heavy display type now."
+   ]
+  },
+  {
+   "h": "What is in the font",
+   "p": [
+    "Boroș describes it as \"Caslon Graphique on steroids, with a dash of eighteenth-century Spanish baroque\": vertical and oblique contrast, tight-but-not-touching spacing, and a full wardrobe of typographic niceties.",
+    "It comes in two optical sizes, Black for big titles and Black Strong for smaller ones, which pair as title and subtitle and give logos more flexibility. It supports more than 350 Latin-script languages.",
+    "It includes several sets of figures, old-style, lining, small caps and tabular, plus superiors, inferiors, numerators, denominators and fractions. Small caps are there to tame screaming acronyms in titles, a detail anyone who has set a magazine or an annual report will recognise."
+   ]
+  },
+  {
+   "h": "Why this kind of type is coming back",
+   "p": [
+    "Heavy display faces now live in places eighteenth-century designers never considered: book covers, product cards, magazine mastheads, and social posts built around one large word.",
+    "That explains the renewed appetite for baroque display letters. In a small space on a screen, a word needs weight and contrast to be seen at all; a delicate face disappears, a heavy one survives.",
+    "The risk is that the genre becomes a universal answer: every brand wants drama, and the market fills with heavy display faces that look alike. What helps here is a named, documented source, which gives the face a character you can defend rather than mere added weight."
+   ]
+  },
+  {
+   "h": "Analysis: the value of a revival that is not one",
+   "p": [
+    "The most useful thing about the project is that it shows the difference between a revival and an interpretation. A revival aims to carry the shape across; an interpretation uses the source as a starting point and decides what to keep and what to change. Here the two live side by side, which makes comparison possible later.",
+    "In practice it means the new foundry, Abecedarium, which Boroș runs with his wife Alexandra, builds its identity on documentation rather than taste alone. The sources are stated: the 1787 specimen, and the Complutense University Library copy digitised by Google.",
+    "For anyone working in Arabic type, the lesson is the method rather than the shape: pick a specific historical source, build a contemporary version from it, then publish the faithful revival after, a sequence that gives a typeface a depth that faces made from nothing struggle to match."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Guapísima Pro?",
+   "A heavy display typeface by Sebastian Boroș, drawn from the Canon Chico size in a 1787 Madrid specimen."
+  ],
+  [
+   "How many optical sizes?",
+   "Two: Black for big titles and Black Strong for smaller ones."
+  ],
+  [
+   "How many languages?",
+   "More than 350 Latin-script languages."
+  ],
+  [
+   "How does it relate to Hispanica?",
+   "Hispanica is the faithful revival of Gil's types, due in 2027; Guapísima is a free contemporary take on the same source."
+  ],
+  [
+   "Where is it meant to be used?",
+   "Titles, book covers, magazines, logos, packaging, posters and social posts."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Graphic Art News — Guapísima Pro: A Neo-Baroque Typeface by Sebastian Boroș",
+   "u": "https://graphicart-news.com/guapisima-pro-typeface-sebastian-boros/"
+  },
+  {
+   "t": "Guapísima — official typeface site (Abecedarium)",
+   "u": "https://guapisima.eu"
+  }
+ ]
+}

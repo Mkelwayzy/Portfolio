@@ -1,0 +1,77 @@
+{
+ "slug": "firefox-nova-mandatory-2026",
+ "title": "Firefox closes the door: the Nova design becomes mandatory on 8 December",
+ "desc": "Mozilla is ending the opt-out. With Firefox 162 the Nova look becomes the browser's only interface and the revert setting goes. A read on the decision and the reaction.",
+ "kw": "interface design, Firefox, Nova, Mozilla, product design, user experience",
+ "imgAlt": "Cover: rounded tabs stacked on a dark ground, referring to the Nova design",
+ "cat": "Interface analysis",
+ "accent": "#ff7139",
+ "lead": "On 8 December Firefox 162 ships, and with it an option that has existed since late September disappears: going back to the old interface. The Nova design becomes the browser's only look, and the opt-out setting in about:config is removed. The decision is worth reading because it shows how a software company handles a design its users know well and some of them dislike.",
+ "sections": [
+  {
+   "h": "What actually changes",
+   "p": [
+    "Nova began rolling out with Firefox 157 on 29 September, according to Mozilla's post on the Mozilla Connect forum. Since then users could return to the previous design through a setting in about:config.",
+    "Firefox 162 ends that: Nova becomes the default and only interface, and the settings that allowed a revert are removed. Mozilla says the reason is to ensure Firefox \"performs as designed\", and that the rollout is complete.",
+    "The visual changes themselves include softer tabs with rounded corners, redrawn icons that hold up in light and dark themes, rebalanced spacing, a refreshed palette with a subtle glow on the active tab and deeper purples, a new theme picker, a space to pin shortcuts on the home screen, and a Compact Mode for people who want more content and less chrome."
+   ]
+  },
+  {
+   "h": "Why the design is being locked",
+   "p": [
+    "The stated reason is engineering: maintaining two complete interfaces is expensive. Every new feature has to be built and tested twice, every bug report triaged against two layouts, every extension compatibility check multiplied.",
+    "That logic is easy to follow, but it does not answer the user's question: why not a simple switch in Settings instead of a hidden about:config preference? Mozilla partly answered with substitutes: a Classic themes section added in version 161 offers flat colours without gradients, one of them mimicking the older grey Proton design.",
+    "Other fixes came from feedback: a one-click Fire button to clear history, the return of a side indicator for container tabs in vertical mode, and full support for Compact Mode. But the biggest complaint, the heavy use of rounded corners, is not addressed."
+   ]
+  },
+  {
+   "h": "The reaction: what users say",
+   "p": [
+    "Neowin and other outlets documented clear frustration in Mozilla's forums, from users who prefer the older, denser look to those saying they may move to a fork or another browser.",
+    "The recurring question: why not give users a switch in the regular settings, instead of leaving them to userChrome.css modifications to recover part of the old appearance?",
+    "That is a design point worth taking seriously. Someone who can edit about:config is not the average user, but the existence of the option signalled respect for preference, and removing it reads as the opposite even if the decision began as an engineering one."
+   ]
+  },
+  {
+   "h": "Analysis: visual unity against variety",
+   "p": [
+    "The decision puts Mozilla on the same path as Chrome and Edge, which have shipped interface changes users cannot switch off for years. The irony is that Firefox built part of its reputation on giving users more control than that.",
+    "Unity has real benefits: one design system means consistency between light and dark, and fewer edge cases that produce visual bugs. An interface serving millions cannot be an individual experiment.",
+    "The risk is losing the differentiator: anyone who wants a Chrome-like interface can install Chrome. A design that resembles the competitor may attract a new user, but it gives the existing one no reason to stay.",
+    "The practical lesson for anyone designing a product with a long-standing audience: if you are removing the way back, give the upset part of that audience a real alternative inside the product, not just colour themes. Mozilla did part of that; whether it is enough is the open question."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What happens on 8 December?",
+   "Firefox 162 ships and the Nova design becomes the only interface, with the revert setting removed."
+  ],
+  [
+   "When did Nova start rolling out?",
+   "With Firefox 157 on 29 September 2026, with a temporary way back."
+  ],
+  [
+   "What is new in Nova?",
+   "Rounded tabs, redrawn icons, rebalanced spacing, a new palette, a theme picker and a Compact Mode."
+  ],
+  [
+   "Can the old look be restored?",
+   "Not officially. Classic themes bring back some older colours, but the layout stays Nova."
+  ],
+  [
+   "Why did Mozilla decide this?",
+   "The company says the rollout is complete and it wants Firefox to perform as designed, and that maintaining two interfaces costs more."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Tech or Coffee — Firefox's Nova Redesign Becomes Permanent on December 8",
+   "u": "https://techorcoffee.com/blog/firefox-s-nova-redesign-becomes-permanent-on-december-8"
+  },
+  {
+   "t": "Neowin — Mozilla making Firefox's new Nova redesign mandatory by removing opt-out",
+   "u": "https://www.neowin.net/news/mozilla-making-firefoxs-new-nova-redesign-mandatory-by-removing-opt-out/"
+  }
+ ]
+}
