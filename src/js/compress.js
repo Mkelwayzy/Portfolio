@@ -175,7 +175,10 @@
           /* Never hand back a bigger file: keep the original when no resize was asked
              for, the format is unchanged and the re-encode is not smaller. */
           var underTarget = !!maxKB && it.file.size <= maxKB * 1024;
-          var keep = sameType && !resized && (underTarget || r.blob.size >= it.file.size);
+          /* At or under the target with no resize asked for: hand back the original bytes
+             untouched, whatever output format is picked, so a file that was already
+             exported once does not lose a generation for nothing. */
+          var keep = !resized && (underTarget || (sameType && r.blob.size >= it.file.size));
           it.out = keep ? {
             name: it.file.name, blob: it.file, size: it.file.size,
             w: d.w, h: d.h, fits: true, keep: underTarget ? 1 : 2
