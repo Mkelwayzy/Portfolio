@@ -215,3 +215,7 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
   main .bc a { display: inline-flex; align-items: center; min-height: 44px; }
   footer.f .fb a.logo, footer.f .fc a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Tools hub: the filter and the install button set [hidden], but these elements carry their own display rule, which beats the hidden attribute. Without this, the category chips and the search box filter nothing on screen. */
+.hub-cat[hidden], .tcard[hidden], #hubCards[hidden], #hubInstall[hidden],
+#hub[hidden], #hubBack[hidden], #hubMine[hidden], .hub-empty[hidden] { display: none !important; }
