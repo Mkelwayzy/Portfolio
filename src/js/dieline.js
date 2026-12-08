@@ -204,6 +204,11 @@
     var p = g.panels.filter(function (q) { return q.id === pid; })[0]; if (!p) return;
     var f = fillRect(g, p); it.x = r2(f.x); it.y = r2(f.y); it.w = r2(f.w); it.h = r2(f.h); it.fit = "cover";
   }
+  function panelOf(g, it) {
+    var cx = it.x + it.w / 2, cy = it.y + it.h / 2, i, p;
+    for (i = 0; i < g.panels.length; i++) { p = g.panels[i]; if (cx >= p.x && cx <= p.x + p.w && cy >= p.y && cy <= p.y + p.h) return p.id; }
+    return "";
+  }
   function placeCenter(g, it, pid) {
     var p = g.panels.filter(function (q) { return q.id === pid; })[0]; if (!p) return;
     var m = num(S.margin, 0);
@@ -900,6 +905,10 @@
     top.appendChild(rm); c.appendChild(top);
     var pr = el("div", "sz-row"); pr.appendChild(el("span", "sz-lbl", T.panel));
     var sel = el("select", "sz-sel"); g.panels.forEach(function (p) { var o = el("option", "", p.name); o.value = p.id; sel.appendChild(o); });
+    /* Show the panel the artwork actually sits on, not the first panel in the list, so
+       fill and centre act where the designer can see the art. */
+    function syncPanel() { var id = panelOf(geometry(), it); if (id) sel.value = id; }
+    syncPanel();
     pr.appendChild(sel); c.appendChild(pr);
     var ar = el("div", "sz-row");
     var b1 = el("button", "pc-mini", T.fill); b1.type = "button"; b1.addEventListener("click", function () { placeFill(geometry(), it, sel.value); sync(); });
@@ -910,7 +919,7 @@
     [["x", T.x], ["y", T.y], ["w", T.bw], ["h", T.bh]].forEach(function (k) {
       var l = el("label", "dl-f"); l.appendChild(el("span", "", k[1]));
       var i = document.createElement("input"); i.className = "sz-num"; i.setAttribute("inputmode", "decimal"); i.setAttribute("dir", "ltr"); i.value = it[k[0]];
-      i.addEventListener("input", function () { var v = parseFloat(clean(i.value)); if (isFinite(v) && (k[0] === "x" || k[0] === "y" || v > 0)) { it[k[0]] = v; refresh(); } });
+      i.addEventListener("input", function () { var v = parseFloat(clean(i.value)); if (isFinite(v) && (k[0] === "x" || k[0] === "y" || v > 0)) { it[k[0]] = v; syncPanel(); refresh(); } });
       inputs[k[0]] = i; l.appendChild(i); grid.appendChild(l);
     });
     c.appendChild(grid);
@@ -926,7 +935,7 @@
       nr.appendChild(b);
     });
     c.appendChild(nr);
-    function sync() { ["x", "y", "w", "h"].forEach(function (k) { inputs[k].value = it[k]; }); refresh(); }
+    function sync() { ["x", "y", "w", "h"].forEach(function (k) { inputs[k].value = it[k]; }); syncPanel(); refresh(); }
     return c;
   }
 
