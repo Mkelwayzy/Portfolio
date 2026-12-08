@@ -1,0 +1,78 @@
+{
+ "slug": "chatgpt-mobile-redesign-2026",
+ "title": "ChatGPT's mobile redesign: simplification that annoyed its users",
+ "desc": "OpenAI has redesigned the ChatGPT mobile app: a customisable tab bar, and the New chat button moved into a menu. The result is a wave of complaints, and the loss of the way back to the old interface.",
+ "kw": "interface design, ChatGPT, OpenAI, user experience, app design, product design",
+ "imgAlt": "Cover: a simplified bottom tab bar with three squares and a more menu",
+ "cat": "Interface analysis",
+ "accent": "#10a37f",
+ "lead": "OpenAI shipped a new design for the ChatGPT mobile app aimed at making its newer features easier to reach. A week into the wider rollout it is clear that part of the audience reads it as complication rather than simplification: the New chat button moved into a menu, projects mixed into the main history, and the way back to the old interface disappeared.",
+ "sections": [
+  {
+   "h": "What changed",
+   "p": [
+    "The centrepiece is a customisable bottom tab bar: users pin the features they actually use by long-pressing an item and choosing Pin to tab bar. The app is available to Plus, Pro and Business subscribers on iPhone and Android.",
+    "But the simplest task took a hit, according to Android Authority: the New chat button was removed from the top right and moved into the three-dot menu. There are alternatives, including double-tapping the Home tab, but they are not obvious to everyone.",
+    "In a poll the site ran, 50% of respondents said they hate it and switched back to the old design, against 17% who like it and 20% who find it acceptable but need to get used to it."
+   ]
+  },
+  {
+   "h": "The most common complaints",
+   "p": [
+    "Users of Projects say project conversations now appear in the regular chat history with no way to exclude them, and that reaching Projects takes extra taps unless they pin it to the bar.",
+    "On customisation, some users can no longer change accent colours, others report inconsistent colours between ChatGPT and Dots, and project icons lost their individual colours, making them harder to tell apart at a glance.",
+    "Some issues look like bugs rather than decisions: the app reverting to GPT-6.2 Instant despite a manual selection, and users stuck in Work mode without access to regular or temporary conversations.",
+    "Most telling, OpenAI initially offered a way back to the classic interface. After last week's update, that toggle is gone."
+   ]
+  },
+  {
+   "h": "How the company responded",
+   "p": [
+    "OpenAI's Justin Bleuel acknowledged the complaints on X, demonstrated three less obvious ways to start a fresh chat, and asked users whether those were starting to feel natural or whether they still wanted the explicit entry point. When a user suggested restoring the button, he hinted it may come back.",
+    "A support representative said suggestions to restore coloured project icons and add a filter separating ChatGPT and Codex history would be passed along, but gave no timeline.",
+    "That response is typical of AI products: ship fast, then adjust under pressure. The open question is whether that pattern holds for a product millions use daily for real work."
+   ]
+  },
+  {
+   "h": "Analysis: simplifying is not removing",
+   "p": [
+    "The conceptual error is confusing fewer elements with fewer steps. Removing a button does not simplify anything if it adds a step to the app's most repeated task. Real simplification measures actions to the outcome, not icons on the screen.",
+    "The second error is removing the way back before the new interface matured. The temporary toggle was both a data-gathering tool and a release valve; removing it a week later turns a proposal into an imposition.",
+    "This case completes a pattern from this week: Firefox is forcing its Nova design on 8 December, while VK shipped its redesign as an opt-in with a way back. The difference between the three is not the beauty of the interface but who owns the decision to change, and when.",
+    "The practical lesson: every element you delete needs a replacement with the same number of taps, and every wide rollout should stay reversible until the metrics show the change serves the user's first task, not the team's."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is new in the ChatGPT mobile design?",
+   "A customisable bottom tab bar, reorganised access to features, and the New chat button moved into the three-dot menu."
+  ],
+  [
+   "Who gets it?",
+   "Plus, Pro and Business subscribers on iPhone and Android, via the New ChatGPT design switch in Settings."
+  ],
+  [
+   "What are the main complaints?",
+   "Harder to start a new chat, project conversations mixed into history, and lost accent colours and project icon colours."
+  ],
+  [
+   "Can users go back to the old design?",
+   "There is no official option left; it was available and was removed after last week's update."
+  ],
+  [
+   "Did OpenAI respond?",
+   "Yes. One staff member acknowledged the feedback and offered to pass along suggestions for coloured icons and a history filter, with no timeline."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Android Authority — ChatGPT's redesigned mobile app is frustrating some users",
+   "u": "https://www.androidauthority.com/chatgpt-mobile-redesign-user-complaints-3743460/"
+  },
+  {
+   "t": "TechRadar — ChatGPT just redesigned its mobile app: 5 tips",
+   "u": "https://www.techradar.com/ai-platforms-assistants/chatgpt-just-redesigned-its-mobile-app-here-are-5-tips-to-help-you-get-the-most-out-of-it"
+  }
+ ]
+}
