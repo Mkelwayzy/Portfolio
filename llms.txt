@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [Jazzercise rewrites its brand to escape the leotard era](https://mkelwayzy.vercel.app/en/articles/jazzercise-brand-transformation-2026.html): Jazzercise has unveiled a full brand transformation from the Atlanta indie Super Nice: new positioning on four pillars, the tagline Believe 
 - [Casa Macha's logo was made by pouring chilli oil onto a desk](https://mkelwayzy.vercel.app/en/articles/casa-macha-chilli-oil-logo-2026.html): Saint-Urbain built the identity for a new salsa macha brand out of the sauce itself: a wordmark poured in chilli oil, a chupacabra with a sp
 - [Aquafin's new identity turns wastewater into ripples, and hides the roadworks](https://mkelwayzy.vercel.app/en/articles/aquafin-identity-skinn-2026.html): SKINN has unified Flanders' water treatment operator under one identity: concentric ripples in indigo and magenta, the tagline Zuivere impac
 - [Shimamura drops Fashion Center from its logo and adds an S for the world](https://mkelwayzy.vercel.app/en/articles/shimamura-new-logo-2026.html): Shimamura has a new logo: the hiragana name and brand colour stay, a Latin SHIMAMURA and an S symbol join them, and the words Fashion Center
@@ -65,9 +66,9 @@
 - [Sans AI: a typeface that tries to be unreadable to machines](https://mkelwayzy.vercel.app/en/articles/sans-ai-font-anti-scraping-rmit-2026.html): Researchers at RMIT, with the Australian Writers' Guild and TBWA, have released a font that reads normally to people and as noise to scraper
 - [Thredy: building a floss brand out of a matchbox and a star](https://mkelwayzy.vercel.app/en/articles/thredy-unfound-studio-floss-identity-2026.html): Unfound Studio built Thredy's identity around a behavioural problem: bold pink, a star instead of a tooth, and a matchbox pack made to be ca
 - [Dragon Rouge drops the dragon for an egg: an agency identity built on one idea](https://mkelwayzy.vercel.app/en/articles/dragon-rouge-born-from-fire-identity-2026.html): Dragon Rouge has a new global identity and positioning under the platform Born From Fire: an egg instead of a dragon, and an intelligent bra
-- [Tomica changes its logo after 43 years: a Japanese character turned 90 degrees](https://mkelwayzy.vercel.app/en/articles/tomica-global-logo-43-years-2026.html): Takara Tomy has unveiled a unified global logo for Tomica: the katakana character for to rotated 90 degrees into a T, one mark replacing thr
 
 ## Arabic articles and posts
+- [«جازرسايز» تعيد كتابة علامتها هرباً من زمن اللباس الضيّق](https://mkelwayzy.vercel.app/articles/jazzercise-brand-transformation-2026.html): «جازرسايز» كشفت تحولاً كاملاً في علامتها مع وكالة «سوبر نايس» في أتلانتا: تموضع جديد على أربع ركائز، وشعار نصي «Believe in You»، وتصوير جريء
 - [شعار «كاسا ماتشا» رُسم بسكب زيت الفلفل الحار على الطاولة](https://mkelwayzy.vercel.app/articles/casa-macha-chilli-oil-logo-2026.html): استوديو «سانت أوربان» بنى هوية علامة «سالسا ماتشا» الجديدة من الصلصة نفسها: اسم مسكوب بزيت الفلفل، وشخصية «تشوباكابرا» تحمل ملعقة، وملصقات ص
 - [«أكوافين» هوية جديدة تحوّل مياه الصرف إلى تموّجات وتخفي ورش الطرق](https://mkelwayzy.vercel.app/articles/aquafin-identity-skinn-2026.html): وكالة «سكين» وحّدت هوية «أكوافين» لمعالجة المياه في فلاندرز: تموّجات متحدة المركز بالأرجواني والنيلي، وشعار نصي «Zuivere impact»، وتصوير جدي
 - [«شيمامورا» تحذف «فاشون سنتر» من شعارها وتضيف حرف S للعالم](https://mkelwayzy.vercel.app/articles/shimamura-new-logo-2026.html): شعار جديد لسلسلة «شيمامورا» اليابانية: الاسم بالهيراغانا ولون العلامة يبقيان، ويضاف إليهما الاسم بالحروف اللاتينية ورمز مبني على حرف S، بينم
@@ -107,4 +108,3 @@
 - [خط «Sans AI»: طباعة تحاول أن تكون غير مقروءة للآلات](https://mkelwayzy.vercel.app/articles/sans-ai-font-anti-scraping-rmit-2026.html): باحثون في RMIT مع نقابة الكتاب الأستراليين وTBWA يطلقون خطاً يجعل النص مقروءاً للبشر ونصاً عشوائياً عند نسخه آلياً، مع امتداد كروم وأداة PDF
 - [ثريدي: كيف تُبنى هوية خيط أسنان على شكل علبة ثقاب ونجمة](https://mkelwayzy.vercel.app/articles/thredy-unfound-studio-floss-identity-2026.html): ستوديو Unfound يبني هوية ثريدي لخيط الأسنان: وردي جريء، رمز نجمة بدل السنّ، وعلبة بشكل علبة ثقاب تُحمل في الجيب وتُشارك بعد الأكل.
 - [دراغون روج تترك التنين وتختار البيضة: هوية وكالة تُبنى حول فكرة واحدة](https://mkelwayzy.vercel.app/articles/dragon-rouge-born-from-fire-identity-2026.html): وكالة دراغون روج تغيّر هويتها وتموضعها عالمياً تحت منصة «Born From Fire»: بيضة بدل التنين، ونظام علامات «ذكي» موجّه للناس والذكاء الاصطناعي 
-- [توميكا تغيّر شعارها بعد 43 عاماً: حرف ياباني يُدار 90 درجة ليصبح T](https://mkelwayzy.vercel.app/articles/tomica-global-logo-43-years-2026.html): تاكارا تومي تكشف شعاراً عالمياً موحّداً لتوميكا: حرف «ト» الكاتاكانا مُداراً 90 درجة، وشعار واحد بدل ثلاثة أنظمة كتابة، وتطبيق من مارس 2027.
