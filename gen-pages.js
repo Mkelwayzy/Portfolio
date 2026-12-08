@@ -863,7 +863,9 @@ self.addEventListener("fetch", (e) => {
 const KEY = fs.existsSync("indexnow.key") ? fs.readFileSync("indexnow.key", "utf8").trim() : "";
 const hre = (u) => { const m = u.match(/^\/(ar|en)\/(services\/[^/]+\/)?$/); return m; };
 const lmf = (d) => { const m = String(d || "").match(/^\d{4}-\d{2}-\d{2}/); return m ? `<lastmod>${m[0]}</lastmod>` : ""; };
-const xml = urls.map((u) => {
+const REDIR_SRC = (() => { try { return new Set((JSON.parse(fs.readFileSync("vercel.json", "utf8")).redirects || []).map((r) => r.source)); } catch (e) { return new Set(); } })();
+const liveUrls = urls.filter((u) => { try { return !REDIR_SRC.has(new URL(u.loc).pathname); } catch (e) { return true; } });
+const xml = liveUrls.map((u) => {
   let alt = "";
   const m = u.loc.match(/\/(ar|en)\/(services\/[^/]+\/)?$/);
   if (m) alt = ["ar", "en"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${m[2] || ""}"/>`).join("");

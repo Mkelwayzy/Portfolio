@@ -78,6 +78,46 @@
       "source": "/en/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
       "destination": "/en/articles/prada-group-1913-group-corporate-rename-2026.html",
       "statusCode": 301
+    },
+    {
+      "source": "/articles/aravel-group-air-france-klm-rename-2026.html",
+      "destination": "/articles/air-france-klm-aravel-group-identity-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/articles/aravel-group-air-france-klm-rename-2026.html",
+      "destination": "/en/articles/air-france-klm-aravel-group-identity-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/rmit-sans-ai-font-2026.html",
+      "destination": "/articles/sans-ai-font-anti-scraping-rmit-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/articles/rmit-sans-ai-font-2026.html",
+      "destination": "/en/articles/sans-ai-font-anti-scraping-rmit-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/credit-mutuel-logo-2026.html",
+      "destination": "/articles/credit-mutuel-new-identity-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/articles/credit-mutuel-logo-2026.html",
+      "destination": "/en/articles/credit-mutuel-new-identity-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/sainsbury-museum-identity-north-design-2026.html",
+      "destination": "/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/articles/sainsbury-museum-identity-north-design-2026.html",
+      "destination": "/en/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
+      "statusCode": 301
     }
   ]
 }
