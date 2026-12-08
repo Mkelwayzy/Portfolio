@@ -1,0 +1,84 @@
+{
+ "slug": "woolf-dalton-maag-typeface-2026",
+ "title": "Woolf: Dalton Maag fuses Cooper Black's softness with blackletter's split serifs",
+ "desc": "Dalton Maag has released Woolf, a single-weight display face by Robert Pratley that pairs 1970s rounded strokes with historic blackletter details: forked serifs on b and k, pointed descenders, and a double-dashed hyphen.",
+ "kw": "typeface design, Dalton Maag, Woolf, display typeface, blackletter, Cooper Black, typography",
+ "imgAlt": "Cover: a heavy lowercase b with a wide rounded bowl and a split serif at the top of the stem",
+ "cat": "Type review",
+ "accent": "#8c1c13",
+ "lead": "Dalton Maag has released Woolf, a display typeface by Robert Pratley that sets out to hold two opposite traditions in one letterform: the swollen, disco-era weight of Cooper Black and the cloistered solemnity of a historic blackletter. It ships in a single Black weight, supports the Latin script across more than 780 languages, and makes its argument at headline size.",
+ "sections": [
+  {
+   "h": "What was released",
+   "p": [
+    "Woolf is a heavy display family from Dalton Maag, designed and developed in 2026 by Robert Pratley. It comes in one weight, Black, with Latin support for over 780 languages.",
+    "The foundry describes the idea as a mash-up of two typographic extremes: on one side the 1970s disco of Cooper Black, on the other the cloistered solemnity of a historic blackletter. The specimen is a working tester, so you can type into the page and see your own words set in the face."
+   ]
+  },
+  {
+   "h": "Where the two traditions meet",
+   "p": [
+    "The clearest evidence sits at the tops of the lowercase b and k, where the ascending stroke ends in a split serif, as if a pen nib had been drawn twice. The uppercase P keeps Cooper's thick body and rounds off smoothly at the corners. Descenders, as in j, finish in a sharp point instead of a soft curve.",
+    "The feature list reads like a checklist of the collision: soft serifs, calligraphy-inspired shaping, rounded corners, pointed descenders, bifurcated ascender serifs, playful punctuation, case-sensitive forms, fractions, ordinals and superscripts, plus a historical double-dashed hyphen that turns up in the foundry's hi-fi sample."
+   ]
+  },
+  {
+   "h": "Why one weight can be enough",
+   "p": [
+    "A face built for headlines does not need a family around it. With no light or bold to lean on, hierarchy has to come from size, spacing and the colour of the page, which is how posters, covers and packaging are usually built anyway.",
+    "It also matches how display type is bought now: a narrow, opinionated family licensed for headlines while body text stays in a neutral workhorse. The trade-off is the same as the appeal. A face this loud dates fast and turns into costume when the subject cannot carry it."
+   ]
+  },
+  {
+   "h": "Reading it against the season",
+   "p": [
+    "Woolf follows a recognisable pattern in current type releases: take a familiar historical model, then break one of its rules in a way that can be said in a single sentence. Cooper Black and blackletter are both instantly nameable, which matters when a typeface has to be chosen in a meeting and explained to someone who is not a typographer.",
+    "Analysis: the discipline is what makes it usable. The forked serifs are held to the tops of ascenders, punctuation keeps a period feel, and the rounded skeleton stays consistent, so the face reads cleanly at poster size while still looking deliberately wrong. Remove that restraint and the same idea becomes a gimmick."
+   ]
+  },
+  {
+   "h": "Where it works and where it does not",
+   "p": [
+    "At display size it belongs on record sleeves, event posters, book covers and section openers, anywhere a single word has to carry the page.",
+    "It does not belong in long text, small interface labels or dense tables. For bilingual work there is a further limit: the family is Latin-only, so an Arabic edition needs a companion display face that can hold the same weight without pretending to be the same drawing."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed Woolf?",
+   "Robert Pratley, at Dalton Maag, released in 2026."
+  ],
+  [
+   "How many weights are there?",
+   "One, Black."
+  ],
+  [
+   "What is the idea behind it?",
+   "Cooper Black's rounded 1970s weight combined with strokes from historic blackletter. The split tops of b and k are the clearest example."
+  ],
+  [
+   "Does it support Arabic?",
+   "No. It covers the Latin script across more than 780 languages."
+  ],
+  [
+   "Where can I try it?",
+   "On the Dalton Maag font page, which has a live tester."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Dalton Maag - Font Library: Woolf",
+   "u": "https://www.daltonmaag.com/font-library/woolf.html"
+  },
+  {
+   "t": "Design Compass - Dalton Maag launches Woolf, combining Cooper Black with blackletter",
+   "u": "https://designcompass.org/en/2026/12/07/dalton-maag-woolf-display-typeface/"
+  },
+  {
+   "t": "D1S1 - Woolf brings Cooper Black to blackletter by Dalton Maag",
+   "u": "https://d1s1.com/studio/Dalton%20Maag/woolf.html"
+  }
+ ],
+ "words": 546
+}
