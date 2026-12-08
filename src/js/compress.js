@@ -15,6 +15,7 @@
     dl: "Download all as ZIP", dlOne: "Download",
     over: "could not reach the target at the lowest quality",
     same: "kept as is: already under the target size",
+    skip: "kept as is: already under the target size, so it was not converted to ",
     keep: "kept as is: re-encoding made it bigger",
     grow: "bigger than the original: WebP or the original format would be smaller",
     privacy: "Photos never leave this device. Everything happens in your browser.",
@@ -33,6 +34,7 @@
     dl: "حمّل الكل كملف ZIP", dlOne: "تحميل",
     over: "لم يصل للحجم المطلوب بأقل جودة",
     same: "اتحفظ كما هو: أصغر من الحجم المطلوب أصلاً",
+    skip: "اتحفظ كما هو: أصغر من الحجم المطلوب أصلاً، فلم يُحوَّل إلى ",
     keep: "اتحفظ كما هو: إعادة الترميز كبّرته",
     grow: "أكبر من الأصل: جرّب WebP أو خلّي الصيغة الأصلية",
     privacy: "الصور لا تخرج من جهازك. كل شيء داخل متصفحك.",
@@ -41,6 +43,7 @@
     pngNote: "PNG صيغة بلا فقد، فحد الحجم بالكيلوبايت لا يُطبق عليها. استخدم JPEG أو WebP للوصول لحجم محدد."
   };
 
+  var FMTL = { jpeg: "JPEG", webp: "WebP", png: "PNG" };
   var KEY = "mk-compress-v1";
   var S = load();
   var items = [], busy = false, notice = "";
@@ -181,7 +184,7 @@
           var keep = !resized && (underTarget || (sameType && r.blob.size >= it.file.size));
           it.out = keep ? {
             name: it.file.name, blob: it.file, size: it.file.size,
-            w: d.w, h: d.h, fits: true, keep: underTarget ? 1 : 2
+            w: d.w, h: d.h, fits: true, keep: underTarget ? (sameType ? 1 : 3) : 2, fmt: S.fmt
           } : {
             name: slug(it.file.name) + "-web." + ext(type),
             blob: r.blob, size: r.blob.size, w: w, h: h,
@@ -286,7 +289,7 @@
         m.appendChild(line);
         if (it.out) {
           if (it.out.keep) {
-            m.appendChild(el("span", "sz-hint", it.out.keep === 1 ? T.same : T.keep));
+            m.appendChild(el("span", "sz-hint", it.out.keep === 1 ? T.same : it.out.keep === 3 ? T.skip + FMTL[it.out.fmt] : T.keep));
           } else {
             var l2 = el("span", "sz-mrow");
             l2.appendChild(ltr("span", "sz-iso", num(it.out.w) + " × " + num(it.out.h)));
