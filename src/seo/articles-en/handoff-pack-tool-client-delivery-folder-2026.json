@@ -1,0 +1,89 @@
+{
+ "slug": "handoff-pack-tool-client-delivery-folder-2026",
+ "title": "Client handoff pack: close a project with one folder the client can open",
+ "desc": "A free browser tool that turns a pile of finished files into the folder a client receives: versioned names, a check that says what is there and what is missing, a one-page PDF guide and one ZIP.",
+ "kw": "client handoff, file naming, delivery folder, free tool, design workflow, brand guidelines, ZIP",
+ "imgAlt": "Cover: a folder with a check mark and versioned file lines",
+ "cat": "Tools",
+ "accent": "#b4542f",
+ "lead": "The end of a project is usually the messiest part of it. The work is done, and then there is a folder of files with names like final-final-2, a client asking which logo to use, and no record of what was actually delivered. The handoff pack tool on this site exists for that moment: drop the finished files in, pick the template that matches the job, and get out the folder a client can open without asking a question.",
+ "sections": [
+  {
+   "h": "What it produces",
+   "p": [
+    "The output is four things at once. Every file is renamed to a predictable pattern, the files are sorted into numbered folders, a check report says what the template expected and what is actually there, and a one-page PDF guide sits at the root of the ZIP explaining what the client is holding.",
+    "The whole thing runs in the browser. Files are never uploaded, so a client's logos and unreleased work do not leave the machine they are sitting on."
+   ]
+  },
+  {
+   "h": "How to use it",
+   "p": [
+    "Start with three fields: the project name, the version, and the template. The project name becomes the first part of every file name, the version is a short number that appears in every name, and the template decides the folder structure and the list of files a complete handoff should contain.",
+    "Then drop the files in. Each one is matched to a slot using its extension and the words in its file name, so a file called logo-mono.svg lands in the one-colour logo slot without any dragging. When the guess is wrong, move the file to the right slot by hand, which is faster than renaming it before dropping it.",
+    "Read the check, fix what it flags, build the pack, look at the guide, then download the ZIP."
+   ]
+  },
+  {
+   "h": "What the check actually verifies",
+   "p": [
+    "This is the part that earns the tool its place, and it is worth knowing its limits. For an SVG it looks for an actual svg tag. For a PDF it reads the first bytes and expects the PDF header, which catches the common case of a file that was renamed to .pdf without being converted. For images it decodes the file and reports the pixel size, so a 400 pixel logo pretending to be a master file shows up. For text it checks the file is not empty.",
+    "Anything else, including AI and EPS, is not inspected, and the report says so rather than pretending everything is fine. That distinction between verified, unverified and missing is the honest part of the design."
+   ]
+  },
+  {
+   "h": "The folder the client receives",
+   "p": [
+    "The brand identity template expects the primary logo, a one-colour version, the mark on its own, a white version, brand guidelines, the colour palette, the typography and a profile image, across folders 01-logos, 02-guidelines, 03-colour, 04-type and 05-social.",
+    "The social kit template covers square and portrait posts, stories, a cover and caption copy in folders 01-posts through 04-copy. The print template covers a print-ready PDF, a spec sheet, a mockup and the source file in folders 01-print through 04-source. Files that do not match any slot still ship, in a folder called 99-extra, so nothing is silently dropped.",
+    "Every name comes out as project-slot-vN.ext, for example nour-coffee-logo-primary-v2.svg, which means the client can see at a glance which version they have."
+   ]
+  },
+  {
+   "h": "A worked example, made up",
+   "p": [
+    "Suppose a made-up brand called Nour Coffee is going out at version 2 with the brand template. Six files are dropped: two logos, a palette PNG, a type PDF, a profile image and one file called guidelines.pdf.",
+    "Four land in the right slots automatically. The palette PNG is guessed as a social image and is moved to 03-colour. The check reports brand guidelines as missing and flags guidelines.pdf as not a real PDF because the header is wrong, which is exactly the error a client would have hit a week later. Building the pack then produces the folder with the files it has, a guide listing what is present and what is missing, and one ZIP."
+   ]
+  },
+  {
+   "h": "Why the guide matters more than the ZIP",
+   "p": [
+    "The PDF guide is the part clients actually read. It lists what is in the folder in plain language, gives the first instruction (start with folder 01, the primary logo), explains that every file name carries the project and the version, and tells the client what to do if a format is missing.",
+    "Its text is real embedded text, so it can be selected, searched and copied, and it reads the same on a phone as on a laptop. That is a small technical decision with a large practical effect: a guide that is only an image gets forwarded and never searched."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Does it upload my files?",
+   "No. Renaming, checking, the guide and the ZIP are all done in the browser, and the files never leave the machine."
+  ],
+  [
+   "Which files can it check?",
+   "SVG files are checked for the svg tag, PDFs for the PDF header, images by decoding them, and text files for content. AI and EPS are not inspected and the report marks them as unverified."
+  ],
+  [
+   "What are the templates?",
+   "Brand identity, social kit and print job. Each one sets the folder structure and the list of files a complete handoff should contain."
+  ],
+  [
+   "How are files named?",
+   "Project name, slot name and version, for example project-logo-primary-v2.svg, with the original extension kept."
+  ],
+  [
+   "What happens to files that do not fit a slot?",
+   "They are kept in a folder called 99-extra, so nothing is lost."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Handoff pack tool (English)",
+   "u": "https://mkelwayzy.vercel.app/en/handoff/"
+  },
+  {
+   "t": "أداة تسليم المشروع (عربي)",
+   "u": "https://mkelwayzy.vercel.app/handoff/"
+  }
+ ],
+ "words": 778
+}
