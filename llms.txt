@@ -26,6 +26,7 @@
 - Email: mkelwayzy@gmail.com
 
 ## English articles
+- [A charity rebrand that refuses to make children look like their hardship](https://mkelwayzy.vercel.app/en/articles/leeds-childrens-charity-rebrand-2026.html): OurCreative. rebranded Leeds Children's Charity pro bono: the name is shortened, the logo becomes a geometric monogram built from the farm's
 - [Hornet's new mark is two capsules that refuse to sit still](https://mkelwayzy.vercel.app/en/articles/hornet-studio-identity-2026.html): Animation studio Hornet has redrawn its identity around a mark made of two rounded capsules, a tight grotesque in caps and a system built to
 - [Ojala puts hand-painted Mexican street signs in the freezer aisle](https://mkelwayzy.vercel.app/en/articles/ojala-frozen-mexican-wedge-identity-2026.html): Wedge built the identity for Ojala, a frozen Mexican food brand, around rotulos mexicanos: a third-generation sign painter from Oaxaca hand-
 - [Jazzercise rewrites its brand to escape the leotard era](https://mkelwayzy.vercel.app/en/articles/jazzercise-brand-transformation-2026.html): Jazzercise has unveiled a full brand transformation from the Atlanta indie Super Nice: new positioning on four pillars, the tagline Believe 
@@ -65,9 +66,9 @@
 - [A rebrand for $1.76 million: what does that money actually buy?](https://mkelwayzy.vercel.app/en/articles/nevada-wolf-pack-rebrand-cost-2026.html): The University of Nevada spent $1,756,525 on its new identity, public records revealed the 13 logos it rejected, and the president made a po
 - [Crédit Mutuel keeps its three circles and changes what they mean](https://mkelwayzy.vercel.app/en/articles/credit-mutuel-new-identity-2026.html): The French mutual bank has a new identity: the three circles stay but now stand for people rather than functions, the name moves to two line
 - [Royal Mail revives its 1970s typeface in a campaign built on type, not pictures](https://mkelwayzy.vercel.app/en/articles/royal-mail-we-deliver-double-line-type-2026.html): Uncommon's We Deliver campaign reuses Colin Banks's logo and double-line alphabet in crimson red, while delivery figures test the promise th
-- [Sans AI: a typeface that tries to be unreadable to machines](https://mkelwayzy.vercel.app/en/articles/sans-ai-font-anti-scraping-rmit-2026.html): Researchers at RMIT, with the Australian Writers' Guild and TBWA, have released a font that reads normally to people and as noise to scraper
 
 ## Arabic articles and posts
+- [هوية جديدة لجمعية خيرية ترفض أن تُظهر الأطفال كأنهم ظروفهم](https://mkelwayzy.vercel.app/articles/leeds-childrens-charity-rebrand-2026.html): استوديو «أور كرياتيف» أعاد بناء هوية «ليدز تشيلدرنز تشاريتي» مجاناً: اسم أقصر، وشعار مونوغرام هندسي من حجر الرحى في المزرعة وقوس قزح الشعار 
 - [علامة «هورنت» الجديدة كبسولتان ترفضان الثبات](https://mkelwayzy.vercel.app/articles/hornet-studio-identity-2026.html): استوديو الرسوم المتحركة «هورنت» أعاد رسم هويته حول علامة من كبسولتين مستديرتين، وخط عريض بأحرف كبيرة، ونظام مصمم ليصمد على الكروم والحبال وا
 - [«أوخالا» تنقل لافتات الشوارع المكسيكية المرسومة يدوياً إلى ممر المجمّدات](https://mkelwayzy.vercel.app/articles/ojala-frozen-mexican-wedge-identity-2026.html): استوديو «وِج» بنى هوية «أوخالا» للطعام المكسيكي المجمّد على «روتولوس مكسيكانوس»: رسّام لافتات من الجيل الثالث من أواخاكا رسم أسماء المنتجات 
 - [«جازرسايز» تعيد كتابة علامتها هرباً من زمن اللباس الضيّق](https://mkelwayzy.vercel.app/articles/jazzercise-brand-transformation-2026.html): «جازرسايز» كشفت تحولاً كاملاً في علامتها مع وكالة «سوبر نايس» في أتلانتا: تموضع جديد على أربع ركائز، وشعار نصي «Believe in You»، وتصوير جريء
@@ -107,4 +108,3 @@
 - [إعادة هوية بمليون و756 ألف دولار: ماذا يشتري هذا المبلغ فعلاً؟](https://mkelwayzy.vercel.app/articles/nevada-wolf-pack-rebrand-cost-2026.html): جامعة نيفادا أنفقت 1.756 مليون دولار على هويتها الجديدة، والسجلات العامة كشفت 13 شعاراً رُفض، ورسالة واضحة: الشعار النهائي رُسم بلا مساعدة ذ
 - [كريدي ميوتويل تغيّر شعارها: ثلاثة دوائر تبقى ويتغيّر معناها](https://mkelwayzy.vercel.app/articles/credit-mutuel-new-identity-2026.html): بنك فرنسي تعاوني يكشف هوية جديدة: الدوائر الثلاث تبقى لكنها تعني الناس لا الوظائف، والاسم بخط جديد على سطرين، والتطبيق يمتد خلال 2027.
 - [رويال ميل تحيي خط السبعينيات: حملة تُبنى على الطباعة لا على الصور](https://mkelwayzy.vercel.app/articles/royal-mail-we-deliver-double-line-type-2026.html): حملة «We Deliver» من Uncommon تعيد استخدام شعار كولن بانكس وخطه المزدوج بلون الأحمر القرمزي، بينما تشير الأرقام إلى تأخّر في التسليم يضعف ال
-- [خط «Sans AI»: طباعة تحاول أن تكون غير مقروءة للآلات](https://mkelwayzy.vercel.app/articles/sans-ai-font-anti-scraping-rmit-2026.html): باحثون في RMIT مع نقابة الكتاب الأستراليين وTBWA يطلقون خطاً يجعل النص مقروءاً للبشر ونصاً عشوائياً عند نسخه آلياً، مع امتداد كروم وأداة PDF
