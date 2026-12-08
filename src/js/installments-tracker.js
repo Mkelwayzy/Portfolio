@@ -104,9 +104,19 @@
     if (!items.length) { var es = el("div", "pc-c"); es.appendChild(el("p", "pc-pn", T.empty)); list.appendChild(es); }
     else {
       list.appendChild(smart(rows));
-      var tot = 0, curc = "", mon = 0, monc = "", monN = 0;
-      rows.forEach(function (r) { tot += r.c.rem; if (r.x.c) curc = r.x.c; if (r.c.left > 0 && r.x.a) { mon += r.x.a; monN++; if (r.x.c) monc = r.x.c; } });
-      if (monN) { var cnt = en ? " (" + monN + (monN === 1 ? " item" : " items") + ")" : " (" + (monN === 1 ? "بند واحد" : monN === 2 ? "بندان" : monN <= 10 ? monN + " بنود" : monN + " بنداً") + ")"; list.appendChild(el("p", "pc-smart", T.monthly + ": " + num(mon) + (monc ? " " + monc : "") + " " + T.perMonth + cnt)); }
+      var totMap = {}, monMap = {}, monN = 0;
+      function addMoney(map, c, v) { var k = String(c || "").trim(); map[k] = (map[k] || 0) + v; }
+      /* One sum per currency: adding EGP to USD and labelling the result with one of them
+         gives a number that is simply wrong. */
+      function money(map) {
+        return Object.keys(map).filter(function (k) { return map[k] > 0.0001; })
+          .map(function (k) { return num(map[k]) + (k ? " " + k : ""); }).join(" + ");
+      }
+      rows.forEach(function (r) {
+        addMoney(totMap, r.x.c, r.c.rem);
+        if (r.c.left > 0 && r.x.a) { addMoney(monMap, r.x.c, r.x.a); monN++; }
+      });
+      if (monN) { var cnt = en ? " (" + monN + (monN === 1 ? " item" : " items") + ")" : " (" + (monN === 1 ? "بند واحد" : monN === 2 ? "بندان" : monN <= 10 ? monN + " بنود" : monN + " بنداً") + ")"; list.appendChild(el("p", "pc-smart", T.monthly + ": " + money(monMap) + " " + T.perMonth + cnt)); }
       rows.sort(function (a, b) { return (a.c.left === 0) - (b.c.left === 0) || a.c.fin - b.c.fin; });
       rows.forEach(function (r) {
         var x = r.x, c = r.c, card = el("div", "it-card" + (c.left === 0 ? " done" : "")), top = el("div", "it-top");
@@ -118,7 +128,8 @@
         if (x.a && c.left) card.appendChild(el("div", "it-line", T.rem + ": " + num(c.rem) + cur(x)));
         list.appendChild(card);
       });
-      if (tot) list.appendChild(el("p", "fs-tot", T.total + ": " + num(tot) + (curc ? " " + curc : "")));
+      var totTxt = money(totMap);
+      if (totTxt) list.appendChild(el("p", "fs-tot", T.total + ": " + totTxt));
     }
     root.appendChild(list);
     root.appendChild(backupUI());
