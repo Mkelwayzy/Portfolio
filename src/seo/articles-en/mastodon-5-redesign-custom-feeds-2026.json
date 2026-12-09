@@ -1,0 +1,77 @@
+{
+ "title": "Mastodon 5.0 renames the list, moves the composer and picks Inter",
+ "desc": "The 10th-anniversary update turns lists into custom feeds pinned to the sidebar, floats the composer over the timeline, swaps Roboto for Inter and Phosphor icons, and adds five theme colours.",
+ "kw": "Mastodon 5.0, product design, custom feeds, UI redesign, Inter typeface, Phosphor icons, social media design",
+ "imgAlt": "Cover: a sidebar of feed cards beside a floating composer panel",
+ "cat": "Product design",
+ "accent": "#6364ff",
+ "lead": "Mastodon shipped its 5.0 update on 2 December, in its tenth year. Most of it is interface work rather than new features: lists become custom feeds and move to the sidebar, the composer becomes an overlay, the type switches to Inter, and several long-standing names change. The company's own framing is that the software got easier to explain.",
+ "sections": [
+  {
+   "h": "Lists become custom feeds",
+   "p": [
+    "Lists existed before, buried in an accordion menu. In 5.0 they are pinned to the sidebar with a button to create a new one, a field for a name, and a member list. Each feed carries controls for replies: exclude members' replies, include only replies to other members, or include replies to anyone on the service.",
+    "The rename is the design decision. A list sounds like admin work; a feed sounds like something you read. The same move shows up across the interface: private mentions become messages, bookmark becomes save post, favourite becomes like, trending becomes explore, and quiet public becomes public, hidden from search."
+   ]
+  },
+  {
+   "h": "The visual reset",
+   "p": [
+    "Roboto is out and Inter is in. Icons now come from Phosphor. Spacing, sizing and corner curvature were redone throughout, and there are five theme colours, each with a light and a dark version. The sidebar can be collapsed, accounts can be muted and hashtags followed directly from a post, and the composer floats over the feed as an overlay you can minimise when you want to read the thread you are replying to.",
+    "The release also reworked moderator tools and added a new interface for server admins, and the default robots.txt now blocks the major AI crawlers, with server operators free to supply their own."
+   ]
+  },
+  {
+   "h": "Why the composer moved",
+   "p": [
+    "The old composer lived in the sidebar, which meant writing a reply and reading the thread were competing for the same column. A floating overlay, minimisable, is the pattern X, Bluesky and Threads all landed on, and it solves a real problem: the thing you are replying to stays visible while you write.",
+    "The cost is familiarity. A decade-old layout changed in one release, and the renaming touches words people use daily. Mastodon's bet is that the new vocabulary is closer to what newcomers already expect from other social apps, which lowers the cost of the first week more than it raises the cost of the second."
+   ]
+  },
+  {
+   "h": "Analysis: naming as product work",
+   "p": [
+    "Analysis: the interesting part of this release is not the typeface, it is the vocabulary. Five renames in one update is a lot, and each one moves Mastodon's language toward the generic social media vocabulary rather than its own. That is a strategic choice for a network whose problem has never been features but comprehension.",
+    "Analysis: custom feeds also change what the product is arguing. Giving people tools to build narrow timelines, rather than only following the firehose, is the same direction Threads is taking with communities and Bluesky with feed builders. Mastodon's version is the least ambitious technically and the most aligned with how its own culture already uses the service: small groups, chosen people, quiet posting."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is in Mastodon 5.0?",
+   "Custom feeds pinned to the sidebar, a minimisable pop-out composer, a collapsible sidebar, five theme colours, Inter instead of Roboto, Phosphor icons, and new names for several features."
+  ],
+  [
+   "What used to be called lists?",
+   "Custom feeds. They now live in the sidebar instead of an accordion menu."
+  ],
+  [
+   "Which words changed?",
+   "Private mentions became messages, bookmark became save post, favourite became like, trending became explore, and quiet public became public, hidden from search."
+  ],
+  [
+   "Did the fonts change?",
+   "Yes. Mastodon moved from Roboto to Inter and switched icons to Phosphor."
+  ],
+  [
+   "When did it ship?",
+   "On 2 December 2026, as part of Mastodon's 10th anniversary."
+  ],
+  [
+   "Is there anything for server admins?",
+   "Yes, moderator workflows were streamlined, admins get a new interface, and the default robots.txt now blocks major AI crawlers."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "TechCrunch - Mastodon redesigns its app",
+   "u": "https://techcrunch.com/2026/12/02/mastodon-redesigns-its-app-putting-custom-feeds-in-the-spotlight/"
+  },
+  {
+   "t": "The Verge - Mastodon 5.0 update",
+   "u": "https://www.theverge.com/tech/1048839/mastodon-redesign-5-update"
+  }
+ ],
+ "slug": "mastodon-5-redesign-custom-feeds-2026",
+ "words": 497
+}

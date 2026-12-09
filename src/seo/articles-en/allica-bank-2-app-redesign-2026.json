@@ -1,0 +1,77 @@
+{
+ "title": "Allica rebuilt its app with a design system that writes code, and says it was four times faster",
+ "desc": "Allica 2.0 is a full redesign of the bank's app and online banking, built on Alchemy, an AI-native harness of reusable components. The bank says the work took at least a quarter of the usual time, and it published the release numbers to back it.",
+ "kw": "Allica Bank, Allica 2.0, design system, AI design tooling, product design, business banking app, UI redesign",
+ "imgAlt": "Cover: a dashboard of balances and payments with a component grid behind it",
+ "cat": "Product design",
+ "accent": "#12726e",
+ "lead": "Allica Bank, a UK digital bank for established businesses with five to 250 employees, has launched Allica 2.0, a complete redesign of its app and online banking. The interface was designed and delivered using Alchemy, the bank's own AI-native design and engineering harness, and the bank says the project took at least a quarter of the time comparable work used to take.",
+ "sections": [
+  {
+   "h": "What the redesign changes",
+   "p": [
+    "The centre of the new app is a business command centre that shows balances, money in and out, upcoming payments, cashback rewards, savings interest and cards in one view. Every key action sits one click from that screen, and the bank says key screens load four times faster than before.",
+    "Payment approvals are simpler and clearer on mobile and web, with each pending payment showing its status and deadline, which matters for businesses where several people hold different approval permissions. Bill Pay, bulk payments and expense management are reachable from the same place. The redesign has been live for new customers since early November and is being rolled out to existing customers in phases."
+   ]
+  },
+  {
+   "h": "Alchemy, and why the numbers matter",
+   "p": [
+    "Alchemy is a set of reusable design components and patterns wired into AI engineering tooling, so developers build screens from the same parts instead of redrawing them. The bank reports nearly 1,000 technology releases in October, more than four times as many as in early 2025, with the share of releases needing a rollback down by two thirds to under 0.7%. Engineering headcount was 16% lower in August 2026 than at the end of 2025.",
+    "Chief executive Richard Davies said the point is speed without giving up the controls and consistency that matter in banking, and that building AI-first lets the bank move faster than traditional competitors. Marek Liszewski, head of product for cards and spend management, said the redesign used real customer data and feedback to decide what to build."
+   ]
+  },
+  {
+   "h": "The claim to be careful with",
+   "p": [
+    "The fourfold figure is the bank's own, measured against what it calls historical precedents rather than against an external benchmark, and no independent audit of the delivery time is published. The release and rollback numbers come from the same source. That does not make them wrong; it means they should be read as the bank's account of its own process.",
+    "What can be checked from outside is the product. The command-centre pattern, the one-click actions and the visible payment deadlines are all things a customer can see, and the phased rollout gives the bank a way to compare new and existing customers."
+   ]
+  },
+  {
+   "h": "Analysis: the design system is the strategy",
+   "p": [
+    "Analysis: for a bank of Allica's size, the interesting claim is not that the app looks better. It is that a component library plus AI tooling changed how fast the organisation can ship, and that the same system now constrains what the interface can look like. That is the real trade of design systems: you give up the freedom to solve each screen from scratch and you get consistency and speed.",
+    "Analysis: the risk sits in the same place as the benefit. When screens are assembled from a shared kit, a weak component propagates everywhere at once, and a design language that is merely consistent can flatten the difference between a current account and a lending product. The 0.7% rollback figure suggests the guardrails are working for code. Whether they work for product judgement is the question the next year of releases will answer."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Allica 2.0?",
+   "A complete redesign of Allica Bank's app and online banking, live for new customers since early November and rolling out to existing customers in phases."
+  ],
+  [
+   "What is Alchemy?",
+   "The bank's own AI-native design and engineering harness: reusable design components and patterns integrated with AI tooling."
+  ],
+  [
+   "How much faster was it?",
+   "The bank says at least four times faster than historical precedents for comparable projects."
+  ],
+  [
+   "What is new for customers?",
+   "A business command centre, one-click actions, faster screen loads, clearer payment approvals with status and deadlines, and easier access to Bill Pay, bulk payments and expense management."
+  ],
+  [
+   "Who is quoted?",
+   "Chief executive Richard Davies and Marek Liszewski, head of product for cards and spend management."
+  ],
+  [
+   "Who is the bank for?",
+   "Established UK businesses with five to 250 employees."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Allica Bank - Allica 2.0 press release",
+   "u": "https://www.allica.bank/press-releases/allica-banks-ai-engineering-harness-accelerates-tech-development-fourfold-as-bank-launches-allica-2.0"
+  },
+  {
+   "t": "The Intermediary - Allica unveils app and online banking redesign",
+   "u": "https://theintermediary.co.uk/2026/12/allica-bank-unveils-app-and-online-banking-redesign/"
+  }
+ ],
+ "slug": "allica-bank-2-app-redesign-2026",
+ "words": 557
+}

@@ -1,123 +1,133 @@
 {
-  "images": {
-    "sizes": [
-      320,
-      480,
-      640,
-      828,
-      1080,
-      1440
-    ],
-    "qualities": [
-      60,
-      68,
-      70,
-      75
-    ],
-    "formats": [
-      "image/webp"
-    ],
-    "minimumCacheTTL": 31536000,
-    "remotePatterns": [
-      {
-        "protocol": "https",
-        "hostname": "anvadgrhanqewgxygisg.supabase.co",
-        "pathname": "/storage/v1/object/public/portfolio-assets/**"
-      }
-    ]
-  },
-  "headers": [
-    {
-      "source": "/sw.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, max-age=0, must-revalidate"
-        },
-        {
-          "key": "Service-Worker-Allowed",
-          "value": "/"
-        }
-      ]
-    },
-    {
-      "source": "/assets/cdn/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/blog/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(icon-.*|favicon.svg|marketing-logo.svg)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
-      ]
-    }
+ "images": {
+  "sizes": [
+   320,
+   480,
+   640,
+   828,
+   1080,
+   1440
   ],
-  "redirects": [
-    {
-      "source": "/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
-      "destination": "/articles/prada-group-1913-group-corporate-rename-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
-      "destination": "/en/articles/prada-group-1913-group-corporate-rename-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/articles/aravel-group-air-france-klm-rename-2026.html",
-      "destination": "/articles/air-france-klm-aravel-group-identity-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/articles/aravel-group-air-france-klm-rename-2026.html",
-      "destination": "/en/articles/air-france-klm-aravel-group-identity-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/articles/rmit-sans-ai-font-2026.html",
-      "destination": "/articles/sans-ai-font-anti-scraping-rmit-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/articles/rmit-sans-ai-font-2026.html",
-      "destination": "/en/articles/sans-ai-font-anti-scraping-rmit-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/articles/credit-mutuel-logo-2026.html",
-      "destination": "/articles/credit-mutuel-new-identity-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/articles/credit-mutuel-logo-2026.html",
-      "destination": "/en/articles/credit-mutuel-new-identity-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/articles/sainsbury-museum-identity-north-design-2026.html",
-      "destination": "/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/articles/sainsbury-museum-identity-north-design-2026.html",
-      "destination": "/en/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
-      "statusCode": 301
-    }
+  "qualities": [
+   60,
+   68,
+   70,
+   75
+  ],
+  "formats": [
+   "image/webp"
+  ],
+  "minimumCacheTTL": 31536000,
+  "remotePatterns": [
+   {
+    "protocol": "https",
+    "hostname": "anvadgrhanqewgxygisg.supabase.co",
+    "pathname": "/storage/v1/object/public/portfolio-assets/**"
+   }
   ]
+ },
+ "headers": [
+  {
+   "source": "/sw.js",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-cache, max-age=0, must-revalidate"
+    },
+    {
+     "key": "Service-Worker-Allowed",
+     "value": "/"
+    }
+   ]
+  },
+  {
+   "source": "/assets/cdn/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/assets/blog/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/assets/(icon-.*|favicon.svg|marketing-logo.svg)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000"
+    }
+   ]
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
+   "destination": "/articles/prada-group-1913-group-corporate-rename-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/prada-group-1913-group-name-change-brand-architecture-2026.html",
+   "destination": "/en/articles/prada-group-1913-group-corporate-rename-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/articles/aravel-group-air-france-klm-rename-2026.html",
+   "destination": "/articles/air-france-klm-aravel-group-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/aravel-group-air-france-klm-rename-2026.html",
+   "destination": "/en/articles/air-france-klm-aravel-group-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/articles/rmit-sans-ai-font-2026.html",
+   "destination": "/articles/sans-ai-font-anti-scraping-rmit-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/rmit-sans-ai-font-2026.html",
+   "destination": "/en/articles/sans-ai-font-anti-scraping-rmit-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/articles/credit-mutuel-logo-2026.html",
+   "destination": "/articles/credit-mutuel-new-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/credit-mutuel-logo-2026.html",
+   "destination": "/en/articles/credit-mutuel-new-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/articles/sainsbury-museum-identity-north-design-2026.html",
+   "destination": "/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/sainsbury-museum-identity-north-design-2026.html",
+   "destination": "/en/articles/sainsbury-museum-art-centre-north-design-foster-sketch-identity-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/articles/dragon-rouge-born-from-fire-identity-2026.html",
+   "destination": "/articles/dragon-rouge-born-from-fire-agency-rebrand-2026.html",
+   "statusCode": 301
+  },
+  {
+   "source": "/en/articles/dragon-rouge-born-from-fire-identity-2026.html",
+   "destination": "/en/articles/dragon-rouge-born-from-fire-agency-rebrand-2026.html",
+   "statusCode": 301
+  }
+ ]
 }

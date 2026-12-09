@@ -1,0 +1,77 @@
+{
+ "title": "iPlayer moves its menu to the side on Apple TV, and finally brings UHD",
+ "desc": "The BBC's rebuilt Apple TV app moves navigation to a left rail, adds on-demand UHD on newer Apple TV 4K boxes, and moves parental controls inside the app. Two generations of hardware are left out.",
+ "kw": "BBC iPlayer, Apple TV, app redesign, navigation design, UHD, product design, accessibility, streaming UI",
+ "imgAlt": "Cover: a left-hand navigation rail beside a row of programme tiles",
+ "cat": "Product design",
+ "accent": "#e5477d",
+ "lead": "The BBC has replaced its iPlayer app on Apple TV. The menu has moved from the top of the screen to a left-hand rail, on-demand Ultra HD has arrived for newer Apple TV 4K boxes, and parental controls now live inside the app instead of on the device. The change was announced on the BBC's help pages and is rolling out now.",
+ "sections": [
+  {
+   "h": "What the new navigation does",
+   "p": [
+    "The left rail holds Home, Christmas, Channels, Categories, Search, Watchlist and Settings. Channels is the interesting one: it lists channel pages and live streams, with the option to watch live television from the start of a programme rather than joining mid-way. That is a television behaviour the old top menu made awkward.",
+    "Accessibility preferences carry over from the previous app, including subtitles, sign language and audio description settings from the Apple TV itself, and a speech-bubble icon inside playback turns subtitles on or off and changes their size, or switches between signed and audio-described versions where both exist."
+   ]
+  },
+  {
+   "h": "UHD, with a hardware line",
+   "p": [
+    "On-demand programmes now play in Ultra HD on the Apple TV 4K fourth generation (2026), third generation (2022) and second generation (2021). The first-generation Apple TV 4K from 2017 and the 2015 Apple TV HD are not supported. Live UHD streams are not available yet.",
+    "TechRadar reports that the limit is the hardware rather than the app: the 2017 box does not support HLG or 4K HDR decoding at 60 frames per second, and the BBC streams 4K in HLG. The same constraint has kept Now's Sky Sports app from 4K on that model."
+   ]
+  },
+  {
+   "h": "What is missing",
+   "p": [
+    "Parental controls have moved into the iPlayer app, and the BBC warns that existing controls will no longer work, so a new PIN needs setting. Search has regressed: the iPhone keyboard and voice search no longer work inside iPlayer, leaving the on-screen keyboard or voice on the Apple TV remote. Child profiles cannot yet be created in the app and the Watchlist cannot be edited there, though changes made on other devices appear on the TV.",
+    "The BBC says it is working on the search experience and will add the missing features soon."
+   ]
+  },
+  {
+   "h": "Analysis: a platform catching up, carefully",
+   "p": [
+    "Analysis: moving navigation to a left rail is not a design experiment, it is alignment. Every major streaming app on a television puts its sections on the left, because remote controls are directional and a vertical list is the cheapest thing to traverse with four arrow keys. The BBC's old top menu asked viewers to move sideways through a long row, which is the worst shape for a remote.",
+    "Analysis: the UHD line is the part that will be felt. Splitting support by hardware generation is honest and unavoidable, but it means the same app looks different depending on which box is under the television, and the 2017 model is still in plenty of living rooms. The bigger signal is what shipped missing: search regressions and absent child profiles suggest a rebuild that launched on a date rather than when it was finished, which is a product decision, not a design one."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What changed in iPlayer on Apple TV?",
+   "The menu moved to a left-hand rail, on-demand UHD arrived for newer Apple TV 4K models, and parental controls moved inside the app."
+  ],
+  [
+   "Which Apple TV models support UHD?",
+   "Apple TV 4K 4th generation (2026), 3rd generation (2022) and 2nd generation (2021). The 2017 first-generation 4K and the 2015 Apple TV HD do not."
+  ],
+  [
+   "Is live UHD available?",
+   "No. Only on-demand UHD is supported for now."
+  ],
+  [
+   "What happened to parental controls?",
+   "They are now managed in the iPlayer app. Existing controls on the device no longer work, so the BBC recommends setting a new PIN."
+  ],
+  [
+   "Can I search with my iPhone keyboard?",
+   "No. That and voice search inside the app have stopped working; the on-screen keyboard and voice on the Apple TV remote still work."
+  ],
+  [
+   "What is still missing?",
+   "Child profiles and editing the Watchlist in the app, both listed as coming soon."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "BBC iPlayer help - changes to iPlayer on Apple TV",
+   "u": "https://www.bbc.co.uk/iplayer/help/questions/recent-changes-to-iplayer/apple-tv-changes"
+  },
+  {
+   "t": "TechRadar - iPlayer brings UHD to Apple TV",
+   "u": "https://www.techradar.com/televisions/streaming-devices/its-about-time-bbc-iplayer-update-finally-brings-uhd-to-apple-tv-but-older-models-will-miss-out"
+  }
+ ],
+ "slug": "bbc-iplayer-apple-tv-redesign-2026",
+ "words": 499
+}
