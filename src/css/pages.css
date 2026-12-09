@@ -222,3 +222,15 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
 .ag-cl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
 .ag-cl-h{margin:0;font-size:15px;line-height:1.7}
 .ag-ol{margin:6px 0 0;padding-inline-start:22px;font-size:15px;line-height:1.7}
+
+/* Payment receipt */
+.rc-doc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);margin:8px 0}
+.rc-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:15px;font-weight:700;margin-bottom:6px}
+.rc-no{font-size:13px;color:var(--mut);font-weight:500}
+.rc-amt{font-size:24px;font-weight:800;margin:6px 0 10px}
+.rc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.rc-row:last-child{border-bottom:0}
+.rc-list{list-style:none;padding:0;margin:8px 0 0}
+.rc-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card);font-size:14px}
+.rc-acts{display:flex;gap:6px;flex:0 0 auto}
+.rc-list button{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit;font-size:13px}

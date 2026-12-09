@@ -1,0 +1,269 @@
+/* Payment receipt: a client-facing receipt for one payment, plus a local ledger of
+   receipts per project so "paid to date" and "remaining" are real numbers.
+   Runs in the browser, no upload, no account. */
+(function () {
+  var root = document.getElementById("rc"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var KEY = "mk-receipts-v1";
+  var T = en ? {
+    sec1: "Who and what", from: "Your name or studio", client: "Client name", project: "Project name",
+    sec2: "The payment", amount: "Amount paid", cur: "Currency", method: "Payment method", ref: "Quote or agreement number (optional)",
+    date: "Payment date", no: "Receipt number",
+    sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", notePh: "For example: deposit, second milestone",
+    save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
+    h: "The receipt", docTitle: "Payment receipt",
+    paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
+    savedH: "Saved payments", del: "Delete", delSure: "Confirm", load: "Open",
+    need: "Add the client and an amount above zero.",
+    saved: "Saved. The receipt is ready to print or copy.",
+    dup: "A receipt with this number is already saved. Change the number or open the saved one.",
+    warnTotal: "The agreed total is less than what has been paid for this project. Check the numbers.",
+    otherCur: "Saved payments for this project in other currencies are counted separately.",
+    notInvoice: "This is a payment receipt, not a tax invoice. It shows that a payment arrived and does not replace the tax invoice your country requires.",
+    m: { transfer: "Bank transfer", instapay: "InstaPay", wallet: "Mobile wallet", cash: "Cash", paypal: "PayPal", other: "Other" }
+  } : {
+    sec1: "مين وإيه", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
+    sec2: "الدفعة", amount: "المبلغ المدفوع", cur: "العملة", method: "طريقة الدفع", ref: "رقم عرض السعر أو الاتفاق (اختياري)",
+    date: "تاريخ الدفع", no: "رقم الإيصال",
+    sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", notePh: "مثلاً: عربون، الدفعة التانية",
+    save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
+    h: "الإيصال", docTitle: "إيصال سداد",
+    paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
+    savedH: "الدفعات المحفوظة", del: "حذف", delSure: "تأكيد", load: "افتح",
+    need: "اكتب اسم العميل ومبلغاً أكبر من صفر.",
+    saved: "اتحفظت. الإيصال جاهز للطباعة أو النسخ.",
+    dup: "في إيصال محفوظ بنفس الرقم ده. غيّر الرقم أو افتح المحفوظ.",
+    warnTotal: "إجمالي المشروع أقل من المدفوع فيه. راجع الأرقام.",
+    otherCur: "في دفعات محفوظة للمشروع ده بعملات تانية، محسوبة لوحدها.",
+    notInvoice: "ده إيصال استلام دفعة وليس فاتورة ضريبية. بيوضح إن مبلغاً وصل، وما بيحلش محل الفاتورة الإلكترونية اللي بلدك بيطلبها.",
+    m: { transfer: "تحويل بنكي", instapay: "إنستاباي", wallet: "محفظة موبايل", cash: "كاش", paypal: "باي بال", other: "غير ذلك" }
+  };
+  var CURS = ["EGP", "USD", "EUR", "SAR", "AED"];
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
+  function num(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function amt(x, cur) { return "\u2066" + num(x) + " " + cur + "\u2069"; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
+  var TODAY = isoOf(new Date());
+
+  function load() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function store(a) { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 400))); } catch (e) {} }
+  var LIST = load();
+  function nextNo() {
+    var base = "R-" + TODAY.replace(/-/g, ""), c = 0;
+    LIST.forEach(function (r) { if (String(r.no || "").indexOf(base) === 0) c++; });
+    return base + "-" + ("0" + (c + 1)).slice(-2);
+  }
+  var S = { from: "", client: "", project: "", amount: "", cur: en ? "USD" : "EGP", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", note: "" };
+
+  function keyOf(r) { return (String(r.client || "").trim().toLowerCase() + "|" + String(r.project || "").trim().toLowerCase()); }
+  function sums() {
+    var k = keyOf(S), out = {}, other = false;
+    LIST.forEach(function (r) {
+      if (keyOf(r) !== k) return;
+      var c = String(r.cur || "").trim() || (en ? "USD" : "EGP");
+      if (c !== S.cur) other = true;
+      out[c] = (out[c] || 0) + n(r.amount);
+    });
+    return { byCur: out, other: other, cur: S.cur };
+  }
+  function ready() { return !!(String(S.client).trim() && n(S.amount) > 0); }
+
+  function rows() {
+    var L = [], R = [];
+    R.push([T.from, String(S.from).trim() || "—"]);
+    R.push([T.client, String(S.client).trim() || "—"]);
+    R.push([T.project, String(S.project).trim() || "—"]);
+    R.push([T.date, fd(S.date) || "—"]);
+    R.push([T.method, T.m[S.method] || T.m.other]);
+    if (String(S.ref).trim()) R.push([T.ref, String(S.ref).trim()]);
+    if (String(S.note).trim()) R.push([T.note, String(S.note).trim()]);
+    L.push(R);
+    return L;
+  }
+  function money() {
+    var s = sums(), total = n(S.total), base = s.byCur[s.cur] || 0;
+    var saved = LIST.filter(function (r) { return String(r.no) === String(S.no); });
+    if (saved.length) base = Math.max(0, base - saved.reduce(function (a, r) { return a + n(r.amount); }, 0));
+    var paid = Math.round((base + (ready() ? n(S.amount) : 0)) * 100) / 100;
+    var left = total > 0 ? Math.round((total - paid) * 100) / 100 : null;
+    return { paid: paid, base: base, total: total, left: left, other: s.other, cur: s.cur, incl: ready() };
+  }
+  function textOut() {
+    var m = money(), L = [T.docTitle, ""];
+    L.push(T.no + ": " + S.no);
+    rows()[0].forEach(function (r) { L.push(r[0] + ": " + r[1]); });
+    L.push("");
+    L.push(T.amount + ": " + amt(n(S.amount), S.cur));
+    L.push(T.paid + ": " + amt(m.paid, m.cur));
+    if (m.total > 0) L.push(T.total + ": " + amt(m.total, m.cur));
+    if (m.left != null) L.push(T.left + ": " + amt(Math.abs(m.left), m.cur) + (m.left < 0 ? " (" + T.warnTotal + ")" : ""));
+    L.push("");
+    L.push(T.notInvoice);
+    return L.join("\n");
+  }
+  function docHtml() {
+    var m = money(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
+    var money2 = "<tr><th>" + esc(T.amount) + "</th><td><b>" + esc(amt(n(S.amount), S.cur)) + "</b></td></tr>" +
+      "<tr><th>" + esc(T.paid) + "</th><td>" + esc(amt(m.paid, m.cur)) + "</td></tr>" +
+      (m.total > 0 ? "<tr><th>" + esc(T.total) + "</th><td>" + esc(amt(m.total, m.cur)) + "</td></tr>" : "") +
+      (m.left != null ? "<tr><th>" + esc(T.left) + "</th><td><b>" + esc(amt(Math.abs(m.left), m.cur)) + "</b></td></tr>" : "");
+    return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + " " + esc(S.no) + "</title>" +
+      "<style>@page{size:A4;margin:18mm}body{font:14px/1.7 system-ui,'Segoe UI',Arial;color:#111;max-width:170mm}h1{font-size:20px;margin:0 0 2px}.no{color:#555;font-size:12px;margin:0 0 14px}table{width:100%;border-collapse:collapse;margin:0 0 12px}th,td{text-align:start;padding:7px 0;border-bottom:1px solid #e4e4e4;font-weight:400;vertical-align:top}th{color:#555;width:42%}.note{margin-top:18px;color:#555;font-size:12px;border-top:1px solid #ddd;padding-top:8px}</style></head><body>" +
+      "<h1>" + esc(T.docTitle) + "</h1><p class='no'>" + esc(T.no) + " " + esc(S.no) + "</p><table>" + rws + "</table><table>" + money2 + "</table><p class='note'>" + esc(T.notInvoice) + "</p></body></html>";
+  }
+
+  /* ---- form ---- */
+  var box = el("div", "pc-c");
+  function field(label, key, type, ph) {
+    var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
+    var i = document.createElement("input"); i.type = type; i.value = S[key]; if (ph) i.placeholder = ph;
+    if (type === "number") { i.setAttribute("inputmode", "decimal"); i.min = "0"; i.step = "any"; }
+    i.maxLength = 80;
+    var on = function () { S[key] = i.value; update(); };
+    i.addEventListener("input", on); i.addEventListener("change", on);
+    w.appendChild(i); return w;
+  }
+  function select(label, key, opts, labels) {
+    var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
+    var s = document.createElement("select");
+    opts.forEach(function (o) { var op = document.createElement("option"); op.value = o; op.textContent = labels ? labels[o] : o; if (S[key] === o) op.selected = true; s.appendChild(op); });
+    s.addEventListener("change", function () { S[key] = s.value; update(); });
+    w.appendChild(s); return w;
+  }
+  box.appendChild(el("h2", "", T.sec1));
+  var g1 = el("div", "mg-in");
+  g1.appendChild(field(T.from, "from", "text"));
+  g1.appendChild(field(T.client, "client", "text"));
+  g1.appendChild(field(T.project, "project", "text"));
+  box.appendChild(g1);
+
+  box.appendChild(el("h2", "", T.sec2));
+  var g2 = el("div", "mg-in");
+  g2.appendChild(field(T.amount, "amount", "number"));
+  g2.appendChild(select(T.cur, "cur", CURS));
+  g2.appendChild(select(T.method, "method", ["transfer", "instapay", "wallet", "cash", "paypal", "other"], T.m));
+  g2.appendChild(field(T.date, "date", "date"));
+  g2.appendChild(field(T.no, "no", "text"));
+  g2.appendChild(field(T.ref, "ref", "text"));
+  box.appendChild(g2);
+
+  box.appendChild(el("h2", "", T.sec3));
+  var g3 = el("div", "mg-in");
+  var totalF = field(T.total, "total", "number");
+  var totalLab = totalF.querySelector("span");
+  g3.appendChild(totalF);
+  g3.appendChild(field(T.note, "note", "text", T.notePh));
+  box.appendChild(g3);
+
+  var note = el("p", "pc-pn", ""); note.setAttribute("role", "status"); box.appendChild(note);
+  var row = el("div", "pc-row");
+  var saveB = el("button", "pc-t", T.save); saveB.type = "button";
+  var printB = el("button", "pc-t", T.print); printB.type = "button";
+  var copyB = el("button", "pc-t", T.copy); copyB.type = "button";
+  row.appendChild(saveB); row.appendChild(printB); row.appendChild(copyB);
+  box.appendChild(row);
+  root.appendChild(box);
+
+  var out = el("div", "pc-c"); out.setAttribute("aria-live", "polite"); root.appendChild(out);
+  var savedBox = el("div", "pc-c"); savedBox.id = "rcSaved"; root.appendChild(savedBox);
+
+  saveB.onclick = function () {
+    if (!ready()) { note.textContent = T.need; return; }
+    var dup = LIST.some(function (r) { return String(r.no) === String(S.no); });
+    if (dup) { note.textContent = T.dup; return; }
+    LIST.unshift({ id: "r" + Date.now(), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), note: S.note });
+    store(LIST);
+    note.textContent = T.saved;
+    S.no = nextNo(); S.amount = ""; rebuild(); update();
+  };
+  printB.onclick = function () {
+    if (!ready()) { note.textContent = T.need; return; }
+    var w = window.open("", "_blank"); if (!w) return;
+    w.document.write(docHtml()); w.document.close(); w.focus();
+    setTimeout(function () { try { w.print(); } catch (e) {} }, 350);
+  };
+  copyB.onclick = function () {
+    if (!ready()) { note.textContent = T.need; return; }
+    var t = textOut(), done = function () { copyB.textContent = T.copied; setTimeout(function () { copyB.textContent = T.copy; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { done(); });
+    else { var t2 = el("textarea"); t2.value = t; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
+  };
+
+  function update() {
+    var ok = ready(), m = money();
+    if (totalLab) totalLab.textContent = T.total + " \u00b7 " + S.cur;
+    if (!note.textContent || note.textContent === T.need) note.textContent = ok ? "" : T.need;
+
+    out.textContent = "";
+    out.appendChild(el("h2", "", T.h));
+    if (!ok) { out.appendChild(el("p", "pc-pn", T.need)); }
+    else {
+      var doc = el("div", "rc-doc");
+      var head = el("div", "rc-head");
+      head.appendChild(el("div", "", T.docTitle));
+      head.appendChild(el("div", "rc-no", T.no + " " + S.no));
+      doc.appendChild(head);
+      doc.appendChild(el("div", "rc-amt", amt(n(S.amount), S.cur)));
+      rows()[0].forEach(function (r) {
+        var line = el("div", "rc-row");
+        line.appendChild(el("span", "", r[0]));
+        line.appendChild(el("b", "", r[1]));
+        doc.appendChild(line);
+      });
+      out.appendChild(doc);
+    }
+    if (ok || m.base > 0 || m.total > 0) {
+      var sumsBox = el("div", "mg-in");
+      var c1 = el("div", "mg-c"), c2 = el("div", "mg-c");
+      c1.appendChild(el("small", "", m.incl ? T.paidNow : T.paid)); c1.appendChild(el("b", "", amt(m.paid, m.cur)));
+      c2.appendChild(el("small", "", m.left != null && m.left < 0 ? T.over : T.left));
+      if (m.left == null) c2.appendChild(el("b", "", "—"));
+      else { c2.appendChild(el("b", m.left < 0 ? "mg-neg" : "", amt(Math.abs(m.left), m.cur))); if (m.left < 0) c2.appendChild(el("small", "", T.warnTotal)); }
+      sumsBox.appendChild(c1); sumsBox.appendChild(c2);
+      out.appendChild(sumsBox);
+      if (m.other) out.appendChild(el("p", "pc-pn", T.otherCur));
+      out.appendChild(el("p", "pc-pn", T.notInvoice));
+    }
+    renderSaved();
+  }
+  function renderSaved() {
+    savedBox.textContent = "";
+    savedBox.appendChild(el("h2", "", T.savedH));
+    if (!LIST.length) { savedBox.appendChild(el("p", "pc-pn", T.none)); return; }
+    var ul = el("ul", "rc-list");
+    LIST.slice(0, 40).forEach(function (r) {
+      var li = el("li");
+      var txt = el("span", "", (String(r.client || "—")) + " · " + amt(n(r.amount), r.cur) + " · " + (fd(r.date) || "") + " · " + String(r.no || ""));
+      var bOpen = el("button", "", T.load); bOpen.type = "button";
+      bOpen.onclick = function () {
+        S.from = r.from || ""; S.client = r.client || ""; S.project = r.project || ""; S.amount = String(r.amount || "");
+        S.cur = r.cur || S.cur; S.method = r.method || "transfer"; S.ref = r.ref || ""; S.date = r.date || TODAY;
+        S.no = r.no || S.no; S.total = r.total ? String(r.total) : ""; S.note = r.note || "";
+        rebuild(); update();
+      };
+      var bDel = el("button", "", T.del); bDel.type = "button";
+      var armed = false;
+      bDel.onclick = function () {
+        if (!armed) { armed = true; bDel.textContent = T.delSure; setTimeout(function () { if (armed) { armed = false; bDel.textContent = T.del; } }, 3000); return; }
+        LIST = LIST.filter(function (x) { return x.id !== r.id; });
+        store(LIST); update();
+      };
+      var acts = el("span", "rc-acts"); acts.appendChild(bOpen); acts.appendChild(bDel);
+      li.appendChild(txt); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+    savedBox.appendChild(ul);
+  }
+  /* rebuilding the form keeps the fields in sync when a saved receipt is opened */
+  function rebuild() {
+    var ins = box.querySelectorAll("input, select");
+    var order = ["from", "client", "project", "amount", "cur", "method", "date", "no", "ref", "total", "note"];
+    for (var i = 0; i < order.length && i < ins.length; i++) {
+      var k = order[i]; if (S[k] != null) ins[i].value = S[k];
+    }
+  }
+  update();
+})();
