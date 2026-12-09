@@ -5946,7 +5946,12 @@
         heroWorkCta.dataset.wired = "1";
         heroWorkCta.addEventListener("click", () => {
           const feed = document.getElementById("mobileFeed");
-          if (feed) feed.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (!feed) return;
+          // Land the feed just below the fixed header, so the chip row stays fully visible.
+          const header = document.querySelector("header.fixed") || document.querySelector("header");
+          const headerH = header ? Math.round(header.getBoundingClientRect().height) : 64;
+          const target = feed.getBoundingClientRect().top + window.scrollY - headerH - 8;
+          window.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
         });
       }
       const contactBtn = document.getElementById("contactNowBtn");
