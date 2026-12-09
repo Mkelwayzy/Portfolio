@@ -9,7 +9,7 @@
     sec1: "Who and what", from: "Your name or studio", client: "Client name", project: "Project name",
     sec2: "The payment", amount: "Amount paid", cur: "Currency", method: "Payment method", ref: "Quote or agreement number (optional)",
     date: "Payment date", no: "Receipt number",
-    sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", notePh: "For example: deposit, second milestone",
+    sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
@@ -25,7 +25,7 @@
     sec1: "مين وإيه", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
     sec2: "الدفعة", amount: "المبلغ المدفوع", cur: "العملة", method: "طريقة الدفع", ref: "رقم عرض السعر أو الاتفاق (اختياري)",
     date: "تاريخ الدفع", no: "رقم الإيصال",
-    sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", notePh: "مثلاً: عربون، الدفعة التانية",
+    sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
@@ -79,7 +79,7 @@
     R.push([T.date, fd(S.date) || "—"]);
     R.push([T.method, T.m[S.method] || T.m.other]);
     if (String(S.ref).trim()) R.push([T.ref, String(S.ref).trim()]);
-    if (String(S.note).trim()) R.push([T.note, String(S.note).trim()]);
+    if (String(S.note).trim()) R.push([T.noteS, String(S.note).trim()]);
     L.push(R);
     return L;
   }
@@ -98,7 +98,7 @@
     L.push("");
     L.push(T.amount + ": " + amt(n(S.amount), S.cur));
     L.push(T.paid + ": " + amt(m.paid, m.cur));
-    if (m.total > 0) L.push(T.total + ": " + amt(m.total, m.cur));
+    if (m.total > 0) L.push(T.totalS + ": " + amt(m.total, m.cur));
     if (m.left != null) L.push(T.left + ": " + amt(Math.abs(m.left), m.cur) + (m.left < 0 ? " (" + T.warnTotal + ")" : ""));
     L.push("");
     L.push(T.notInvoice);
@@ -108,7 +108,7 @@
     var m = money(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
     var money2 = "<tr><th>" + esc(T.amount) + "</th><td><b>" + esc(amt(n(S.amount), S.cur)) + "</b></td></tr>" +
       "<tr><th>" + esc(T.paid) + "</th><td>" + esc(amt(m.paid, m.cur)) + "</td></tr>" +
-      (m.total > 0 ? "<tr><th>" + esc(T.total) + "</th><td>" + esc(amt(m.total, m.cur)) + "</td></tr>" : "") +
+      (m.total > 0 ? "<tr><th>" + esc(T.totalS) + "</th><td>" + esc(amt(m.total, m.cur)) + "</td></tr>" : "") +
       (m.left != null ? "<tr><th>" + esc(T.left) + "</th><td><b>" + esc(amt(Math.abs(m.left), m.cur)) + "</b></td></tr>" : "");
     return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + " " + esc(S.no) + "</title>" +
       "<style>@page{size:A4;margin:18mm}body{font:14px/1.7 system-ui,'Segoe UI',Arial;color:#111;max-width:170mm}h1{font-size:20px;margin:0 0 2px}.no{color:#555;font-size:12px;margin:0 0 14px}table{width:100%;border-collapse:collapse;margin:0 0 12px}th,td{text-align:start;padding:7px 0;border-bottom:1px solid #e4e4e4;font-weight:400;vertical-align:top}th{color:#555;width:42%}.note{margin-top:18px;color:#555;font-size:12px;border-top:1px solid #ddd;padding-top:8px}</style></head><body>" +
