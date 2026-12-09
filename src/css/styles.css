@@ -1817,13 +1817,13 @@
     min-height: 100svh;
     overflow: visible !important;
     justify-content: flex-start !important;
-    padding-top: 136px !important;
+    padding-top: 84px !important;
     padding-bottom: 96px !important;
   }
   #homePortfolioView > section:first-of-type {
     transform: none !important;
-    margin-bottom: 18px;
-    padding-top: 8px;
+    margin-bottom: 10px;
+    padding-top: 4px;
   }
   #homePortfolioView .panoramic-ribbon-wrapper { display: none !important; }
   #homePortfolioView .mobile-feed {
@@ -2455,6 +2455,16 @@ html[data-theme="dark"] .bg-obsidian:not(#adminDashboardView *) .text-white, htm
 html[data-theme="dark"] input:not(#adminDashboardView *), html[data-theme="dark"] textarea:not(#adminDashboardView *), html[data-theme="dark"] select:not(#adminDashboardView *) { background-color: rgba(20,21,23,.9); color: #f2f2f0; border-color: rgba(255,255,255,.14); }
 html[data-theme="dark"] .site-loader { background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.06), transparent 34%), #141517; }
 html[data-theme="dark"] #themeToggleBtn { color: #f2f2f0; }
+
+/* First-screen work CTA: built from the page's own chip geometry and type */
+.hero-work-cta { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.hero-work-cta[data-variant="a"] { border: 1px solid rgba(17,18,20,.14); background: rgba(255,255,255,.7); color: #111214; }
+.hero-work-cta[data-variant="b"] { border: 1px solid #111214; background: #111214; color: #fff; }
+.hero-work-cta[data-variant="c"] { border: 0; background: none; padding: 0; color: #5A5C60; font-size: 12px; font-weight: 500; }
+.hero-work-cta svg { width: 13px; height: 13px; flex: 0 0 auto; }
+html[data-theme="dark"] .hero-work-cta[data-variant="a"] { background: rgba(44,45,50,.85); color: #f2f2f0; border-color: rgba(255,255,255,.14); }
+html[data-theme="dark"] .hero-work-cta[data-variant="b"] { background: #f2f2f0; color: #141517; border-color: #f2f2f0; }
+html[data-theme="dark"] .hero-work-cta[data-variant="c"] { color: #b9bcc2; }
 
 /* Mobile feed category chips */
 .mfeed-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; margin: 0 -16px 4px; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }

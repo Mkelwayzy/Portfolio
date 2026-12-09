@@ -5067,7 +5067,22 @@
       window.scrollTo(0, 0);
     }
 
+    // GoatCounter conversion events: one plain name per action, so the dashboard
+    // reads "whatsapp-tap", "pdf-download", "project-open" as rows of their own.
+    function gcEvent(name) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({ path: name, event: true, title: name, no_session: true });
+        }
+      } catch (e) { /* analytics must never break the page */ }
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+      if (a) gcEvent("whatsapp-tap");
+    }, true);
+
     function openProjectPage(projectId) {
+      gcEvent("project-open");
       switchPage("project", projectId);
     }
 
@@ -5490,6 +5505,8 @@
         heroSub.textContent = isAr ? cmsConfig.heroSubAr : cmsConfig.heroSubEn;
       }
       if (contactLabel) contactLabel.textContent = isAr ? "تواصل الآن" : "Contact Now";
+      const workCtaLabel = document.getElementById("heroWorkCtaLabel");
+      if (workCtaLabel) workCtaLabel.textContent = isAr ? "شوف الأعمال" : "See the work";
       if (pdfLabel) pdfLabel.textContent = isAr ? "تحميل البورتفوليو PDF" : "Download PDF";
       document.getElementById("carouselPrevBtn")?.setAttribute("aria-label", isAr ? "المشروع السابق" : "Previous project");
       document.getElementById("carouselNextBtn")?.setAttribute("aria-label", isAr ? "المشروع التالي" : "Next project");
@@ -5924,6 +5941,14 @@
         });
       }
 
+      const heroWorkCta = document.getElementById("heroWorkCta");
+      if (heroWorkCta && !heroWorkCta.dataset.wired) {
+        heroWorkCta.dataset.wired = "1";
+        heroWorkCta.addEventListener("click", () => {
+          const feed = document.getElementById("mobileFeed");
+          if (feed) feed.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
       const contactBtn = document.getElementById("contactNowBtn");
       const headerAccountBtn = document.getElementById("headerAccountBtn");
       const closeContactBtn = document.getElementById("closeContactModalBtn");
@@ -5948,6 +5973,7 @@
       if (closeProjectBtn) closeProjectBtn.addEventListener("click", closeProjectPage);
       if (pdfBtn) {
         pdfBtn.addEventListener("click", () => {
+          gcEvent("pdf-download");
           exportPortfolioPDF().catch((error) => {
             console.error("Unable to export the portfolio PDF.", error);
             openContactModal();
