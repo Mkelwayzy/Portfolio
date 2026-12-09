@@ -219,3 +219,6 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
 /* Tools hub: the filter and the install button set [hidden], but these elements carry their own display rule, which beats the hidden attribute. Without this, the category chips and the search box filter nothing on screen. */
 .hub-cat[hidden], .tcard[hidden], #hubCards[hidden], #hubInstall[hidden],
 #hub[hidden], #hubBack[hidden], #hubMine[hidden], .hub-empty[hidden] { display: none !important; }
+.ag-cl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.ag-cl-h{margin:0;font-size:15px;line-height:1.7}
+.ag-ol{margin:6px 0 0;padding-inline-start:22px;font-size:15px;line-height:1.7}
