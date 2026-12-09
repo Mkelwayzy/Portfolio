@@ -19,10 +19,10 @@
       parties: function (a, b, p, d) { return "This agreement is between " + a + " (the designer) and " + b + " (the client) for " + p + ", dated " + d + "."; },
       scope: "The designer will deliver the following:",
       scopeEmpty: "No deliverables listed yet.",
-      fee: function (v, c) { return "The fee for this work is " + v + " " + c + ", as set out in the quote."; },
-      pay: function (d, dv, fv, c) { return "A deposit of " + d + "% (" + dv + " " + c + ") is due before work starts. The remaining " + (100 - d) + "% (" + fv + " " + c + ") is due on final delivery."; },
+      fee: function (v, c) { return "The fee for this work is " + v + ", as set out in the quote."; },
+      pay: function (d, dv, fv, c) { return "A deposit of " + d + "% (" + dv + ") is due before work starts. The remaining " + (100 - d) + "% (" + fv + ") is due on final delivery."; },
       payNote: "Work on the next stage starts once the previous payment arrives.",
-      revs: function (n, x, c) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Further rounds cost " + x + " " + c + " each and are agreed in writing before the work continues."; },
+      revs: function (n, x, c) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Further rounds cost " + x + " each and are agreed in writing before the work continues."; },
       revsNone: "Revision rounds are not included in the fee and are quoted separately.",
       due: function (d, n) { return "Delivery is planned for " + d + ". The client sends feedback within " + n + (n === 1 ? " day" : " days") + " of receiving each stage; later feedback can move the delivery date."; },
       own: "Copyright in the delivered work passes to the client when the final payment arrives. Until then the work stays the designer's. The designer may show the work in a portfolio and on social media unless the client asks otherwise in writing.",
@@ -47,10 +47,10 @@
       parties: function (a, b, p, d) { return "هذا اتفاق بين " + a + " (المصمم) و" + b + " (العميل) بشأن " + p + "، بتاريخ " + d + "."; },
       scope: "يسلّم المصمم ما يلي:",
       scopeEmpty: "لا توجد مخرجات مكتوبة بعد.",
-      fee: function (v, c) { return "قيمة العمل " + v + " " + c + "، حسب عرض السعر المرفق."; },
-      pay: function (d, dv, fv, c) { return "يُدفع عربون " + d + "% (" + dv + " " + c + ") قبل بدء الشغل، ويُدفع الباقي " + (100 - d) + "% (" + fv + " " + c + ") عند التسليم النهائي."; },
+      fee: function (v, c) { return "قيمة العمل " + v + "، حسب عرض السعر المرفق."; },
+      pay: function (d, dv, fv, c) { return "يُدفع عربون " + d + "% (" + dv + ") قبل بدء الشغل، ويُدفع الباقي " + (100 - d) + "% (" + fv + ") عند التسليم النهائي."; },
       payNote: "لا يبدأ العمل في المرحلة التالية قبل وصول الدفعة السابقة.",
-      revs: function (n, x, c) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة بـ " + x + " " + c + " تُتفق كتابةً قبل استكمال الشغل."; },
+      revs: function (n, x, c) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة بـ " + x + " تُتفق كتابةً قبل استكمال الشغل."; },
       revsNone: "جولات التعديل غير مشمولة في السعر وتُسعَّر منفصلة.",
       due: function (d, n) { return "التسليم المخطط له " + d + ". يرسل العميل ملاحظاته خلال " + (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوماً") + " من استلام كل مرحلة، والملاحظات المتأخرة قد تُحرّك تاريخ التسليم."; },
       own: "تنتقل حقوق استخدام العمل للعميل عند وصول الدفعة النهائية، وإلى ذلك الحين يبقى العمل ملكاً للمصمم. ويجوز للمصمم عرض العمل في البورتفوليو وعلى السوشيال ميديا إلا لو طلب العميل غير ذلك كتابةً.",
@@ -67,6 +67,7 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
   function num(x, dec) { return (Math.round(x * Math.pow(10, dec || 2)) / Math.pow(10, dec || 2)).toLocaleString("en-US", { maximumFractionDigits: dec == null ? 2 : dec }); }
+  function amt(x, cur) { return "\u2066" + num(x) + " " + cur + "\u2069"; }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function scopes() { return String(S.scope || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 20); }
@@ -81,9 +82,9 @@
     var a = amounts(), L = [], rev = Math.round(n(S.rev)), extra = n(S.extra);
     L.push({ h: C.parties(String(S.from).trim(), String(S.client).trim(), String(S.project).trim() || (en ? "the project" : "المشروع"), fd(S.date) || TODAY) });
     L.push({ h: C.scope, list: scopes() });
-    L.push({ h: C.fee(num(a.price) , a.cur) });
-    L.push({ h: C.pay(a.dep, num(a.dAmt), num(a.fAmt), a.cur) + " " + C.payNote });
-    L.push({ h: rev > 0 && extra > 0 ? C.revs(rev, num(extra), a.cur) : C.revsNone });
+    L.push({ h: C.fee(amt(a.price, a.cur), a.cur) });
+    L.push({ h: C.pay(a.dep, amt(a.dAmt, a.cur), amt(a.fAmt, a.cur), a.cur) + " " + C.payNote });
+    L.push({ h: rev > 0 && extra > 0 ? C.revs(rev, amt(extra, a.cur), a.cur) : C.revsNone });
     L.push({ h: C.due(fd(S.due) || (en ? "the date agreed in writing" : "التاريخ المتفق عليه كتابةً"), Math.max(1, Math.round(n(S.feedback)) || 5)) });
     L.push({ h: C.own });
     L.push({ h: C.cancel(Math.round(n(S.kill))) });
