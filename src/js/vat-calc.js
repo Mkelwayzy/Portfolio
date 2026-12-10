@@ -10,7 +10,7 @@
     pre: ["نسبة مخصصة", "مصر ضريبة القيمة المضافة 14%", "السعودية ضريبة القيمة المضافة 15%", "الإمارات ضريبة القيمة المضافة 5%"], net: "السعر بدون ضريبة", tax: "قيمة الضريبة", gross: "السعر شامل الضريبة", none: "أدخل المبلغ ونسبة الضريبة.",
     tip: "نصيحة: اكتب في عرض السعر السعر بالضريبة وبدونها حتى يعرف العميل ما سيدفعه. النسب تتغير، فتأكد من النسبة الحالية لدى الجهة الضريبية.", href: "/pricing/", rel: "افتح حاسبة التسعير", copy: "انسخ النتيجة", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "تفصيل الضريبة", late: "العميل متأخر؟ أضف غرامة التأخير"
   };
-  var R = [null, 14, 15, 5], S = { amt: "", cur: "USD", mode: "0", preset: "1", rate: "14" };
+  var R = [null, 14, 15, 5], S = { amt: "", cur: en ? "USD" : "EGP", mode: "0", preset: "1", rate: "14" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
