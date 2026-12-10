@@ -449,6 +449,8 @@ https://mkelwayzy.vercel.app/agreement/
 https://mkelwayzy.vercel.app/en/agreement/
 https://mkelwayzy.vercel.app/receipt/
 https://mkelwayzy.vercel.app/en/receipt/
+https://mkelwayzy.vercel.app/invoice/
+https://mkelwayzy.vercel.app/en/invoice/
 https://mkelwayzy.vercel.app/three-task-day/
 https://mkelwayzy.vercel.app/en/three-task-day/
 https://mkelwayzy.vercel.app/file-requirements/

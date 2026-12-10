@@ -1,0 +1,166 @@
+(function () {
+  var root = document.getElementById("iv"); if (!root) return;
+  var en = root.getAttribute("data-ui") === "en";
+  var T = en ? {
+    s1: "The two sides", from: "Your name or studio", client: "Client name", project: "Project name",
+    s2: "The invoice", no: "Invoice number", date: "Invoice date", due: "Pay by", cur: "Currency",
+    items: "What you are billing for", itemsPh: "One line per item, with the amount at the end\nHomepage design — 4,500\nInner pages (5) — 6,000",
+    itemsHint: "Write the amount after a dash, a colon or a tab, like 4,500 or 4500. A line with no amount is kept as a description and does not count in the total.",
+    s3: "Totals", sub: "Items total", tax: "Tax", total: "Total due", rate: "Tax rate % (optional)",
+    note: "Note (optional)", notePh: "Payment by bank transfer to the account in the quote.",
+    none: "Add at least one line with an amount.", noAmt: "No amount on these lines: ", badNo: "Give the invoice a number the client can quote back.",
+    copy: "Copy the invoice text", copied: "Copied", print: "Print or save as PDF", h: "The invoice",
+    docTitle: "Invoice", docItems: "Item", docAmt: "Amount", docSub: "Items total", docTax: "Tax", docTotal: "Total due",
+    pay: "Pay by", noLbl: "Invoice no.", lblFrom: "From", lblTo: "To",
+    msgIntro: function (c) { return "Hi" + (c ? " " + c : "") + ","; },
+    msgBody: function (no, tot, due) { return "Here is invoice" + (no ? " " + no : "") + " for " + tot + (due ? ", to be paid by " + due : "") + ". Tell me if anything needs changing, or send me the transfer receipt and I will send the payment receipt back."; },
+    tip: "Tip: send the invoice the same day you agree the work, and keep the pay-by date the same one in your payment schedule. A receipt for the payment comes from the receipt tool.", href: "/receipt/", rel: "Make the payment receipt",
+    priv: "Computed in your browser. Nothing is uploaded and no account is needed."
+  } : {
+    s1: "الطرفان", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
+    s2: "الفاتورة", no: "رقم الفاتورة", date: "تاريخ الفاتورة", due: "آخر ميعاد للسداد", cur: "العملة",
+    items: "بنود الفاتورة", itemsPh: "بند واحد في كل سطر، والمبلغ في آخر السطر\nتصميم الصفحة الرئيسية — 4,500\nالصفحات الداخلية (5) — 6,000",
+    itemsHint: "اكتب المبلغ بعد شرطة أو نقطتين أو مسافة جدولة، مثل 4,500 أو 4500. السطر اللي من غير مبلغ يفضل وصفاً ولا يدخل في الإجمالي.",
+    s3: "الإجماليات", sub: "إجمالي البنود", tax: "الضريبة", total: "الإجمالي المستحق", rate: "نسبة الضريبة % (اختياري)",
+    note: "ملاحظة (اختياري)", notePh: "السداد بتحويل بنكي على الحساب المذكور في عرض السعر.",
+    none: "أضف بنداً واحداً على الأقل ومعه مبلغ.", noAmt: "أسطر بدون مبلغ: ", badNo: "اكتب رقماً للفاتورة يقدر العميل يستشهد به.",
+    copy: "انسخ نص الفاتورة", copied: "تم النسخ", print: "طباعة أو حفظ PDF", h: "الفاتورة",
+    docTitle: "فاتورة", docItems: "البند", docAmt: "المبلغ", docSub: "إجمالي البنود", docTax: "الضريبة", docTotal: "الإجمالي المستحق",
+    pay: "آخر ميعاد للسداد", noLbl: "رقم الفاتورة", lblFrom: "من", lblTo: "إلى",
+    msgIntro: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; },
+    msgBody: function (no, tot, due) { return "دي فاتورة" + (no ? " " + no : "") + " بمبلغ " + tot + (due ? "، والسداد قبل " + due : "") + ". لو في أي تعديل قول لي، ولو حوّلت ابعث لي إشعار التحويل وأنا أرسل لك إيصال السداد."; },
+    tip: "نصيحة: ابعث الفاتورة في نفس يوم الاتفاق، وخلي تاريخ السداد هو نفسه اللي في جدول الدفعات. وإيصال السداد تطلعه من أداة الإيصال.", href: "/receipt/", rel: "اعمل إيصال السداد",
+    priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
+  };
+  var today = new Date(), iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+  var S = { from: "", client: "", project: "", no: "INV-" + iso(today).replace(/-/g, ""), date: iso(today), due: "", cur: en ? "USD" : "EGP", items: "", rate: "", note: "" };
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+  function n(v) { var x = parseFloat(String(v).replace(/,/g, "").replace(/،/g, "")); return isFinite(x) && x > 0 ? x : 0; }
+  function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
+  function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
+  function cur() { return (String(S.cur).trim() || (en ? "USD" : "EGP")).slice(0, 8); }
+  /* Each line may end with an amount after a dash, a colon, a pipe or a tab.
+     A line with no such amount stays a description and never moves the total. */
+  var SEP = /^(.*?)[\s]*(?:—|–|-|:|\||\t)\s*([0-9][0-9.,]*)\s*(?:EGP|USD|SAR|AED|ج\.م|جنيه|دولار|ريال)?\s*$/;
+  function lines() {
+    var out = [];
+    String(S.items || "").split("\n").forEach(function (raw) {
+      var t = String(raw).replace(/\s+$/, ""); if (!t.trim()) return;
+      var m = t.match(SEP);
+      if (m && n(m[2]) > 0) out.push({ d: m[1].trim() || t.trim(), a: n(m[2]), has: true });
+      else out.push({ d: t.trim(), a: 0, has: false });
+    });
+    return out.slice(0, 30);
+  }
+  function totals() {
+    var L = lines(), sub = 0;
+    L.forEach(function (x) { sub += x.a; });
+    var r = Math.max(0, n(S.rate)), tax = sub * r / 100;
+    return { L: L, sub: sub, rate: r, tax: tax, total: sub + tax };
+  }
+  function ready() { return totals().sub > 0; }
+
+  function textOut() {
+    var t = totals(), c = cur(), L = [T.docTitle + (S.no.trim() ? " " + S.no.trim() : ""), ""];
+    if (S.from.trim()) L.push(T.lblFrom + ": " + S.from.trim());
+    if (S.client.trim()) L.push(T.lblTo + ": " + S.client.trim());
+    if (S.project.trim()) L.push(S.project.trim());
+    if (S.date) L.push(T.date + ": " + fd(S.date));
+    if (S.due) L.push(T.pay + ": " + fd(S.due));
+    L.push("");
+    t.L.forEach(function (x) { L.push((en ? "" : "\u200F") + "- " + x.d + (x.has ? ": " + amt(x.a, c) : "")); });
+    L.push("", (en ? "" : "\u200F") + T.sub + ": " + amt(t.sub, c));
+    if (t.rate > 0) L.push((en ? "" : "\u200F") + T.tax + " (" + f(t.rate) + "%): " + amt(t.tax, c));
+    L.push((en ? "" : "\u200F") + T.total + ": " + amt(t.total, c));
+    if (S.note.trim()) L.push("", S.note.trim());
+    L.push("", T.msgIntro(S.client.trim()), T.msgBody(S.no.trim(), amt(t.total, c), fd(S.due)));
+    return L.join("\n");
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function docHtml() {
+    var t = totals(), c = cur();
+    var rows = t.L.map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td class='a'>" + (x.has ? amt(x.a, c) : "") + "</td></tr>"; }).join("");
+    var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)") + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>";
+    var meta = [];
+    if (S.no.trim()) meta.push(esc(T.noLbl) + " " + esc(S.no.trim()));
+    if (S.date) meta.push(esc(T.date) + " " + esc(fd(S.date)));
+    if (S.due) meta.push(esc(T.pay) + " " + esc(fd(S.due)));
+    return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + (S.no.trim() ? " " + esc(S.no.trim()) : "") + "</title>" +
+      "<style>@page{size:A4;margin:18mm}body{font:14px/1.7 system-ui,'Segoe UI',Arial;color:#111;max-width:170mm}h1{font-size:22px;margin:0 0 4px}.meta{color:#555;font-size:12px;margin:0 0 14px}.who{display:flex;gap:24px;margin:0 0 16px;font-size:13px}.who div{flex:1}.who b{display:block;color:#555;font-size:11px;text-transform:uppercase;letter-spacing:.04em}table{width:100%;border-collapse:collapse;margin:0 0 10px}th,td{text-align:start;padding:7px 4px;border-bottom:1px solid #e5e5e5;vertical-align:top}th{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.04em}td.a{text-align:end;white-space:nowrap}tr.tot td{font-weight:700;border-bottom:2px solid #111}.note{margin-top:16px;color:#555;font-size:12px}</style></head><body>" +
+      "<h1>" + esc(T.docTitle) + "</h1><p class='meta'>" + meta.join(" · ") + "</p>" +
+      "<div class='who'><div><b>" + esc(T.lblFrom) + "</b>" + esc(S.from.trim()) + "</div><div><b>" + esc(T.lblTo) + "</b>" + esc(S.client.trim()) + (S.project.trim() ? "<br>" + esc(S.project.trim()) : "") + "</div></div>" +
+      "<table><thead><tr><th>" + esc(T.docItems) + "</th><th class='a'>" + esc(T.docAmt) + "</th></tr></thead><tbody>" + rows + "</tbody><tfoot>" + sums + "</tfoot></table>" +
+      (S.note.trim() ? "<p class='note'>" + esc(S.note.trim()) + "</p>" : "") + "</body></html>";
+  }
+
+  var box = el("div", "pc-c"), out = el("div", "pc-c"); out.setAttribute("aria-live", "polite");
+  function field(label, key, type, ph) {
+    var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
+    var i = document.createElement("input"); i.type = type; i.value = S[key]; if (ph) i.placeholder = ph;
+    if (type === "number") { i.setAttribute("inputmode", "decimal"); i.min = "0"; i.step = "any"; }
+    i.maxLength = 80;
+    i.addEventListener("input", function () { S[key] = i.value; update(); });
+    i.addEventListener("change", function () { S[key] = i.value; update(); });
+    w.appendChild(i); return w;
+  }
+  var g1 = el("div", "mg-in");
+  g1.appendChild(field(T.from, "from", "text")); g1.appendChild(field(T.client, "client", "text")); g1.appendChild(field(T.project, "project", "text"));
+  box.appendChild(el("h2", "", T.s1)); box.appendChild(g1);
+  box.appendChild(el("h2", "", T.s2));
+  var g2 = el("div", "mg-in");
+  g2.appendChild(field(T.no, "no", "text")); g2.appendChild(field(T.date, "date", "date")); g2.appendChild(field(T.due, "due", "date")); g2.appendChild(field(T.cur, "cur", "text"));
+  box.appendChild(g2);
+  var sl = el("label", "ql-f"); sl.appendChild(el("span", "", T.items));
+  var ta = document.createElement("textarea"); ta.value = S.items; ta.placeholder = T.itemsPh; ta.rows = 5; ta.maxLength = 1200;
+  ta.style.width = "100%"; ta.style.minHeight = "120px";
+  ta.addEventListener("input", function () { S.items = ta.value; update(); });
+  sl.appendChild(ta); box.appendChild(sl); box.appendChild(el("p", "pc-pn", T.itemsHint));
+  box.appendChild(el("h2", "", T.s3));
+  var g3 = el("div", "mg-in"); g3.appendChild(field(T.rate, "rate", "number"));
+  box.appendChild(g3);
+  var nl = el("label", "ql-f"); nl.appendChild(el("span", "", T.note));
+  var ni = document.createElement("input"); ni.type = "text"; ni.value = S.note; ni.placeholder = T.notePh; ni.maxLength = 140;
+  ni.addEventListener("input", function () { S.note = ni.value; update(); }); nl.appendChild(ni); box.appendChild(nl);
+  var note = el("p", "pc-pn", ""); note.setAttribute("role", "status"); box.appendChild(note);
+  root.appendChild(box); root.appendChild(out);
+
+  function update() {
+    var t = totals(), ok = ready();
+    var missing = t.L.filter(function (x) { return !x.has; });
+    var msg = "";
+    if (!ok) msg = T.none;
+    else if (!S.no.trim()) msg = T.badNo;
+    else if (missing.length) msg = T.noAmt + missing.map(function (x) { return "«" + x.d + "»"; }).join(en ? ", " : "، ");
+    note.textContent = msg;
+    out.textContent = "";
+    if (!ok) return;
+    var c = cur(), rows = [[T.sub, amt(t.sub, c)]];
+    if (t.rate > 0) rows.push([T.tax + " (" + f(t.rate) + "%)", amt(t.tax, c)]);
+    rows.push([T.total, amt(t.total, c)]);
+    rows.forEach(function (x, i) {
+      var w = el("div", "rv-n" + (i === rows.length - 1 ? "" : " over"));
+      w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
+    });
+    out.appendChild(el("h2", "", T.h));
+    var pre = el("pre", "rv-m", textOut()); out.appendChild(pre);
+    var row = el("div", "pc-row");
+    var pb = el("button", "pc-t", T.print); pb.type = "button";
+    pb.onclick = function () {
+      var w = window.open("", "_blank"); if (!w) return;
+      w.document.write(docHtml()); w.document.close(); w.focus();
+      setTimeout(function () { try { w.print(); } catch (e) {} }, 350);
+    };
+    var cb = el("button", "pc-t", T.copy); cb.type = "button";
+    cb.onclick = function () {
+      var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); };
+      var txt = textOut();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+      else { var t2 = el("textarea"); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
+    };
+    row.appendChild(pb); row.appendChild(cb); out.appendChild(row);
+    var tip = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = (en ? "/en" : "") + T.href; tip.appendChild(a); out.appendChild(tip);
+    out.appendChild(el("p", "pc-pn", T.priv));
+  }
+  update();
+})();
