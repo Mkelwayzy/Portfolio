@@ -1370,6 +1370,7 @@ html.ql-open footer.f { padding-bottom: calc(32px + env(safe-area-inset-bottom))
 
 /* income tracker: one payment per card on a phone, where a 5-column table does not fit */
 .inc-list { display: grid; gap: 10px; }
+.inc-dup { display: block; color: #8a5a00; font: 500 12.5px/1.6 var(--tk-font); margin: 2px 0; }
 .inc-item { border: 1px solid var(--tk-line); border-radius: 16px; padding: 12px 14px; background: var(--tk-surface); }
 .inc-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .inc-item-top b { font: 600 15px/1.35 var(--tk-font); }

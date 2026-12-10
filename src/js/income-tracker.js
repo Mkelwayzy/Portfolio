@@ -6,14 +6,14 @@
     month: "Month", all: "All months", rates: "Exchange rates to EGP (you type them)", rateHint: "How many EGP is 1 unit. Type the rate you actually got.", inEgp: "In EGP",
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
-    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax", grossSum: "Total including tax",
+    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax", grossSum: "Total including tax", dupNote: "Manual entry on the same day as a scheduled payment for this client - check it is not the same payment.",
     clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
     month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
     rec: "المستلم هذا الشهر", pend: "المتبقي عند العملاء هذا الشهر", owe: "من عليه فلوس لك", none: "لا توجد دفعات بعد. أضف أول دفعة بالأعلى.", noOwe: "لا أحد عليه مبلغ لك.",
     mark: "تم الدفع", unmark: "إلغاء الدفع", del: "حذف", need: "اكتب اسم العميل ومبلغاً أكبر من صفر.", norate: "اكتب سعر هذه العملة لتدخل في الحساب.", cnt: "عدد الدفعات",
-    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة", grossSum: "الإجمالي شامل الضريبة",
+    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة", grossSum: "الإجمالي شامل الضريبة", dupNote: "دفعة يدوية في نفس يوم دفعة مجدولة لنفس العميل، راجع إنها مش نفس الدفعة.",
     clientCol: "العميل", conf: "حذف هذه الدفعة؟", lc: "ar-EG-u-nu-latn", fromPlan: "أُضيفت من جدول الدفعات"
   };
   var B = en ? {
@@ -205,6 +205,8 @@
         names.forEach(function (k) { var tr = el("tr"); tr.appendChild(el("td", "", k)); tr.appendChild(el("td", "", Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + "))); tr.appendChild(el("td", "", t.by[k].e ? f(t.by[k].e) : "-")); ot.appendChild(tr); }); out.appendChild(ot); }
       out.appendChild(el("h2", "", T.list));
       var rows = P.filter(inM).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+      var planKeys = {}; P.forEach(function (y) { if (y.src === "plan") planKeys[(y.c || "") + "|" + (y.d || "")] = 1; });
+      function dupWarn(x) { return x.src !== "plan" && planKeys[(x.c || "") + "|" + (x.d || "")]; }
       function acts(x, host) {
         var m = el("button", "pc-t", x.s === "paid" ? T.unmark : T.mark); m.type = "button"; m.onclick = function () { x.s = x.s === "paid" ? "pending" : "paid"; save(); upd(); };
         var d = el("button", "pc-t", T.del); d.type = "button"; d.onclick = function () { if (confirm(T.conf)) { P = P.filter(function (y) { return y !== x; }); save(); render(); } };
@@ -223,6 +225,7 @@
           card.appendChild(top);
           if (x.n) card.appendChild(el("p", "inc-item-n", x.n));
           if (x.src === "plan") card.appendChild(el("small", "inc-src", T.fromPlan));
+          if (dupWarn(x)) card.appendChild(el("small", "inc-dup", T.dupNote));
           var meta = el("div", "inc-item-m");
           meta.appendChild(el("span", "", x.d));
           meta.appendChild(el("span", "inc-item-st" + (x.s === "paid" ? " ok" : ""), x.s === "paid" ? T.paid : T.pending));
@@ -233,7 +236,7 @@
         out.appendChild(lst);
       } else {
         var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
-        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); var atd = el("td", "", f(x.a) + " " + x.cur); if (taxed(x)) atd.appendChild(el("small", "inc-src", T.netLbl + ": " + f(net(x)))); tr.appendChild(atd); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
+        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); var atd = el("td", "", f(x.a) + " " + x.cur); if (taxed(x)) atd.appendChild(el("small", "inc-src", T.netLbl + ": " + f(net(x)))); if (dupWarn(x)) atd.appendChild(el("small", "inc-dup", T.dupNote)); tr.appendChild(atd); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
           var td = el("td"); acts(x, td); tr.appendChild(td); tb.appendChild(tr); });
         var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap);
       }
