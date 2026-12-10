@@ -136,7 +136,8 @@
    "slug": "valfrutta-rebrand-goodmind-cooperative-identity-2026",
    "topic": "Valfrutta rebrand by Goodmind",
    "date": "2026-11-30",
-   "status": "published"
+   "status": "redirected",
+   "redirect_to": "valfrutta-rebrand-500-referenze-2026"
   },
   {
    "slug": "egyptian-film-posters-afish-hand-painted-design-history",
@@ -803,14 +804,69 @@
    "topic": "Allica Bank 2.0 app and online banking redesign: Alchemy AI-native design system, command centre, fourfold delivery claim, release numbers (Allica + The Intermediary)",
    "date": "2026-12-09",
    "status": "published"
+  },
+  {
+   "slug": "new-york-philharmonic-jkr-identity-2026",
+   "topic": "New York Philharmonic identity by JKR",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "heisman-sibling-rivalry-identity-2026",
+   "topic": "Heisman Trophy sibling rivalry campaign",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "uae-team-emirates-xrg-cycling-identity-2027",
+   "topic": "UAE Team Emirates becomes XRG, cycling identity 2027",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "milksha-jollibee-global-identity-2026",
+   "topic": "Milksha global identity under Jollibee",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "moomoo-smarter-your-money-refresh-2026",
+   "topic": "moomoo brand refresh, Smarter Your Money",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "uic-athletics-lake-effect-identity-2026",
+   "topic": "UIC Athletics Lake Effect identity",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "social-hub-manual-studio-identity-2026",
+   "topic": "The Social Hub identity by Manual Studio",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "burgez-auge-branding-2026",
+   "topic": "Burgez smash burger identity by Auge Design",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "flow-credit-union-rebrand-2027",
+   "topic": "America's Credit Union becomes Flow Credit Union",
+   "date": "2026-12-10",
+   "status": "published"
+  },
+  {
+   "slug": "ncaa-2028-final-four-las-vegas-logo-2026",
+   "topic": "NCAA 2028 Men's Final Four Las Vegas logo",
+   "date": "2026-12-10",
+   "status": "published"
   }
  ],
  "queue": [
-  {
-   "topic": "TOOL ARTICLE (priority): /handoff/ - client handoff pack: versioned names, template check, one-page guide PDF, ZIP with folders, live 3 Dec",
-   "angle": "problem it solves + how to use it, link https://mkelwayzy.vercel.app/handoff/ (en: /en/handoff/). Read the live page and src/js first, invent nothing",
-   "found": "2026-12-03"
-  },
   {
    "topic": "Arabic fonts series: next candidates must be well-documented with clear license (e.g. Noto Naskh/Kufi, IBM Plex Arabic, Cairo, Tajawal on Google Fonts OFL) - fetch official pages first",
    "found": "2026-11-28"
