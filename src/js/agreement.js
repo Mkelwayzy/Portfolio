@@ -24,6 +24,7 @@
       payNote: "Work on the next stage starts once the previous payment arrives.",
       revs: function (n, x, c) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Further rounds cost " + x + " each and are agreed in writing before the work continues."; },
       revsNone: "Revision rounds are not included in the fee and are quoted separately.",
+      revsNoPrice: function (n) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Any further round is agreed in writing before the work continues."; },
       due: function (d, n) { return "Delivery is planned for " + d + ". The client sends feedback within " + n + (n === 1 ? " day" : " days") + " of receiving each stage; later feedback can move the delivery date."; },
       own: "Copyright in the delivered work passes to the client when the final payment arrives. Until then the work stays the designer's. The designer may show the work in a portfolio and on social media unless the client asks otherwise in writing.",
       cancel: function (k) { return "If the client cancels after work has started, the deposit is not refunded and the work completed so far is billed at " + k + "% of the fee."; },
@@ -52,6 +53,7 @@
       payNote: "لا يبدأ العمل في المرحلة التالية قبل وصول الدفعة السابقة.",
       revs: function (n, x, c) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة بـ " + x + " تُتفق كتابةً قبل استكمال الشغل."; },
       revsNone: "جولات التعديل غير مشمولة في السعر وتُسعَّر منفصلة.",
+      revsNoPrice: function (n) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة تُتفق كتابةً قبل استكمال الشغل."; },
       due: function (d, n) { return "التسليم المخطط له " + d + ". يرسل العميل ملاحظاته خلال " + (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوماً") + " من استلام كل مرحلة، والملاحظات المتأخرة قد تُحرّك تاريخ التسليم."; },
       own: "تنتقل حقوق استخدام العمل للعميل عند وصول الدفعة النهائية، وإلى ذلك الحين يبقى العمل ملكاً للمصمم. ويجوز للمصمم عرض العمل في البورتفوليو وعلى السوشيال ميديا إلا لو طلب العميل غير ذلك كتابةً.",
       cancel: function (k) { return "لو ألغى العميل بعد بدء الشغل، لا يُرد العربون ويُحسب الشغل المنفَّذ بنسبة " + k + "% من قيمة العمل."; },
@@ -84,7 +86,7 @@
     L.push({ h: C.scope, list: scopes() });
     L.push({ h: C.fee(amt(a.price, a.cur), a.cur) });
     L.push({ h: C.pay(a.dep, amt(a.dAmt, a.cur), amt(a.fAmt, a.cur), a.cur) + " " + C.payNote });
-    L.push({ h: rev > 0 && extra > 0 ? C.revs(rev, amt(extra, a.cur), a.cur) : C.revsNone });
+    L.push({ h: rev > 0 ? (extra > 0 ? C.revs(rev, amt(extra, a.cur), a.cur) : C.revsNoPrice(rev)) : C.revsNone });
     L.push({ h: C.due(fd(S.due) || (en ? "the date agreed in writing" : "التاريخ المتفق عليه كتابةً"), Math.max(1, Math.round(n(S.feedback)) || 5)) });
     L.push({ h: C.own });
     L.push({ h: C.cancel(Math.round(n(S.kill))) });
