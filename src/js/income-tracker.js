@@ -6,14 +6,14 @@
     month: "Month", all: "All months", rates: "Exchange rates to EGP (you type them)", rateHint: "How many EGP is 1 unit. Type the rate you actually got.", inEgp: "In EGP",
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
-    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax",
+    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax", grossSum: "Total including tax",
     clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
     month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
     rec: "المستلم هذا الشهر", pend: "المتبقي عند العملاء هذا الشهر", owe: "من عليه فلوس لك", none: "لا توجد دفعات بعد. أضف أول دفعة بالأعلى.", noOwe: "لا أحد عليه مبلغ لك.",
     mark: "تم الدفع", unmark: "إلغاء الدفع", del: "حذف", need: "اكتب اسم العميل ومبلغاً أكبر من صفر.", norate: "اكتب سعر هذه العملة لتدخل في الحساب.", cnt: "عدد الدفعات",
-    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة",
+    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة", grossSum: "الإجمالي شامل الضريبة",
     clientCol: "العميل", conf: "حذف هذه الدفعة؟", lc: "ar-EG-u-nu-latn", fromPlan: "أُضيفت من جدول الدفعات"
   };
   var B = en ? {
@@ -63,7 +63,7 @@
   function summary(t) {
     var L = [mlabel(M), "", T.rec + ": " + f(t.rec) + " " + T.egp, T.pend + ": " + f(t.pend) + " " + T.egp];
     var taxedSum = 0; P.filter(inM).forEach(function (x) { if (!taxed(x)) return; var r = rate(x.cur); if (r) taxedSum += (x.a - net(x)) * r; });
-    if (taxedSum > 0) L.push(T.netSum + ": " + f(t.rec + t.pend - taxedSum) + " " + T.egp);
+    if (taxedSum > 0) { L.push(T.grossSum + ": " + f(t.rec + t.pend + taxedSum) + " " + T.egp); L.push(T.netSum + ": " + f(t.rec + t.pend) + " " + T.egp); }
     var names = Object.keys(t.by); if (names.length) { L.push("", T.owe + ":"); names.forEach(function (k) { L.push("- " + k + ": " + Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + ")); }); }
     return L.join("\n");
   }
