@@ -12,7 +12,7 @@
     loss: "خسارة: بعد هذا الخصم تبيع بأقل من التكلفة.", low: "الهامش أقل من الحد الذي حددته. أبقِ السعر عند أقل سعر آمن أو أعلى.", ok: "ممتاز: الهامش أعلى من الحد الأدنى الذي حددته.", nodisc: "أدخل التكلفة والسعر لتظهر النتائج.",
     ph: "بوستر العرض", pn: "البوستر يعرض أرقاماً عامة فقط (السعر القديم والجديد ونسبة الخصم). التكلفة والربح لا يظهران فيه.", shop: "اسم المتجر", prod: "اسم المنتج", note: "سطر إضافي (مثال: العرض ينتهي الجمعة)", theme: "الشكل", th: ["أخضر", "داكن", "برتقالي"], dlp: "تحميل البوستر (PNG)", save: "توفّر", was: "كان", now: "الآن", off: "خصم", dsub: "حاسبة خصم وهامش ربح على mkelwayzy.vercel.app", none: "-", hint: "كل الحسابات داخل متصفحك. لا يُرسل شيء لأي مكان."
   };
-  var S = { cost: "", price: "", disc: "", cur: en ? "EGP" : "ج.م", fee: "", minm: "10", units: "", fixed: "", shop: "", prod: "", note: "", th: 0 };
+  var S = { cost: "", price: "", disc: "", cur: "EGP", fee: "", minm: "10", units: "", fixed: "", shop: "", prod: "", note: "", th: 0 };
   try { var sv = JSON.parse(localStorage.getItem("mk-margin-v1-" + (en ? "en" : "ar")) || "null"); if (sv) for (var k in S) if (sv[k] != null) S[k] = sv[k]; } catch (e) { }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : NaN; }
