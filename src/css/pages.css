@@ -234,3 +234,5 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
 .rc-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:var(--card);font-size:14px}
 .rc-acts{display:flex;gap:6px;flex:0 0 auto}
 .rc-list button{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit;font-size:13px}
+.rc-today{border:1px dashed var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.rc-today h3{margin:0 0 8px;font-size:14px;font-weight:700}

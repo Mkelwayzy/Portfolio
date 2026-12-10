@@ -13,6 +13,9 @@
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
+    paidThrough: "Paid through this receipt's date", balanceAfter: "Balance after this payment",
+    todayH: "Standing today", todayPaid: "Total paid so far", todayLeft: "Remaining today",
+    todayNote: "This is the project as it stands now, after every payment recorded since this receipt. It is not part of the receipt above.",
     savedH: "Saved payments", del: "Delete", delSure: "Confirm", load: "Open",
     need: "Add the client and an amount above zero.",
     saved: "Saved. The receipt is ready to print or copy.",
@@ -29,6 +32,9 @@
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
+    paidThrough: "المدفوع حتى تاريخ الإيصال", balanceAfter: "المتبقي بعد هذه الدفعة",
+    todayH: "حالة الحساب النهارده", todayPaid: "إجمالي المدفوع حتى الآن", todayLeft: "المتبقي النهارده",
+    todayNote: "ده حساب المشروع دلوقتي بعد كل الدفعات المسجلة بعد الإيصال، وليس جزءاً من الإيصال.",
     savedH: "الدفعات المحفوظة", del: "حذف", delSure: "تأكيد", load: "افتح",
     need: "اكتب اسم العميل ومبلغاً أكبر من صفر.",
     saved: "اتحفظت. الإيصال جاهز للطباعة أو النسخ.",
@@ -83,33 +89,47 @@
     L.push(R);
     return L;
   }
-  function money() {
-    var s = sums(), total = n(S.total), base = s.byCur[s.cur] || 0;
-    var saved = LIST.filter(function (r) { return String(r.no) === String(S.no); });
-    if (saved.length) base = Math.max(0, base - saved.reduce(function (a, r) { return a + n(r.amount); }, 0));
-    var paid = Math.round((base + (ready() ? n(S.amount) : 0)) * 100) / 100;
-    var left = total > 0 ? Math.round((total - paid) * 100) / 100 : null;
-    return { paid: paid, base: base, total: total, left: left, other: s.other, cur: s.cur, incl: ready() };
+  function curOf(r) { return String(r.cur || "").trim() || (en ? "USD" : "EGP"); }
+  function facts() {
+    var total = n(S.total), k = keyOf(S), paidThrough = 0, todayPaid = 0, other = false;
+    LIST.forEach(function (r) {
+      if (keyOf(r) !== k) return;
+      if (curOf(r) !== S.cur) { other = true; return; }
+      var v = n(r.amount);
+      todayPaid += v;
+      var rd = String(r.date || ""), rn = String(r.no || "");
+      if (rd < String(S.date) || (rd === String(S.date) && rn <= String(S.no))) paidThrough += v;
+    });
+    var holdsSaved = LIST.some(function (r) { return String(r.no) === String(S.no); });
+    if (ready() && !holdsSaved) { paidThrough += n(S.amount); todayPaid += n(S.amount); }
+    paidThrough = Math.round(paidThrough * 100) / 100;
+    todayPaid = Math.round(todayPaid * 100) / 100;
+    return {
+      cur: S.cur, total: total, other: other,
+      paidThrough: paidThrough, balAfter: total > 0 ? Math.round((total - paidThrough) * 100) / 100 : null,
+      todayPaid: todayPaid, balToday: total > 0 ? Math.round((total - todayPaid) * 100) / 100 : null,
+      differs: Math.abs(todayPaid - paidThrough) > 0.004
+    };
   }
   function textOut() {
-    var m = money(), L = [T.docTitle, ""];
+    var f = facts(), L = [T.docTitle, ""];
     L.push(T.no + ": " + S.no);
     rows()[0].forEach(function (r) { L.push(r[0] + ": " + r[1]); });
     L.push("");
     L.push(T.amount + ": " + amt(n(S.amount), S.cur));
-    L.push(T.paid + ": " + amt(m.paid, m.cur));
-    if (m.total > 0) L.push(T.totalS + ": " + amt(m.total, m.cur));
-    if (m.left != null) L.push(T.left + ": " + amt(Math.abs(m.left), m.cur) + (m.left < 0 ? " (" + T.warnTotal + ")" : ""));
+    L.push(T.paidThrough + ": " + amt(f.paidThrough, f.cur));
+    if (f.total > 0) L.push(T.totalS + ": " + amt(f.total, f.cur));
+    if (f.balAfter != null) L.push((f.balAfter < 0 ? T.over : T.balanceAfter) + ": " + amt(Math.abs(f.balAfter), f.cur));
     L.push("");
     L.push(T.notInvoice);
     return L.join("\n");
   }
   function docHtml() {
-    var m = money(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
+    var f = facts(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
     var money2 = "<tr><th>" + esc(T.amount) + "</th><td><b>" + esc(amt(n(S.amount), S.cur)) + "</b></td></tr>" +
-      "<tr><th>" + esc(T.paid) + "</th><td>" + esc(amt(m.paid, m.cur)) + "</td></tr>" +
-      (m.total > 0 ? "<tr><th>" + esc(T.totalS) + "</th><td>" + esc(amt(m.total, m.cur)) + "</td></tr>" : "") +
-      (m.left != null ? "<tr><th>" + esc(T.left) + "</th><td><b>" + esc(amt(Math.abs(m.left), m.cur)) + "</b></td></tr>" : "");
+      "<tr><th>" + esc(T.paidThrough) + "</th><td>" + esc(amt(f.paidThrough, f.cur)) + "</td></tr>" +
+      (f.total > 0 ? "<tr><th>" + esc(T.totalS) + "</th><td>" + esc(amt(f.total, f.cur)) + "</td></tr>" : "") +
+      (f.balAfter != null ? "<tr><th>" + esc(f.balAfter < 0 ? T.over : T.balanceAfter) + "</th><td><b>" + esc(amt(Math.abs(f.balAfter), f.cur)) + "</b></td></tr>" : "");
     return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + " " + esc(S.no) + "</title>" +
       "<style>@page{size:A4;margin:18mm}body{font:14px/1.7 system-ui,'Segoe UI',Arial;color:#111;max-width:170mm}h1{font-size:20px;margin:0 0 2px}.no{color:#555;font-size:12px;margin:0 0 14px}table{width:100%;border-collapse:collapse;margin:0 0 12px}th,td{text-align:start;padding:7px 0;border-bottom:1px solid #e4e4e4;font-weight:400;vertical-align:top}th{color:#555;width:42%}.note{margin-top:18px;color:#555;font-size:12px;border-top:1px solid #ddd;padding-top:8px}</style></head><body>" +
       "<h1>" + esc(T.docTitle) + "</h1><p class='no'>" + esc(T.no) + " " + esc(S.no) + "</p><table>" + rws + "</table><table>" + money2 + "</table><p class='note'>" + esc(T.notInvoice) + "</p></body></html>";
@@ -193,7 +213,7 @@
   };
 
   function update() {
-    var ok = ready(), m = money();
+    var ok = ready(), f = facts();
     if (totalLab) totalLab.textContent = T.total + " \u00b7 " + S.cur;
     if (!note.textContent || note.textContent === T.need) note.textContent = ok ? "" : T.need;
 
@@ -215,16 +235,24 @@
       });
       out.appendChild(doc);
     }
-    if (ok || m.base > 0 || m.total > 0) {
+    if (ok || f.paidThrough > 0 || f.total > 0) {
       var sumsBox = el("div", "mg-in");
       var c1 = el("div", "mg-c"), c2 = el("div", "mg-c");
-      c1.appendChild(el("small", "", m.incl ? T.paidNow : T.paid)); c1.appendChild(el("b", "", amt(m.paid, m.cur)));
-      c2.appendChild(el("small", "", m.left != null && m.left < 0 ? T.over : T.left));
-      if (m.left == null) c2.appendChild(el("b", "", "—"));
-      else { c2.appendChild(el("b", m.left < 0 ? "mg-neg" : "", amt(Math.abs(m.left), m.cur))); if (m.left < 0) c2.appendChild(el("small", "", T.warnTotal)); }
+      c1.appendChild(el("small", "", T.paidThrough)); c1.appendChild(el("b", "", amt(f.paidThrough, f.cur)));
+      c2.appendChild(el("small", "", f.balAfter != null && f.balAfter < 0 ? T.over : T.balanceAfter));
+      if (f.balAfter == null) c2.appendChild(el("b", "", "—"));
+      else { c2.appendChild(el("b", f.balAfter < 0 ? "mg-neg" : "", amt(Math.abs(f.balAfter), f.cur))); if (f.balAfter < 0) c2.appendChild(el("small", "", T.warnTotal)); }
       sumsBox.appendChild(c1); sumsBox.appendChild(c2);
       out.appendChild(sumsBox);
-      if (m.other) out.appendChild(el("p", "pc-pn", T.otherCur));
+      if (f.other) out.appendChild(el("p", "pc-pn", T.otherCur));
+      if (ok && f.differs && f.balToday != null) {
+        var tb = el("div", "rc-today");
+        tb.appendChild(el("h3", "", T.todayH));
+        var r1 = el("div", "rc-row"); r1.appendChild(el("span", "", T.todayPaid)); r1.appendChild(el("b", "", amt(f.todayPaid, f.cur))); tb.appendChild(r1);
+        var r2 = el("div", "rc-row"); r2.appendChild(el("span", "", f.balToday < 0 ? T.over : T.todayLeft)); r2.appendChild(el("b", f.balToday < 0 ? "mg-neg" : "", amt(Math.abs(f.balToday), f.cur))); tb.appendChild(r2);
+        tb.appendChild(el("p", "pc-pn", T.todayNote));
+        out.appendChild(tb);
+      }
       out.appendChild(el("p", "pc-pn", T.notInvoice));
     }
     renderSaved();
