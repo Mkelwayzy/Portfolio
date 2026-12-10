@@ -8,6 +8,7 @@
     due: "Due soon", dueToday: "due today", dueIn: "in", dueOn: "on", totalDue: "total", allPaid: "Everything is paid off. No upcoming payments.",
     monthly: "Monthly commitment", perMonth: "per month", across: "across",
     rec: "Record a payment", undo: "Undo", late: "overdue by", overdue: "Overdue", since: "due since", lateHead: "Overdue", none: "Nothing recorded yet",
+    mig: "Items saved before this update had no payment record, so they now show nothing received. Tap \"Record a payment\" for every payment that actually arrived.", migOk: "Got it",
     bTitle: "Backup", bDown: "Download JSON backup", bUp: "Restore from JSON", bHint: "The backup holds your items only and stays on your device. Keep the file private.", bDone: "Backup restored on this device.", bBad: "That file is not a valid installments backup. Nothing was changed."
   } : {
     name: "اسم البند", ph: "مثال: قسط الموبايل", start: "تاريخ أول دفعة", months: "عدد الأشهر", amt: "المبلغ الشهري (اختياري)", cur: "العملة (اختياري)", add: "أضف", note: "كل شيء محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.",
@@ -16,12 +17,13 @@
     due: "مستحق قريباً", dueToday: "مستحق اليوم", dueIn: "بعد", dueOn: "في", totalDue: "بإجمالي", allPaid: "كل الأقساط اتقبضت. لا توجد دفعات قادمة.",
     monthly: "الالتزام الشهري", perMonth: "شهرياً", across: "على",
     rec: "سجّل دفعة", undo: "تراجع", late: "متأخرة بـ", overdue: "متأخر", since: "استحقت في", lateHead: "متأخر", none: "مفيش دفعات متسجلة",
+    mig: "البنود المحفوظة قبل التحديث مكانش فيها سجل دفعات، فبقت دلوقتي بتوريك إن مفيش دفعات متقبضة. سجّل كل دفعة وصلتك فعلاً من زرار «سجّل دفعة».", migOk: "تمام",
     bTitle: "نسخة احتياطية", bDown: "تحميل نسخة JSON", bUp: "استعادة من ملف JSON", bHint: "النسخة تحمل بنودك فقط وتبقى على جهازك. احفظ الملف في مكان خاص.", bDone: "تمت استعادة النسخة على هذا الجهاز.", bBad: "هذا الملف ليس نسخة صالحة من هذه الأداة. لم يتغير شيء."
   };
   var KEY = "mk-inst-v1", items = load(), notice = "";
   function clean(o) {
     return Array.isArray(o) ? o.filter(function (x) { return x && x.n && /^\d{4}-\d{2}-\d{2}$/.test(x.s) && x.m >= 1; })
-      .map(function (x) { var p = parseInt(x.p, 10); if (!(p > 0)) p = 0; return { n: x.n, s: x.s, m: x.m, a: x.a > 0 ? x.a : 0, c: x.c || "", p: Math.min(p, x.m) }; })
+      .map(function (x) { var p = parseInt(x.p, 10); if (!(p > 0)) p = 0; return { n: x.n, s: x.s, m: x.m, a: x.a > 0 ? x.a : 0, c: x.c || "", p: Math.min(p, x.m), l: x.p === undefined || x.p === null ? 1 : 0 }; })
       .slice(0, 30) : [];
   }
   function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {} return []; }
@@ -105,7 +107,7 @@
     var x = items[i]; if (!x) return;
     var p = Math.min(x.m, Math.max(0, (x.p || 0) + d));
     if (p === (x.p || 0)) return;
-    x.p = p; save(); render();
+    x.p = p; x.l = 0; save(); render();
   }
   function render() {
     root.textContent = "";
@@ -119,6 +121,14 @@
     var rows = rowsOf(), list = el("div", "it-list");
     if (!items.length) { var es = el("div", "pc-c"); es.appendChild(el("p", "pc-pn", T.empty)); list.appendChild(es); }
     else {
+      var legacy = items.some(function (x) { return x.l; });
+      if (legacy) {
+        var mg = el("div", "pc-c"), mp = el("p", "pc-pn", T.mig);
+        mg.appendChild(mp);
+        var mk = el("button", "pc-lnk", T.migOk); mk.type = "button";
+        mk.onclick = function () { items.forEach(function (x) { x.l = 0; }); save(); render(); };
+        mg.appendChild(mk); list.appendChild(mg);
+      }
       list.appendChild(smart(rows));
       var totMap = {}, monMap = {}, monN = 0;
       function addMoney(map, c, v) { var k = String(c || "").trim(); map[k] = (map[k] || 0) + v; }
@@ -158,7 +168,7 @@
   }
   function add() {
     var m = parseInt(form.m, 10); if (!form.n.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(form.s) || !(m >= 1 && m <= 360) || items.length >= 30) { err = T.need; render(); return; }
-    var a = parseFloat(form.a); items.push({ n: form.n.trim().slice(0, 40), s: form.s, m: m, a: a > 0 ? a : 0, c: form.c.trim().slice(0, 8), p: 0 }); save(); form = { n: "", s: "", m: "", a: "", c: form.c }; err = ""; notice = ""; render();
+    var a = parseFloat(form.a); items.push({ n: form.n.trim().slice(0, 40), s: form.s, m: m, a: a > 0 ? a : 0, c: form.c.trim().slice(0, 8), p: 0, l: 0 }); save(); form = { n: "", s: "", m: "", a: "", c: form.c }; err = ""; notice = ""; render();
   }
   render();
 })();
