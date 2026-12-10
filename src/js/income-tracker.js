@@ -6,14 +6,14 @@
     month: "Month", all: "All months", rates: "Exchange rates to EGP (you type them)", rateHint: "How many EGP is 1 unit. Type the rate you actually got.", inEgp: "In EGP",
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
-    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments",
+    copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax",
     clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
     month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
     rec: "المستلم هذا الشهر", pend: "المتبقي عند العملاء هذا الشهر", owe: "من عليه فلوس لك", none: "لا توجد دفعات بعد. أضف أول دفعة بالأعلى.", noOwe: "لا أحد عليه مبلغ لك.",
     mark: "تم الدفع", unmark: "إلغاء الدفع", del: "حذف", need: "اكتب اسم العميل ومبلغاً أكبر من صفر.", norate: "اكتب سعر هذه العملة لتدخل في الحساب.", cnt: "عدد الدفعات",
-    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات",
+    copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة",
     clientCol: "العميل", conf: "حذف هذه الدفعة؟", lc: "ar-EG-u-nu-latn", fromPlan: "أُضيفت من جدول الدفعات"
   };
   var B = en ? {
@@ -31,6 +31,10 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  /* A payment that carried tax is income only for its pre-tax part. nt holds that
+     part when the payment arrived with a tax rate; everything else is unchanged. */
+  function net(x) { var nt = Number(x.nt); return isFinite(nt) && nt > 0 ? nt : x.a; }
+  function taxed(x) { var nt = Number(x.nt); return isFinite(nt) && nt > 0; }
   function daysWord(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; }
   function rate(c) { if (c === "EGP") return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
   P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
@@ -52,12 +56,14 @@
   }
   function totals() {
     var rec = 0, pend = 0, miss = {}, by = {};
-    P.filter(inM).forEach(function (x) { var r = rate(x.cur); if (!r) { miss[x.cur] = 1; return; } var e = x.a * r; if (x.s === "paid") rec += e; else pend += e; });
-    P.forEach(function (x) { if (x.s !== "pending") return; var r = rate(x.cur), k = x.c; by[k] = by[k] || { e: 0, o: {} }; by[k].o[x.cur] = (by[k].o[x.cur] || 0) + x.a; if (r) by[k].e += x.a * r; });
+    P.filter(inM).forEach(function (x) { var r = rate(x.cur); if (!r) { miss[x.cur] = 1; return; } var e = net(x) * r; if (x.s === "paid") rec += e; else pend += e; });
+    P.forEach(function (x) { if (x.s !== "pending") return; var r = rate(x.cur), k = x.c; by[k] = by[k] || { e: 0, o: {} }; by[k].o[x.cur] = (by[k].o[x.cur] || 0) + net(x); if (r) by[k].e += net(x) * r; });
     return { rec: rec, pend: pend, miss: Object.keys(miss), by: by };
   }
   function summary(t) {
     var L = [mlabel(M), "", T.rec + ": " + f(t.rec) + " " + T.egp, T.pend + ": " + f(t.pend) + " " + T.egp];
+    var taxedSum = 0; P.filter(inM).forEach(function (x) { if (!taxed(x)) return; var r = rate(x.cur); if (r) taxedSum += (x.a - net(x)) * r; });
+    if (taxedSum > 0) L.push(T.netSum + ": " + f(t.rec + t.pend - taxedSum) + " " + T.egp);
     var names = Object.keys(t.by); if (names.length) { L.push("", T.owe + ":"); names.forEach(function (k) { L.push("- " + k + ": " + Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + ")); }); }
     return L.join("\n");
   }
@@ -80,7 +86,9 @@
       if (!obj(x) || !str(x.id, 100) || !x.id || ids[x.id] || !str(x.c, 60) || !x.c.trim() || !safe(x.c) || typeof x.a !== "number" || !isFinite(x.a) || x.a <= 0 || !str(x.cur, 8) || !x.cur || !safe(x.cur) || !str(x.d, 10) || !/^\d{4}-\d{2}-\d{2}$/.test(x.d) || (x.s !== "paid" && x.s !== "pending") || (x.n != null && !str(x.n, 80))) bad();
       var date = new Date(x.d + "T12:00:00Z"); if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== x.d) bad();
       ids[x.id] = true;
-      var r2 = { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" }; if (x.src === "plan") { r2.src = "plan"; if (str(x.k, 160)) r2.k = x.k; } return r2;
+      var r2 = { id: x.id, c: x.c, a: x.a, cur: x.cur, d: x.d, s: x.s, n: x.n || "" };
+      if (typeof x.nt === "number" && isFinite(x.nt) && x.nt > 0 && x.nt <= x.a) r2.nt = x.nt;
+      if (typeof x.tx === "number" && isFinite(x.tx) && x.tx > 0 && x.tx < 100) r2.tx = x.tx; if (x.src === "plan") { r2.src = "plan"; if (str(x.k, 160)) r2.k = x.k; } return r2;
     });
     var rates = Object.create(null), keys = Object.keys(o.rates); if (keys.length > 100) bad();
     keys.forEach(function (k) {
@@ -175,7 +183,7 @@
       }
       var chm = months().filter(function (m) { return m !== "all"; }).slice(0, 6).reverse();
       if (P.length) {
-        var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += x.a * r; else pend += x.a * r; }); return { m: m, rec: rec, pend: pend }; });
+        var ser = chm.map(function (m) { var rec = 0, pend = 0; P.forEach(function (x) { if (x.d.slice(0, 7) !== m) return; var r = rate(x.cur); if (!r) return; if (x.s === "paid") rec += net(x) * r; else pend += net(x) * r; }); return { m: m, rec: rec, pend: pend }; });
         var mx = 0; ser.forEach(function (z) { if (z.rec + z.pend > mx) mx = z.rec + z.pend; }); if (mx <= 0) mx = 1;
         var ch = el("div", "tk-chart"), cx = el("div", "tk-chart-x");
         ser.forEach(function (z) {
@@ -211,6 +219,7 @@
           var top = el("div", "inc-item-top");
           top.appendChild(el("b", "", x.c));
           top.appendChild(el("span", "inc-item-amt", f(x.a) + " " + x.cur));
+          if (taxed(x)) card.appendChild(el("small", "inc-src", T.netLbl + ": " + f(net(x)) + " " + x.cur));
           card.appendChild(top);
           if (x.n) card.appendChild(el("p", "inc-item-n", x.n));
           if (x.src === "plan") card.appendChild(el("small", "inc-src", T.fromPlan));
@@ -224,7 +233,7 @@
         out.appendChild(lst);
       } else {
         var tb = el("table", "ps-t"), th = el("tr"); [T.date, T.clientCol, T.amount, T.status, ""].forEach(function (h) { th.appendChild(el("th", "", h)); }); tb.appendChild(th);
-        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); tr.appendChild(el("td", "", f(x.a) + " " + x.cur)); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
+        rows.forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", "", x.d)); var ctd = el("td", "", x.c + (x.n ? " (" + x.n + ")" : "")); if (x.src === "plan") { var tg = el("small", "inc-src", T.fromPlan); ctd.appendChild(tg); } tr.appendChild(ctd); var atd = el("td", "", f(x.a) + " " + x.cur); if (taxed(x)) atd.appendChild(el("small", "inc-src", T.netLbl + ": " + f(net(x)))); tr.appendChild(atd); tr.appendChild(el("td", "", x.s === "paid" ? T.paid : T.pending));
           var td = el("td"); acts(x, td); tr.appendChild(td); tb.appendChild(tr); });
         var wrap = el("div"); wrap.style.overflowX = "auto"; wrap.appendChild(tb); out.appendChild(wrap);
       }

@@ -76,7 +76,9 @@
         seen[key] = 1;
         var there = P.some(function (y) { return y && (y.k === key || (!y.k && y.c === cl && y.d === d && Math.abs((Number(y.a) || 0) - x.a) < 0.005)); });
         if (there) { dup++; return; }
-        P.unshift({ id: Date.now() + "p" + i + Math.floor(Math.random() * 1000), c: cl, a: x.a, cur: cu, d: d, s: "pending", n: note, src: "plan", k: key });
+        var rec2 = { id: Date.now() + "p" + i + Math.floor(Math.random() * 1000), c: cl, a: x.a, cur: cu, d: d, s: "pending", n: note, src: "plan", k: key };
+        if (S.tax > 0) { rec2.tx = S.tax; rec2.nt = Math.round((x.a / (1 + S.tax / 100)) * 100) / 100; }
+        P.unshift(rec2);
         added++;
       });
       try { localStorage.setItem("mk_income_v1", JSON.stringify(P)); } catch (e) {}
