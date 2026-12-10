@@ -8,7 +8,7 @@
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
     days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: ""
   };
-  var S = { client: "", me: "", project: "", price: "", cur: "USD", tone: 0, qd: "", qx: "" };
+  var S = { client: "", me: "", project: "", price: "", cur: en ? "USD" : "EGP", tone: 0, qd: "", qx: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function f(x) { var v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : ""; }
   function fmtD(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); if (!m) return ""; var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }

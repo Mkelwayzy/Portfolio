@@ -15,7 +15,7 @@
     msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "أهلاً" + (c ? " " + c : "") + "،\n\nتذكير ودّي بأن الفاتورة" + (inv ? " " + inv : "") + " بمبلغ " + amt + " كان موعد استحقاقها " + due + " وقد تأخرت " + late + ". " + (hasFee ? "حسب الاتفاق تُضاف غرامة تأخير قدرها " + fee + "، فيصبح الإجمالي المستحق الآن " + tot + ". " : "الإجمالي المستحق " + tot + ". ") + "أخبرني متى يمكنني توقع الدفع، أو إن كان هناك ما يعطّله.\n\nشكراً لك."; }
   };
   var today = new Date(); var iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
-  var S = { amt: "", cur: "USD", due: "", chk: iso, type: "0", grace: "0", rate: "", client: "", inv: "" };
+  var S = { amt: "", cur: en ? "USD" : "EGP", due: "", chk: iso, type: "0", grace: "0", rate: "", client: "", inv: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }

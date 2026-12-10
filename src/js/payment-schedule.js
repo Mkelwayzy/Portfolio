@@ -15,7 +15,7 @@
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
   var today = new Date(); function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  var S = { client: "", project: "", price: "", cur: "USD", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14", tax: 0, sub: 0 };
+  var S = { client: "", project: "", price: "", cur: en ? "USD" : "EGP", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14", tax: 0, sub: 0 };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }

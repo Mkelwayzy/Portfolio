@@ -12,7 +12,7 @@
     need: "السعر المطلوب لتحقيق هدفك بهذه الساعات", maxh: "أقصى عدد ساعات بهذا السعر لتحقيق هدفك", gap: "الفرق في الساعة", under: "أقل من هدفك. هذا المشروع يدفع لك أقل مما تريد أن تكسبه.", okm: "يساوي هدفك أو أعلى. هذا المشروع يدفع لك ما تريد.", noT: "أضف سعر ساعتك المستهدف لترى كيف يقارن هذا المشروع.",
     sh: "ماذا لو كبر المشروع؟", sc: ["التعديلات تتضاعف", "ساعات أكثر بنسبة 20%", "السعر ثابت والساعات +50%"], sch: "سعر ساعتك لو", tip: "نصيحة: احسب كل ساعة بما فيها التعديلات والمحادثات. هذه الساعات هي التي تجعل المشاريع الرخيصة مكلفة عليك.", priv: "الحساب داخل متصفحك. لا يُحفظ ولا يُرسل شيء.", rel: "مفيد أيضاً: افحص هامش ربح عرض بخصم", relt: "حاسبة خصم وهامش ربح"
   };
-  var S = { price: "", cur: "USD", work: "", rev: "", chat: "", adm: "", exp: "", fee: "", target: "" };
+  var S = { price: "", cur: en ? "USD" : "EGP", work: "", rev: "", chat: "", adm: "", exp: "", fee: "", target: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x, d) { if (!isFinite(x)) return "-"; d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("en-US", { maximumFractionDigits: d }); }
