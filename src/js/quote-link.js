@@ -395,7 +395,7 @@
     sb.onclick = function () {
       if (!window.BZP || !BZP.sendData) return;
       sb.disabled = true;
-      BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: "", price: grand(o), u: o.u || "", d: o.d || "" });
+      BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: "", price: grand(o), u: o.u || "", d: o.d || "", tax: taxPct(o), sub: tot(o) });
     };
     row.appendChild(sb); box.appendChild(row);
     box.appendChild(dnote);

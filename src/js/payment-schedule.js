@@ -4,18 +4,18 @@
   var T = en ? {
     client: "Client name", project: "Project name", price: "Project price", cur: "Currency", dep: "Deposit (%)", fin: "Final payment (%)", ms: "Milestone payments in between", start: "Start date", gap: "Days between payments",
     rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
-    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", lfBtn: "Add a late fee", odNote: "These rows are past their due date. This tool does not know whether they were paid, so only add a late fee to one that has not arrived.", toInc: "Add to income tracker", incDone: "Open the income tracker",
+    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", taxIn: "This price includes", taxWord: "tax", taxPre: "Before tax", sumTax: "Tax", sumIncl: "Total (tax included)", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", lfBtn: "Add a late fee", odNote: "These rows are past their due date. This tool does not know whether they were paid, so only add a late fee to one that has not arrived.", toInc: "Add to income tracker", incDone: "Open the income tracker",
     incN: function (n) { return n + (n === 1 ? " payment added to the income tracker" : " payments added to the income tracker"); }, incDup: function (n) { return n === 1 ? "One was already there." : n + " were already there."; }, incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
     hi: function (c) { return "Hi" + (c ? " " + c : "") + ","; }, intro: function (p) { return "Here is the payment schedule for " + (p || "the project") + ":"; }, tot: "Total", out: "Please confirm and I will send the first invoice details.", due: "due", lc: "en-GB"
   } : {
     client: "اسم العميل", project: "اسم المشروع", price: "سعر المشروع", cur: "العملة", dep: "العربون (%)", fin: "الدفعة النهائية (%)", ms: "عدد الدفعات بينهما", start: "تاريخ البدء", gap: "الأيام بين الدفعات",
     rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
-    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", lfBtn: "أضف غرامة تأخير", odNote: "دي الدفعات اللي فات تاريخ استحقاقها. الأداة مش عارفة إذا كانت اتقبضت ولا لأ، فحُط غرامة تأخير على اللي لسه مجاش بس.", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل",
+    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", taxIn: "السعر شامل ضريبة", taxWord: "", taxPre: "قبل الضريبة", sumTax: "ضريبة", sumIncl: "الإجمالي شامل الضريبة", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", lfBtn: "أضف غرامة تأخير", odNote: "دي الدفعات اللي فات تاريخ استحقاقها. الأداة مش عارفة إذا كانت اتقبضت ولا لأ، فحُط غرامة تأخير على اللي لسه مجاش بس.", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل",
     incN: function (n) { return n === 1 ? "أُضيفت دفعة واحدة إلى كشف الدخل" : n === 2 ? "أُضيفت دفعتان إلى كشف الدخل" : n >= 3 && n <= 10 ? "أُضيفت " + n + " دفعات إلى كشف الدخل" : "أُضيفت " + n + " دفعة إلى كشف الدخل"; }, incDup: function (n) { return n === 1 ? "وواحدة كانت موجودة بالفعل." : "و" + n + " كانت موجودة بالفعل."; }, incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
   var today = new Date(); function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  var S = { client: "", project: "", price: "", cur: "USD", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14" };
+  var S = { client: "", project: "", price: "", cur: "USD", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14", tax: 0, sub: 0 };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
@@ -37,7 +37,8 @@
   function text(r) {
     var L = [T.hi(S.client.trim()), "", T.intro(S.project.trim()), ""];
     r.forEach(function (x) { L.push((en ? "" : "\u200F") + "- " + x.l + ": " + f(x.a) + " " + S.cur + (en ? ", " : "\u200F، ") + T.due + " " + x.d); });
-    L.push("", (en ? "" : "\u200F") + T.tot + ": " + f(n(S.price)) + " " + S.cur, "", T.out); return L.join("\n");
+    if (S.tax > 0 && S.sub > 0) L.push("", (en ? "" : "\u200F") + T.taxPre + ": " + f(S.sub) + " " + S.cur + " \u00B7 " + T.sumTax + " (" + f(S.tax) + "%): " + f(n(S.price) - S.sub) + " " + S.cur);
+    L.push("", (en ? "" : "\u200F") + (S.tax > 0 && S.sub > 0 ? T.sumIncl : T.tot) + ": " + f(n(S.price)) + " " + S.cur, "", T.out); return L.join("\n");
   }
   function update() {
     res.textContent = ""; var r = rows();
@@ -47,6 +48,7 @@
     var cols = [100, 74, 56, 42, 32, 24, 18, 13, 9, 6].map(function (o) { return "color-mix(in srgb, var(--tk-ink) " + o + "%, var(--tk-surface-3))"; }), bar = el("div", "ps-bar");
     r.forEach(function (x, i) { var tr = el("tr"); tr.appendChild(el("td", "", x.l)); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", f(x.a) + " " + S.cur)); tr.appendChild(el("td", "", f(x.p) + "%")); tb.appendChild(tr); var b = el("i"); b.style.width = x.p + "%"; b.style.background = cols[i % cols.length]; bar.appendChild(b); });
     res.appendChild(bar); res.appendChild(tb);
+    if (S.tax > 0 && S.sub > 0) res.appendChild(el("p", "pc-pn", T.taxIn + " " + f(S.tax) + "%" + (T.taxWord ? " " + T.taxWord : "") + " (" + f(n(S.price) - S.sub) + " " + S.cur + "). " + T.taxPre + ": " + f(S.sub) + " " + S.cur));
     var todayISO = iso(new Date()), od = r.filter(function (x) { return x.iso && x.iso < todayISO; });
     if (od.length && window.BZP && BZP.sendData) {
       var lw = el("div", "ps-btns"); res.appendChild(el("p", "pc-pn", T.odNote));
@@ -94,6 +96,8 @@
     if (rec.p) S.project = rec.p;
     if (rec.price) S.price = String(rec.price);
     if (rec.u) S.cur = rec.u;
+    S.tax = Number(rec.tax) > 0 ? Math.min(100, Number(rec.tax)) : 0;
+    S.sub = Number(rec.sub) > 0 ? Number(rec.sub) : 0;
     var ins = g.querySelectorAll("input"), keys = ["client", "project", "price", "cur", "dep", "fin", "ms", "start", "gap"];
     keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });
     update();
