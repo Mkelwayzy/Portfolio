@@ -4,13 +4,13 @@
   var T = en ? {
     client: "Client name", project: "Project name", price: "Project price", cur: "Currency", dep: "Deposit (%)", fin: "Final payment (%)", ms: "Milestone payments in between", start: "Start date", gap: "Days between payments",
     rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
-    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", toInc: "Add to income tracker", incDone: "Open the income tracker",
+    bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", lfBtn: "Add a late fee", odNote: "These rows are past their due date. This tool does not know whether they were paid, so only add a late fee to one that has not arrived.", toInc: "Add to income tracker", incDone: "Open the income tracker",
     incN: function (n) { return n + (n === 1 ? " payment added to the income tracker" : " payments added to the income tracker"); }, incDup: function (n) { return n === 1 ? "One was already there." : n + " were already there."; }, incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
     hi: function (c) { return "Hi" + (c ? " " + c : "") + ","; }, intro: function (p) { return "Here is the payment schedule for " + (p || "the project") + ":"; }, tot: "Total", out: "Please confirm and I will send the first invoice details.", due: "due", lc: "en-GB"
   } : {
     client: "اسم العميل", project: "اسم المشروع", price: "سعر المشروع", cur: "العملة", dep: "العربون (%)", fin: "الدفعة النهائية (%)", ms: "عدد الدفعات بينهما", start: "تاريخ البدء", gap: "الأيام بين الدفعات",
     rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
-    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل",
+    bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", lfBtn: "أضف غرامة تأخير", odNote: "دي الدفعات اللي فات تاريخ استحقاقها. الأداة مش عارفة إذا كانت اتقبضت ولا لأ، فحُط غرامة تأخير على اللي لسه مجاش بس.", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل",
     incN: function (n) { return n === 1 ? "أُضيفت دفعة واحدة إلى كشف الدخل" : n === 2 ? "أُضيفت دفعتان إلى كشف الدخل" : n >= 3 && n <= 10 ? "أُضيفت " + n + " دفعات إلى كشف الدخل" : "أُضيفت " + n + " دفعة إلى كشف الدخل"; }, incDup: function (n) { return n === 1 ? "وواحدة كانت موجودة بالفعل." : "و" + n + " كانت موجودة بالفعل."; }, incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
@@ -49,9 +49,9 @@
     res.appendChild(bar); res.appendChild(tb);
     var todayISO = iso(new Date()), od = r.filter(function (x) { return x.iso && x.iso < todayISO; });
     if (od.length && window.BZP && BZP.sendData) {
-      var lw = el("div", "ps-btns");
+      var lw = el("div", "ps-btns"); res.appendChild(el("p", "pc-pn", T.odNote));
       od.forEach(function (x) {
-        var lb = el("button", "pc-t", T.lf + ": " + x.l); lb.type = "button";
+        var lb = el("button", "pc-t", T.lfBtn + " · " + x.l); lb.type = "button";
         lb.onclick = function () { BZP.sendData("late-fee", { t: "late", c: S.client.trim(), amt: x.a, u: (S.cur || "").trim(), due: x.iso }); };
         lw.appendChild(lb);
       });
