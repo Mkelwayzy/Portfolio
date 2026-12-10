@@ -51,7 +51,7 @@
     if (od.length && window.BZP && BZP.sendData) {
       var lw = el("div", "ps-btns"); res.appendChild(el("p", "pc-pn", T.odNote));
       od.forEach(function (x) {
-        var lb = el("button", "pc-t", T.lfBtn + " · " + x.l); lb.type = "button";
+        var lb = el("button", "pc-t", T.lfBtn + " (" + x.l + ")"); lb.type = "button";
         lb.onclick = function () { BZP.sendData("late-fee", { t: "late", c: S.client.trim(), amt: x.a, u: (S.cur || "").trim(), due: x.iso }); };
         lw.appendChild(lb);
       });
