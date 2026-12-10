@@ -7,7 +7,7 @@
     empty: "No items yet. Add your first installment or subscription above.", need: "Enter a name, a start date and the number of months (1 to 360).", of: "of", sum: "Items", ends: "Ends", total: "Total remaining",
     due: "Due soon", dueToday: "due today", dueIn: "in", dueOn: "on", totalDue: "total", allPaid: "Everything is paid off. No upcoming payments.",
     monthly: "Monthly commitment", perMonth: "per month", across: "across",
-    rec: "Record a payment", undo: "Undo", late: "overdue by", overdue: "Overdue", since: "due since", lateHead: "Overdue", none: "Nothing recorded yet",
+    rec: "Record payment", undo: "Undo", late: "overdue by", overdue: "Overdue", since: "due since", lateHead: "Overdue", none: "Nothing recorded yet",
     mig: "Items saved before this update had no payment record, so they now show nothing received. Tap \"Record a payment\" for every payment that actually arrived.", migOk: "Got it",
     bTitle: "Backup", bDown: "Download JSON backup", bUp: "Restore from JSON", bHint: "The backup holds your items only and stays on your device. Keep the file private.", bDone: "Backup restored on this device.", bBad: "That file is not a valid installments backup. Nothing was changed."
   } : {
@@ -149,11 +149,16 @@
         top.appendChild(el("b", "", x.n));
         var acts = el("div", "it-acts");
         if (c.left > 0) { var rec = el("button", "pc-lnk", T.rec); rec.type = "button"; rec.onclick = function () { mark(r.i, 1); }; acts.appendChild(rec); }
-        if (c.paid > 0) { var un = el("button", "pc-lnk", T.undo); un.type = "button"; un.onclick = function () { mark(r.i, -1); }; acts.appendChild(un); }
         var rm = el("button", "pc-lnk", T.rm); rm.type = "button"; rm.onclick = function () { items.splice(r.i, 1); save(); render(); }; acts.appendChild(rm);
         top.appendChild(acts); card.appendChild(top);
         var bar = el("div", "it-bar"), fill = el("i"); fill.style.width = Math.round(100 * c.paid / x.m) + "%"; bar.appendChild(fill); card.appendChild(bar);
-        card.appendChild(el("div", "it-line", paidTxt(c.paid, x.m) + " | " + (c.left === 0 ? T.done : leftTxt(c.left))));
+        var pl = el("div", "it-line", paidTxt(c.paid, x.m) + " | " + (c.left === 0 ? T.done : leftTxt(c.left)));
+        if (c.paid > 0) {
+          var un = el("button", "pc-lnk it-un", T.undo); un.type = "button";
+          un.onclick = function () { mark(r.i, -1); };
+          pl.appendChild(document.createTextNode(" · ")); pl.appendChild(un);
+        }
+        card.appendChild(pl);
         if (c.overdue > 0) card.appendChild(el("div", "it-line mg-neg", T.overdue + ": " + odTxt(c.overdue) + " · " + T.since + " " + fd(c.next)));
         if (c.next) card.appendChild(el("div", "it-line", T.next + ": " + fd(c.next) + " (" + (c.dnext < 0 ? T.late + " " + dd(-c.dnext) : c.dnext === 0 ? T.today : T.dueIn + " " + ddg(c.dnext)) + ")"));
         card.appendChild(el("div", "it-line", T.final + ": " + fd(c.fin) + (c.left && c.dfin >= 0 ? " (" + T.dueIn + " " + ddg(c.dfin) + ")" : "")));
