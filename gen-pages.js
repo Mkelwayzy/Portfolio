@@ -157,10 +157,10 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
 
 // ---------- the monthly package page ----------
 {
-  const MO = JSON.parse(fs.readFileSync("src/seo/monthly/ar.json", "utf8"));
-  for (const lang of ["ar"]) {
-    const d = MO, A = lang === "ar";
-    const url = `${ORIGIN}/monthly/`;
+  const MO = { ar: JSON.parse(fs.readFileSync("src/seo/monthly/ar.json", "utf8")), en: JSON.parse(fs.readFileSync("src/seo/monthly/en.json", "utf8")) };
+  for (const lang of ["ar", "en"]) {
+    const d = MO[lang], A = lang === "ar";
+    const url = A ? `${ORIGIN}/monthly/` : `${ORIGIN}/en/monthly/`;
     const li = (x) => `<li>${esc(x)}</li>`;
     const sect = (s) => `<h2>${esc(s.h)}</h2>` + (s.items ? `<ul>${s.items.map(li).join("")}</ul>` : "") + (s.steps ? `<ol>${s.steps.map(li).join("")}</ol>` : "") + (s.note ? `<p class="mo-note">${esc(s.note)}</p>` : "") + ((s.notes || []).map((x) => `<p class="mo-note">${esc(x)}</p>`).join(""));
     const closing = esc(d.closing).replace("mkelwayzy.vercel.app", `<a href="${ORIGIN}/">mkelwayzy.vercel.app</a>`);
@@ -178,7 +178,9 @@ ${d.sections.map(sect).join("\n")}
     const ld = [
       { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: d.meta.title, description: d.meta.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
       crumbs([[L[lang].home, ORIGIN + "/" + lang + "/"], [d.eyebrow, url]])];
-    w("monthly/index.html", shell({ lang, title: d.meta.title, desc: d.meta.desc, url, body, head, ld }));
+    w(A ? "monthly/index.html" : "en/monthly/index.html", shell({ lang, title: d.meta.title, desc: d.meta.desc, url, body, head, ld,
+      other: A ? "/en/monthly/" : "/monthly/",
+      alts: [["ar", `${ORIGIN}/monthly/`], ["en", `${ORIGIN}/en/monthly/`]] }));
     add(url, today);
   }
 }
@@ -886,7 +888,7 @@ ${`<a class="toolback" href="${th}" aria-label="${lang === "ar" ? "رجوع إل
     const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<section class="hub-hero"><p class="t-eyebrow"><span class="dot"></span><span>Beige Studio</span><span class="sep"></span><span>${A ? "أدوات مجانية" : "Free tools"}</span></p><h1>${d.h1}</h1><p class="lead">${d.lead}</p>
 <div class="hub-stats"><div><b>${TL.length}</b><span>${A ? "أداة جاهزة" : "tools ready"}</span></div><div><b>0</b><span>${A ? "تسجيل أو حساب" : "signup or account"}</span></div><div><b>AR / EN</b><span>${A ? "عربي وإنجليزي" : "Arabic and English"}</span></div><div><b>100%</b><span>${A ? "يعمل على الهاتف" : "on your phone"}</span></div></div>
 <div class="hub-start">${[["studio", A ? "استوديو أعمالي" : "My studio"], ["pricing", A ? "احسب سعر مشروع" : "Price a project"], ["quote", A ? "أرسل عرض سعر" : "Send a quote"], ["ranker", A ? "رتّب أعمالك" : "Rank your work"]].map((q) => `<a href="${A ? "/" : "/en/"}${CD[q[0]][0]}/"><span>${q[1]}</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${A ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"}"/></svg></a>`).join("")}</div>
-${A ? `<div class="hub-start"><a href="/monthly/"><span>باقة الشهر: تصميم شهري للشركات</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>` : ""}
+<div class="hub-start"><a href="${A ? "" : "/en"}${A ? "/monthly/" : "/monthly/"}"><span>${A ? "باقة الشهر: تصميم شهري للشركات" : "The monthly package: design by the month"}</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${A ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"}"/></svg></a></div>
 <div class="hub-mine" id="hubMine" hidden></div>
 <div class="hub-art" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span><span class="a5"></span></div>
 <div class="hub-inst"><button type="button" id="hubInstall" class="pc-cta" hidden>${d.inst}</button></div></section>

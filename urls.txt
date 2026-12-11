@@ -1,4 +1,5 @@
 https://mkelwayzy.vercel.app/monthly/
+https://mkelwayzy.vercel.app/en/monthly/
 https://mkelwayzy.vercel.app/ar/services/brand-identity/
 https://mkelwayzy.vercel.app/ar/services/3d-product-visualization/
 https://mkelwayzy.vercel.app/ar/services/social-media-design/

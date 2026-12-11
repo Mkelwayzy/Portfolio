@@ -1,0 +1,83 @@
+{
+  "eyebrow": "The monthly package",
+  "intro": "I'm Mostafa, a graphic designer. This is the package I work with monthly with companies, and I've written everything down before we talk.",
+  "price": "3,500 SAR a month",
+  "priceNote": "12 designs, 2 reels and a report, for three months. If you need less work, there is a lighter package below.",
+  "sections": [
+    {
+      "h": "What is included",
+      "items": [
+        "12 designs a month: posts, ads, covers and simple print pieces, in the sizes you need, with the short caption.",
+        "2 reels a month: vertical video, 15 to 30 seconds, edited from the footage or photos you send.",
+        "A report at the end of the month: what was made, what worked better, and what I suggest changing next month."
+      ]
+    },
+    {
+      "h": "What is not included",
+      "items": [
+        "Photography. A shoot, or video that needs filming, is a separate item.",
+        "Long motion work and TV ads.",
+        "Printing and its cost.",
+        "Long-form copy. I'm a designer, not a writer. If you don't have the words ready, I write the short caption that goes with the design.",
+        "Posting and account management. I hand over the files ready to publish, and posting stays with you.",
+        "Any change after you approve the final file."
+      ]
+    },
+    {
+      "h": "How the month runs",
+      "steps": [
+        "Start of the month: half an hour to set the month's calendar, the occasions, the offers and what you want to say.",
+        "Each week: 3 designs, with the first reel mid-month and the second at the end.",
+        "Last week: the report."
+      ],
+      "note": "It works best if you send the requests in one batch at the start of the week, so the order of work is clear for both of us."
+    },
+    {
+      "h": "Delivery and revisions",
+      "items": [
+        "First draft of a design: two working days from the request.",
+        "First draft of a reel: four working days from the request.",
+        "Revisions: two per design, one per reel."
+      ],
+      "note": "A revision is a change in the same direction, not a new idea from the start. If something is urgent, tell me and I'll tell you when I can get there."
+    },
+    {
+      "h": "What I need from you to start",
+      "items": [
+        "A short brief: what you sell, who your customer is, and what you want to say this month.",
+        "The logo and brand files: colours, fonts, any brand guide you have.",
+        "The photos and videos you have.",
+        "One person to review and approve, so there are no conflicting notes.",
+        "The way you prefer to talk, and your reply times.",
+        "The first payment before the month starts."
+      ]
+    },
+    {
+      "h": "The two packages",
+      "items": [
+        "Full package: 12 designs, 2 reels and the report, from 3,500 SAR a month.",
+        "Lighter package: 8 designs, 1 reel and the report, from 2,300 SAR a month."
+      ],
+      "notes": [
+        "These figures are a starting point, adjusted to the size of the work and the number of items.",
+        "For an Egyptian client: 18,000 EGP a month for the full package, 12,000 for the lighter one. Those are Egyptian market rates for the same work, not a conversion from SAR."
+      ]
+    },
+    {
+      "h": "Terms",
+      "items": [
+        "Three months, renewed if the work suits you.",
+        "Payment at the start of each month, before work begins, by bank transfer.",
+        "If you want to stop, tell me before the new month starts.",
+        "Prices exclude tax, and depend on your country."
+      ]
+    }
+  ],
+  "closing": "My work is on mkelwayzy.vercel.app. If anything isn't clear or you'd like to change something, write to me and I'll reply.",
+  "footnote": "This page is an offer, not a contract.",
+  "cta": "WhatsApp me",
+  "meta": {
+    "title": "The Monthly Package: Design by the Month for Companies | Mostafa Khaled",
+    "desc": "A monthly design package: 12 designs, 2 reels and a report each month for three months, from 3,500 SAR a month. What is included, what is not, and the terms, all written before we talk."
+  }
+}
