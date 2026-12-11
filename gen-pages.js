@@ -183,11 +183,15 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
       const name = i > 0 ? line.slice(0, i) : line, detail = i > 0 ? line.slice(i + 1).trim() : "";
       return `<div class="mo-row"><dt>${esc(name)}</dt><dd>${esc(detail)}</dd></div>`;
     }).join("");
-    const fxNames = A ? { KWD: "د.ك", OMR: "ر.ع.", AED: "د.إ", USD: "دولار" } : { KWD: "KWD", OMR: "OMR", AED: "AED", USD: "USD" };
-    const fxLine = (base, cur) => `<span>${Object.keys(FX.full).map((k) => `${fxNames[k]} ${FX[base][k].toLocaleString("en-US")}`).join(" · ")}</span>`;
-    const fxNote = A
-      ? "مكافئات العملات محسوبة بسعر 11 ديسمبر 2026 من exchangerate-api.com ومقرّبة لأعلى: 1 ريال = 0.083379 د.ك، 0.102533 ر.ع.، والدرهم 3.6725 ÷ 3.75، والدولار 1 ÷ 3.75 (ربط ثابت)."
-      : "Currency equivalents use the 11 Dec 2026 rate from exchangerate-api.com, rounded up: 1 SAR = 0.083379 KWD, 0.102533 OMR, AED at 3.6725 / 3.75 and USD at 1 / 3.75 (fixed peg).";
+    // the equivalents line, in his own wording, with the figures checked against the pegs below
+    const f = FX.full, l = FX.light;
+    if (f.USD !== 667 || f.AED !== 2449 || f.KWD !== 209 || f.OMR !== 257 || l.USD !== 480 || l.AED !== 1763 || l.KWD !== 151 || l.OMR !== 185) throw new Error("monthly: currency figures drifted from the pegs");
+    const fxLines = A
+      ? ["بالعملات التانية، في الشهر: " + f.USD.toLocaleString("en-US") + " دولار أو " + f.AED.toLocaleString("en-US") + " درهم إماراتي أو " + f.KWD + " دينار كويتي أو " + f.OMR + " ريال عماني للكاملة، و" + l.USD.toLocaleString("en-US") + " دولار أو " + l.AED.toLocaleString("en-US") + " درهم أو " + l.KWD + " دينار أو " + l.OMR + " ريال عماني للأخف.",
+         "الدولار مثبت عند 3.75 ريال، والدرهم عند 3.6725 لكل دولار. الدينار الكويتي والريال العماني من سعر مقروء في 11 ديسمبر 2026 من exchangerate-api.com، ومقربة لفوق."]
+      : ["Full package: from 2,500 SAR a month (" + f.USD.toLocaleString("en-US") + " USD, " + f.AED.toLocaleString("en-US") + " AED, " + f.KWD + " KWD or " + f.OMR + " OMR).",
+         "Lighter package: from 1,800 SAR a month (" + l.USD.toLocaleString("en-US") + " USD, " + l.AED.toLocaleString("en-US") + " AED, " + l.KWD + " KWD or " + l.OMR + " OMR).",
+         "The dollar is pegged at 3.75 SAR and the dirham at 3.6725 to the dollar. The Kuwaiti dinar and Omani rial are from a rate read on 11 December 2026 at exchangerate-api.com, rounded up."];
     const pkgNames = A ? ["الباقة الكاملة", "الباقة الأخف"] : ["Full package", "Lighter package"];
     const priceM = d.price.match(/^([\d,.]+)(.*)$/);
     const priceHtml = priceM ? `<span class="mo-num" data-count="${priceM[1].replace(/,/g, "")}">${esc(priceM[1])}</span>${esc(priceM[2])}` : esc(d.price);
@@ -203,7 +207,7 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
 <section class="mo-sec mo-reveal"><h2>${esc(names.del)}</h2>${ul(sec[names.del].items)}${note(sec[names.del].note)}</section>
 <section class="mo-sec mo-reveal"><h2>${esc(names.need)}</h2>${ul(sec[names.need].items)}</section>
 <section class="mo-sec mo-sec-price mo-reveal" id="packages"><h2>${esc(names.pkg)}</h2><dl class="mo-table">${rows}</dl>${sec[names.pkg].notes.map((n) => `<p class="mo-note">${esc(n)}</p>`).join("")}
-<div class="mo-fx"><p class="mo-fx-line">${esc(fxNote)}</p><p class="mo-fx-line"><b>${esc(pkgNames[0])}:</b> ${fxLine("full")}</p><p class="mo-fx-line"><b>${esc(pkgNames[1])}:</b> ${fxLine("light")}</p></div></section>
+<div class="mo-fx">${fxLines.map((x) => `<p class="mo-fx-line">${esc(x)}</p>`).join("")}</div></section>
 <section class="mo-sec mo-reveal"><h2>${esc(names.terms)}</h2>${ul(sec[names.terms].items)}</section>
 <p class="mo-close">${closing}</p>
 <a class="mo-cta" href="${WA}" rel="noopener">${esc(d.cta)}</a>
