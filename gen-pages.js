@@ -158,7 +158,14 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
 // ---------- the monthly package page ----------
 {
   const MO = { ar: JSON.parse(fs.readFileSync("src/seo/monthly/ar.json", "utf8")), en: JSON.parse(fs.readFileSync("src/seo/monthly/en.json", "utf8")) };
-  const FX = { full: { KWD: 209, OMR: 257, AED: 2449, USD: 667 }, light: { KWD: 151, OMR: 185, AED: 1763, USD: 481 } };
+  /* Every figure is a division from the source, never a truncated rate times the amount.
+     USD and AED come from the riyal's peg: 3.75 SAR = 1 USD, and 1 USD = 3.6725 AED. */
+  const fxUsd = (sar) => Math.ceil(sar / 3.75);
+  const fxAed = (sar) => Math.ceil(sar * 3.6725 / 3.75);
+  const fxKwd = (sar) => Math.ceil(sar * 0.083379);
+  const fxOmr = (sar) => Math.ceil(sar * 0.102533);
+  const fxOf = (sar) => ({ KWD: fxKwd(sar), OMR: fxOmr(sar), AED: fxAed(sar), USD: fxUsd(sar) });
+  const FX = { full: fxOf(2500), light: fxOf(1800) };
   for (const lang of ["ar", "en"]) {
     const d = MO[lang], A = lang === "ar";
     const url = A ? `${ORIGIN}/monthly/` : `${ORIGIN}/en/monthly/`;
@@ -179,8 +186,8 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
     const fxNames = A ? { KWD: "د.ك", OMR: "ر.ع.", AED: "د.إ", USD: "دولار" } : { KWD: "KWD", OMR: "OMR", AED: "AED", USD: "USD" };
     const fxLine = (base, cur) => `<span>${Object.keys(FX.full).map((k) => `${fxNames[k]} ${FX[base][k].toLocaleString("en-US")}`).join(" · ")}</span>`;
     const fxNote = A
-      ? "مكافئات العملات محسوبة بسعر 11 ديسمبر 2026 من exchangerate-api.com ومقرّبة لأعلى: 1 ريال = 0.083379 د.ك، 0.102533 ر.ع.، 0.979333 د.إ، 0.266667 دولار."
-      : "Currency equivalents use the 11 Dec 2026 rate from exchangerate-api.com, rounded up: 1 SAR = 0.083379 KWD, 0.102533 OMR, 0.979333 AED, 0.266667 USD.";
+      ? "مكافئات العملات محسوبة بسعر 11 ديسمبر 2026 من exchangerate-api.com ومقرّبة لأعلى: 1 ريال = 0.083379 د.ك، 0.102533 ر.ع.، والدرهم 3.6725 ÷ 3.75، والدولار 1 ÷ 3.75 (ربط ثابت)."
+      : "Currency equivalents use the 11 Dec 2026 rate from exchangerate-api.com, rounded up: 1 SAR = 0.083379 KWD, 0.102533 OMR, AED at 3.6725 / 3.75 and USD at 1 / 3.75 (fixed peg).";
     const pkgNames = A ? ["الباقة الكاملة", "الباقة الأخف"] : ["Full package", "Lighter package"];
     const priceM = d.price.match(/^([\d,.]+)(.*)$/);
     const priceHtml = priceM ? `<span class="mo-num" data-count="${priceM[1].replace(/,/g, "")}">${esc(priceM[1])}</span>${esc(priceM[2])}` : esc(d.price);
