@@ -471,6 +471,8 @@ https://mkelwayzy.vercel.app/receipt/
 https://mkelwayzy.vercel.app/en/receipt/
 https://mkelwayzy.vercel.app/invoice/
 https://mkelwayzy.vercel.app/en/invoice/
+https://mkelwayzy.vercel.app/cancel-calc/
+https://mkelwayzy.vercel.app/en/cancel-calc/
 https://mkelwayzy.vercel.app/three-task-day/
 https://mkelwayzy.vercel.app/en/three-task-day/
 https://mkelwayzy.vercel.app/file-requirements/
