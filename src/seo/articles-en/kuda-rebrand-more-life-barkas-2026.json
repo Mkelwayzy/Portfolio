@@ -1,0 +1,72 @@
+{
+ "title": "Kuda retires the Bank of the Free and builds a brand its design system can ship",
+ "desc": "The Nigerian digital bank worked with Copenhagen's Barkas on a new identity, a custom typeface with its own naira glyph, and a token layer that lets one change move through the whole product.",
+ "kw": "Kuda rebrand, Barkas, Nigerian fintech branding, Kuda Modena typeface, design tokens, brand identity",
+ "imgAlt": "Cover: a phone screen of stacked cards beside a custom letterform",
+ "cat": "Fintech identity",
+ "accent": "#7a5cf0",
+ "lead": "Kuda, the Nigerian digital bank that launched in 2019 as the Bank of the Free, has replaced that positioning with a new identity built around the phrase More Life. The work was done with Barkas, a creative agency in Copenhagen, and it covers colour, typography, icons, motion, photography and illustration.",
+ "sections": [
+  {
+   "h": "What changed",
+   "p": [
+    "In its own account of the work, Kuda says the old identity reflected how it started and no longer fits the bank it has become seven years later. Kuda and Capital, an African fintech publication, reports that the new logo uses geometric letterforms drawn from Nigerian art and architecture, and that the agency produced four versions of the mark for use across different platforms and materials.",
+    "The most distinctive piece is a custom typeface called Kuda Modena, developed by Erkin Karamemet, which includes a custom naira symbol. Photography is by the Nigerian photographer Rachel Seidu, working in a documentary style, and the system adds illustrations and motion built on rhythmic editing and layered sound."
+   ]
+  },
+  {
+   "h": "The part customers will not see",
+   "p": [
+    "Kuda's own post describes the rebrand as a product project as much as a marketing one. The bank already had a design system, and the year before the refresh its product designer and design system lead, Pelumi Abimbola, had reworked the token layer so the system understood semantic colour and theming.",
+    "That meant the refresh could change values rather than rebuild structure: a single source for colour and type that designers and engineers both read from. Barkas explored how the identity could appear inside the product, and Kuda's teams then translated it across the app and Kuda Business.",
+    "Babs Ogundeyi, group chief executive of Kuda, is quoted saying the identity reflects everyday life in Nigeria, and that banks should look beyond account numbers to the people and dreams behind every transaction."
+   ]
+  },
+  {
+   "h": "Analysis: tokens are the real brand asset",
+   "p": [
+    "Analysis: most fintech rebrands stop at a new mark and a palette PDF, then rot in the app because nobody can implement them consistently. Kuda's account is unusual in describing the plumbing first: semantic tokens, theming, one source of truth. That is the difference between a brand that ships and a brand that launches.",
+    "Analysis: the naira glyph is the smartest small decision. A currency symbol is the one letter a bank's customers look at every day, and making it part of the type family ties the identity to the market it serves in a way a logo cannot. It also solves a real typographic problem, since naira support in retail typefaces is patchy.",
+    "Analysis: More Life is the weakest link, and Kobo and Capital notes the phrase's origins outside Nigeria. A borrowed idiom risks sounding like an agency line rather than a local one, and the design work is doing most of the heavy lifting to make it feel rooted. Whether it lands will show in how quickly customers use the phrase themselves."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who did Kuda work with?",
+   "Barkas, a creative agency based in Copenhagen."
+  ],
+  [
+   "What is the new idea?",
+   "More Life, replacing the Bank of the Free positioning Kuda used since 2019."
+  ],
+  [
+   "What is Kuda Modena?",
+   "A custom typeface developed by Erkin Karamemet for the bank, including a custom naira symbol."
+  ],
+  [
+   "Who shot the photography?",
+   "The Nigerian photographer Rachel Seidu, in a documentary style."
+  ],
+  [
+   "How many logo versions are there?",
+   "Four, according to Kobo and Capital, for use across different platforms and materials."
+  ],
+  [
+   "Why does the design system matter?",
+   "Kuda says a reworked token layer let the refresh change values rather than rebuild structure, so one change moves through the app."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Kuda - Kuda Rebrand: the work behind our redesign",
+   "u": "https://www.kuda.com/blog/kuda-rebrand-the-work-behind-our-redesign/"
+  },
+  {
+   "t": "Kobo and Capital - Kuda new brand identity launches with agency Barkas",
+   "u": "https://koboandcapital.com/kuda-new-brand-identity-launches-with-agency-barkas/"
+  }
+ ],
+ "slug": "kuda-rebrand-more-life-barkas-2026",
+ "words": 469
+}
