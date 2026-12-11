@@ -136,7 +136,7 @@ function shell(o) {
 ${o.type === "article" ? `${o.date ? `<meta property="article:published_time" content="${o.date}"><meta property="article:modified_time" content="${o.mod || o.date}">` : ""}<meta property="article:author" content="${ORIGIN}/"><meta property="article:section" content="Graphic Design">` : ""}
 <meta name="theme-color" content="#111214"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="manifest" href="${o.manifest || "/manifest.webmanifest"}">
 <link rel="stylesheet" href="/assets/css/pages.css?v=${VCSS}">${o.wide === "x" ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/tools.css?v=${VT}">` : ""}<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://mkelwayzy-portfolio.goatcounter.com/count"></script>
-${(o.ld || []).map(J).join("")}</head><body${o.bodyClass ? ` class="${o.bodyClass}"` : ""}>
+${o.head || ""}${(o.ld || []).map(J).join("")}</head><body${o.bodyClass ? ` class="${o.bodyClass}"` : ""}>
 <a class="skip" href="#main">${lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
 <header class="top"><div class="w wide"><div class="pill"><a class="logo" href="/?lang=${lang}" aria-label="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}"><img src="/assets/marketing-logo.svg" alt="${lang === "ar" ? "مصطفى خالد" : "Mostafa Khaled"}" width="120" height="40"></a><nav class="m" aria-label="main"><a href="/${lang}/">${t.home}</a><a href="/${lang}/services/${services[0].slug}/">${t.svc}</a><a href="${lang === "ar" ? "/articles/" : "/en/articles/"}">${t.art}</a>${o.blog ? `<a href="${lang === "ar" ? "/blog/" : "/en/blog/"}">${t.blog}</a>` : ""}<a href="${lang === "ar" ? "/cv-templates/" : "/en/cv-templates/"}">${lang === "ar" ? "قوالب السيرة" : "CV templates"}</a><a href="/?lang=${lang}#portfolio">${t.port}</a></nav><span class="tools"><button type="button" id="mkTheme" class="tbtn" aria-label="${lang === "ar" ? "تبديل الوضع الداكن" : "Toggle dark mode"}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>${o.other ? `<a class="tbtn tl" href="${o.other}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "EN" : "AR"}</a>` : ""}<a class="tbtn" id="mkTools" href="${lang === "ar" ? "/tools/" : "/en/tools/"}" aria-label="${lang === "ar" ? "أدوات مجانية" : "Free tools"}" title="${lang === "ar" ? "أدوات مجانية" : "Free tools"}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a></span></div></div></header>
 <main id="main" class="w${o.wide ? " wide" : ""}${o.wide === "x" ? " xw" : ""}">${o.body}</main>
@@ -153,6 +153,35 @@ const projCards = (list, lang) => `<div class="grid">${list.map((p) => `<figure 
 const ENART = {};
 if (fs.existsSync("src/seo/articles-en")) for (const f of fs.readdirSync("src/seo/articles-en").filter((f) => f.endsWith(".json"))) { const e = JSON.parse(fs.readFileSync("src/seo/articles-en/" + f, "utf8")); ENART[e.slug] = e; }
 const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter((a) => ENART[a.slug]) : list; return `<div class="grid">${l.map((a) => { const e = lang === "en" ? ENART[a.slug] : null; return `<a class="card" href="${lang === "en" ? "/en" : ""}/articles/${a.slug}.html"><img src="/assets/articles/${a.slug}${lang === "en" ? "-en" : ""}.jpg" width="600" height="315" loading="lazy" decoding="async" alt="${esc(e ? e.imgAlt : a.imgAlt)}"><div><b>${esc(e ? e.title : a.titleAr)}</b><span>${esc(a.date.slice(0, 10))}</span></div></a>`; }).join("")}</div>`; };
+
+
+// ---------- the monthly package page ----------
+{
+  const MO = JSON.parse(fs.readFileSync("src/seo/monthly/ar.json", "utf8"));
+  for (const lang of ["ar"]) {
+    const d = MO, A = lang === "ar";
+    const url = `${ORIGIN}/monthly/`;
+    const li = (x) => `<li>${esc(x)}</li>`;
+    const sect = (s) => `<h2>${esc(s.h)}</h2>` + (s.items ? `<ul>${s.items.map(li).join("")}</ul>` : "") + (s.steps ? `<ol>${s.steps.map(li).join("")}</ol>` : "") + (s.note ? `<p class="mo-note">${esc(s.note)}</p>` : "") + ((s.notes || []).map((x) => `<p class="mo-note">${esc(x)}</p>`).join(""));
+    const closing = esc(d.closing).replace("mkelwayzy.vercel.app", `<a href="${ORIGIN}/">mkelwayzy.vercel.app</a>`);
+    const body = `<article class="mo">
+<p class="mo-eyebrow">${esc(d.eyebrow)}</p>
+<p class="mo-intro">${esc(d.intro)}</p>
+<p class="mo-price">${esc(d.price)}</p>
+<p class="mo-pricenote">${esc(d.priceNote)}</p>
+${d.sections.map(sect).join("\n")}
+<p class="mo-close">${closing}</p>
+<a class="mo-cta" href="${WA}" rel="noopener">${esc(d.cta)}</a>
+<p class="mo-foot">${esc(d.footnote)}</p>
+</article>`;
+    const head = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;600&display=swap"><link rel="stylesheet" href="/assets/css/monthly.css?v=${VCSS}">`;
+    const ld = [
+      { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: d.meta.title, description: d.meta.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
+      crumbs([[L[lang].home, ORIGIN + "/" + lang + "/"], [d.eyebrow, url]])];
+    w("monthly/index.html", shell({ lang, title: d.meta.title, desc: d.meta.desc, url, body, head, ld }));
+    add(url, today);
+  }
+}
 
 // ---------- service pages + landing ----------
 for (const lang of ["ar", "en"]) {
@@ -857,6 +886,7 @@ ${`<a class="toolback" href="${th}" aria-label="${lang === "ar" ? "رجوع إل
     const body = `${bcHtml([[t.home, home], [d.crumb, ""]])}<section class="hub-hero"><p class="t-eyebrow"><span class="dot"></span><span>Beige Studio</span><span class="sep"></span><span>${A ? "أدوات مجانية" : "Free tools"}</span></p><h1>${d.h1}</h1><p class="lead">${d.lead}</p>
 <div class="hub-stats"><div><b>${TL.length}</b><span>${A ? "أداة جاهزة" : "tools ready"}</span></div><div><b>0</b><span>${A ? "تسجيل أو حساب" : "signup or account"}</span></div><div><b>AR / EN</b><span>${A ? "عربي وإنجليزي" : "Arabic and English"}</span></div><div><b>100%</b><span>${A ? "يعمل على الهاتف" : "on your phone"}</span></div></div>
 <div class="hub-start">${[["studio", A ? "استوديو أعمالي" : "My studio"], ["pricing", A ? "احسب سعر مشروع" : "Price a project"], ["quote", A ? "أرسل عرض سعر" : "Send a quote"], ["ranker", A ? "رتّب أعمالك" : "Rank your work"]].map((q) => `<a href="${A ? "/" : "/en/"}${CD[q[0]][0]}/"><span>${q[1]}</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${A ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"}"/></svg></a>`).join("")}</div>
+${A ? `<div class="hub-start"><a href="/monthly/"><span>باقة الشهر: تصميم شهري للشركات</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a></div>` : ""}
 <div class="hub-mine" id="hubMine" hidden></div>
 <div class="hub-art" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span><span class="a5"></span></div>
 <div class="hub-inst"><button type="button" id="hubInstall" class="pc-cta" hidden>${d.inst}</button></div></section>
