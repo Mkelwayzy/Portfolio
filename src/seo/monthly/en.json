@@ -1,7 +1,7 @@
 {
   "eyebrow": "The monthly package",
   "intro": "I'm Mostafa, a graphic designer. This is the package I work with monthly with companies, and I've written everything down before we talk.",
-  "price": "3,500 SAR a month",
+  "price": "2,500 SAR a month",
   "priceNote": "12 designs, 2 reels and a report, for three months. If you need less work, there is a lighter package below.",
   "sections": [
     {
@@ -55,8 +55,8 @@
     {
       "h": "The two packages",
       "items": [
-        "Full package: 12 designs, 2 reels and the report, from 3,500 SAR a month.",
-        "Lighter package: 8 designs, 1 reel and the report, from 2,300 SAR a month."
+        "Full package: 12 designs, 2 reels and the report, from 2,500 SAR a month.",
+        "Lighter package: 8 designs, 1 reel and the report, from 1,800 SAR a month."
       ],
       "notes": [
         "These figures are a starting point, adjusted to the size of the work and the number of items.",
@@ -78,6 +78,6 @@
   "cta": "WhatsApp me",
   "meta": {
     "title": "The Monthly Package: Design by the Month for Companies | Mostafa Khaled",
-    "desc": "A monthly design package: 12 designs, 2 reels and a report each month for three months, from 3,500 SAR a month. What is included, what is not, and the terms, all written before we talk."
+    "desc": "A monthly design package: 12 designs, 2 reels and a report each month for three months, from 2,500 SAR a month. What is included, what is not, and the terms, all written before we talk."
   }
 }

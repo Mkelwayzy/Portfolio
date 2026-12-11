@@ -158,22 +158,64 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
 // ---------- the monthly package page ----------
 {
   const MO = { ar: JSON.parse(fs.readFileSync("src/seo/monthly/ar.json", "utf8")), en: JSON.parse(fs.readFileSync("src/seo/monthly/en.json", "utf8")) };
+  const FX = { full: { KWD: 209, OMR: 257, AED: 2449, USD: 667 }, light: { KWD: 151, OMR: 185, AED: 1763, USD: 481 } };
   for (const lang of ["ar", "en"]) {
     const d = MO[lang], A = lang === "ar";
     const url = A ? `${ORIGIN}/monthly/` : `${ORIGIN}/en/monthly/`;
-    const li = (x) => `<li>${esc(x)}</li>`;
-    const sect = (s) => `<h2>${esc(s.h)}</h2>` + (s.items ? `<ul>${s.items.map(li).join("")}</ul>` : "") + (s.steps ? `<ol>${s.steps.map(li).join("")}</ol>` : "") + (s.note ? `<p class="mo-note">${esc(s.note)}</p>` : "") + ((s.notes || []).map((x) => `<p class="mo-note">${esc(x)}</p>`).join(""));
+    const sec = {}; d.sections.forEach((x) => { sec[x.h] = x; });
+    const names = A
+      ? { inc: "اللي في الباقة", not: "اللي مش في الباقة", runs: "إزاي الشهر بيمشي", del: "التسليم والمراجعات", need: "اللي محتاجه منك عشان نبدأ", pkg: "الباقتين", terms: "الشروط" }
+      : { inc: "What is included", not: "What is not included", runs: "How the month runs", del: "Delivery and revisions", need: "What I need from you to start", pkg: "The two packages", terms: "Terms" };
+    const ul = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    const ol = (items) => `<ol class="mo-grid">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+    const tl = (items) => `<ol class="mo-timeline">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+    const note = (t) => `<p class="mo-note">${esc(t)}</p>`;
+    // the price table: his two package lines, split at the colon, words untouched
+    const rows = sec[names.pkg].items.map((line) => {
+      const i = line.indexOf(":");
+      const name = i > 0 ? line.slice(0, i) : line, detail = i > 0 ? line.slice(i + 1).trim() : "";
+      return `<div class="mo-row"><dt>${esc(name)}</dt><dd>${esc(detail)}</dd></div>`;
+    }).join("");
+    const fxNames = A ? { KWD: "د.ك", OMR: "ر.ع.", AED: "د.إ", USD: "دولار" } : { KWD: "KWD", OMR: "OMR", AED: "AED", USD: "USD" };
+    const fxLine = (base, cur) => `<span>${Object.keys(FX.full).map((k) => `${fxNames[k]} ${FX[base][k].toLocaleString("en-US")}`).join(" · ")}</span>`;
+    const fxNote = A
+      ? "مكافئات العملات محسوبة بسعر 11 ديسمبر 2026 من exchangerate-api.com ومقرّبة لأعلى: 1 ريال = 0.083379 د.ك، 0.102533 ر.ع.، 0.979333 د.إ، 0.266667 دولار."
+      : "Currency equivalents use the 11 Dec 2026 rate from exchangerate-api.com, rounded up: 1 SAR = 0.083379 KWD, 0.102533 OMR, 0.979333 AED, 0.266667 USD.";
+    const pkgNames = A ? ["الباقة الكاملة", "الباقة الأخف"] : ["Full package", "Lighter package"];
+    const priceM = d.price.match(/^([\d,.]+)(.*)$/);
+    const priceHtml = priceM ? `<span class="mo-num" data-count="${priceM[1].replace(/,/g, "")}">${esc(priceM[1])}</span>${esc(priceM[2])}` : esc(d.price);
     const closing = esc(d.closing).replace("mkelwayzy.vercel.app", `<a href="${ORIGIN}/">mkelwayzy.vercel.app</a>`);
     const body = `<article class="mo">
 <p class="mo-eyebrow">${esc(d.eyebrow)}</p>
 <p class="mo-intro">${esc(d.intro)}</p>
-<p class="mo-price">${esc(d.price)}</p>
+<p class="mo-price">${priceHtml}</p>
 <p class="mo-pricenote">${esc(d.priceNote)}</p>
-${d.sections.map(sect).join("\n")}
+<section class="mo-sec mo-reveal"><h2>${esc(names.inc)}</h2>${ol(sec[names.inc].items)}</section>
+<section class="mo-sec mo-reveal"><h2>${esc(names.not)}</h2>${ul(sec[names.not].items)}</section>
+<section class="mo-sec mo-reveal"><h2>${esc(names.runs)}</h2>${tl(sec[names.runs].steps)}${note(sec[names.runs].note)}</section>
+<section class="mo-sec mo-reveal"><h2>${esc(names.del)}</h2>${ul(sec[names.del].items)}${note(sec[names.del].note)}</section>
+<section class="mo-sec mo-reveal"><h2>${esc(names.need)}</h2>${ul(sec[names.need].items)}</section>
+<section class="mo-sec mo-sec-price mo-reveal" id="packages"><h2>${esc(names.pkg)}</h2><dl class="mo-table">${rows}</dl>${sec[names.pkg].notes.map((n) => `<p class="mo-note">${esc(n)}</p>`).join("")}
+<div class="mo-fx"><p class="mo-fx-line">${esc(fxNote)}</p><p class="mo-fx-line"><b>${esc(pkgNames[0])}:</b> ${fxLine("full")}</p><p class="mo-fx-line"><b>${esc(pkgNames[1])}:</b> ${fxLine("light")}</p></div></section>
+<section class="mo-sec mo-reveal"><h2>${esc(names.terms)}</h2>${ul(sec[names.terms].items)}</section>
 <p class="mo-close">${closing}</p>
 <a class="mo-cta" href="${WA}" rel="noopener">${esc(d.cta)}</a>
 <p class="mo-foot">${esc(d.footnote)}</p>
-</article>`;
+</article>
+<div class="mo-bar" data-mo-bar><b>${esc(d.price)}</b><a href="${WA}" rel="noopener">${esc(d.cta)}</a></div>
+<script>(function(){var mo=document.querySelector(".mo"),bar=document.querySelector("[data-mo-bar]"),cta=document.querySelector(".mo-cta"),hero=mo&&mo.querySelector(".mo-price"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!mo)return;
+if(reduce){document.querySelectorAll(".mo-reveal").forEach(function(x){x.classList.add("is-in")});}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});document.querySelectorAll(".mo-reveal").forEach(function(x){io.observe(x)});}
+var num=mo.querySelector("[data-count]");
+if(num){var target=+num.getAttribute("data-count"),t0=null;
+  if(reduce||!window.requestAnimationFrame){num.textContent=target.toLocaleString("en-US")}
+  else{var step=function(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);num.textContent=Math.round(target*e).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+if(bar&&hero&&cta){var showBar=false,ctaSeen=false;
+  var sync=function(){bar.classList.toggle("is-on",showBar&&!ctaSeen)};
+  new IntersectionObserver(function(es){showBar=!es[0].isIntersecting;sync()},{threshold:0}).observe(hero);
+  new IntersectionObserver(function(es){ctaSeen=es[0].isIntersecting;sync()},{threshold:0.6}).observe(cta);}
+})();</script>`;
     const head = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;600&display=swap"><link rel="stylesheet" href="/assets/css/monthly.css?v=${VCSS}">`;
     const ld = [
       { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: d.meta.title, description: d.meta.desc, inLanguage: lang, isPartOf: { "@id": ORIGIN + "/#website" } },
