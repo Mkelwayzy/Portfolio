@@ -8,7 +8,7 @@
     msg: function (c, p, i, e, fee, cur) { return "Hi" + (c ? " " + c : "") + ",\n\nThanks for the feedback on " + p + ". Just a friendly note: our agreement included " + cInc(i) + ", and we are now on round " + (i + e) + ". " + (fee > 0 ? "Each additional round is " + fee + " " + cur + ". " : "") + "Let me know if you would like me to continue with the next round, or if you want to group the remaining notes into one batch.\n\nThank you!"; }
   } : {
     name: "اسم المشروع", client: "اسم العميل", inc: "جولات التعديل المتفق عليها", fee: "سعر الجولة الإضافية", cur: "العملة", add: "أضف مشروعاً", round: "أضف جولة", undo: "تراجع عن جولة", del: "حذف", conf: "حذف هذا المشروع؟",
-    left: "جولات متبقية", extra: "جولات إضافية", cost: "تكلفة الإضافي", none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", copy: "انسخ الرسالة", copied: "تم النسخ", noname: "مشروع", ph: "مثال: شعار شركة النور", used: "المستخدم",
+    left: "جولات متبقية", extra: "جولات إضافية", cost: "تكلفة الإضافي", none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", copy: "انسخ الرسالة", copied: "تم النسخ", noname: "مشروع", ph: "مثال: شعار شركة النور", used: "الجولات المستخدمة",
     tip: "نصيحة: اكتب عدد الجولات في عرض السعر وعرّف الجولة بأنها دفعة ملاحظات واحدة مجمّعة. وسعّر الجولة الإضافية بسعر ساعتك الحقيقي.", href: "/hourly-rate/", rel: "افحص سعر ساعتك الحقيقي",
     msg: function (c, p, i, e, fee, cur) { return "أهلاً" + (c ? " " + c : "") + "،\n\nشكراً على ملاحظاتك على " + p + ". للتذكير فقط: اتفاقنا يشمل " + cInc(i) + "، وهذه الجولة رقم " + (i + e) + ". " + (fee > 0 ? "الجولة الإضافية بـ " + fee + " " + cur + ". " : "") + "عرّفني لو تحب أكمل بالجولة التالية، أو تجمّع باقي الملاحظات في دفعة واحدة.\n\nشكراً لك!"; }
   };
@@ -22,7 +22,7 @@
   function num(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function m(v, cur) { return (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + cur; }
   var form = el("div", "pc-c"), g = el("div", "mg-in"), list = el("div"), vals = {};
-  [["name", "text", ""], ["client", "text", ""], ["inc", "number", "2"], ["fee", "number", ""], ["cur", "text", "USD"]].forEach(function (k) { var w = el("label", "ql-f"); w.appendChild(el("span", "", T[k[0]])); var i = el("input"); i.type = k[1]; i.value = k[2]; i.maxLength = 50; if (k[0] === "name") i.placeholder = T.ph; if (k[1] === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } vals[k[0]] = i; w.appendChild(i); g.appendChild(w); });
+  [["name", "text", ""], ["client", "text", ""], ["inc", "number", "2"], ["fee", "number", ""], ["cur", "text", en ? "USD" : "EGP"]].forEach(function (k) { var w = el("label", "ql-f"); w.appendChild(el("span", "", T[k[0]])); var i = el("input"); i.type = k[1]; i.value = k[2]; i.maxLength = 50; if (k[0] === "name") i.placeholder = T.ph; if (k[1] === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } vals[k[0]] = i; w.appendChild(i); g.appendChild(w); });
   var ab = el("button", "pc-t", T.add); ab.type = "button"; ab.style.marginTop = "10px";
   ab.onclick = function () { P.unshift({ id: Date.now(), name: vals.name.value.trim() || T.noname, client: vals.client.value.trim(), inc: Math.max(0, Math.round(num(vals.inc.value))), fee: num(vals.fee.value), cur: (vals.cur.value.trim() || "USD").slice(0, 8), used: 0 }); vals.name.value = ""; save(); draw(); };
   form.appendChild(g); form.appendChild(ab); root.appendChild(form); root.appendChild(list);

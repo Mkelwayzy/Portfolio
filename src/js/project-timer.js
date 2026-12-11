@@ -17,7 +17,7 @@
   function money(v, cur) { return (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + cur; }
   function num(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   var form = el("div", "pc-c"), g = el("div", "mg-in"), list = el("div"), totals = el("div", "mg-grid"), vals = {};
-  [["name", "text", ""], ["rate", "number", ""], ["cur", "text", "USD"]].forEach(function (k) { var w = el("label", "ql-f"); w.appendChild(el("span", "", T[k[0]])); var i = el("input"); i.type = k[1]; i.value = k[2]; i.maxLength = 50; if (k[0] === "name") i.placeholder = T.ph; if (k[1] === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } vals[k[0]] = i; w.appendChild(i); g.appendChild(w); });
+  [["name", "text", ""], ["rate", "number", ""], ["cur", "text", en ? "USD" : "EGP"]].forEach(function (k) { var w = el("label", "ql-f"); w.appendChild(el("span", "", T[k[0]])); var i = el("input"); i.type = k[1]; i.value = k[2]; i.maxLength = 50; if (k[0] === "name") i.placeholder = T.ph; if (k[1] === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } vals[k[0]] = i; w.appendChild(i); g.appendChild(w); });
   var ab = el("button", "pc-cta", T.add); ab.type = "button";
   ab.onclick = function () { P.unshift({ id: Date.now(), name: vals.name.value.trim() || T.noname, rate: num(vals.rate.value), cur: (vals.cur.value.trim() || "USD").slice(0, 8), ms: 0, t0: 0 }); vals.name.value = ""; save(); draw(); };
   form.appendChild(g); var acts = el("div", "pc-acts"); acts.appendChild(ab); form.appendChild(acts); root.appendChild(form); root.appendChild(totals); root.appendChild(list);
