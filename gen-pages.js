@@ -168,7 +168,7 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
       : { inc: "What is included", not: "What is not included", runs: "How the month runs", del: "Delivery and revisions", need: "What I need from you to start", pkg: "The two packages", terms: "Terms" };
     const ul = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
     const ol = (items) => `<ol class="mo-grid">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
-    const tl = (items) => `<ol class="mo-timeline">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+    const tl = (items) => `<ol class="mo-timeline">${items.map((x) => `<li><span class="mo-dot" aria-hidden="true"></span>${esc(x)}</li>`).join("")}</ol>`;
     const note = (t) => `<p class="mo-note">${esc(t)}</p>`;
     // the price table: his two package lines, split at the colon, words untouched
     const rows = sec[names.pkg].items.map((line) => {

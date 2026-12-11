@@ -42,14 +42,11 @@ html[data-theme="dark"] .mo{--mo-ink:#f3efe8;--mo-muted:#a8a29a;--mo-rule:rgba(2
 }
 
 /* the month as a timeline */
-.mo-timeline{position:relative;padding-inline-start:1.6rem;counter-reset:mo2}
-.mo-timeline::before{content:"";position:absolute;inset-inline-start:.28rem;top:.5rem;bottom:.6rem;width:1px;background:var(--mo-rule)}
-.mo-timeline li{counter-increment:mo2;position:relative;margin:0 0 1.1rem}
+.mo-timeline{position:relative;padding-inline-start:1.45rem}
+.mo-timeline::before{content:"";position:absolute;inset-inline-start:1.45rem;top:.7em;bottom:.7em;width:1px;background:var(--mo-rule)}
+.mo-timeline li{position:relative;margin:0 0 1.15rem;padding-inline-start:1.2rem}
 .mo-timeline li:last-child{margin-bottom:0}
-.mo-timeline li::before{content:"";position:absolute;inset-inline-start:-1.6rem;top:.62em;width:7px;height:7px;
-  border-radius:50%;background:var(--mo-accent);transform:translateX(-0%);margin-inline-start:.28rem}
-[dir="rtl"] .mo-timeline li::before{transform:translateX(50%)}
-[dir="ltr"] .mo-timeline li::before{transform:translateX(-50%)}
+.mo-dot{position:absolute;inset-inline-start:0;margin-inline-start:-3px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--mo-accent)}
 
 /* the price table: the calm centre */
 .mo-table{margin:0;border-top:1px solid var(--mo-rule)}
@@ -82,12 +79,14 @@ html[data-theme="dark"] .mo-cta{color:#141210}
 
 /* the sticky bar on phones */
 .mo-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;
-  gap:.8rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--mo-bg);
-  border-top:1px solid var(--mo-rule);transform:translateY(110%);transition:transform .26s ease}
+  gap:.8rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));padding-right:5.2rem;background:#f8f5f0;color:#14120f;
+  border-top:1px solid rgba(20,18,15,.14);transform:translateY(110%);transition:transform .26s ease;
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html[data-theme="dark"] .mo-bar{background:#141210;color:#f3efe8;border-top-color:rgba(243,239,232,.16)}
 .mo-bar.is-on{transform:none}
 .mo-bar b{font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
-.mo-bar a{padding:.7rem 1.05rem;background:var(--mo-ink);color:var(--mo-bg);font-weight:600;font-size:.9rem;text-decoration:none}
-html[data-theme="dark"] .mo-bar a{color:#141210}
+.mo-bar a{padding:.7rem 1.05rem;background:#14120f;color:#f8f5f0;font-weight:600;font-size:.9rem;text-decoration:none}
+html[data-theme="dark"] .mo-bar a{background:#f3efe8;color:#141210}
 @media (max-width:720px){.mo-bar{display:flex}}
 
 @media (prefers-reduced-motion:reduce){
