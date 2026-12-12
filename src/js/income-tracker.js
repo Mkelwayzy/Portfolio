@@ -38,7 +38,7 @@
   function daysWord(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; }
   function rate(c) { if (c === "EGP") return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
   P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
-  var F = { c: "", a: "", cur: "EGP", d: iso(new Date()), s: "paid", n: "" }, M = iso(new Date()).slice(0, 7), err = "";
+  var F = { c: "", a: "", cur: "SAR", d: iso(new Date()), s: "paid", n: "" }, M = iso(new Date()).slice(0, 7), err = "";
   function months() { var s = {}; s[iso(new Date()).slice(0, 7)] = 1; P.forEach(function (x) { s[x.d.slice(0, 7)] = 1; }); return Object.keys(s).sort().reverse(); }
   function mlabel(m) { if (m === "all") return T.all; var p = m.split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(T.lc, { month: "long", year: "numeric" }); }
   function inM(x) { return M === "all" || x.d.slice(0, 7) === M; }

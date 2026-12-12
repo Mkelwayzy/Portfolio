@@ -102,7 +102,7 @@
   }
   function clientOf(id) { for (var i = 0; i < ST.clients.length; i++) if (ST.clients[i].id === id) return ST.clients[i]; return null; }
   function projOf(id) { for (var i = 0; i < ST.projects.length; i++) if (ST.projects[i].id === id) return ST.projects[i]; return null; }
-  function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "EGP"; }
+  function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "SAR"; }
   function clientLabel(p) { var c = clientOf(p.cid); return (c && (c.co || c.n)) || T.chooseClient; }
 
   function totals() {
@@ -331,7 +331,7 @@
   function clientForm() {
     var f = el("div", "st-form");
     var c = (editing && editing.client) || null;
-    var state = c ? { n: c.n || "", co: c.co || "", em: c.em || "", ph: c.ph || "", cur: c.cur || "EGP", note: c.note || "" } : { n: "", co: "", em: "", ph: "", cur: "EGP", note: "" };
+    var state = c ? { n: c.n || "", co: c.co || "", em: c.em || "", ph: c.ph || "", cur: c.cur || "SAR", note: c.note || "" } : { n: "", co: "", em: "", ph: "", cur: "SAR", note: "" };
     function fld(label, key, type, ph) {
       var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
       var i = el("input"); i.type = type; i.value = state[key]; if (ph) i.placeholder = ph; i.maxLength = 60;
@@ -341,14 +341,14 @@
     f.appendChild(fld(T.company, "co", "text"));
     f.appendChild(fld(T.email, "em", "email"));
     f.appendChild(fld(T.phone, "ph", "tel"));
-    f.appendChild(fld(T.currency, "cur", "text", "EGP"));
+    f.appendChild(fld(T.currency, "cur", "text", "SAR"));
     f.appendChild(fld(T.note, "note", "text"));
     var row = el("div", "st-form-acts");
     var ok = el("button", "pc-cta", T.save); ok.type = "button";
     ok.onclick = function () {
       if (!state.n.trim() && !state.co.trim()) return;
-      if (c) { c.n = state.n.trim(); c.co = state.co.trim(); c.em = state.em.trim(); c.ph = state.ph.trim(); c.cur = state.cur.trim() || "EGP"; c.note = state.note.trim(); }
-      else ST.clients.unshift({ id: uid(), n: state.n.trim(), co: state.co.trim(), em: state.em.trim(), ph: state.ph.trim(), cur: state.cur.trim() || "EGP", note: state.note.trim(), at: Date.now() });
+      if (c) { c.n = state.n.trim(); c.co = state.co.trim(); c.em = state.em.trim(); c.ph = state.ph.trim(); c.cur = state.cur.trim() || "SAR"; c.note = state.note.trim(); }
+      else ST.clients.unshift({ id: uid(), n: state.n.trim(), co: state.co.trim(), em: state.em.trim(), ph: state.ph.trim(), cur: state.cur.trim() || "SAR", note: state.note.trim(), at: Date.now() });
       save(); showClientForm = false; editing = null; render();
     };
     row.appendChild(ok);
@@ -389,7 +389,7 @@
     pi.oninput = function () { state.price = pi.value; check(); }; pw.appendChild(pi); f.appendChild(pw);
 
     var cuw = el("label", "ql-f"); cuw.appendChild(el("span", "", T.currency));
-    var cui = el("input"); cui.type = "text"; cui.maxLength = 8; cui.placeholder = (clientOf(state.cid) || {}).cur || "EGP"; cui.value = state.cur;
+    var cui = el("input"); cui.type = "text"; cui.maxLength = 8; cui.placeholder = (clientOf(state.cid) || {}).cur || "SAR"; cui.value = state.cur;
     cui.oninput = function () { state.cur = cui.value; }; cuw.appendChild(cui); f.appendChild(cuw);
 
     var dw = el("label", "ql-f"); dw.appendChild(el("span", "", T.due));

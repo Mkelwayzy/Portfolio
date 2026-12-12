@@ -417,7 +417,7 @@
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", ce: "", p: "", u: en ? "USD" : "EGP", n: "", x: "", t: "", ps: "", i: [["", 1, ""], ["", 1, ""]] };
+  var s = { f: "", e: "", c: "", ce: "", p: "", u: "SAR", n: "", x: "", t: "", ps: "", i: [["", 1, ""], ["", 1, ""]] };
   var out = el("div", "ql-out");
   function build() {
     document.documentElement.classList.remove("ql-open");

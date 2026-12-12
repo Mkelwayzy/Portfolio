@@ -66,7 +66,7 @@
   var XL = en ? { toCancel: "Work out a cancellation" } : { toCancel: "احسب الإلغاء" };
   function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var TODAY = isoOf(new Date());
-  var S = { from: "", client: "", project: "", date: TODAY, scope: "", price: "", cur: en ? "USD" : "EGP", dep: "40", extra: "", rev: "2", late: "", grace: "7", kill: "50", due: "", feedback: "5" };
+  var S = { from: "", client: "", project: "", date: TODAY, scope: "", price: "", cur: "SAR", dep: "40", extra: "", rev: "2", late: "", grace: "7", kill: "50", due: "", feedback: "5" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
   function num(x, dec) { return (Math.round(x * Math.pow(10, dec || 2)) / Math.pow(10, dec || 2)).toLocaleString("en-US", { maximumFractionDigits: dec == null ? 2 : dec }); }
@@ -77,7 +77,7 @@
   function amounts() {
     var price = n(S.price), dep = Math.min(100, Math.max(0, Math.round(n(S.dep))));
     var dAmt = Math.round(price * dep) / 100, fAmt = Math.round((price - dAmt) * 100) / 100;
-    return { price: price, dep: dep, dAmt: dAmt, fAmt: fAmt, cur: (String(S.cur).trim() || (en ? "USD" : "EGP")).slice(0, 8) };
+    return { price: price, dep: dep, dAmt: dAmt, fAmt: fAmt, cur: (String(S.cur).trim() || "SAR").slice(0, 8) };
   }
   function ready() { return !!(String(S.from).trim() && String(S.client).trim() && scopes().length && n(S.price) > 0); }
 

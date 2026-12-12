@@ -32,12 +32,12 @@
     href: "/agreement/", rel: "حط البند في الاتفاق",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
   };
-  var S = { client: "", project: "", price: "", cur: en ? "USD" : "EGP", dep: "", work: "50", kill: "50", costs: "" };
+  var S = { client: "", project: "", price: "", cur: "SAR", dep: "", work: "50", kill: "50", costs: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(/,/g, ".")); return isFinite(x) && x > 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
   function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
-  function cur() { return (String(S.cur).trim() || (en ? "USD" : "EGP")).slice(0, 8); }
+  function cur() { return (String(S.cur).trim() || "SAR").slice(0, 8); }
   function calc() {
     var price = n(S.price), work = Math.min(100, n(S.work)), kill = Math.min(200, n(S.kill));
     var workV = price * work / 100, killV = price * kill / 100, owed = workV + killV, dep = n(S.dep);

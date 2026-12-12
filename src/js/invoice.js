@@ -37,13 +37,13 @@
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
   };
   var today = new Date(), iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-  var S = { from: "", client: "", project: "", no: "INV-" + iso(today).replace(/-/g, ""), date: iso(today), due: "", cur: en ? "USD" : "EGP", items: "", rate: "", note: "" };
+  var S = { from: "", client: "", project: "", no: "INV-" + iso(today).replace(/-/g, ""), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(/,/g, "").replace(/،/g, "")); return isFinite(x) && x > 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
   function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
-  function cur() { return (String(S.cur).trim() || (en ? "USD" : "EGP")).slice(0, 8); }
+  function cur() { return (String(S.cur).trim() || "SAR").slice(0, 8); }
   /* Each line may end with an amount after a dash, a colon, a pipe or a tab.
      A line with no such amount stays a description and never moves the total. */
   var SEP = /^(.*?)[\s]*(?:—|–|-|:|\||\t)\s*([0-9][0-9.,]*)\s*(?:EGP|USD|SAR|AED|ج\.م|جنيه|دولار|ريال)?\s*$/;

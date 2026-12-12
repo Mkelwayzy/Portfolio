@@ -113,7 +113,7 @@
     root.textContent = "";
     var box = el("div", "pc-c"), grid = el("div", "mg-in");
     grid.appendChild(field(T.name, "n", "text", T.ph)); grid.appendChild(field(T.start, "s", "date")); grid.appendChild(field(T.months, "m", "number", "12", { min: "1", max: "360", inputmode: "numeric" }));
-    grid.appendChild(field(T.amt, "a", "number", "", { min: "0", step: "any", inputmode: "decimal" })); grid.appendChild(field(T.cur, "c", "text", en ? "USD" : "ج.م"));
+    grid.appendChild(field(T.amt, "a", "number", "", { min: "0", step: "any", inputmode: "decimal" })); grid.appendChild(field(T.cur, "c", "text", "SAR"));
     box.appendChild(grid);
     var ab = el("button", "pc-cta", T.add); ab.type = "button"; ab.onclick = add; box.appendChild(ab);
     if (err) { var e = el("p", "pc-pn", err); e.setAttribute("role", "alert"); box.appendChild(e); }

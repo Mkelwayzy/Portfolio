@@ -62,14 +62,14 @@
     LIST.forEach(function (r) { if (String(r.no || "").indexOf(base) === 0) c++; });
     return base + "-" + ("0" + (c + 1)).slice(-2);
   }
-  var S = { from: "", client: "", project: "", amount: "", cur: en ? "USD" : "EGP", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", note: "" };
+  var S = { from: "", client: "", project: "", amount: "", cur: "SAR", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", note: "" };
 
   function keyOf(r) { return (String(r.client || "").trim().toLowerCase() + "|" + String(r.project || "").trim().toLowerCase()); }
   function sums() {
     var k = keyOf(S), out = {}, other = false;
     LIST.forEach(function (r) {
       if (keyOf(r) !== k) return;
-      var c = String(r.cur || "").trim() || (en ? "USD" : "EGP");
+      var c = String(r.cur || "").trim() || "SAR";
       if (c !== S.cur) other = true;
       out[c] = (out[c] || 0) + n(r.amount);
     });
@@ -89,7 +89,7 @@
     L.push(R);
     return L;
   }
-  function curOf(r) { return String(r.cur || "").trim() || (en ? "USD" : "EGP"); }
+  function curOf(r) { return String(r.cur || "").trim() || "SAR"; }
   function facts() {
     var total = n(S.total), k = keyOf(S), paidThrough = 0, todayPaid = 0, other = false;
     LIST.forEach(function (r) {
