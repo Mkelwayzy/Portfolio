@@ -86,5 +86,18 @@
     };
     out.appendChild(cb);
   }
+  /* the agreement hands in the same numbers it will hold the client to */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "agr") return;
+    if (rec.c) S.client = String(rec.c).slice(0, 60);
+    if (rec.p) S.project = String(rec.p).slice(0, 60);
+    if (Number(rec.price) > 0) S.price = String(Math.round(Number(rec.price) * 100) / 100);
+    if (rec.u) S.cur = String(rec.u).slice(0, 8);
+    if (Number(rec.kill) > 0) S.kill = String(Math.round(Number(rec.kill)));
+    if (Number(rec.dep) > 0) S.dep = String(Math.round(Number(rec.dep) * 100) / 100);
+    var ins = box.querySelectorAll("input"), keys = ["client", "project", "price", "cur", "dep", "work", "kill", "costs"];
+    keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });
+    update();
+  });
   update();
 })();

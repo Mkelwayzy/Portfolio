@@ -30,6 +30,8 @@
     }
   }[lang];
   var st = { type: "brand", qty: 1, ta: "standard", ad: {}, client: "", project: "" };
+  var Q = en ? { low: "Quote the low end", high: "Quote the high end", note: "These open the quote with the client, the project and the price already in it." }
+            : { low: "اعرض الحد الأدنى", high: "اعرض الحد الأعلى", note: "دول بيفتحوا عرض السعر بالعميل والمشروع والسعر جاهزين." };
   var LS = "mk-pricing-quotes-v1";
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function seg(items, get, set, cls) {
@@ -81,6 +83,20 @@
           var vd = highNow < ml ? (en ? "below your usual range" : "أقل من نطاقك المعتاد") : lowNow > mh ? (en ? "above your usual range" : "أعلى من نطاقك المعتاد") : (en ? "inside your usual range" : "داخل نطاقك المعتاد");
           p.appendChild(el("p", "pc-smart" + (highNow < ml ? " warn" : ""), (en ? "From your last " + lows.length + " saved quotes of this type: " : "من آخر " + lows.length + " عروض محفوظة من هذا النوع: ") + nf(ml) + " - " + nf(mh) + " " + cfg.currency[lang] + " · " + vd));
         }
+      }
+      if (window.BZP && BZP.sendData) {
+        var tn = TX.types.filter(function (x) { return x[0] === st.type; })[0][1];
+        var title = (st.type === "brand" ? tn : tn + " \u00b7 " + unit(st.qty)).slice(0, 80);
+        var qb = el("div", "pc-acts");
+        [[0, Q.low], [1, Q.high]].forEach(function (pair) {
+          var bt = el("button", "pc-lnk", pair[1] + " (" + nf(e[pair[0]]) + " " + cfg.currency[lang] + ")"); bt.type = "button";
+          bt.onclick = function () {
+            bt.disabled = true;
+            BZP.sendData("quote-link", { t: "client", c: st.client || "", p: st.project || "", cur: cfg.currency[lang] || "", note: "", title: title, price: e[pair[0]] });
+          };
+          qb.appendChild(bt);
+        });
+        box.appendChild(qb); box.appendChild(el("p", "pc-pn", Q.note));
       }
       box.appendChild(p); }
     else box.appendChild(el("p", "pc-pn", TX.noRange));

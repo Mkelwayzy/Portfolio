@@ -63,6 +63,7 @@
     }
   };
   var C = T.c;
+  var XL = en ? { toCancel: "Work out a cancellation" } : { toCancel: "احسب الإلغاء" };
   function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var TODAY = isoOf(new Date());
   var S = { from: "", client: "", project: "", date: TODAY, scope: "", price: "", cur: en ? "USD" : "EGP", dep: "40", extra: "", rev: "2", late: "", grace: "7", kill: "50", due: "", feedback: "5" };
@@ -204,7 +205,16 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { done(); });
       else { var t2 = el("textarea"); t2.value = t; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
     };
-    row.appendChild(pb); row.appendChild(cb); out.appendChild(row);
+    row.appendChild(pb); row.appendChild(cb);
+    if (window.BZP && BZP.sendData) {
+      var xb = el("button", "pc-t", XL.toCancel); xb.type = "button";
+      xb.onclick = function () {
+        var a2 = amounts();
+        BZP.sendData("cancel-calc", { t: "agr", c: S.client.trim(), p: S.project.trim(), price: a2.price, u: a2.cur, kill: Math.round(n(S.kill)), dep: a2.dAmt });
+      };
+      row.appendChild(xb);
+    }
+    out.appendChild(row);
   }
   /* a quote hands in its numbers: the studio, the client, the project, the line items and the fee before tax */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {

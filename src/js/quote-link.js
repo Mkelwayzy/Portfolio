@@ -480,7 +480,8 @@
     if (rec.em) s.ce = rec.em;
     if (rec.cur) s.u = rec.cur;
     if (rec.note) s.n = rec.note;
-    if (rec.title && rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) >= 0) s.i = [[String(rec.title).slice(0, 80), 1, Number(rec.price)]];
+    if (rec.p) s.p = String(rec.p).slice(0, 80);
+    if (rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) >= 0) s.i = [[rec.title ? String(rec.title).slice(0, 80) : "", 1, Number(rec.price)]];
     build();
   });
 })();

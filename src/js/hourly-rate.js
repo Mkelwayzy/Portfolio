@@ -13,6 +13,8 @@
     sh: "ماذا لو كبر المشروع؟", sc: ["التعديلات تتضاعف", "ساعات أكثر بنسبة 20%", "السعر ثابت والساعات +50%"], sch: "سعر ساعتك لو", tip: "نصيحة: احسب كل ساعة بما فيها التعديلات والمحادثات. هذه الساعات هي التي تجعل المشاريع الرخيصة مكلفة عليك.", priv: "الحساب داخل متصفحك. لا يُحفظ ولا يُرسل شيء.", rel: "مفيد أيضاً: افحص هامش ربح عرض بخصم", relt: "حاسبة خصم وهامش ربح"
   };
   var S = { price: "", cur: en ? "USD" : "EGP", work: "", rev: "", chat: "", adm: "", exp: "", fee: "", target: "" };
+  var Q = en ? { q: "Write a quote for this price", qn: "Opens the quote with this price in it. The line description is yours to type." }
+            : { q: "اعمل عرض سعر بالسعر ده", qn: "بيفتح عرض السعر وفيه المبلغ جاهز. وصف البند أنت تكتبه." };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x, d) { if (!isFinite(x)) return "-"; d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("en-US", { maximumFractionDigits: d }); }
@@ -34,6 +36,11 @@
     } else { out.appendChild(g); out.appendChild(el("p", "pc-pn", T.noT)); }
     out.appendChild(el("h2", "", T.sh)); var tb = el("div", "mg-grid");
     [[2, 1], [1, 1.2], [1, 1.5]].forEach(function (s, i) { var q = calc(s[0], 1, s[1]), c = el("div", "mg-c"); c.appendChild(el("small", "", T.sch + ": " + T.sc[i])); c.appendChild(el("b", q.rate < tg ? "hr-low" : "", m(q.rate))); tb.appendChild(c); }); out.appendChild(tb);
+    if (window.BZP && BZP.sendData && n(S.price) > 0) {
+      var qb = el("div", "pc-acts"), qbt = el("button", "pc-lnk", Q.q); qbt.type = "button";
+      qbt.onclick = function () { qbt.disabled = true; BZP.sendData("quote-link", { t: "client", cur: S.cur || "", price: n(S.price), title: "" }); };
+      qb.appendChild(qbt); out.appendChild(qb); out.appendChild(el("p", "pc-pn", Q.qn));
+    }
   }
   var g1 = el("div", "mg-in"); g1.appendChild(field(T.price, "price", "number")); g1.appendChild(field(T.cur, "cur", "text"));
   ["work", "rev", "chat", "adm"].forEach(function (k) { g1.appendChild(field(T[k], k, "number")); });
