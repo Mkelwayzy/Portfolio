@@ -29,12 +29,13 @@
       msg: function (s) { return "Hi Mostafa, I would like a quote for a project:\n" + s + "\nSent from the pricing calculator on your site."; }
     }
   }[lang];
-  var st = { type: "brand", qty: 1, ta: "standard", ad: {}, client: "", project: "" };
-  /* the page writes the currency as a word, the quote needs the code */
-  var CURCODE = { "\u062f\u0648\u0644\u0627\u0631": "USD", "USD": "USD", "\u062c\u0646\u064a\u0647": "EGP", "EGP": "EGP", "\u0631\u064a\u0627\u0644": "SAR", "SAR": "SAR", "\u062f\u0631\u0647\u0645": "AED", "AED": "AED", "\u062f\u064a\u0646\u0627\u0631": "KWD", "KWD": "KWD" };
-  function curCode() { var w = String((cfg.currency || {})[lang] || "").trim(); return CURCODE[w] || w || "USD"; }
-  var Q = en ? { low: "Quote the low end", high: "Quote the high end", note: "These open the quote with the client, the project and the price already in it." }
-            : { low: "اعرض الحد الأدنى", high: "اعرض الحد الأعلى", note: "دول بيفتحوا عرض السعر بالعميل والمشروع والسعر جاهزين." };
+  var st = { type: "brand", qty: 1, ta: "standard", ad: {}, client: "", project: "", cur: "SAR", rate: "" };
+  var Q = en ? { low: "Quote the low end", high: "Quote the high end", note: "These open the quote with the client, the project and the price already in it.",
+                 cur: "Currency", rate: "How much is 1 SAR in the currency you picked",
+                 rateNote: function (r, c) { return "Converted at 1 SAR = " + r + " " + c + ", the rate you entered. No rate is fetched."; } }
+            : { low: "اعرض الحد الأدنى", high: "اعرض الحد الأعلى", note: "دول بيفتحوا عرض السعر بالعميل والمشروع والسعر جاهزين.",
+                cur: "العملة", rate: "الريال الواحد بكام من العملة اللي اخترتها",
+                rateNote: function (r, c) { return "التحويل بسعر 1 ريال = " + r + " " + c + "، السعر اللي كتبته أنت. مفيش جلب لأسعار من أي مكان."; } };
   var LS = "mk-pricing-quotes-v1";
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function seg(items, get, set, cls) {
@@ -53,7 +54,9 @@
     var t = (cfg.types || {})[st.type]; if (!t || typeof t.min !== "number" || typeof t.max !== "number") return null;
     var m = ((cfg.turnaround || {})[st.ta]) || 1, a = 1; Object.keys(st.ad).forEach(function (k) { if (st.ad[k]) a += ((cfg.addons || {})[k]) || 0; });
     var q = st.type === "brand" ? 1 : st.qty, f = q * m * a;
-    return [fmt(t.min * f), fmt(t.max * f)];
+    var lo = fmt(t.min * f), hi = fmt(t.max * f), r = parseFloat(String(st.rate).replace(",", "."));
+    if (st.cur !== "SAR" && isFinite(r) && r > 0) { lo = Math.ceil(lo * r); hi = Math.ceil(hi * r); }
+    return [lo, hi];
   }
   function render() {
     root.textContent = "";
@@ -73,7 +76,7 @@
     var box = el("section", "pc-sum"); box.appendChild(el("h2", "", TX.sum));
     var pre = el("pre", "pc-pre", summary()); box.appendChild(pre);
     var e = estimate();
-    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"); function numSpan(v) { var s2 = el("span", "", v); s2.dir = "ltr"; s2.style.display = "inline-block"; return s2; } pv.appendChild(numSpan(nf(e[0]))); pv.appendChild(document.createTextNode(" \u2013 ")); pv.appendChild(numSpan(nf(e[1]))); pv.appendChild(document.createTextNode(" " + cfg.currency[lang])); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote));
+    if (e) { var p = el("div", "pc-price"); p.appendChild(el("div", "pc-pl", TX.range)); var pv = el("div", "pc-pv"); function numSpan(v) { var s2 = el("span", "", v); s2.dir = "ltr"; s2.style.display = "inline-block"; return s2; } pv.appendChild(numSpan(nf(e[0]))); pv.appendChild(document.createTextNode(" \u2013 ")); pv.appendChild(numSpan(nf(e[1]))); pv.appendChild(document.createTextNode(" " + st.cur)); p.appendChild(pv); p.appendChild(el("p", "pc-pn", TX.rangeNote));
       var sv = []; try { sv = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {}
       var same = sv.filter(function (o) { return o && o.type === st.type && o.price; });
       if (same.length >= 2) {
@@ -84,7 +87,7 @@
           var ml = lows[Math.floor(lows.length / 2)], mh = highs[Math.floor(highs.length / 2)];
           var lowNow = Math.min(e[0], e[1]), highNow = Math.max(e[0], e[1]);
           var vd = highNow < ml ? (en ? "below your usual range" : "أقل من نطاقك المعتاد") : lowNow > mh ? (en ? "above your usual range" : "أعلى من نطاقك المعتاد") : (en ? "inside your usual range" : "داخل نطاقك المعتاد");
-          p.appendChild(el("p", "pc-smart" + (highNow < ml ? " warn" : ""), (en ? "From your last " + lows.length + " saved quotes of this type: " : "من آخر " + lows.length + " عروض محفوظة من هذا النوع: ") + nf(ml) + " - " + nf(mh) + " " + cfg.currency[lang] + " · " + vd));
+          p.appendChild(el("p", "pc-smart" + (highNow < ml ? " warn" : ""), (en ? "From your last " + lows.length + " saved quotes of this type: " : "من آخر " + lows.length + " عروض محفوظة من هذا النوع: ") + nf(ml) + " - " + nf(mh) + " " + st.cur + " · " + vd));
         }
       }
       if (window.BZP && BZP.sendData) {
@@ -92,10 +95,10 @@
         var title = (st.type === "brand" ? tn : tn + " \u00b7 " + unit(st.qty)).slice(0, 80);
         var qb = el("div", "pc-acts");
         [[0, Q.low], [1, Q.high]].forEach(function (pair) {
-          var bt = el("button", "pc-lnk", pair[1] + " (" + nf(e[pair[0]]) + " " + cfg.currency[lang] + ")"); bt.type = "button";
+          var bt = el("button", "pc-lnk", pair[1] + " (" + nf(e[pair[0]]) + " " + st.cur + ")"); bt.type = "button";
           bt.onclick = function () {
             bt.disabled = true;
-            BZP.sendData("quote-link", { t: "client", c: st.client || "", p: st.project || "", cur: curCode(), note: "", title: title, price: e[pair[0]] });
+            BZP.sendData("quote-link", { t: "client", c: st.client || "", p: st.project || "", cur: st.cur, note: "", title: title, price: e[pair[0]] });
           };
           qb.appendChild(bt);
         });
@@ -103,6 +106,21 @@
       }
       box.appendChild(p); }
     else box.appendChild(el("p", "pc-pn", TX.noRange));
+    var curW = el("div", "pc-meta");
+    var curL = el("label", "pc-field"); curL.appendChild(el("span", "", Q.cur));
+    var curS = document.createElement("select");
+    ["SAR", "EGP", "USD", "AED", "KWD", "OMR"].forEach(function (c) { var o = document.createElement("option"); o.value = c; o.textContent = c; if (c === st.cur) o.selected = true; curS.appendChild(o); });
+    curS.onchange = function () { st.cur = curS.value; render(); };
+    curL.appendChild(curS); curW.appendChild(curL);
+    if (st.cur !== "SAR") {
+      var rtL = el("label", "pc-field"); rtL.appendChild(el("span", "", Q.rate));
+      var rtI = document.createElement("input"); rtI.type = "number"; rtI.setAttribute("inputmode", "decimal"); rtI.step = "any"; rtI.min = "0"; rtI.value = st.rate || "";
+      rtI.onchange = function () { st.rate = rtI.value; render(); };
+      rtL.appendChild(rtI); curW.appendChild(rtL);
+    }
+    box.appendChild(curW);
+    var rNow = parseFloat(String(st.rate).replace(",", "."));
+    if (st.cur !== "SAR" && isFinite(rNow) && rNow > 0) box.appendChild(el("p", "pc-pn", Q.rateNote(rNow, st.cur)));
     var meta = el("div", "pc-meta");
     [["client", TX.client], ["project", TX.project]].forEach(function (f) {
       var lb = el("label", "pc-field"), sp = el("span", "", f[1]), inp = document.createElement("input");
@@ -117,7 +135,7 @@
       if (st.client) lines.push((en ? "Client: " : "العميل: ") + st.client);
       if (st.project) lines.push((en ? "Project: " : "المشروع: ") + st.project);
       lines.push(""); lines.push(summary());
-      if (e2) { lines.push(""); lines.push((en ? "Estimate: " : "التقدير: ") + nf(e2[0]) + " - " + nf(e2[1]) + " " + cfg.currency[lang]); }
+      if (e2) { lines.push(""); lines.push((en ? "Estimate: " : "التقدير: ") + nf(e2[0]) + " - " + nf(e2[1]) + " " + st.cur); }
       lines.push(""); lines.push(en ? "The final price is agreed before work starts." : "السعر النهائي يُتفق عليه قبل بدء العمل.");
       return lines.join("\n");
     }
@@ -135,7 +153,7 @@
         "<h1>" + (st.project || (en ? "Project quote" : "عرض سعر")) + "</h1>" +
         (st.client ? "<p style='margin:0;color:#666'>" + (en ? "For " : "لـ ") + st.client + "</p>" : "") +
         "<h2>" + TX.sum + "</h2><table>" + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</table>" +
-        (e3 ? "<h2>" + TX.range + "</h2><div class='price'><span dir='ltr' style='display:inline-block'>" + nf(e3[0]) + "</span> \u2013 <span dir='ltr' style='display:inline-block'>" + nf(e3[1]) + "</span> " + cfg.currency[lang] + "</div><p class='note'>" + TX.rangeNote + "</p>" : "<p class='note'>" + TX.noRange + "</p>") +
+        (e3 ? "<h2>" + TX.range + "</h2><div class='price'><span dir='ltr' style='display:inline-block'>" + nf(e3[0]) + "</span> \u2013 <span dir='ltr' style='display:inline-block'>" + nf(e3[1]) + "</span> " + st.cur + "</div><p class='note'>" + TX.rangeNote + "</p>" : "<p class='note'>" + TX.noRange + "</p>") +
         "<p class='note'>" + (en ? "Mostafa Khaled · mkelwayzy.vercel.app" : "مصطفى خالد · mkelwayzy.vercel.app") + "</p></body></html>";
       w.document.write(html); w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (x) {} }, 350);
     };
@@ -145,7 +163,7 @@
     save.onclick = function () {
       var e4 = estimate(), list = [];
       try { list = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (x) {}
-      list.unshift({ at: Date.now(), client: st.client, project: st.project, price: e4 ? nf(e4[0]) + " - " + nf(e4[1]) + " " + cfg.currency[lang] : "", type: st.type, qty: st.qty, ta: st.ta, ad: st.ad });
+      list.unshift({ at: Date.now(), client: st.client, project: st.project, price: e4 ? nf(e4[0]) + " - " + nf(e4[1]) + " " + st.cur : "", type: st.type, qty: st.qty, ta: st.ta, ad: st.ad });
       try { localStorage.setItem(LS, JSON.stringify(list.slice(0, 20))); } catch (x) {}
       save.textContent = TX.saved; setTimeout(function () { save.textContent = TX.save; }, 1600);
       render();
