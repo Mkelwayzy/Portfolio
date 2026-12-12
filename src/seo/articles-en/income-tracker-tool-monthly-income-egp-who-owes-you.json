@@ -1,11 +1,11 @@
 {
  "slug": "income-tracker-tool-monthly-income-egp-who-owes-you",
- "title": "Income Tracker: How Much Did You Earn This Month in EGP, and Who Has Not Paid?",
- "desc": "A free tool that records client payments in different currencies, shows what you received and what is still owed each month in EGP at the rate you actually got, and lists who owes you. Explained as its page works.",
- "kw": "income tracker, freelancer income, client payments, currency to EGP, who has not paid, free tool",
+ "title": "Income Tracker: How Much Did You Earn This Month, and Who Has Not Paid?",
+ "desc": "A free tool that records client payments in different currencies, shows what you received and what is still owed each month in the currency you choose at the rate you actually got, and lists who owes you. Explained as its page works.",
+ "kw": "income tracker, freelancer income, client payments, currency conversion, who has not paid, free tool",
  "imgAlt": "Article cover: two bars for received and pending and a list of clients",
  "cat": "Tools",
- "lead": "When you receive payments from many clients in different currencies, it is hard to know your real income this month. A payment in dollars from one client, another in riyals, and a third in pounds that has not arrived yet. The income tracker on this site gathers it all on one page in Egyptian pounds and shows who owes you. This article explains the problem and how to use the tool as its page and code work, without adding anything it does not do.",
+ "lead": "When you receive payments from many clients in different currencies, it is hard to know your real income this month. A payment in dollars from one client, another in riyals, and a third in pounds that has not arrived yet. The income tracker on this site gathers it all on one page in the currency you choose and shows who owes you. This article explains the problem and how to use the tool as its page and code work, without adding anything it does not do.",
  "sections": [
   {
    "h": "The problem: scattered income in different currencies",
@@ -17,7 +17,7 @@
   {
    "h": "What the tool does",
    "p": [
-    "According to the tool page, you record each payment with the client, amount, currency and date, and type the exchange rate you actually got. The tool then shows what you received and what is still owed for each month in Egyptian pounds, plus a list of who owes you. The page also says you can add payments from the payment schedule tool in one click.",
+    "According to the tool page, you record each payment with the client, amount, currency and date, and type the exchange rate you actually got. The tool then shows what you received and what is still owed for each month in the currency you choose, plus a list of who owes you. The page also says you can add payments from the payment schedule tool in one click.",
     "The tool is free: the <a href=\"/en/income-tracker/\">income tracker</a> collects your payments in their currencies and shows who has not paid."
    ]
   },
@@ -25,8 +25,8 @@
    "h": "The steps in the tool",
    "ol": [
     "Enter the client, amount, currency and date, and choose paid or not paid yet.",
-    "Type the rate of each foreign currency to EGP as you actually got it.",
-    "Pick the month to see received and still owed in EGP.",
+    "Type the rate of each foreign currency to the currency you total in, as you actually got it.",
+    "Pick the month to see what was received and what is still owed.",
     "Press mark paid when a pending amount arrives, or copy the summary or download a CSV report."
    ]
   },
@@ -39,14 +39,14 @@
   {
    "h": "The exchange rate: why you type it",
    "p": [
-    "The tool asks you to type, for each foreign currency, how many EGP one unit equals, and advises you to type the rate you actually got. The reason, as the page explains, is that the rate you get differs between ways of receiving money, so the number reflects what went into your pocket. EGP is always 1. If you do not enter a rate for a currency, its payments are not counted and a message asks you for the rate.",
+    "The tool asks you to type, for each foreign currency, how many of the currency you total in one unit equals, and advises you to type the rate you actually got. The reason, as the page explains, is that the rate you get differs between ways of receiving money, so the number reflects what went into your pocket. The currency you pick as the total is always 1. If you do not enter a rate for a currency, its payments are not counted and a message asks you for the rate.",
     "Analysis: this is a useful design decision. The tool does not guess a rate from the internet or show a number that looks precise and is not."
    ]
   },
   {
    "h": "Received, pending and who owes you",
    "p": [
-    "You choose a month or all months, and the tool shows received this month, meaning payments marked paid, and still owed by clients, meaning payments marked not paid yet, in EGP. Below is a who-owes-you list grouped by client, showing what each owes in the original currencies such as 500 USD or 2000 SAR. A payment stays in this list until you press mark paid, and you can also unmark a payment or delete it after confirming."
+    "You choose a month or all months, and the tool shows received this month, meaning payments marked paid, and still owed by clients, meaning payments marked not paid yet, in the currency you chose. Below is a who-owes-you list grouped by client, showing what each owes in the original currencies such as 500 USD or 2000 SAR. A payment stays in this list until you press mark paid, and you can also unmark a payment or delete it after confirming."
    ]
   },
   {
@@ -58,7 +58,7 @@
   {
    "h": "Choosing the month and the limits of the calculation",
    "p": [
-    "The month list starts with the current month and includes every month in which you recorded a payment, from newest to oldest, with an all months option. Received and still owed are calculated for the chosen month only, while the who-owes-you list includes all pending payments from any month. Only payments with a typed exchange rate enter the EGP figures, so if a message asks for a currency's rate, type it to complete the calculation. Client names are cut at 60 characters and notes at 80, so write a short, clear name."
+    "The month list starts with the current month and includes every month in which you recorded a payment, from newest to oldest, with an all months option. Received and still owed are calculated for the chosen month only, while the who-owes-you list includes all pending payments from any month. Only payments with a typed exchange rate enter the totals, so if a message asks for a currency's rate, type it to complete the calculation. Client names are cut at 60 characters and notes at 80, so write a short, clear name."
    ]
   },
   {
@@ -93,7 +93,7 @@
  "faq": [
   [
    "How do I calculate monthly income in different currencies?",
-   "Multiply each payment by its rate to EGP and add them up. The tool does it with the rate you type for each currency."
+   "Multiply each payment by its rate to the currency you total in and add them up. The tool does it with the rate you type for each currency."
   ],
   [
    "Why do I type the exchange rate myself?",
