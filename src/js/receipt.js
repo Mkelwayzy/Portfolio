@@ -297,12 +297,13 @@
      filled when the payment schedule says which installment arrived; the date stays today,
      because that is the day the receipt is written. */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
-    if (!rec || (rec.t !== "inv" && rec.t !== "sch")) return;
+    if (!rec || (rec.t !== "inv" && rec.t !== "sch" && rec.t !== "studio")) return;
     if (rec.c) S.client = String(rec.c).slice(0, 80);
     if (rec.p) S.project = String(rec.p).slice(0, 80);
     if (rec.cur && CURS.indexOf(String(rec.cur)) > -1) S.cur = String(rec.cur);
     if (Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "inv" && rec.no) S.ref = String(rec.no).slice(0, 40);
+    if (rec.t === "studio" && Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "sch") {
       if (Number(rec.amt) > 0) S.amount = String(Math.round(Number(rec.amt) * 100) / 100);
       if (rec.note) S.note = String(rec.note).slice(0, 140);

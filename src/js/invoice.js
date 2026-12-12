@@ -182,5 +182,18 @@
     var tip = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = (en ? "/en" : "") + T.href; tip.appendChild(a); out.appendChild(tip);
     out.appendChild(el("p", "pc-pn", T.priv));
   }
+  /* a project in the studio hands in the client, the project, the fee and the pay-by date */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "studio") return;
+    if (rec.c) S.client = String(rec.c).slice(0, 80);
+    if (rec.p) S.project = String(rec.p).slice(0, 80);
+    if (rec.u) S.cur = String(rec.u).slice(0, 8);
+    if (rec.due) S.due = String(rec.due).slice(0, 10);
+    if (Number(rec.price) > 0) S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);
+    var order = ["from", "client", "project", "no", "date", "due", "cur", "items", "rate", "note"];
+    var ins = box.querySelectorAll("input, textarea");
+    for (var i = 0; i < order.length && i < ins.length; i++) { if (S[order[i]] != null) ins[i].value = S[order[i]]; }
+    update();
+  });
   update();
 })();
