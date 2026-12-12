@@ -26,6 +26,9 @@
   var CUR0 = ["EGP", "USD", "EUR", "SAR", "AED", "GBP"], CUR = CUR0.slice();
   function ld(k, d) { try { var o = JSON.parse(localStorage.getItem(k)); return o == null ? d : o; } catch (e) { return d; } }
   var P = ld(KEY, []); if (!Array.isArray(P)) P = []; var R = ld(RK, {}); if (!R || typeof R !== "object") R = {};
+  /* the currency the whole page totals in. He types the rates, nothing is fetched. */
+  var BK = "mk_income_base_v1", BASES = ["SAR", "EGP", "USD", "EUR", "AED", "GBP"], BASE = ld(BK, "SAR");
+  if (BASES.indexOf(BASE) < 0) BASE = "SAR";
   P = P.filter(function (x) { return x && x.c && x.a > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.d); });
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); localStorage.setItem(RK, JSON.stringify(R)); } catch (e) {} }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -36,7 +39,7 @@
   function net(x) { var nt = Number(x.nt); return isFinite(nt) && nt > 0 ? nt : x.a; }
   function taxed(x) { var nt = Number(x.nt); return isFinite(nt) && nt > 0; }
   function daysWord(n) { if (en) return n + (n === 1 ? " day" : " days"); return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; }
-  function rate(c) { if (c === "EGP") return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
+  function rate(c) { if (c === BASE) return 1; var r = parseFloat(String(R[c] || "").replace(",", ".")); return isFinite(r) && r > 0 ? r : 0; }
   P.forEach(function (x) { if (CUR.indexOf(x.cur) < 0) CUR.push(x.cur); });
   var F = { c: "", a: "", cur: "SAR", d: iso(new Date()), s: "paid", n: "" }, M = iso(new Date()).slice(0, 7), err = "";
   function months() { var s = {}; s[iso(new Date()).slice(0, 7)] = 1; P.forEach(function (x) { s[x.d.slice(0, 7)] = 1; }); return Object.keys(s).sort().reverse(); }
@@ -61,9 +64,9 @@
     return { rec: rec, pend: pend, miss: Object.keys(miss), by: by };
   }
   function summary(t) {
-    var L = [mlabel(M), "", T.rec + ": " + f(t.rec) + " " + T.egp, T.pend + ": " + f(t.pend) + " " + T.egp];
+    var L = [mlabel(M), "", T.rec + ": " + f(t.rec) + " " + BASE, T.pend + ": " + f(t.pend) + " " + BASE];
     var taxedSum = 0; P.filter(inM).forEach(function (x) { if (!taxed(x)) return; var r = rate(x.cur); if (r) taxedSum += (x.a - net(x)) * r; });
-    if (taxedSum > 0) { L.push(T.grossSum + ": " + f(t.rec + t.pend + taxedSum) + " " + T.egp); L.push(T.netSum + ": " + f(t.rec + t.pend) + " " + T.egp); }
+    if (taxedSum > 0) { L.push(T.grossSum + ": " + f(t.rec + t.pend + taxedSum) + " " + BASE); L.push(T.netSum + ": " + f(t.rec + t.pend) + " " + BASE); }
     var names = Object.keys(t.by); if (names.length) { L.push("", T.owe + ":"); names.forEach(function (k) { L.push("- " + k + ": " + Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + ")); }); }
     return L.join("\n");
   }
@@ -145,13 +148,21 @@
     box.appendChild(g); var ab = el("button", "pc-cta", T.add); ab.type = "button"; ab.style.marginTop = "12px"; ab.onclick = add; box.appendChild(ab);
     if (err) { var e = el("p", "mg-msg bad", err); e.setAttribute("role", "alert"); box.appendChild(e); }
     box.appendChild(el("p", "pc-pn", T.priv)); root.appendChild(box);
-    var used = {}; P.forEach(function (x) { if (x.cur !== "EGP") used[x.cur] = 1; });
+    var used = {}; P.forEach(function (x) { if (x.cur !== BASE) used[x.cur] = 1; });
     var ukeys = Object.keys(used);
+    var rb = el("div", "pc-c"); rb.appendChild(el("h2", "", T.rates));
+    var bg = el("div", "mg-in"), bl = el("label", "ql-f");
+    bl.appendChild(el("span", "", en ? "The currency the totals are in" : "العملة اللي الإجماليات بيها"));
+    var bsel = el("select"); BASES.forEach(function (c) { var o = el("option", "", c); o.value = c; if (c === BASE) o.selected = true; bsel.appendChild(o); });
+    bsel.onchange = function () { BASE = bsel.value; try { localStorage.setItem(BK, BASE); } catch (e) {} render(); };
+    bl.appendChild(bsel); bg.appendChild(bl); rb.appendChild(bg);
+    rb.appendChild(el("p", "pc-pn", en ? "How many " + BASE + " is 1 unit. Type the rate you actually got." : "الوحدة بكام " + BASE + "؟ اكتب السعر اللي حصلت عليه فعلاً."));
     if (ukeys.length) {
-      var rb = el("div", "pc-c"); rb.appendChild(el("h2", "", T.rates)); rb.appendChild(el("p", "pc-pn", T.rateHint)); var rg = el("div", "mg-in");
-      ukeys.forEach(function (c) { var w = el("label", "ql-f"); w.appendChild(el("span", "", "1 " + c + " = ? " + T.egp)); var i = el("input"); i.type = "number"; i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; i.value = R[c] || ""; i.oninput = function () { R[c] = i.value; save(); upd(); }; w.appendChild(i); rg.appendChild(w); });
-      rb.appendChild(rg); root.appendChild(rb);
+      var rg = el("div", "mg-in");
+      ukeys.forEach(function (c) { var w = el("label", "ql-f"); w.appendChild(el("span", "", "1 " + c + " = ? " + BASE)); var i = el("input"); i.type = "number"; i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; i.value = R[c] || ""; i.oninput = function () { R[c] = i.value; save(); upd(); }; w.appendChild(i); rg.appendChild(w); });
+      rb.appendChild(rg);
     }
+    root.appendChild(rb);
     var out = el("div", "pc-c"); root.appendChild(out);
     function upd() {
       out.textContent = "";
@@ -159,9 +170,10 @@
       var top = el("div", "pc-row"); top.style.marginTop = "0";
       var lw = el("label", "ql-f"); lw.style.minWidth = "230px"; lw.style.flex = "0 1 320px"; lw.appendChild(el("span", "", T.month)); lw.appendChild(sel); top.appendChild(lw); out.appendChild(top);
       var t = totals();
+      out.appendChild(el("p", "pc-pn", en ? "Every total on this page is in " + BASE + "." : "كل الإجماليات في الصفحة دي بـ " + BASE + "."));
       var grid = el("div", "mg-grid");
-      var t1 = el("div", "mg-c"); t1.appendChild(el("small", "", T.rec)); t1.appendChild(el("b", "", f(t.rec) + " " + T.egp)); grid.appendChild(t1);
-      var t2 = el("div", "mg-c"); t2.appendChild(el("small", "", T.pend)); t2.appendChild(el("b", "", f(t.pend) + " " + T.egp)); grid.appendChild(t2);
+      var t1 = el("div", "mg-c"); t1.appendChild(el("small", "", T.rec)); t1.appendChild(el("b", "", f(t.rec) + " " + BASE)); grid.appendChild(t1);
+      var t2 = el("div", "mg-c"); t2.appendChild(el("small", "", T.pend)); t2.appendChild(el("b", "", f(t.pend) + " " + BASE)); grid.appendChild(t2);
       out.appendChild(grid);
       var od = [], tnow = new Date();
       P.forEach(function (x) { if (x.s !== "pending") return; var dd = new Date(x.d + "T00:00:00"); var days = Math.floor((tnow - dd) / 86400000); if (days >= 14) od.push({ x: x, days: days }); });
@@ -187,7 +199,7 @@
         var mx = 0; ser.forEach(function (z) { if (z.rec + z.pend > mx) mx = z.rec + z.pend; }); if (mx <= 0) mx = 1;
         var ch = el("div", "tk-chart"), cx = el("div", "tk-chart-x");
         ser.forEach(function (z) {
-          var col = el("div", "tk-chart-c"); col.title = mlabel(z.m) + " - " + f(z.rec) + " " + T.egp + (z.pend ? " + " + f(z.pend) + " " + T.pend : "");
+          var col = el("div", "tk-chart-c"); col.title = mlabel(z.m) + " - " + f(z.rec) + " " + BASE + (z.pend ? " + " + f(z.pend) + " " + T.pend : "");
           var bar = el("div", "tk-chart-bar"), p1 = el("i", "p"), p2 = el("i", "r");
           p1.style.height = Math.round(z.pend / mx * 100) + "%"; p2.style.height = Math.round(z.rec / mx * 100) + "%";
           bar.appendChild(p1); bar.appendChild(p2); col.appendChild(bar); ch.appendChild(col);

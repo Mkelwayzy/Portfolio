@@ -3,14 +3,14 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     amt: "Amount", cur: "Currency", mode: "I have", modes: ["Price without tax (add tax)", "Price with tax (remove tax)"], preset: "Country preset", rate: "Tax rate %",
-    pre: ["Custom", "Egypt VAT 14%", "Saudi Arabia VAT 15%", "UAE VAT 5%"], net: "Price without tax", tax: "Tax amount", gross: "Price with tax", none: "Enter the amount and the tax rate.",
+    pre: ["Custom rate", "Saudi Arabia VAT 15%", "Egypt VAT 14%", "UAE VAT 5%", "No tax"], net: "Price without tax", tax: "Tax amount", gross: "Price with tax", none: "Enter the amount and the tax rate.",
     tip: "Tip: show the price with and without tax on your quote so the client knows what they pay. Rates change, so confirm the current rate with your tax authority.", href: "/en/pricing/", rel: "Open the pricing calculator", copy: "Copy result", copied: "Copied", print: "Print or save as PDF", title: "Tax breakdown", late: "Late payment? Add the late fee"
   } : {
     amt: "المبلغ", cur: "العملة", mode: "المبلغ الذي معي", modes: ["سعر بدون ضريبة (أضف الضريبة)", "سعر شامل الضريبة (استخرج الضريبة)"], preset: "اختيار جاهز حسب الدولة", rate: "نسبة الضريبة %",
-    pre: ["نسبة مخصصة", "مصر ضريبة القيمة المضافة 14%", "السعودية ضريبة القيمة المضافة 15%", "الإمارات ضريبة القيمة المضافة 5%"], net: "السعر بدون ضريبة", tax: "قيمة الضريبة", gross: "السعر شامل الضريبة", none: "أدخل المبلغ ونسبة الضريبة.",
+    pre: ["نسبة مخصصة", "السعودية ضريبة القيمة المضافة 15%", "مصر ضريبة القيمة المضافة 14%", "الإمارات ضريبة القيمة المضافة 5%", "بدون ضريبة"], net: "السعر بدون ضريبة", tax: "قيمة الضريبة", gross: "السعر شامل الضريبة", none: "أدخل المبلغ ونسبة الضريبة.",
     tip: "نصيحة: اكتب في عرض السعر السعر بالضريبة وبدونها حتى يعرف العميل ما سيدفعه. النسب تتغير، فتأكد من النسبة الحالية لدى الجهة الضريبية.", href: "/pricing/", rel: "افتح حاسبة التسعير", copy: "انسخ النتيجة", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "تفصيل الضريبة", late: "العميل متأخر؟ أضف غرامة التأخير"
   };
-  var R = [null, 14, 15, 5], S = { amt: "", cur: "SAR", mode: "0", preset: "1", rate: "14" };
+  var R = [null, 15, 14, 5, 0], S = { amt: "", cur: "SAR", mode: "0", preset: "1", rate: "15" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -29,7 +29,7 @@
   box.appendChild(g); root.appendChild(box); root.appendChild(out);
   var tp = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = T.href; tp.appendChild(a); root.appendChild(tp);
   function update() {
-    out.textContent = ""; var amt = n(S.amt), r = n(S.rate), cur = (S.cur.trim() || "USD").slice(0, 8);
+    out.textContent = ""; var amt = n(S.amt), r = n(S.rate), cur = (S.cur.trim() || "SAR").slice(0, 8);
     if (!(amt > 0) || S.rate === "") { out.appendChild(el("p", "pc-pn", T.none)); return; }
     var net = S.mode === "0" ? amt : amt / (1 + r / 100), gross = S.mode === "0" ? amt * (1 + r / 100) : amt, tax = gross - net;
     var rows = [[T.net, f(net) + " " + cur], [T.tax + " (" + r + "%)", f(tax) + " " + cur], [T.gross, f(gross) + " " + cur]];
