@@ -150,7 +150,7 @@
     box.appendChild(el("p", "pc-pn", T.priv)); root.appendChild(box);
     var used = {}; P.forEach(function (x) { if (x.cur !== BASE) used[x.cur] = 1; });
     var ukeys = Object.keys(used);
-    var rb = el("div", "pc-c"); rb.appendChild(el("h2", "", T.rates));
+    var rb = el("div", "pc-c"); rb.appendChild(el("h2", "", en ? "Exchange rates to " + BASE + " (you type them)" : "أسعار التحويل إلى " + BASE + " (تكتبها أنت)"));
     var bg = el("div", "mg-in"), bl = el("label", "ql-f");
     bl.appendChild(el("span", "", en ? "The currency the totals are in" : "العملة اللي الإجماليات بيها"));
     var bsel = el("select"); BASES.forEach(function (c) { var o = el("option", "", c); o.value = c; if (c === BASE) o.selected = true; bsel.appendChild(o); });
