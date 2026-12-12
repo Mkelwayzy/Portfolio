@@ -1,0 +1,73 @@
+{
+ "title": "Mono Momo keeps every letter the same width across nine styles",
+ "desc": "Manuel Viergutz's new family combines monospace with uniwidth, so a character keeps its width when the weight or style changes. That is a small technical promise with large consequences for layout.",
+ "kw": "Mono Momo, Manuel Viergutz, variable font, monospace typeface, uniwidth, Typo Graphic Design",
+ "imgAlt": "Cover: rows of identical-width letterforms in different weights",
+ "cat": "Typeface",
+ "accent": "#9c8cf0",
+ "lead": "Mono Momo is a new variable typeface family by the type and graphic designer Manuel Viergutz, released through his independent studio Typo Graphic Design. It takes the classic monospace principle and adds a second constraint: the letters stay the same width across every style.",
+ "sections": [
+  {
+   "h": "What monospace and uniwidth each mean",
+   "p": [
+    "Designbote reports that in a monospace font every character takes the same width, so an i occupies as much space as an m. Uniwidth means something different: a character keeps the same width across different styles of the same family, so switching from light to bold does not move the text.",
+    "Mono Momo does both. Every character keeps the same width in all nine styles, which sounds like a redundant double promise and has very practical consequences in layout: a heading can change weight without reflowing, and a column of numbers or code can change style without breaking its grid.",
+    "The family is variable, and the designer frames it as carrying the technical character of a typewriter or programming face into the flexibility of a modern display face, which is designed for large sizes and short text rather than long reading."
+   ]
+  },
+  {
+   "h": "Where this pays off",
+   "p": [
+    "The obvious uses are interfaces, tables and code display, where a width change on a hover state or a weight change on a selected row would otherwise shift everything beside it. In animation, uniwidth removes a whole class of jitter.",
+    "It also matters for multilingual or multi-style typography on the web, where a design system wants to swap a style without recalculating the layout. A font that guarantees the same width across nine styles is doing work that would otherwise be done with CSS and hope.",
+    "The coverage does not discuss language support, hinting, or how the family behaves in long paragraphs, and it does not give the full character set, so a studio considering it for production would need to check the specimen."
+   ]
+  },
+  {
+   "h": "Analysis: constraints are the product",
+   "p": [
+    "Analysis: most typeface releases compete on personality, and this one competes on a guarantee. Uniwidth across nine styles is a constraint the designer has to hold while drawing every glyph, and it is the kind of discipline that makes a family useful in a design system rather than merely attractive in a specimen.",
+    "Analysis: the trade is expression. A font where every letter must keep one width cannot give the narrow letters the airy spacing or the wide ones the compression that a proportional face uses for rhythm, so the texture will be even by design. That is the correct choice for the stated job and the wrong one for editorial setting.",
+    "Analysis: the risk is invisibility. Technical promises are hard to market, and a monospace family that behaves exactly as promised will be adopted quietly by engineers and never celebrated. For an independent foundry that may be the best outcome available, since the people who need it are the people who will notice."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who made Mono Momo?",
+   "Manuel Viergutz, released through his independent studio Typo Graphic Design."
+  ],
+  [
+   "What is uniwidth?",
+   "A character keeps the same width across different styles of the family, so changing weight does not reflow the text."
+  ],
+  [
+   "How many styles?",
+   "Nine, with every character keeping the same width in all of them."
+  ],
+  [
+   "What is it for?",
+   "Interfaces, tables, code display and animated or multi-style typography where layout must not shift."
+  ],
+  [
+   "Is it variable?",
+   "Yes, it is a variable family."
+  ],
+  [
+   "Does the coverage describe language support?",
+   "No, and it does not cover hinting or behaviour in long paragraphs."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Designbote - Mono Momo, variable monospace and uniwidth typeface",
+   "u": "https://designbote.com/mono-momo-variable-monospace-uniwidth-schrift/"
+  },
+  {
+   "t": "MyFonts - Mono Momo Variable",
+   "u": "https://www.myfonts.com/products/mono-momo-thin-mono-momo-variable-1278871/"
+  }
+ ],
+ "slug": "mono-momo-variable-uniwidth-2026",
+ "words": 473
+}

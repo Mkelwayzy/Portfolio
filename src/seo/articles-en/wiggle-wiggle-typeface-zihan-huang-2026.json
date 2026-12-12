@@ -1,0 +1,73 @@
+{
+ "title": "A typeface built from the order a hand writes a letter",
+ "desc": "Wiggle Wiggle, an open-source marker typeface by design engineer Zihan Huang, stores each letter as a pen path so the same data can draw the letter, vary repeats and make it wobble.",
+ "kw": "Wiggle Wiggle typeface, Zihan Huang, open source font, marker typeface, variable drawing, type design",
+ "imgAlt": "Cover: marker strokes with a slight tremor",
+ "cat": "Typeface",
+ "accent": "#e8b923",
+ "lead": "Wiggle Wiggle is an open-source graffiti marker typeface by the design engineer Zihan Huang. It has three weights, three subtly different drawings of every character, and a construction that starts not with outlines but with the order a hand would write a letter in.",
+ "sections": [
+  {
+   "h": "How it is built",
+   "p": [
+    "Codrops reports that each character is stored as a set of centre lines, with a starting point and a direction for every stroke, and the outlines are generated from those paths rather than drawn as closed shapes. That is the opposite of how most typefaces are made, where the final contour is the source of truth.",
+    "A simulated felt-tip nib travels along each centre line, adding a slight tremor and changing pressure so a stroke can widen or narrow even when the path is nearly straight. Stroke ends can collect a blunt spot of ink, and a stroke can hook a little as the pen lifts. At display size those details show in places like the short cross of a t or the end of a descender.",
+    "Because the paths are kept, the order of the strokes stays available after the font is built. The Notes heading on Huang's site uses the same data to draw its letters in sequence, which is a different effect from the wobble: one traces the act of writing, the other swaps complete drawings after the words are already on the page."
+   ]
+  },
+  {
+   "h": "What it is for",
+   "p": [
+    "The font is the house typeface on Huang's personal site, and it is released as open source. It comes in three weights, and the repeated-letter variation uses the three drawings so that a word with two identical letters does not repeat the same shape.",
+    "A separate CSS treatment can cycle the drawings into a small animated wobble. That makes it a typeface with a performance mode, which is unusual: most fonts leave motion to the software that sets them.",
+    "Neither source describes the licence terms in detail, and the practical questions a studio would ask, such as language coverage, kerning and how the font behaves in long text, are not addressed in the coverage."
+   ]
+  },
+  {
+   "h": "Analysis: the interesting idea is the data model",
+   "p": [
+    "Analysis: storing a letter as a path with a direction rather than as an outline is the kind of decision that changes what a typeface can do later. Once stroke order survives the build, a font can be replayed as drawing, animated, or regenerated with a different nib, and none of that is possible when the letter is a frozen contour.",
+    "Analysis: the tremor is the part that will divide designers. Simulated hand movement is either the whole point of a marker face or a gimmick that reads as a filter, and the difference is whether the variation follows the logic of a real hand or just adds noise. Pressure changes and ink pooling at stroke ends are the right instincts.",
+    "Analysis: the open-source release is what makes it matter. A single-weight novelty face is a portfolio piece; a family with three weights and a documented drawing model is a tool other people can build with. The risk is that the animation becomes the reason it gets used, and the letters get judged as a filter rather than as type."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who made Wiggle Wiggle?",
+   "The design engineer Zihan Huang, and it is released as open source."
+  ],
+  [
+   "What is unusual about it?",
+   "Each character is stored as centre lines with a direction, so outlines are generated from pen paths rather than drawn as closed shapes."
+  ],
+  [
+   "How many weights are there?",
+   "Three, with three subtly different drawings of each character."
+  ],
+  [
+   "What does the wobble do?",
+   "A CSS treatment cycles the drawings so repeated letters and text can animate slightly."
+  ],
+  [
+   "Where is it used?",
+   "It is the house typeface on Huang's personal site."
+  ],
+  [
+   "Does the coverage describe the licence?",
+   "No, and it does not cover language support, kerning or performance in long text."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Codrops - Wiggle Wiggle, an open-source graffiti marker typeface",
+   "u": "https://tympanus.net/codrops/discover/wiggle-wiggle/"
+  },
+  {
+   "t": "GitHub - bravohenry/wiggle-wiggle",
+   "u": "https://github.com/bravohenry/wiggle-wiggle"
+  }
+ ],
+ "slug": "wiggle-wiggle-typeface-zihan-huang-2026",
+ "words": 525
+}

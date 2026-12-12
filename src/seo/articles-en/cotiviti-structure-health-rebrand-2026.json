@@ -1,0 +1,73 @@
+{
+ "title": "Cotiviti becomes Structure Health, and its wordmark ends with a full stop",
+ "desc": "The healthcare data company dropped a name it had used since the mid-2010s for a lowercase word, a period and a motion trick hidden in the website code.",
+ "kw": "Structure Health, Cotiviti rebrand, healthcare branding, wordmark design, Ric Sinclair, brand identity",
+ "imgAlt": "Cover: a lowercase wordmark ending in a full stop",
+ "cat": "Identity analysis",
+ "accent": "#6f9ec4",
+ "lead": "Cotiviti, the Utah company that audits medical claims for insurers, is now Structure Health. The rebrand rolled out on 7 December, and the new wordmark is a lowercase 'structure' that ends with a full stop and leaves the word Health out of the logo entirely.",
+ "sections": [
+  {
+   "h": "Why the name changed",
+   "p": [
+    "In its own announcement, the company describes the new brand as a statement of ambition to connect the data, intelligence and workflows healthcare depends on, and calls itself The Healthcare Infrastructure Company. Ric Sinclair, chief executive, said the new name and brand reflect the scale of the mission to strengthen trust, increase efficiency and eliminate waste.",
+    "The company says its capabilities span payment accuracy, interoperability, risk adjustment, quality improvement and member engagement, and that it serves more than 200 healthcare organisations including all 25 of the largest US health plans, touching more than 150 million lives. It reports three Best in KLAS recognitions for CMS Payer Interoperability.",
+    "1000logos adds the corporate history behind the change: the company came out of a 2014 merger of Connolly and iHealth Technologies, bought Edifecs in 2025, and is half owned by KKR. Sinclair joined from Waystar in March."
+   ]
+  },
+  {
+   "h": "The details of the mark",
+   "p": [
+    "According to 1000logos, the wordmark is all lowercase, set in a tight grotesque sans with flat horizontal cuts on the ends of the s, the c and the e, and short chopped-off tops on the two t's. It appears black on white or white on a black block, with no symbol, no colour and no Health. The only flourish is the full stop sitting on the baseline.",
+    "The same report describes a detail hidden in the website code: a collapsed state of the wordmark in which the first letter is clipped away, the remaining letters slide left and the period shrinks to nothing over about 128 pixels. That motion idea is, in its assessment, the most personality the identity has.",
+    "The publication's verdict is mixed. It calls the letters well spaced and durable at tiny sizes on a client portal, but argues that a lowercase word with a period has been the default look of tech startups for a decade, and that leaving Health out makes the mark harder to place on its own."
+   ]
+  },
+  {
+   "h": "Analysis: writing for procurement teams, not for patients",
+   "p": [
+    "Analysis: this is a B2B rebrand judged by the wrong audience if you read it as consumer design. The buyers are the people who run claims operations at large insurers, and for them a word that says structure and stops with a period reads as confidence rather than as a startup cliche. Whether it is distinctive matters less than whether it is credible in a procurement meeting.",
+    "Analysis: the strategic weakness is the category claim. Every healthcare data company now calls itself infrastructure, and the word does more work for investors than for customers. A name that could belong to a construction firm is a real risk, as the critique notes, and the period cannot fix it.",
+    "Analysis: the motion detail is the piece worth watching. A wordmark that collapses on scroll is a small, cheap idea that gives a plain identity a behaviour, and behaviour is what people remember when the mark itself is deliberately anonymous. If it ships across the product, it will do more for recognition than the drawing does."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What changed?",
+   "Cotiviti became Structure Health on 7 December 2026, with a new name, brand and wordmark."
+  ],
+  [
+   "What does the logo look like?",
+   "A lowercase 'structure' in a tight grotesque sans, ending with a full stop, with no symbol, no colour and no Health."
+  ],
+  [
+   "Who is the chief executive?",
+   "Ric Sinclair, who joined from Waystar in March 2026."
+  ],
+  [
+   "How large is the company?",
+   "It serves more than 200 healthcare organisations, including all 25 of the largest US health plans, and touches more than 150 million lives."
+  ],
+  [
+   "Who owns it?",
+   "KKR holds a 50 per cent stake, according to 1000logos."
+  ],
+  [
+   "What is the hidden detail?",
+   "A collapsed state of the wordmark in the website code, where the first letter is clipped and the period shrinks away as the letters slide."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Structure Health - Cotiviti becomes Structure Health",
+   "u": "https://www.structurehealth.com/newsroom/press-releases/cotiviti-becomes-structure-health-introducing-a-new-category-of-infrastructure-for-healthcare"
+  },
+  {
+   "t": "1000logos - Cotiviti is now Structure Health, and its logo ends with a period",
+   "u": "https://1000logos.net/news/cotiviti-is-now-structure-health-and-its-logo-ends-with-a-period/"
+  }
+ ],
+ "slug": "cotiviti-structure-health-rebrand-2026",
+ "words": 536
+}
