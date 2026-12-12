@@ -1,5 +1,12 @@
 // Static SEO pages: /, /ar /en, services, /articles, /blog, /p/<id>, sitemap, robots, IndexNow list
 const fs = require("fs"), path = require("path");
+/* Article cover images are static files with stable names. A regenerated card has to be a new
+   URL or every share preview keeps showing the old picture, so each reference carries a hash. */
+const ART_VER = {};
+function artUrl(file) {
+  if (!(file in ART_VER)) { try { ART_VER[file] = crypto.createHash("md5").update(fs.readFileSync(path.join("assets/articles", file))).digest("hex").slice(0, 10); } catch (e) { ART_VER[file] = ""; } }
+  return "/assets/articles/" + file + (ART_VER[file] ? "?v=" + ART_VER[file] : "");
+}
 const ORIGIN = "https://mkelwayzy.vercel.app";
 const CDN = fs.existsSync("assets/cdn/map.json") ? JSON.parse(fs.readFileSync("assets/cdn/map.json", "utf8")) : {};
 const loc = (u) => { const m = /portfolio-assets\/([0-9a-f-]{36})\./.exec(u || ""); if (m && CDN[m[1]]) { const ws = CDN[m[1]]; return "https://mkelwayzy.vercel.app/assets/cdn/" + m[1] + "-" + (ws.find((w) => w >= 1080) || ws[ws.length - 1]) + ".webp"; } return u; };
@@ -152,7 +159,7 @@ const projFor = (s) => cms.projects.filter((p) => new RegExp(s.match, "i").test(
 const projCards = (list, lang) => `<div class="grid">${list.map((p) => `<figure class="card" style="margin:0"><img src="${img(p.imageUrl, 480)}" srcset="${sets(p.imageUrl)}" sizes="(max-width:600px) 90vw, 240px" width="480" height="480" loading="lazy" decoding="async" alt="${esc(lang === "ar" ? p.titleAr : p.titleEn)}"><div><b>${esc(lang === "ar" ? p.titleAr : p.titleEn)}</b><span>${esc(lang === "ar" ? p.categoryAr : p.categoryEn)} · ${esc(p.year)}</span></div></figure>`).join("")}</div>`;
 const ENART = {};
 if (fs.existsSync("src/seo/articles-en")) for (const f of fs.readdirSync("src/seo/articles-en").filter((f) => f.endsWith(".json"))) { const e = JSON.parse(fs.readFileSync("src/seo/articles-en/" + f, "utf8")); ENART[e.slug] = e; }
-const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter((a) => ENART[a.slug]) : list; return `<div class="grid">${l.map((a) => { const e = lang === "en" ? ENART[a.slug] : null; return `<a class="card" href="${lang === "en" ? "/en" : ""}/articles/${a.slug}.html"><img src="/assets/articles/${a.slug}${lang === "en" ? "-en" : ""}.jpg" width="600" height="315" loading="lazy" decoding="async" alt="${esc(e ? e.imgAlt : a.imgAlt)}"><div><b>${esc(e ? e.title : a.titleAr)}</b><span>${esc(a.date.slice(0, 10))}</span></div></a>`; }).join("")}</div>`; };
+const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter((a) => ENART[a.slug]) : list; return `<div class="grid">${l.map((a) => { const e = lang === "en" ? ENART[a.slug] : null; return `<a class="card" href="${lang === "en" ? "/en" : ""}/articles/${a.slug}.html"><img src="${artUrl(a.slug + (lang === "en" ? "-en" : "") + ".jpg")}" width="600" height="315" loading="lazy" decoding="async" alt="${esc(e ? e.imgAlt : a.imgAlt)}"><div><b>${esc(e ? e.title : a.titleAr)}</b><span>${esc(a.date.slice(0, 10))}</span></div></a>`; }).join("")}</div>`; };
 
 
 // ---------- the monthly package page ----------
@@ -330,13 +337,13 @@ for (const a of articles) {
   const alts = hasEn ? [["ar", urls2.ar], ["en", urls2.en], ["x-default", urls2.ar]] : [];
   for (const lang of hasEn ? ["ar", "en"] : ["ar"]) {
     const en = lang === "en", E = ENART[a.slug], t = AT[lang], url = urls2[lang];
-    const sfx = en ? "-en" : "", cover = `${ORIGIN}/assets/articles/${a.slug}${sfx}.jpg`, pin = `${ORIGIN}/assets/articles/${a.slug}${sfx}-pin.jpg`;
+    const sfx = en ? "-en" : "", cover = ORIGIN + artUrl(`${a.slug}${sfx}.jpg`), pin = ORIGIN + artUrl(`${a.slug}${sfx}-pin.jpg`);
     const v = en ? { title: E.title, desc: E.desc, lead: E.lead, sections: E.sections, faq: E.faq, sources: E.sources, imgAlt: E.imgAlt, kw: E.kw } : { title: a.titleAr, desc: a.descAr, lead: a.leadAr, sections: a.sections, faq: a.faq, sources: a.sources, imgAlt: a.imgAlt, kw: a.kw };
     const rel = (a.related || []).map((s) => articles.find((x) => x.slug === s)).filter(Boolean).slice(0, 3);
     const svc = (a.service || []).map((s) => services.find((x) => x.slug === s)).filter(Boolean);
     const body = `${bcHtml([[L[lang].home, `/${lang}/`], [L[lang].art, t.gp], [v.title, ""]])}<h1>${esc(v.title)}</h1><p class="meta">${esc(a.date.slice(0, 10))} · ${t.read(a.readMin)} · ${t.by}</p>
 <p class="lead">${esc(v.lead)}</p>
-<figure><img class="hero" src="/assets/articles/${a.slug}${sfx}.jpg" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
+<figure><img class="hero" src="${artUrl(`${a.slug}${sfx}.jpg`)}" width="1200" height="630" fetchpriority="high" decoding="async" alt="${esc(v.imgAlt)}"></figure>
 ${v.sections.length >= 4 ? `<nav class="toc" aria-label="${lang === "ar" ? "محتويات المقال" : "In this article"}"><b>${lang === "ar" ? "محتويات المقال" : "In this article"}</b><ol>${v.sections.map((s, si) => `<li><a href="#s${si + 1}">${esc(s.h)}</a></li>`).join("")}</ol></nav>` : ""}
 ${v.sections.map((s, si) => `<h2 id="s${si + 1}">${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${x}</p>`).join("")}${s.ul ? `<ul>${s.ul.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.ol ? `<ol>${s.ol.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}`).join("")}
 ${(() => { const tk = TOOLK.find((k) => a.slug.startsWith(k + "-tool")) || TOOLK.find((k) => a.slug.startsWith(k + "-") && a.slug.includes("-tool")); return tk ? `<h2>${lang === "ar" ? "الأداة المجانية" : "The free tool"}</h2><p class="toolcta"><a class="btn" href="/${lang === "ar" ? "" : "en/"}${tk}/">${esc(lang === "ar" ? TOOLN[tk][0] : TOOLN[tk][1])}</a></p>` : ""; })()}
@@ -997,7 +1004,7 @@ w("robots.txt", `User-agent: *\nAllow: /\nDisallow: /backups/\nDisallow: /supaba
     for (const a of articles) {
       if (en && !ENART[a.slug]) continue;
       const E = ENART[a.slug];
-      it.push({ url: en ? `${ORIGIN}/en/articles/${a.slug}.html` : `${ORIGIN}/articles/${a.slug}.html`, title: en ? E.title : a.titleAr, desc: en ? E.desc : a.descAr, date: String(a.date).slice(0, 10), cat: en ? E.cat : a.cat, img: `${ORIGIN}/assets/articles/${a.slug}${en ? "-en" : ""}.jpg` });
+      it.push({ url: en ? `${ORIGIN}/en/articles/${a.slug}.html` : `${ORIGIN}/articles/${a.slug}.html`, title: en ? E.title : a.titleAr, desc: en ? E.desc : a.descAr, date: String(a.date).slice(0, 10), cat: en ? E.cat : a.cat, img: ORIGIN + artUrl(`${a.slug}${en ? "-en" : ""}.jpg`) });
     }
     for (const p of posts) {
       const cap = en ? plain(BEN[p.id] || p.captionEn || "") : plain(p.captionAr || p.captionEn || "");
