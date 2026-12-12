@@ -10,7 +10,8 @@
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
     expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
-    proj: "Project name (optional)",
+    proj: "Project name (optional)", agr: "Put this in the agreement",
+    agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
     acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
@@ -21,7 +22,8 @@
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
     expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
-    proj: "اسم المشروع (اختياري)",
+    proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق",
+    agrNote: "الاتفاق بياخد العميل والمشروع والبنود والسعر قبل الضريبة. الضريبة تفضل على الفاتورة.",
     acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
@@ -401,7 +403,17 @@
       sb.disabled = true;
       BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: o.p || "", price: grand(o), u: o.u || "", d: o.d || "", tax: taxPct(o), sub: tot(o) });
     };
-    row.appendChild(sb); box.appendChild(row);
+    row.appendChild(sb);
+    var ab = el("button", "pc-lnk", T.agr); ab.type = "button";
+    ab.onclick = function () {
+      if (!window.BZP || !BZP.sendData) return;
+      ab.disabled = true;
+      BZP.sendData("agreement", { t: "quote", f: o.f || "", c: o.c || "", p: o.p || "", u: o.u || "",
+        price: taxPct(o) > 0 ? tot(o) : grand(o),
+        scope: o.i.map(function (r) { return String(r[0]); }).join("\n").slice(0, 600) });
+    };
+    row.appendChild(ab); box.appendChild(row);
+    box.appendChild(el("p", "pc-pn", T.agrNote));
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }

@@ -206,5 +206,19 @@
     };
     row.appendChild(pb); row.appendChild(cb); out.appendChild(row);
   }
+  /* a quote hands in its numbers: the studio, the client, the project, the line items and the fee before tax */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "quote") return;
+    if (rec.f) S.from = String(rec.f).slice(0, 80);
+    if (rec.c) S.client = String(rec.c).slice(0, 80);
+    if (rec.p) S.project = String(rec.p).slice(0, 80);
+    if (rec.u) S.cur = String(rec.u).slice(0, 8);
+    if (Number(rec.price) > 0) S.price = String(Math.round(Number(rec.price) * 100) / 100);
+    if (rec.scope) S.scope = String(rec.scope).slice(0, 600);
+    var order = ["from", "client", "project", "date", "scope", "price", "cur", "dep", "extra", "rev", "kill", "late", "grace", "due", "feedback"];
+    var ins = box.querySelectorAll("input, textarea");
+    for (var i = 0; i < order.length && i < ins.length; i++) { if (S[order[i]] != null) ins[i].value = S[order[i]]; }
+    update();
+  });
   update();
 })();
