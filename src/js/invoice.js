@@ -15,6 +15,8 @@
     msgIntro: function (c) { return "Hi" + (c ? " " + c : "") + ","; },
     msgBody: function (no, tot, due) { return "Here is invoice" + (no ? " " + no : "") + " for " + tot + (due ? ", to be paid by " + due : "") + ". Tell me if anything needs changing, or send me the transfer receipt and I will send the payment receipt back."; },
     tip: "Tip: send the invoice the same day you agree the work, and keep the pay-by date the same one in your payment schedule. A receipt for the payment comes from the receipt tool.", href: "/receipt/", rel: "Make the payment receipt",
+    toRcpt: "Record the payment in a receipt", toLate: "Add a late fee", needDue: "Set the pay-by date first: the late fee counts the days from that date.",
+    hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed."
   } : {
     s1: "الطرفان", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
@@ -30,6 +32,8 @@
     msgIntro: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; },
     msgBody: function (no, tot, due) { return "دي فاتورة" + (no ? " " + no : "") + " بمبلغ " + tot + (due ? "، والسداد قبل " + due : "") + ". لو في أي تعديل قول لي، ولو حوّلت ابعث لي إشعار التحويل وأنا أرسل لك إيصال السداد."; },
     tip: "نصيحة: ابعث الفاتورة في نفس يوم الاتفاق، وخلي تاريخ السداد هو نفسه اللي في جدول الدفعات. وإيصال السداد تطلعه من أداة الإيصال.", href: "/receipt/", rel: "اعمل إيصال السداد",
+    toRcpt: "سجّل السداد في إيصال", toLate: "أضف غرامة تأخير", needDue: "حدّد آخر ميعاد للسداد الأول: الغرامة بتتحسب من التاريخ ده.",
+    hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
   };
   var today = new Date(), iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
@@ -159,6 +163,22 @@
       else { var t2 = el("textarea"); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
     };
     row.appendChild(pb); row.appendChild(cb); out.appendChild(row);
+    /* The invoice used to be where the chain stopped: the receipt and the late fee both
+       asked for the same client, total and date again. Carry them across instead. */
+    if (window.BZP && BZP.sendData) {
+      var hrow = el("div", "pc-row");
+      var rb = el("button", "pc-t", T.toRcpt); rb.type = "button";
+      rb.onclick = function () {
+        BZP.sendData("receipt", { t: "inv", c: S.client.trim(), p: S.project.trim(), cur: c, total: t.total, no: S.no.trim() });
+      };
+      var lb = el("button", "pc-t", T.toLate); lb.type = "button";
+      lb.onclick = function () {
+        if (!S.due) { note.textContent = T.needDue; return; }
+        BZP.sendData("late-fee", { t: "late", c: S.client.trim(), amt: t.total, u: c, due: S.due, inv: S.no.trim() });
+      };
+      hrow.appendChild(rb); hrow.appendChild(lb); out.appendChild(hrow);
+      out.appendChild(el("p", "pc-pn", T.hoNote));
+    }
     var tip = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = (en ? "/en" : "") + T.href; tip.appendChild(a); out.appendChild(tip);
     out.appendChild(el("p", "pc-pn", T.priv));
   }

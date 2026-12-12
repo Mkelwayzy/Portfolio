@@ -6,7 +6,7 @@
     ty: ["Percent per month", "Percent per day", "Flat fee"], late: "Days overdue", charge: "Days the fee is charged on", fee: "Late fee", total: "Total now due", none: "Enter the invoice amount and the due date.", ontime: "Not overdue yet. No late fee applies.", inGrace: function (n, g) { return T.days(n) + " overdue, still inside the " + g + "-day grace period, so no late fee yet."; },
     copy: "Copy reminder", copied: "Copied", print: "Print or save as PDF", title: "Late payment notice", vat: "Add the tax line with the VAT calculator", tip: "Tip: a late fee only works if it is written in your quote or contract before the project starts. Without that, use the reminder as a polite nudge and keep the fee for the next agreement.", href: "/en/quote-link/", rel: "Create a dated quote link", warn: "Check your local law: some countries cap late fees or require the fee to be agreed in writing.",
     days: function (n) { return n + (n === 1 ? " day" : " days"); },
-    msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "Hi" + (c ? " " + c : "") + ",\n\nA friendly reminder that invoice" + (inv ? " " + inv : "") + " for " + amt + " was due on " + due + " and is now " + late + " overdue. " + (hasFee ? "As agreed, a late fee of " + fee + " applies, so the total now due is " + tot + ". " : "The total due is " + tot + ". ") + "Please let me know when I can expect the payment, or if anything is blocking it.\n\nThank you."; }
+    msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "Hi" + (c ? " " + c : "") + ",\n\nA friendly reminder that " + (inv ? "invoice " + inv : "the invoice") + " for " + amt + " was due on " + due + " and is now " + late + " overdue. " + (hasFee ? "As agreed, a late fee of " + fee + " applies, so the total now due is " + tot + ". " : "The total due is " + tot + ". ") + "Please let me know when I can expect the payment, or if anything is blocking it.\n\nThank you."; }
   } : {
     amt: "مبلغ الفاتورة", cur: "العملة", due: "تاريخ الاستحقاق", chk: "تاريخ الفحص (اليوم افتراضياً)", type: "نوع غرامة التأخير", grace: "أيام السماح", rate: "النسبة أو المبلغ", client: "اسم العميل (اختياري)", inv: "رقم الفاتورة (اختياري)",
     ty: ["نسبة في الشهر", "نسبة في اليوم", "مبلغ ثابت"], late: "أيام التأخير", charge: "الأيام المحسوب عليها الغرامة", fee: "غرامة التأخير", total: "الإجمالي المستحق الآن", none: "أدخل مبلغ الفاتورة وتاريخ الاستحقاق.", ontime: "لم تتأخر بعد. لا غرامة حالياً.", inGrace: function (n, g) { return "متأخرة " + T.days(n) + "، ولسه داخل أيام السماح (" + g + "). لا غرامة حالياً."; },
@@ -19,6 +19,8 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  /* the client reads this notice, so the date is written the way a person writes it */
+  function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return String(s || ""); var x = new Date(+p[0], +p[1] - 1, +p[2]); if (isNaN(x)) return String(s || ""); return x.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function d(s) { var p = String(s).split("-"); if (p.length !== 3) return NaN; return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
   var out, box = el("div", "pc-c"), g = el("div", "mg-in");
   function field(label, key, type) {
@@ -48,7 +50,7 @@
     if (gr > 0) rows.push([T.charge, T.days(late)]);
     rows.push([T.fee, f(fee) + " " + cur]); rows.push([T.total, f(amt + fee) + " " + cur]);
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.style.fontSize = i === 2 ? "30px" : "20px"; w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
-    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, S.due, T.days(raw), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
+    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, fd(S.due), T.days(raw), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); };
     out.appendChild(cb);
@@ -68,6 +70,7 @@
     if (rec.amt) S.amt = String(rec.amt);
     var cu = rec.u || rec.cur; if (cu) S.cur = String(cu).slice(0, 8);
     if (rec.due) S.due = String(rec.due);
+    if (rec.inv) S.inv = String(rec.inv).slice(0, 40);
     if (rec.c) S.client = String(rec.c).slice(0, 40);
     var ins = g.querySelectorAll("input,select"), keys = ["amt", "cur", "due", "chk", "type", "rate", "grace", "client", "inv"];
     keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });

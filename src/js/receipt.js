@@ -7,7 +7,7 @@
   var KEY = "mk-receipts-v1";
   var T = en ? {
     sec1: "Who and what", from: "Your name or studio", client: "Client name", project: "Project name",
-    sec2: "The payment", amount: "Amount paid", cur: "Currency", method: "Payment method", ref: "Quote or agreement number (optional)",
+    sec2: "The payment", amount: "Amount paid", cur: "Currency", method: "Payment method", ref: "Quote, agreement or invoice number (optional)",
     date: "Payment date", no: "Receipt number",
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
@@ -26,7 +26,7 @@
     m: { transfer: "Bank transfer", instapay: "InstaPay", wallet: "Mobile wallet", cash: "Cash", paypal: "PayPal", other: "Other" }
   } : {
     sec1: "مين وإيه", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
-    sec2: "الدفعة", amount: "المبلغ المدفوع", cur: "العملة", method: "طريقة الدفع", ref: "رقم عرض السعر أو الاتفاق (اختياري)",
+    sec2: "الدفعة", amount: "المبلغ المدفوع", cur: "العملة", method: "طريقة الدفع", ref: "رقم العرض أو الاتفاق أو الفاتورة (اختياري)",
     date: "تاريخ الدفع", no: "رقم الإيصال",
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
@@ -293,5 +293,15 @@
       var k = order[i]; if (S[k] != null) ins[i].value = S[k];
     }
   }
+  /* an invoice hands its numbers straight in: client, project, currency, agreed total and number */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "inv") return;
+    if (rec.c) S.client = String(rec.c).slice(0, 80);
+    if (rec.p) S.project = String(rec.p).slice(0, 80);
+    if (rec.cur && CURS.indexOf(String(rec.cur)) > -1) S.cur = String(rec.cur);
+    if (Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
+    if (rec.no) S.ref = String(rec.no).slice(0, 40);
+    rebuild(); update();
+  });
   update();
 })();
