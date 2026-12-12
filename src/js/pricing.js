@@ -30,6 +30,9 @@
     }
   }[lang];
   var st = { type: "brand", qty: 1, ta: "standard", ad: {}, client: "", project: "" };
+  /* the page writes the currency as a word, the quote needs the code */
+  var CURCODE = { "\u062f\u0648\u0644\u0627\u0631": "USD", "USD": "USD", "\u062c\u0646\u064a\u0647": "EGP", "EGP": "EGP", "\u0631\u064a\u0627\u0644": "SAR", "SAR": "SAR", "\u062f\u0631\u0647\u0645": "AED", "AED": "AED", "\u062f\u064a\u0646\u0627\u0631": "KWD", "KWD": "KWD" };
+  function curCode() { var w = String((cfg.currency || {})[lang] || "").trim(); return CURCODE[w] || w || "USD"; }
   var Q = en ? { low: "Quote the low end", high: "Quote the high end", note: "These open the quote with the client, the project and the price already in it." }
             : { low: "اعرض الحد الأدنى", high: "اعرض الحد الأعلى", note: "دول بيفتحوا عرض السعر بالعميل والمشروع والسعر جاهزين." };
   var LS = "mk-pricing-quotes-v1";
@@ -92,7 +95,7 @@
           var bt = el("button", "pc-lnk", pair[1] + " (" + nf(e[pair[0]]) + " " + cfg.currency[lang] + ")"); bt.type = "button";
           bt.onclick = function () {
             bt.disabled = true;
-            BZP.sendData("quote-link", { t: "client", c: st.client || "", p: st.project || "", cur: cfg.currency[lang] || "", note: "", title: title, price: e[pair[0]] });
+            BZP.sendData("quote-link", { t: "client", c: st.client || "", p: st.project || "", cur: curCode(), note: "", title: title, price: e[pair[0]] });
           };
           qb.appendChild(bt);
         });
