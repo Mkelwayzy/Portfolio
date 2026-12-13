@@ -42,7 +42,8 @@
       w.appendChild(bs);
       if (over && p.fee > 0 && window.BZP && BZP.sendData) {
         var ib = btn(T.bill, "pc-t", function () {
-          var line = p.name + " (" + ex + (en ? (" extra round" + (ex === 1 ? "" : "s")) : " جولات زيادة") + ") \u2014 " + Math.round(ex * p.fee * 100) / 100;
+          var howMany = en ? (ex + " extra round" + (ex === 1 ? "" : "s")) : (ex === 1 ? "جولة زيادة" : ex === 2 ? "جولتان زيادة" : ex <= 10 ? ex + " جولات زيادة" : ex + " جولة زيادة");
+          var line = p.name + " (" + howMany + ") \u2014 " + Math.round(ex * p.fee * 100) / 100;
           BZP.sendData("invoice", { t: "bill", c: p.client || "", p: p.name || "", u: p.cur || "", line: line });
         }); ib.style.marginTop = "8px"; w.appendChild(ib);
       }
