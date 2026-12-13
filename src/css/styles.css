@@ -2465,6 +2465,16 @@ html[data-theme="dark"] #themeToggleBtn { color: #f2f2f0; }
 html[data-theme="dark"] .hero-work-cta[data-variant="a"] { background: rgba(44,45,50,.85); color: #f2f2f0; border-color: rgba(255,255,255,.14); }
 html[data-theme="dark"] .hero-work-cta[data-variant="b"] { background: #f2f2f0; color: #141517; border-color: #f2f2f0; }
 html[data-theme="dark"] .hero-work-cta[data-variant="c"] { color: #b9bcc2; }
+/* From the tablet width up the ribbon already fills the first screen, so the CTA is placed
+   outside the flow: it hangs under the hero text and the work never moves a pixel. */
+@media (min-width: 640px) {
+  .hero-work-cta { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding: 10px 18px; font-size: 13px; gap: 8px; }
+  .hero-work-cta svg { width: 14px; height: 14px; transform: rotate(-90deg); }
+  html[dir="rtl"] .hero-work-cta svg { transform: rotate(90deg); }
+  .hero-work-cta:hover { opacity: .88; }
+  /* the ribbon layer sits above the hero, so the hero has to be lifted for the button to take the click */
+  #heroEditorial { z-index: 40; }
+}
 
 /* Mobile feed category chips */
 .mfeed-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; margin: 0 -16px 4px; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }

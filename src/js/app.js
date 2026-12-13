@@ -5083,6 +5083,9 @@
 
     function openProjectPage(projectId) {
       gcEvent("project-open");
+      // The work is a view inside this page, so the visit needs its own path or the
+      // analytics can only ever report the home page.
+      if (window.mkGC) window.mkGC("/work");
       switchPage("project", projectId);
     }
 
@@ -5945,6 +5948,15 @@
       if (heroWorkCta && !heroWorkCta.dataset.wired) {
         heroWorkCta.dataset.wired = "1";
         heroWorkCta.addEventListener("click", () => {
+          // Wide screens show the ribbon on the first screen but nothing to click, so the
+          // button opens the first work. On phones it scrolls to the list, as before.
+          const wide = window.matchMedia("(min-width: 640px)").matches;
+          const first = wide && portfolioProjects && portfolioProjects[0];
+          if (first) {
+            gcEvent("work-cta");
+            openProjectPage(first.id);
+            return;
+          }
           const feed = document.getElementById("mobileFeed");
           if (!feed) return;
           // Land the feed just below the fixed header, so the chip row stays fully visible.
