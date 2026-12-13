@@ -131,4 +131,20 @@
     out.appendChild(el("p", "pc-pn", T.priv));
   }
   update();
+  /* a project picked in the studio arrives here as the client and the project, so the
+     brief never starts from a retyped name */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || (rec.t !== "client" && rec.t !== "brief")) return;
+    var put = function (label, val) {
+      if (!val) return;
+      var ls = root.querySelectorAll("label.ql-f");
+      for (var i = 0; i < ls.length; i++) {
+        var sp = ls[i].querySelector("span"), inp = ls[i].querySelector("input,textarea");
+        if (sp && inp && sp.textContent === label) { inp.value = val; inp.dispatchEvent(new Event("input", { bubbles: true })); return; }
+      }
+    };
+    put(T.client, rec.c);
+    put(T.project, rec.p);
+    put(T.me, rec.f || "");
+  });
 })();
