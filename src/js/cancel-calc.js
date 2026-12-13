@@ -8,7 +8,7 @@
     none: "Enter the project price to see the numbers.",
     warnOver: "The total owed is more than the project price. Check the two percentages: they should not add up to more than 100% unless that is what your agreement says.",
     warnNeg: "The deposit covers the whole amount, so there is nothing more to collect.",
-    msgH: "The message to the client", copy: "Copy the message", copied: "Copied",
+    msgH: "The message to the client", copy: "Copy the message", copied: "Copied", toAgr: "Put these terms in the agreement",
     msg: function (c, p, w, k, owed, dep, bal, cur, refund) {
       var g = c ? " " + c : "";
       return "Hi" + g + ",\n\nSince" + (p ? " " + p : " the project") + " is stopping here, this is where the numbers land. The work delivered so far comes to " + w + ", and the cancellation fee we agreed is " + k + ", so the total for the work up to today is " + owed + ". You have paid " + dep + ", so " + (refund ? "there is " + bal + " to refund to you" : "there is " + bal + " still due") + ".\n\nIf that matches your side, I will send the files delivered so far and close the project. Tell me if you read it differently.";
@@ -23,7 +23,7 @@
     none: "اكتب سعر المشروع لتظهر الأرقام.",
     warnOver: "الإجمالي المستحق أكبر من سعر المشروع. راجع النسبتين: مجموعهما مش المفروض يعدّي 100% إلا لو ده اللي مكتوب في اتفاقك.",
     warnNeg: "العربون بيغطي المبلغ كله، فمفيش باقي تحصّله.",
-    msgH: "الرسالة للعميل", copy: "انسخ الرسالة", copied: "تم النسخ",
+    msgH: "الرسالة للعميل", copy: "انسخ الرسالة", copied: "تم النسخ", toAgr: "حط الشروط دي في الاتفاق",
     msg: function (c, p, w, k, owed, dep, bal, cur, refund) {
       var g = c ? " " + c : "";
       return "أهلاً" + g + "،\n\nبما إن" + (p ? " مشروع " + p : " المشروع") + " واقف هنا، دي الأرقام النهائية. الشغل اللي اتسلّم لحد دلوقتي = " + w + "، وغرامة الإلغاء المتفق عليها = " + k + "، فيبقى إجمالي المستحق عن الشغل لحد النهارده " + owed + ". أنت دفعت " + dep + "، فيبقى " + (refund ? "المطلوب أرده لك " + bal : "الباقي ليّا " + bal) + ".\n\nلو ده مطابق للي عندك، هبعت لك الملفات اللي اتسلّمت وأقفل المشروع. قول لي لو شايفها بشكل تاني.";
@@ -85,6 +85,15 @@
       else { var t2 = el("textarea"); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
     };
     out.appendChild(cb);
+    /* the same percentages he just worked out go into the contract, so the two cannot disagree */
+    if (window.BZP && BZP.sendData) {
+      var ab = el("button", "pc-t", T.toAgr); ab.type = "button"; ab.style.marginTop = "10px";
+      ab.onclick = function () {
+        var depPct = c.price > 0 ? Math.round((n(S.dep) / c.price) * 1000) / 10 : "";
+        BZP.sendData("agreement", { t: "cancel", c: S.client.trim(), p: S.project.trim(), price: c.price, u: C, kill: Math.round(c.kill), dep: depPct });
+      };
+      out.appendChild(ab);
+    }
   }
   /* the agreement hands in the same numbers it will hold the client to */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
