@@ -1,0 +1,73 @@
+{
+ "title": "A typography newsletter becomes a foundry, with four families",
+ "desc": "Fresh Fonts spent almost a decade covering independent type design. Its founder Noemi Stauffer has now opened a foundry with an inaugural catalogue of four families, including Taper Grotesk.",
+ "kw": "Fresh Fonts, Noemi Stauffer, type foundry, Taper Grotesk, Ligature Type, independent typography",
+ "imgAlt": "Cover: a newsletter page turning into a specimen",
+ "cat": "Typeface",
+ "accent": "#e08fb0",
+ "lead": "Fresh Fonts, the typography newsletter that spent almost a decade covering new typefaces and independent foundries, has become a foundry itself. Its founder, Noemi Stauffer, has published an inaugural catalogue of four families and is now selling type under her own name.",
+ "sections": [
+  {
+   "h": "Why a newsletter became a foundry",
+   "p": [
+    "Graffica reports that after years of giving visibility to type designers and independent foundries, Fresh Fonts starts a new stage with a catalogue built with some of the designers Stauffer admires. The newsletter's value was always editorial judgement, and a foundry is a way of turning that judgement into a product rather than a recommendation.",
+    "The first family described is Taper Grotesk, designed by Ligature Type. It takes a structural principle from architecture, the progressive narrowing of forms as they gain height, and applies it to letterforms: wider bases give visual stability while vertical strokes thin as they rise, and the same logic carries into the drawing of the counters.",
+    "The coverage presents the catalogue as an editor's list rather than a warehouse, which is the model several small foundries have adopted: fewer families, each with an argument for existing."
+   ]
+  },
+  {
+   "h": "What it means for buyers",
+   "p": [
+    "A newsletter turning into a shop changes the relationship with its readers. Recommendations were free and could be ignored; a catalogue asks the same audience to buy, and the editorial voice now doubles as a sales pitch, which is a harder position to hold credibly.",
+    "For designers, the practical benefit is curation. Independent type is a market of thousands of releases a year, and a small catalogue with a clear point of view is easier to use than a marketplace, provided the four families are good enough to cover real projects.",
+    "Neither source gives the full list of families, the licensing terms or the technical specifications of the catalogue, so a studio would need to check the foundry's own pages."
+   ]
+  },
+  {
+   "h": "Analysis: curation is the product, and the risk",
+   "p": [
+    "Analysis: the type industry has spent a decade moving from a few large foundries to thousands of small ones, and the bottleneck is no longer production but attention. A newsletter already solved that problem for its readers, and a foundry is the logical next step: sell the filter rather than the list.",
+    "Analysis: the credibility question is real. A critic who becomes a seller has to keep saying what is bad, and most do not, which is how editorial voices quietly turn into marketing. Stauffer's advantage is that she built the audience on taste rather than access, so the first catalogue will be read closely by people who can tell the difference.",
+    "Analysis: Taper Grotesk is a good test case. Basing letterforms on a structural rule from architecture is the kind of idea that produces a distinctive family or an unusable one, depending on whether the rule survives being drawn at text sizes. That is what the specimen will show, and what the coverage cannot."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What has Fresh Fonts become?",
+   "A type foundry, after almost a decade as a typography newsletter."
+  ],
+  [
+   "Who runs it?",
+   "Noemi Stauffer, its founder."
+  ],
+  [
+   "How many families are in the first catalogue?",
+   "Four, according to Graffica's coverage."
+  ],
+  [
+   "What is Taper Grotesk?",
+   "A family by Ligature Type that applies an architectural principle, forms narrowing as they rise, to letterforms."
+  ],
+  [
+   "Why does it matter?",
+   "It is an editorial voice moving into selling type, which changes how its recommendations are read."
+  ],
+  [
+   "Does the coverage give licensing details?",
+   "No, and it does not list all four families or their technical specifications."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Graffica - Fresh Fonts, a new stage as a type foundry",
+   "u": "https://graffica.info/fresh-fonts-una-nueva-etapa-como-fundicion-tipografica-2/"
+  },
+  {
+   "t": "Fresh Fonts Type Foundry",
+   "u": "https://freshfonts.io/"
+  }
+ ],
+ "slug": "fresh-fonts-foundry-2026",
+ "words": 467
+}
