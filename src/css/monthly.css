@@ -7,7 +7,7 @@
 html[data-theme="dark"] .mo{--mo-ink:#f3efe8;--mo-muted:#a8a29a;--mo-rule:rgba(243,239,232,.16);--mo-accent:#d07a5e;--mo-bg:#141210}
 .mo *{box-sizing:border-box}
 .mo p{margin:0}
-.mo p.mo-eyebrow,.mo p.mo-intro,.mo p.mo-price,.mo p.mo-pricenote,.mo p.mo-note,.mo p.mo-fx-line,.mo p.mo-close,.mo p.mo-foot{margin:0}
+.mo .mo-eyebrow,.mo p.mo-intro,.mo p.mo-price,.mo p.mo-pricenote,.mo p.mo-note,.mo p.mo-fx-line,.mo p.mo-close,.mo p.mo-foot{margin:0}
 
 /* opening block */
 .mo-eyebrow{display:flex;align-items:center;gap:.85rem;font-size:.78rem;font-weight:600;letter-spacing:.16em;

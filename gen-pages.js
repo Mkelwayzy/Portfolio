@@ -204,7 +204,7 @@ const artCards = (list, lang = "ar") => { const l = lang === "en" ? list.filter(
     const priceHtml = priceM ? `<span class="mo-num" data-count="${priceM[1].replace(/,/g, "")}">${esc(priceM[1])}</span>${esc(priceM[2])}` : esc(d.price);
     const closing = esc(d.closing).replace("mkelwayzy.vercel.app", `<a href="${ORIGIN}/">mkelwayzy.vercel.app</a>`);
     const body = `<article class="mo">
-<p class="mo-eyebrow">${esc(d.eyebrow)}</p>
+<h1 class="mo-eyebrow">${esc(d.eyebrow)}</h1>
 <p class="mo-intro">${esc(d.intro)}</p>
 <p class="mo-price">${priceHtml}</p>
 <p class="mo-pricenote">${esc(d.priceNote)}</p>
