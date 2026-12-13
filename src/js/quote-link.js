@@ -475,6 +475,15 @@
   });
   build();
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (rec && rec.t === "brief") {
+      if (rec.f) s.f = String(rec.f).slice(0, 80);
+      if (rec.c) s.c = String(rec.c).slice(0, 80);
+      if (rec.p) s.p = String(rec.p).slice(0, 80);
+      if (rec.u) s.u = String(rec.u).slice(0, 6);
+      if (Array.isArray(rec.i) && rec.i.length) s.i = rec.i.slice(0, 30).map(function (d) { return [String(d).slice(0, 80), 1, ""]; });
+      build();
+      return;
+    }
     if (!rec || rec.t !== "client") return;
     if (rec.c) s.c = rec.c;
     if (rec.em) s.ce = rec.em;

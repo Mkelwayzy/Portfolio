@@ -13,7 +13,8 @@
     none: "Add the client and the project to see the brief.",
     tip: "Tip: send these questions before you quote, not after. The answers decide the scope, and the scope decides the price.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
-    rel: "Next: put the scope in the agreement", href: "/en/agreement/",
+    rel: "Next: price the scope in a quote", href: "/en/quote-link/",
+    toQuote: "Put this brief in a quote", toQuoteNeed: "Add the deliverables first: they become the quote line items.",
     qs: ["What does the business do, and what is changing that made you look for design now?",
          "Who is this for? Describe one real customer.",
          "Which three brands do you like, and what exactly do you like about each?",
@@ -34,7 +35,8 @@
     none: "اكتب اسم العميل والمشروع عشان يظهر البريف.",
     tip: "نصيحة: ابعت الأسئلة دي قبل ما تسعّر، مش بعدها. الإجابات بتحدد النطاق، والنطاق بيحدد السعر.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
-    rel: "التالي: حط النطاق في الاتفاق", href: "/agreement/",
+    rel: "التالي: سعّر النطاق في عرض سعر", href: "/quote-link/",
+    toQuote: "حط البريف في عرض سعر", toQuoteNeed: "اكتب المخرجات الأول، هما اللي بيبقوا بنود العرض.",
     qs: ["الشركة بتعمل إيه، وإيه اللي اتغير عشان تدور على تصميم دلوقتي؟",
          "لمين الشغل ده؟ اوصف لي عميل حقيقي واحد.",
          "إيه تلات براندات بتحبها، وإيه بالظبط اللي بتحبه في كل واحد؟",
@@ -90,6 +92,7 @@
     if (S.me.trim()) L.push("", S.me.trim());
     return L.join("\n");
   }
+  var note = el("p", "pc-pn", "");
   function update() {
     out.textContent = "";
     if (!S.client.trim() && !S.project.trim()) { out.appendChild(el("p", "pc-pn", T.none)); return; }
@@ -106,7 +109,19 @@
       w.document.write("<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + T.title + "</title><style>body{font:14px/1.8 system-ui,'Segoe UI',Arial;padding:36px;color:#111;max-width:640px}p{margin:0 0 4px}</style></head><body>" + body + "</body></html>");
       w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (e) {} }, 300);
     };
-    row.appendChild(cb); row.appendChild(pb); out.appendChild(row);
+    row.appendChild(cb); row.appendChild(pb);
+    if (window.BZP && BZP.sendData) {
+      var qb = el("button", "pc-t", T.toQuote); qb.type = "button";
+      qb.onclick = function () {
+        var lines = String(S.deliv).split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30);
+        if (!lines.length) { note.textContent = T.toQuoteNeed; return; }
+        BZP.sendData("quote-link", { t: "brief", f: S.me.trim(), c: S.client.trim(), p: S.project.trim(), u: "SAR", i: lines });
+      };
+      row.appendChild(qb);
+    }
+    out.appendChild(row);
+    note.textContent = "";
+    out.appendChild(note);
     out.appendChild(el("h2", "", T.askH));
     var pre2 = el("pre", "rv-m", askText()); pre2.setAttribute("dir", "auto"); out.appendChild(pre2);
     var ab = el("button", "pc-t", T.ask); ab.type = "button"; ab.setAttribute("data-l", T.ask);
