@@ -7,7 +7,7 @@
     noClients: "No clients yet. Add the first one below.",
     noProjects: "No projects yet. Pick a client and add the first project.",
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Note",
-    addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Due date", status: "Stage",
+    addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
     projectWord: "project", projectsWord: "projects",
@@ -307,7 +307,7 @@
           sp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("payment-schedule", { t: "quote", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
           acts.appendChild(sp);
           var iv = el("button", "pc-mini", T.inv); iv.type = "button";
-          iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), due: p.due || "" }); };
+          iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), delivery: p.due || "" }); };
           acts.appendChild(iv);
           var rc = el("button", "pc-mini", T.rcpt); rc.type = "button";
           rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "" }); };

@@ -16,6 +16,8 @@
     msgBody: function (no, tot, due) { return "Here is invoice" + (no ? " " + no : "") + " for " + tot + (due ? ", to be paid by " + due : "") + ". Tell me if anything needs changing, or send me the transfer receipt and I will send the payment receipt back."; },
     tip: "Tip: send the invoice the same day you agree the work, and keep the pay-by date the same one in your payment schedule. A receipt for the payment comes from the receipt tool.", href: "/receipt/", rel: "Make the payment receipt",
     toRcpt: "Record the payment in a receipt", toLate: "Add a late fee", needDue: "Set the pay-by date first: the late fee counts the days from that date.",
+    draft: "Draft from a studio project: that line is the whole project fee, not one stage. Change the amount to the stage you are billing, and set the pay-by date yourself.",
+    delivNote: "Delivery date",
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed."
   } : {
@@ -33,6 +35,8 @@
     msgBody: function (no, tot, due) { return "دي فاتورة" + (no ? " " + no : "") + " بمبلغ " + tot + (due ? "، والسداد قبل " + due : "") + ". لو في أي تعديل قول لي، ولو حوّلت ابعث لي إشعار التحويل وأنا أرسل لك إيصال السداد."; },
     tip: "نصيحة: ابعث الفاتورة في نفس يوم الاتفاق، وخلي تاريخ السداد هو نفسه اللي في جدول الدفعات. وإيصال السداد تطلعه من أداة الإيصال.", href: "/receipt/", rel: "اعمل إيصال السداد",
     toRcpt: "سجّل السداد في إيصال", toLate: "أضف غرامة تأخير", needDue: "حدّد آخر ميعاد للسداد الأول: الغرامة بتتحسب من التاريخ ده.",
+    draft: "مسودة من مشروع في الاستوديو: السطر ده قيمة المشروع كله، مش دفعة واحدة. عدّل المبلغ على الدفعة اللي بتفوترها، وحدّد آخر ميعاد للسداد بنفسك.",
+    delivNote: "تاريخ التسليم",
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
   };
@@ -118,7 +122,7 @@
   var sl = el("label", "ql-f"); sl.appendChild(el("span", "", T.items));
   var ta = document.createElement("textarea"); ta.value = S.items; ta.placeholder = T.itemsPh; ta.rows = 5; ta.maxLength = 1200;
   ta.style.width = "100%"; ta.style.minHeight = "120px";
-  ta.addEventListener("input", function () { S.items = ta.value; update(); });
+  ta.addEventListener("input", function () { S.items = ta.value; draftNote = ""; update(); });
   sl.appendChild(ta); box.appendChild(sl); box.appendChild(el("p", "pc-pn", T.itemsHint));
   box.appendChild(el("h2", "", T.s3));
   var g3 = el("div", "mg-in"); g3.appendChild(field(T.rate, "rate", "number"));
@@ -127,6 +131,7 @@
   var ni = document.createElement("input"); ni.type = "text"; ni.value = S.note; ni.placeholder = T.notePh; ni.maxLength = 140;
   ni.addEventListener("input", function () { S.note = ni.value; update(); }); nl.appendChild(ni); box.appendChild(nl);
   var note = el("p", "pc-pn", ""); note.setAttribute("role", "status"); box.appendChild(note);
+  var draftNote = "";
   root.appendChild(box); root.appendChild(out);
 
   function update() {
@@ -136,7 +141,7 @@
     if (!ok) msg = T.none;
     else if (!S.no.trim()) msg = T.badNo;
     else if (missing.length) msg = T.noAmt + missing.map(function (x) { return "«" + x.d + "»"; }).join(en ? ", " : "، ");
-    note.textContent = msg;
+    note.textContent = msg || draftNote;
     out.textContent = "";
     if (!ok) return;
     var c = cur(), rows = [[T.sub, amt(t.sub, c)]];
@@ -182,14 +187,19 @@
     var tip = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = (en ? "/en" : "") + T.href; tip.appendChild(a); out.appendChild(tip);
     out.appendChild(el("p", "pc-pn", T.priv));
   }
-  /* a project in the studio hands in the client, the project, the fee and the pay-by date */
+  /* A studio project hands in the client, the project and the fee. Its date is a delivery
+     deadline, not a payment deadline, so it never lands in Pay by: the pay-by date is the
+     client's payment date and only he knows it. The fee arrives as a visible draft line. */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || rec.t !== "studio") return;
     if (rec.c) S.client = String(rec.c).slice(0, 80);
     if (rec.p) S.project = String(rec.p).slice(0, 80);
     if (rec.u) S.cur = String(rec.u).slice(0, 8);
-    if (rec.due) S.due = String(rec.due).slice(0, 10);
-    if (Number(rec.price) > 0) S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);
+    if (rec.delivery) S.note = (en ? T.delivNote + ": " : T.delivNote + ": ") + (fd(rec.delivery) || String(rec.delivery).slice(0, 10));
+    if (Number(rec.price) > 0) {
+      S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);
+      draftNote = T.draft;
+    }
     var order = ["from", "client", "project", "no", "date", "due", "cur", "items", "rate", "note"];
     var ins = box.querySelectorAll("input, textarea");
     for (var i = 0; i < order.length && i < ins.length; i++) { if (S[order[i]] != null) ins[i].value = S[order[i]]; }
