@@ -191,10 +191,11 @@
      deadline, not a payment deadline, so it never lands in Pay by: the pay-by date is the
      client's payment date and only he knows it. The fee arrives as a visible draft line. */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
-    if (!rec || rec.t !== "studio") return;
+    if (!rec || (rec.t !== "studio" && rec.t !== "bill")) return;
     if (rec.c) S.client = String(rec.c).slice(0, 80);
     if (rec.p) S.project = String(rec.p).slice(0, 80);
     if (rec.u) S.cur = String(rec.u).slice(0, 8);
+    if (rec.t === "bill" && rec.line) S.items = String(rec.line).slice(0, 160);
     if (rec.delivery) S.note = (en ? T.delivNote + ": " : T.delivNote + ": ") + (fd(rec.delivery) || String(rec.delivery).slice(0, 10));
     if (Number(rec.price) > 0) {
       S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);

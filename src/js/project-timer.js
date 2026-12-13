@@ -3,10 +3,10 @@
   var en = root.getAttribute("data-ui") === "en", KEY = "mk_ptimer_v1";
   var T = en ? {
     name: "Project name", rate: "Hourly rate", cur: "Currency", add: "Add project", start: "Start", stop: "Stop", del: "Delete", reset: "Reset", plus: "+15 min", minus: "-15 min", earned: "Estimated value", total: "Total tracked", tot2: "Total estimated value",
-    none: "No projects yet. Add one above.", conf: "Delete this project?", tip: "Tip: when the project is done, enter its price and these hours in the real hourly rate calculator.", rel: "Check your real hourly rate", href: "/en/hourly-rate/", rl: "Rate", ph: "e.g. Logo for Acme", noname: "Project"
+    none: "No projects yet. Add one above.", conf: "Delete this project?", tip: "Tip: when the project is done, enter its price and these hours in the real hourly rate calculator.", rel: "Check your real hourly rate", href: "/en/hourly-rate/", rl: "Rate", ph: "e.g. Logo for Acme", noname: "Project", bill: "Invoice this time"
   } : {
     name: "اسم المشروع", rate: "سعر الساعة", cur: "العملة", add: "أضف مشروعاً", start: "ابدأ", stop: "إيقاف", del: "حذف", reset: "تصفير", plus: "+15 دقيقة", minus: "-15 دقيقة", earned: "القيمة التقديرية", total: "إجمالي الوقت", tot2: "إجمالي القيمة التقديرية",
-    none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", conf: "حذف هذا المشروع؟", tip: "نصيحة: بعد انتهاء المشروع أدخل سعره وهذه الساعات في حاسبة سعر الساعة الحقيقي.", rel: "افحص سعر ساعتك الحقيقي", href: "/hourly-rate/", rl: "السعر", ph: "مثال: شعار شركة النور", noname: "مشروع"
+    none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", conf: "حذف هذا المشروع؟", tip: "نصيحة: بعد انتهاء المشروع أدخل سعره وهذه الساعات في حاسبة سعر الساعة الحقيقي.", rel: "افحص سعر ساعتك الحقيقي", href: "/hourly-rate/", rl: "السعر", ph: "مثال: شعار شركة النور", noname: "مشروع", bill: "فوتر الوقت ده"
   };
   var X = en ? { reset: "Reset all tracked time for this project? This cannot be undone.", minutes: "Manual adjustment (minutes)", add: "Add time", subtract: "Subtract time", invalid: "Enter a positive number of minutes (up to 100,000).", csv: "Export time report (CSV)", note: "Values are time × hourly rate, not payments received. CSV exports all projects at the moment you download it. Running timers keep running." } : { reset: "هل تريد تصفير كل الوقت المسجل لهذا المشروع؟ لا يمكن التراجع عن هذه الخطوة.", minutes: "تعديل الوقت يدوياً (بالدقائق)", add: "إضافة وقت", subtract: "خصم وقت", invalid: "أدخل عدداً موجباً من الدقائق (حتى 100,000).", csv: "تصدير تقرير الوقت (CSV)", note: "القيم تساوي الوقت × سعر الساعة، وليست دفعات مستلمة. يشمل CSV كل المشاريع لحظة التحميل. المؤقتات الجارية تستمر في العمل." };
   var P = []; try { P = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(P)) P = []; } catch (e) { P = []; }
@@ -36,6 +36,14 @@
       bs.appendChild(btn(T.reset, "", function () { if (!confirm(X.reset)) return; p.ms = 0; if (p.t0) p.t0 = Date.now(); save(); tick(); }));
       bs.appendChild(btn(T.del, "", function () { if (confirm(T.conf)) { P = P.filter(function (x) { return x !== p; }); save(); draw(); } }));
       w.appendChild(bs);
+      if (window.BZP && BZP.sendData && p.rate > 0) {
+        var ib = btn(T.bill, "pc-t", function () {
+          var hours = ms(p) / 3600000, amt = Math.round(hours * p.rate * 100) / 100;
+          if (!(hours > 0)) return;
+          var line = p.name + " (" + (Math.round(hours * 100) / 100) + (en ? " h at " : " ساعة × ") + p.rate + " " + p.cur + (en ? "/h" : "") + ") \u2014 " + amt;
+          BZP.sendData("invoice", { t: "bill", c: "", p: p.name || "", u: p.cur || "", line: line });
+        }); ib.style.marginTop = "8px"; w.appendChild(ib);
+      }
       var manual = el("div", "pt-b"), label = el("label", "ql-f"), input = el("input"), error = el("p", "pc-pn");
       label.appendChild(el("span", "", X.minutes)); input.type = "number"; input.min = "0.01"; input.max = "100000"; input.step = "any"; input.inputMode = "decimal"; input.style.width = "100%"; label.appendChild(input); manual.appendChild(label);
       function adjust(sign) { var v = Number(input.value.replace(",", ".")); if (!isFinite(v) || v <= 0 || v > 100000) { error.textContent = X.invalid; return; } p.ms = Math.max(0, ms(p) + sign * v * 60000); if (p.t0) p.t0 = Date.now(); save(); input.value = ""; error.textContent = ""; tick(); }

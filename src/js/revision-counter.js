@@ -4,12 +4,12 @@
   var T = en ? {
     name: "Project name", client: "Client name", inc: "Agreed revision rounds", fee: "Price per extra round", cur: "Currency", add: "Add project", round: "Add round", undo: "Undo round", del: "Delete", conf: "Delete this project?",
     left: "rounds left", extra: "extra rounds", cost: "Extra cost", none: "No projects yet. Add one above.", copy: "Copy message", copied: "Copied", noname: "Project", ph: "e.g. Logo for Acme", used: "Used",
-    tip: "Tip: write the number of rounds in your quote and define a round as one consolidated batch of feedback. Price the extra round with your real hourly rate.", href: "/en/hourly-rate/", rel: "Check your real hourly rate",
+    tip: "Tip: write the number of rounds in your quote and define a round as one consolidated batch of feedback. Price the extra round with your real hourly rate.", href: "/en/hourly-rate/", rel: "Check your real hourly rate", bill: "Invoice the extra rounds",
     msg: function (c, p, i, e, fee, cur) { return "Hi" + (c ? " " + c : "") + ",\n\nThanks for the feedback on " + p + ". Just a friendly note: our agreement included " + cInc(i) + ", and we are now on round " + (i + e) + ". " + (fee > 0 ? "Each additional round is " + fee + " " + cur + ". " : "") + "Let me know if you would like me to continue with the next round, or if you want to group the remaining notes into one batch.\n\nThank you!"; }
   } : {
     name: "اسم المشروع", client: "اسم العميل", inc: "جولات التعديل المتفق عليها", fee: "سعر الجولة الإضافية", cur: "العملة", add: "أضف مشروعاً", round: "أضف جولة", undo: "تراجع عن جولة", del: "حذف", conf: "حذف هذا المشروع؟",
     left: "جولات متبقية", extra: "جولات إضافية", cost: "تكلفة الإضافي", none: "لا توجد مشاريع بعد. أضف مشروعاً بالأعلى.", copy: "انسخ الرسالة", copied: "تم النسخ", noname: "مشروع", ph: "مثال: شعار شركة النور", used: "الجولات المستخدمة",
-    tip: "نصيحة: اكتب عدد الجولات في عرض السعر وعرّف الجولة بأنها دفعة ملاحظات واحدة مجمّعة. وسعّر الجولة الإضافية بسعر ساعتك الحقيقي.", href: "/hourly-rate/", rel: "افحص سعر ساعتك الحقيقي",
+    tip: "نصيحة: اكتب عدد الجولات في عرض السعر وعرّف الجولة بأنها دفعة ملاحظات واحدة مجمّعة. وسعّر الجولة الإضافية بسعر ساعتك الحقيقي.", href: "/hourly-rate/", rel: "افحص سعر ساعتك الحقيقي", bill: "فوتر الجولات الزيادة",
     msg: function (c, p, i, e, fee, cur) { return "أهلاً" + (c ? " " + c : "") + "،\n\nشكراً على ملاحظاتك على " + p + ". للتذكير فقط: اتفاقنا يشمل " + cInc(i) + "، وهذه الجولة رقم " + (i + e) + ". " + (fee > 0 ? "الجولة الإضافية بـ " + fee + " " + cur + ". " : "") + "عرّفني لو تحب أكمل بالجولة التالية، أو تجمّع باقي الملاحظات في دفعة واحدة.\n\nشكراً لك!"; }
   };
   var P = []; try { P = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(P)) P = []; } catch (e) { P = []; }
@@ -40,6 +40,12 @@
       bs.appendChild(btn(T.undo, "", function () { p.used = Math.max(0, p.used - 1); save(); draw(); }));
       bs.appendChild(btn(T.del, "", function () { if (confirm(T.conf)) { P = P.filter(function (x) { return x !== p; }); save(); draw(); } }));
       w.appendChild(bs);
+      if (over && p.fee > 0 && window.BZP && BZP.sendData) {
+        var ib = btn(T.bill, "pc-t", function () {
+          var line = p.name + " (" + ex + (en ? (" extra round" + (ex === 1 ? "" : "s")) : " جولات زيادة") + ") \u2014 " + Math.round(ex * p.fee * 100) / 100;
+          BZP.sendData("invoice", { t: "bill", c: p.client || "", p: p.name || "", u: p.cur || "", line: line });
+        }); ib.style.marginTop = "8px"; w.appendChild(ib);
+      }
       if (over) { var pre = el("pre", "rv-m", T.msg(p.client, p.name, p.inc, ex, p.fee, p.cur)); pre.setAttribute("dir", "auto"); w.appendChild(pre); var cb = btn(T.copy, "pc-t", function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, done); else done(); }); cb.style.marginTop = "8px"; w.appendChild(cb); }
       list.appendChild(w);
     });
