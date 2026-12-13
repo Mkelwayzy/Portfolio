@@ -3,12 +3,19 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied", fromSaved: "Start from a saved quote",
-    days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there"
+    days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there", sent: "Mark as sent", logged: "Logged", logH: "Quotes you have chased", logNone: "Nothing recorded yet. Copy a message and mark it as sent, and the quote appears here.", logNote: "Saved on this device only. No account, nothing is sent.", due: "ready for the next message", del: "Delete"
   } : {
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
-    days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: ""
+    days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: "", sent: "سجّل إنك بعتّها", logged: "تم التسجيل", logH: "عروض تابعت فيها", logNone: "مفيش حاجة متسجلة. انسخ رسالة وسجّل إنك بعتّها، وهتلاقي العرض هنا.", logNote: "محفوظ على الجهاز ده فقط. بلا حساب، ومفيش أي إرسال.", due: "جاهز للرسالة الجاية", del: "حذف"
   };
   var S = { client: "", me: "", project: "", price: "", cur: "SAR", tone: 0, qd: "", qx: "" };
+  /* The tool used to leave no trace of what was chased. Each message he sends can be logged here,
+     with the quote it belongs to, so the next nudge knows what already went out and when. */
+  var LKEY = "mk_fu_log_v1", LOG = [];
+  try { LOG = JSON.parse(localStorage.getItem(LKEY) || "[]"); if (!Array.isArray(LOG)) LOG = []; } catch (e) { LOG = []; }
+  function saveLog() { try { localStorage.setItem(LKEY, JSON.stringify(LOG.slice(0, 300))); } catch (e) {} }
+  function daysSince(t) { return Math.max(0, Math.floor((Date.now() - t) / 86400000)); }
+  function isoOf(t) { var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function f(x) { var v = parseFloat(String(x).replace(",", ".")); return isFinite(v) && v > 0 ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : ""; }
   function fmtD(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); if (!m) return ""; var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
@@ -57,7 +64,10 @@
     if (typeof note === "function") note();
     res.textContent = ""; msgs().forEach(function (m, i) {
       var w = el("div", "fu-m"); w.appendChild(el("h3", "", T.days[i])); var pre = el("pre", "", m); pre.setAttribute("dir", "auto"); w.appendChild(pre);
-      var b = el("button", "pc-t", T.copy); b.type = "button"; b.onclick = function () { cp(pre.textContent, b); }; w.appendChild(b); res.appendChild(w);
+      var b = el("button", "pc-t", T.copy); b.type = "button"; b.onclick = function () { cp(pre.textContent, b); }; w.appendChild(b);
+      var sb = el("button", "pc-t", T.sent); sb.type = "button"; sb.style.marginInlineStart = "8px";
+      sb.onclick = function () { markSent(i); sb.textContent = T.logged; setTimeout(function () { sb.textContent = T.sent; }, 1600); };
+      w.appendChild(sb); res.appendChild(w);
     });
   }
   var g = el("div", "mg-in"); [["client", "text"], ["me", "text"], ["project", "text"], ["price", "number"], ["cur", "text"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
@@ -85,14 +95,37 @@
   var seg = el("div", "pc-seg"); T.tones.forEach(function (t, i) { var b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", i === S.tone ? "true" : "false"); b.onclick = function () { S.tone = i; [].forEach.call(seg.children, function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); }); update(); }; seg.appendChild(b); });
   box.appendChild(seg); box.appendChild(el("p", "pc-pn", T.tip));
   var noteEl = el("p", "pc-pn", ""); noteEl.style.fontWeight = "600"; box.appendChild(noteEl);
-  box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box);
+  box.appendChild(el("h2", "", T.rh)); box.appendChild(res);
+  var logBox = el("div", "pc-c"); root.appendChild(box); root.appendChild(logBox);
   function note() {
     var d = fmtD(S.qd), x = fmtD(S.qx);
     if (!d && !x) { noteEl.textContent = ""; noteEl.style.display = "none"; return; }
     noteEl.style.display = "";
     noteEl.textContent = en ? ("Quote dated " + (d || "-") + (x ? " · valid until " + x : "")) : ("عرض سعر بتاريخ " + (d || "-") + (x ? " · ساري حتى " + x : ""));
   }
-  update();
+  function markSent(stage) {
+    var key = (S.client.trim() + "|" + S.project.trim()).toLowerCase();
+    LOG = LOG.filter(function (r) { return !((String(r.c) + "|" + String(r.p)).toLowerCase() === key && r.stage === stage); });
+    LOG.unshift({ id: "f" + Date.now(), c: S.client.trim(), p: S.project.trim(), price: S.price, cur: S.cur, qd: S.qd, qx: S.qx, stage: stage, at: Date.now() });
+    saveLog(); renderLog();
+  }
+  function renderLog() {
+    logBox.textContent = "";
+    logBox.appendChild(el("h2", "", T.logH));
+    if (!LOG.length) { logBox.appendChild(el("p", "pc-pn", T.logNone)); logBox.appendChild(el("p", "pc-pn", T.logNote)); return; }
+    var ul = el("ul", "rc-list");
+    LOG.slice(0, 40).forEach(function (r) {
+      var li = el("li"), money = f(r.price) ? f(r.price) + " " + r.cur : "";
+      var line = [(r.c || r.p || "-"), (r.c && r.p ? r.p : ""), money, T.days[r.stage] || "", fmtD(isoOf(r.at))].filter(Boolean).join(" · ");
+      li.appendChild(el("span", "", line));
+      if (r.stage < 3 && daysSince(r.at) >= 5) li.appendChild(el("span", "mg-neg", " · " + T.due));
+      var acts = el("span", "rc-acts"), del = el("button", "", T.del); del.type = "button";
+      del.onclick = function () { LOG = LOG.filter(function (x) { return x.id !== r.id; }); saveLog(); renderLog(); };
+      acts.appendChild(del); li.appendChild(acts); ul.appendChild(li);
+    });
+    logBox.appendChild(ul); logBox.appendChild(el("p", "pc-pn", T.logNote));
+  }
+  update(); renderLog();
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || (rec.t !== "follow" && rec.t !== "quote" && rec.t !== "client")) return;
     if (rec.c) S.client = rec.c;

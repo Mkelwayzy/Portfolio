@@ -16,6 +16,7 @@
     msgBody: function (no, tot, due) { return "Here is invoice" + (no ? " " + no : "") + " for " + tot + (due ? ", to be paid by " + due : "") + ". Tell me if anything needs changing, or send me the transfer receipt and I will send the payment receipt back."; },
     tip: "Tip: send the invoice the same day you agree the work, and keep the pay-by date the same one in your payment schedule. A receipt for the payment comes from the receipt tool.", href: "/receipt/", rel: "Make the payment receipt",
     toRcpt: "Record the payment in a receipt", toLate: "Add a late fee", needDue: "Set the pay-by date first: the late fee counts the days from that date.",
+    toAgr: "Put this in the agreement",
     draft: "Draft from a studio project: that line is the whole project fee, not one stage. Change the amount to the stage you are billing, and set the pay-by date yourself.",
     delivNote: "Delivery date",
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
@@ -35,6 +36,7 @@
     msgBody: function (no, tot, due) { return "دي فاتورة" + (no ? " " + no : "") + " بمبلغ " + tot + (due ? "، والسداد قبل " + due : "") + ". لو في أي تعديل قول لي، ولو حوّلت ابعث لي إشعار التحويل وأنا أرسل لك إيصال السداد."; },
     tip: "نصيحة: ابعث الفاتورة في نفس يوم الاتفاق، وخلي تاريخ السداد هو نفسه اللي في جدول الدفعات. وإيصال السداد تطلعه من أداة الإيصال.", href: "/receipt/", rel: "اعمل إيصال السداد",
     toRcpt: "سجّل السداد في إيصال", toLate: "أضف غرامة تأخير", needDue: "حدّد آخر ميعاد للسداد الأول: الغرامة بتتحسب من التاريخ ده.",
+    toAgr: "حط ده في الاتفاق",
     draft: "مسودة من مشروع في الاستوديو: السطر ده قيمة المشروع كله، مش دفعة واحدة. عدّل المبلغ على الدفعة اللي بتفوترها، وحدّد آخر ميعاد للسداد بنفسك.",
     delivNote: "تاريخ التسليم",
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
@@ -181,7 +183,13 @@
         if (!S.due) { note.textContent = T.needDue; return; }
         BZP.sendData("late-fee", { t: "late", c: S.client.trim(), amt: t.total, u: c, due: S.due, inv: S.no.trim() });
       };
-      hrow.appendChild(rb); hrow.appendChild(lb); out.appendChild(hrow);
+      var gb = el("button", "pc-t", T.toAgr); gb.type = "button";
+      gb.onclick = function () {
+        BZP.sendData("agreement", { t: "quote", f: S.from.trim(), c: S.client.trim(), p: S.project.trim(), u: c,
+          price: t.sub,
+          scope: t.L.map(function (x) { return String(x.d); }).join("\n").slice(0, 600) });
+      };
+      hrow.appendChild(rb); hrow.appendChild(lb); hrow.appendChild(gb); out.appendChild(hrow);
       out.appendChild(el("p", "pc-pn", T.hoNote));
     }
     var tip = el("p", "pc-pn", T.tip + " "), a = el("a", "", T.rel); a.href = (en ? "/en" : "") + T.href; tip.appendChild(a); out.appendChild(tip);
