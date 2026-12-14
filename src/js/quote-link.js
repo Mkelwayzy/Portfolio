@@ -2,7 +2,7 @@
   var root = document.getElementById("ql"); if (!root) return;
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
-    from: "Your name or studio", email: "Your email (for the client's reply)", client: "Client name", cur: "Currency", note: "Note or terms (optional)",
+    from: "Your name or studio", email: "Your email (for the client's reply)", client: "Client name", cem: "Client email (optional, for the send button)", cur: "Currency", note: "Note or terms (optional)",
     items: "Line items", desc: "Item", qty: "Qty", price: "Unit price", add: "+ Add item", rm: "Remove", total: "Total", make: "Create quote link",
     link: "Quote link", copy: "Copy link", copied: "Copied", mail: "Open in email", hint: "Send this link to your client. The quote is stored inside the link itself, so it stays exactly as you wrote it. Nothing is saved on the site.",
     need: "Add your name and at least one item with a price.", qt: "Quote", date: "Date", by: "From", to: "For", appr: "Approve this quote", appr2: "Approve by email", copyr: "Copy approval text", ok: "Quote approved on",
@@ -14,7 +14,7 @@
     agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
     acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
-    from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
+    from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cem: "بريد العميل (اختياري، لزر الإرسال)", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
     link: "رابط عرض السعر", copy: "نسخ الرابط", copied: "تم النسخ", mail: "افتح في البريد", hint: "أرسل هذا الرابط لعميلك. عرض السعر محفوظ داخل الرابط نفسه فيبقى كما كتبته. لا يُحفظ شيء على الموقع.",
     need: "اكتب اسمك وبنداً واحداً على الأقل بسعر.", qt: "عرض سعر", date: "التاريخ", by: "من", to: "إلى", appr: "الموافقة على العرض", appr2: "وافق عبر البريد", copyr: "انسخ نص الموافقة", ok: "تمت الموافقة بتاريخ",
@@ -425,6 +425,8 @@
     box.appendChild(field(T.from, s.f, "", "text", function (v) { s.f = v; }));
     box.appendChild(field(T.email, s.e, "", "email", function (v) { s.e = v; }));
     box.appendChild(field(T.client, s.c, "", "text", function (v) { s.c = v; }));
+    /* without this the send button opens a mail window with nobody in the To: field */
+    box.appendChild(field(T.cem, s.ce, "", "email", function (v) { s.ce = v; }));
     box.appendChild(field(T.proj, s.p, "", "text", function (v) { s.p = v; }));
     box.appendChild(field(T.cur, s.u, "", "text", function (v) { s.u = v.slice(0, 6); }));
     box.appendChild(field(T.expf, s.x, "", "date", function (v) { s.x = v; }));
