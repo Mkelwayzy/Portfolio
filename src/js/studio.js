@@ -10,7 +10,7 @@
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
-    projectWord: "project", projectsWord: "projects",
+    projectWord: "project", projectsWord: "projects", paidLbl: "Paid", openLbl: "Outstanding", lastLbl: "Last job",
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
     backupHint: "One file holds every client, project and payment. It stays on your device. Keep it private.",
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
@@ -32,7 +32,7 @@
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
-    projectWord: "مشروع", projectsWord: "مشاريع",
+    projectWord: "مشروع", projectsWord: "مشاريع", paidLbl: "مدفوع", openLbl: "متبقي", lastLbl: "آخر عمل",
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
     backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات. يبقى على جهازك. احفظه في مكان خاص.",
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
@@ -104,6 +104,29 @@
   function projOf(id) { for (var i = 0; i < ST.projects.length; i++) if (ST.projects[i].id === id) return ST.projects[i]; return null; }
   function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "SAR"; }
   function clientLabel(p) { var c = clientOf(p.cid); return (c && (c.co || c.n)) || T.chooseClient; }
+  /* Arabic counts need the whole ladder: one, two, three to ten, eleven and up */
+  function projCount(n) {
+    if (en) return n + " " + (n === 1 ? T.projectWord : T.projectsWord);
+    if (n === 1) return "مشروع واحد";
+    if (n === 2) return "مشروعان";
+    if (n <= 10) return n + " " + T.projectsWord;
+    return n + " " + T.projectWord + "اً";
+  }
+  /* what this client has actually paid, what is still open, and when the last job was due */
+  function clientMoney(ps) {
+    var paid = {}, open = {}, last = null;
+    ps.forEach(function (p) {
+      var v = Number(p.price) || 0, k = curOf(p), d = pd(p.due);
+      if (d && (!last || d.getTime() > last.getTime())) last = d;
+      if (!(v > 0)) return;
+      if (p.status === "paid") paid[k] = (paid[k] || 0) + v; else open[k] = (open[k] || 0) + v;
+    });
+    var parts = [];
+    var push = function (label, m) { Object.keys(m).filter(function (k) { return m[k] > 0; }).forEach(function (k) { parts.push(label + ": " + "\u2066" + num(m[k]) + " " + k + "\u2069"); }); };
+    push(T.paidLbl, paid); push(T.openLbl, open);
+    if (last) parts.push(T.lastLbl + ": " + "\u2066" + fd(last.getFullYear() + "-" + ("0" + (last.getMonth() + 1)).slice(-2) + "-" + ("0" + last.getDate()).slice(-2)) + "\u2069");
+    return parts.join(" · ");
+  }
 
   function totals() {
     var byCur = {}, lateN = 0, activeN = 0, t = today();
@@ -245,8 +268,11 @@
         var ps = ST.projects.filter(function (p) { return p.cid === c.id; });
         var row = el("div", "st-client"), info = el("div", "st-client-i");
         info.appendChild(el("b", "", c.co || c.n));
-        var sub = [c.co && c.n ? c.n : "", ps.length ? ps.length + " " + (ps.length === 1 ? T.projectWord : T.projectsWord) : "", c.phone || "", c.em || ""].filter(Boolean).join(" · ");
-        info.appendChild(el("span", "", sub)); row.appendChild(info);
+        var sub = [c.co && c.n ? c.n : "", ps.length ? projCount(ps.length) : "", c.phone || "", c.em || ""].filter(Boolean).join(" · ");
+        info.appendChild(el("span", "", sub));
+        var mline = clientMoney(ps);
+        if (mline) info.appendChild(el("span", "st-client-m", mline));
+        row.appendChild(info);
         var acts = el("div", "st-acts");
         var qc = el("button", "pc-mini", T.quote); qc.type = "button";
         qc.onclick = function () { sendToQuote({ c: c.co || c.n, em: c.em, cur: c.cur, note: c.note }); };
