@@ -10,33 +10,45 @@
   "descEn": "Full brand identity design: logo, colors, type, usage guide and applications across print and social. Mostafa Khaled, designer for Egypt and Saudi clients.",
   "h1Ar": "تصميم هوية بصرية تبني ثقة العميل من أول نظرة",
   "h1En": "Brand identity design that earns trust at first glance",
-  "introAr": "الهوية البصرية ليست شعاراً فقط. هي مجموعة قرارات واضحة عن الشكل: كيف يظهر اسم علامتك، وبأي ألوان، وبأي خط، وكيف تبدو على المنيو والعبوة والمنشور. أبدأ بفهم نشاطك وجمهورك ومنافسيك، ثم أبني نظاماً بصرياً يسهل على فريقك تطبيقه دون الرجوع إلي كل مرة.",
-  "introEn": "A brand identity is more than a logo. It is a set of clear decisions about how your name looks, which colors and type it uses, and how it appears on a menu, a pack or a post. I start with your business, audience and competitors, then build a visual system your team can apply without calling me each time.",
+  "introAr": "الهوية البصرية ليست شعاراً فقط. هي مجموعة قرارات واضحة عن الشكل: كيف يظهر اسم علامتك، وبأي ألوان، وبأي خط، وكيف تبدو على المنيو والعبوة والمنشور. أبدأ بفهم نشاطك وجمهورك ومنافسيك، ثم أبني نظاماً بصرياً يسهل على فريقك تطبيقه دون الرجوع إليّ كل مرة. وأهم ما أحرص عليه أن تخرج الهوية قابلة للاستخدام فعلاً: ملفات منظمة، ودليل مكتوب بلغة مفهومة، ونسخ جاهزة للأماكن التي تحتاجها في الواقع، من واجهة المتجر إلى الكارت إلى حساب السوشيال ميديا. والهوية ثنائية اللغة تُبنى من البداية بخط عربي وخط لاتيني متناسبين، لا بإضافة ترجمة بعد انتهاء التصميم.",
+  "introEn": "A brand identity is more than a logo. It is a set of clear decisions about how your name looks, which colors and type it uses, and how it appears on a menu, a pack or a post. I start with your business, audience and competitors, then build a visual system your team can apply without calling me each time. What matters most to me is that the identity comes out usable: organised files, guidelines written in plain language, and versions ready for the places you actually need them, from a shopfront to a business card to a social account. A bilingual identity is built that way from the start, with an Arabic face and a Latin face chosen to sit together, not a translation bolted on after the design is finished.",
   "includesAr": [
    "شعار بنسخ أفقية ورأسية وأحادية اللون",
    "لوحة ألوان وخطوط عربية ولاتينية متناسقة",
    "دليل استخدام الهوية بصيغة PDF",
    "تطبيقات: كارت شخصي، ورق رسمي، أغلفة وقوالب سوشيال ميديا",
-   "ملفات مفتوحة جاهزة للطباعة والنشر"
+   "ملفات مفتوحة جاهزة للطباعة والنشر",
+   "نسخ الشعار على الخلفيات الفاتحة والداكنة",
+   "قوالب سوشيال ميديا قابلة للتعديل لفريقك",
+   "تطبيقات إضافية حسب نشاطك: واجهة محل، منيو، عبوة أو لافتة",
+   "مجلد مصادر منظم يضم كل الأصول الرقمية والطباعية"
   ],
   "includesEn": [
    "Logo in horizontal, stacked and one-color versions",
    "Color palette and matched Arabic and Latin type",
    "Brand guidelines as a PDF",
    "Applications: business card, letterhead, covers and social templates",
-   "Open source files ready for print and web"
+   "Open source files ready for print and web",
+   "Logo versions for light and dark backgrounds",
+   "Editable social media templates for your team",
+   "Extra applications for your sector: shopfront, menu, pack or sign",
+   "One organised source folder with every digital and print asset"
   ],
   "processAr": [
    "جلسة أسئلة عن النشاط والجمهور والمنافسين",
    "اتجاهان أو ثلاثة للشعار مع شرح سبب كل اتجاه",
    "تطوير الاتجاه المختار وتجربته على تطبيقات حقيقية",
-   "تسليم الملفات ودليل الاستخدام"
+   "تسليم الملفات ودليل الاستخدام",
+   "مراجعة الهوية الحالية إن وجدت قبل أي قرار جديد",
+   "اختبار الهوية على تطبيقين حقيقيين من نشاطك قبل التسليم"
   ],
   "processEn": [
    "A questions session about the business, audience and competitors",
    "Two or three logo directions, each with its reasoning",
    "Refinement of the chosen direction, tested on real applications",
-   "Delivery of files and the guidelines"
+   "Delivery of files and the guidelines",
+   "A review of the existing identity, if there is one, before any new decision",
+   "Testing the identity on two real applications from your business before delivery"
   ],
   "faqAr": [
    [
@@ -50,6 +62,26 @@
    [
     "هل تصمم هوية بالعربية والإنجليزية معاً؟",
     "نعم. أختار خطاً عربياً ولاتينياً يعملان معاً، وأختبر الشعار بالنسختين."
+   ],
+   [
+    "كم تكلفة تصميم الهوية البصرية؟",
+    "السعر يعتمد على حجم النشاط وعدد التطبيقات المطلوبة. تقدر تحسب تقديراً بنفسك من حاسبة التسعير على الموقع، وبعدها أرسل لك عرضاً مكتوباً بالنطاق والسعر قبل البدء."
+   ],
+   [
+    "هل أحتاج شعاراً جديداً أم تحديثاً للقديم؟",
+    "لو الشعار معروف عند عملائك فالتحديث غالباً أوفر وأقل خطراً من البدء من الصفر. نقرر ذلك بعد مراجعة الشعار الحالي وتطبيقاته، وأشرح السبب قبل أي تعديل."
+   ],
+   [
+    "هل تعمل مع علامات خارج مصر؟",
+    "نعم، أعمل مع علامات في مصر والسعودية وسلطنة عمان، والجلسات والمراجعات تتم عن بُعد، والتسليم رقمي."
+   ],
+   [
+    "ما الملفات التي أستلمها في النهاية؟",
+    "الشعار بكل نسخه، الألوان والخطوط، دليل الاستخدام، التطبيقات المتفق عليها، والملفات المفتوحة الجاهزة للطباعة والنشر."
+   ],
+   [
+    "كيف نبدأ؟",
+    "ترسل فكرة النشاط والمراجع التي تحبها، نتفق على النطاق والسعر كتابةً، ثم تبدأ جلسة الأسئلة ويتحرك العمل."
    ]
   ],
   "faqEn": [
@@ -64,6 +96,26 @@
    [
     "Do you design bilingual Arabic and English identities?",
     "Yes. I pick Arabic and Latin typefaces that work together and test the logo in both versions."
+   ],
+   [
+    "What does a brand identity cost?",
+    "It depends on the size of the business and how many applications you need. You can get an estimate yourself from the pricing calculator on this site, and I will send a written quote with the scope and the price before we start."
+   ],
+   [
+    "Do I need a new logo or a refresh of the old one?",
+    "If your customers already recognise the mark, a refresh is usually cheaper and less risky than starting over. We decide after reviewing the current logo and where it is used, and I explain the reasoning before changing anything."
+   ],
+   [
+    "Do you work with brands outside Egypt?",
+    "Yes. I work with brands in Egypt, Saudi Arabia and Oman, and sessions and reviews happen remotely with digital delivery."
+   ],
+   [
+    "What do I receive at the end?",
+    "The logo in every version, colors and type, the guidelines, the agreed applications, and open files ready for print and web."
+   ],
+   [
+    "How do we start?",
+    "Send the idea and any references you like, we agree the scope and price in writing, then the questions session opens the work."
    ]
   ]
  },
@@ -78,33 +130,45 @@
   "descEn": "Photorealistic 3D product design and CGI for packaging, coatings and industrial products, ready for ads, catalogs and online stores. Saudi and Egyptian market experience.",
   "h1Ar": "منتجك بصور ثلاثية الأبعاد قبل أن يُصنَّع",
   "h1En": "Show your product in 3D before it is manufactured",
-  "introAr": "التصوير الثلاثي الأبعاد يعطيك صورة منتج واضحة الخامة والإضاءة بلا استوديو ولا عينات. أعمل بـ Blender وPhotoshop على نماذج دقيقة للعبوات والمنتجات الصناعية، وأضبط الخامات والانعكاسات حتى تقارب الصورة الحقيقية. استخدمت هذا الأسلوب في مشاريع لشركة همبل للدهانات وشركة شواهد للطرق الصناعية.",
-  "introEn": "3D visualization gives you a product image with accurate materials and lighting, with no studio and no samples. I work in Blender and Photoshop on precise models of packs and industrial products, tuning materials and reflections until the render matches the real thing. I used this approach for Hempel coatings and Shawhid Industrial Roads.",
+  "introAr": "التصوير الثلاثي الأبعاد يعطيك صورة منتج واضحة الخامة والإضاءة بلا استوديو ولا عينات. أعمل بـ Blender وPhotoshop على نماذج دقيقة للعبوات والمنتجات الصناعية، وأضبط الخامات والانعكاسات حتى تقارب الصورة الحقيقية. استخدمت هذا الأسلوب في مشاريع لشركة همبل للدهانات وشركة شواهد للطرق الصناعية. والفائدة العملية أنك ترى المنتج قبل التصنيع: تعدّل الشكل أو اللون أو الملصق وأنت لم تدفع تكلفة قالب بعد. ولأن الصورة تُستخدم غالباً في أكثر من مكان، أخرج اللقطات بالمقاسات التي تحتاجها صفحة المنتج والإعلان والمتجر الإلكتروني.",
+  "introEn": "3D visualization gives you a product image with accurate materials and lighting, with no studio and no samples. I work in Blender and Photoshop on precise models of packs and industrial products, tuning materials and reflections until the render matches the real thing. I used this approach for Hempel paints and Shawahed industrial roads. The practical benefit is that you see the product before it is manufactured: you can change the shape, the color or the label while no tooling cost has been paid. And because the image is usually used in more than one place, I deliver shots at the sizes a product page, an ad and a store listing each need.",
   "includesAr": [
    "نمذجة المنتج أو العبوة من الرسومات أو الصور",
    "خامات وإضاءة واقعية",
    "لقطات بزوايا متعددة وخلفيات شفافة",
    "نسخ مقاسة للإعلانات والمتاجر الإلكترونية",
-   "ملف المشروع عند الطلب"
+   "ملف المشروع عند الطلب",
+   "لقطات متعددة لصفحة المنتج الواحدة",
+   "نسخ بألوان مختلفة من المنتج نفسه",
+   "صور بخلفية شفافة PNG للمتاجر",
+   "مراجعة القراءة على السطح المنحني قبل الطباعة"
   ],
   "includesEn": [
    "Modeling the product or pack from drawings or photos",
    "Realistic materials and lighting",
    "Multiple angles and transparent backgrounds",
    "Sizes ready for ads and online stores",
-   "Project file on request"
+   "Project file on request",
+   "Multiple shots for a single product page",
+   "Variants of the same product in different colors",
+   "Transparent PNGs for online stores",
+   "A legibility check on the curved surface before printing"
   ],
   "processAr": [
    "استلام الرسومات أو العينة والمقاسات",
    "بناء النموذج واعتماد الشكل معك",
    "ضبط الخامات والإضاءة وإخراج لقطة تجريبية",
-   "الإخراج النهائي بالمقاسات المطلوبة"
+   "الإخراج النهائي بالمقاسات المطلوبة",
+   "مراجعة الرسومات الفنية أو قالب القص إن وُجد",
+   "تعديلات على اللقطة التجريبية قبل الإخراج النهائي"
   ],
   "processEn": [
    "Receive drawings or a sample, with dimensions",
    "Build the model and get your approval of the shape",
    "Tune materials and lighting, render a test shot",
-   "Final render at the sizes you need"
+   "Final render at the sizes you need",
+   "A review of the technical drawing or die-line, if one exists",
+   "Revisions on the test render before the final output"
   ],
   "faqAr": [
    [
@@ -118,6 +182,26 @@
    [
     "ما الفرق بين التصوير الثلاثي الأبعاد والتصوير التقليدي؟",
     "الثلاثي الأبعاد يسمح بتغيير الزاوية واللون والخلفية بعد الإنتاج دون إعادة تصوير."
+   ],
+   [
+    "هل تحتاج رسومات فنية للمنتج؟",
+    "لو موجودة فهي أفضل وأسرع. ولو لم توجد، أبني النموذج من صور المنتج والمقاسات التي ترسلها."
+   ],
+   [
+    "هل يمكن إخراج المنتج بأكثر من لون؟",
+    "نعم، النموذج نفسه يخرج بألوان أو نكهات متعددة بتعديل الخامة، وهذا أوفر من جلسة تصوير لكل نسخة."
+   ],
+   [
+    "هل تصلح الصور للطباعة الكبيرة؟",
+    "نعم، أخرجها بدقة تناسب الاستخدام المتفق عليه، وأوضح المقاس المناسب لكل لقطة قبل التسليم."
+   ],
+   [
+    "كم عدد اللقطات؟",
+    "يتحدد حسب الاستخدام: صفحة منتج واحدة تحتاج أقل من حملة كاملة. نتفق على العدد قبل البدء."
+   ],
+   [
+    "هل تعمل على منتجات صناعية كبيرة؟",
+    "نعم، النمذجة لا ترتبط بحجم المنتج، وتشمل العبوات والمنتجات الصناعية وأدوات الطرق."
    ]
   ],
   "faqEn": [
@@ -132,6 +216,26 @@
    [
     "How is it different from photography?",
     "3D lets you change the angle, color and background after production without a reshoot."
+   ],
+   [
+    "Do you need technical drawings?",
+    "If they exist they are faster and better. If not, I build the model from product photos and the dimensions you send."
+   ],
+   [
+    "Can one product be rendered in several colors?",
+    "Yes. The same model renders in multiple colors or flavours with a material change, which is cheaper than a photo shoot per variant."
+   ],
+   [
+    "Are the images good enough for large print?",
+    "Yes. I output at a resolution that suits the agreed use, and I state the right size for each shot before delivery."
+   ],
+   [
+    "How many shots do I get?",
+    "It depends on the use: one product page needs fewer than a full campaign. We agree the number before starting."
+   ],
+   [
+    "Do you work on large industrial products?",
+    "Yes. Modelling is not limited by product size, and covers packs, industrial products and road equipment."
    ]
   ]
  },
@@ -146,33 +250,45 @@
   "descEn": "Post and campaign design for Instagram, Facebook and TikTok with a consistent identity and clear visual story. Work for brands in Egypt, Saudi Arabia and Oman.",
   "h1Ar": "محتوى بصري يجعل صفحتك تبدو كعلامة واحدة",
   "h1En": "Visual content that makes your page look like one brand",
-  "introAr": "الصفحة التي تنشر بتصميم متسق تُتذكَّر أسرع. أصمم قوالب قابلة للتكرار، ثم حملات حول مناسبة أو منتج: بوستات وكاروسيل وقصص وإعلانات مدفوعة. العمل على حملات الفرسان العرب وريم كوكيز وسامسو وداشميد يوضح كيف يتغير الأسلوب بين قطاع وآخر مع بقاء الهوية.",
-  "introEn": "A page that posts with consistent design is remembered faster. I build repeatable templates, then campaigns around an occasion or product: posts, carousels, stories and paid ads. The work for Al Fursan Al Arab, Reem Cookies, Samsu and Dashmed shows how the style shifts between sectors while the identity holds.",
+  "introAr": "الصفحة التي تنشر بتصميم متسق تُتذكَّر أسرع. أصمم قوالب قابلة للتكرار، ثم حملات حول مناسبة أو منتج: بوستات وكاروسيل وقصص وإعلانات مدفوعة. العمل على حملات الفرسان العرب وريم كوكيز وسامسو وداشميد يوضح كيف يتغير الأسلوب بين قطاع وآخر مع بقاء الهوية. وأبدأ دائماً من نظام لا من بوست مفرد: شبكة ومسافات وخط وألوان محددة، حتى يبقى الشكل واحداً وأنت تنشر كل أسبوع. النتيجة أن فريقك يستطيع إنتاج بوست جديد بنفس الجودة بدون انتظار مصمم.",
+  "introEn": "A page that posts with consistent design is remembered faster. I build repeatable templates, then campaigns around an occasion or product: posts, carousels, stories and paid ads. The work for Al Fursan Al Arab, Reem Cookies, Samsu and Dashmed shows how the style shifts between sectors while the identity stays. I always start from a system rather than a single post: a grid, spacing, a type scale and a fixed palette, so the look holds while you post every week. The result is that your team can produce a new post at the same quality without waiting on a designer.",
   "includesAr": [
    "قوالب بوستات وقصص بخطوط وألوان الهوية",
    "كاروسيل تعليمي أو عرض منتجات",
    "حملات المناسبات الوطنية والمواسم",
    "مقاسات إعلانات إنستجرام وفيسبوك وتيك توك",
-   "ملفات قابلة للتعديل لفريقك"
+   "ملفات قابلة للتعديل لفريقك",
+   "نظام بصري للصفحة: شبكة ومسافات وخط وألوان",
+   "نسخ مقاسة للريلز والستوري",
+   "قوالب إعلانات مدفوعة بمساحة للنص",
+   "تقويم نشر مقترح للشهر"
   ],
   "includesEn": [
    "Post and story templates in your identity",
    "Educational or product carousels",
    "National day and seasonal campaigns",
    "Ad sizes for Instagram, Facebook and TikTok",
-   "Editable files for your team"
+   "Editable files for your team",
+   "A page-level visual system: grid, spacing, type and color",
+   "Sized versions for reels and stories",
+   "Paid ad templates with room for copy",
+   "A suggested monthly posting calendar"
   ],
   "processAr": [
    "مراجعة الصفحة والمنافسين وأهداف الحملة",
    "اقتراح الشكل العام وتجربة ثلاثة بوستات",
    "إنتاج الدفعة كاملة",
-   "تسليم الملفات وجدول النشر المقترح"
+   "تسليم الملفات وجدول النشر المقترح",
+   "بناء النظام البصري قبل إنتاج أول دفعة",
+   "مراجعة الشكل بعد أسبوعين وتعديل ما لا يعمل"
   ],
   "processEn": [
    "Review the page, competitors and campaign goals",
    "Propose the look and test three posts",
    "Produce the full batch",
-   "Deliver files and a suggested posting plan"
+   "Deliver files and a suggested posting plan",
+   "Building the visual system before the first batch",
+   "A review after two weeks to adjust what is not working"
   ],
   "faqAr": [
    [
@@ -186,6 +302,26 @@
    [
     "كيف تضمن اتساق التصميم؟",
     "أعتمد على قوالب ودليل ألوان وخطوط ثابت، فيستمر الشكل حتى لو تغير المصمم."
+   ],
+   [
+    "هل تكتب المحتوى أم التصميم فقط؟",
+    "أصمم حول النص الذي ترسله. ولو احتجت مساعدة في ترتيب الرسالة أو صياغة العنوان أقترح صياغة، لكن القرار النهائي في المحتوى لك."
+   ],
+   [
+    "هل تسلّم ملفات قابلة للتعديل؟",
+    "نعم، القوالب تُسلَّم بملفات مفتوحة لفريقك، مع شرح مختصر لكيفية تغيير النص والصورة."
+   ],
+   [
+    "هل تعمل مع فريق داخلي عندي؟",
+    "نعم، كثير من المشاريع تعمل بهذا الشكل: أبني النظام والقوالب، وفريقك ينتج النشر اليومي."
+   ],
+   [
+    "ما الفرق بين القوالب والحملة؟",
+    "القوالب نظام دائم للصفحة، والحملة دفعة مصممة حول مناسبة أو منتج بزمن محدد. غالباً تحتاج الاثنين."
+   ],
+   [
+    "هل تصمم للريلز والفيديو القصير؟",
+    "نعم، الأغلفة والنصوص داخل الفيديو تُصمم بنفس نظام الصفحة حتى لا تختلف عن البوستات."
    ]
   ],
   "faqEn": [
@@ -200,6 +336,26 @@
    [
     "How do you keep designs consistent?",
     "Fixed templates, a color guide and set typefaces, so the look holds even if the designer changes."
+   ],
+   [
+    "Do you write the content or only design?",
+    "I design around the copy you send. If you need help ordering the message or shaping the headline I will suggest wording, but the content decision stays yours."
+   ],
+   [
+    "Are the files editable?",
+    "Yes. Templates are delivered as open files for your team, with a short note on how to change the text and the image."
+   ],
+   [
+    "Can you work with my in-house team?",
+    "Yes. Many projects run that way: I build the system and the templates, and your team handles the daily posting."
+   ],
+   [
+    "What is the difference between templates and a campaign?",
+    "Templates are the page's permanent system; a campaign is a batch designed around an occasion or a product for a set period. Most brands need both."
+   ],
+   [
+    "Do you design for reels and short video?",
+    "Yes. Covers and on-screen type are designed inside the same system so they do not look foreign next to the posts."
    ]
   ]
  },
@@ -214,33 +370,45 @@
   "descEn": "Packaging and label design for food, herbal and care products, with 3D mockups that show the final result before printing.",
   "h1Ar": "عبوة تُرى على الرف وتُفهم في ثانيتين",
   "h1En": "A pack that stands out on the shelf and reads in two seconds",
-  "introAr": "العبوة هي الإعلان الأخير قبل قرار الشراء. أصمم الملصق والعلبة بتسلسل واضح للمعلومات: الاسم أولاً، ثم نوع المنتج، ثم الفائدة. أجرب التصميم على نموذج ثلاثي الأبعاد قبل الطباعة لأتأكد من القراءة على الأسطح المنحنية. مشروع إعادة تصميم منتجات الأعشاب والزيوت مثال على ذلك.",
-  "introEn": "The pack is the last ad before the buying decision. I design the label and box with a clear information order: name first, then product type, then benefit. I test the design on a 3D model before printing to check legibility on curved surfaces. The herbal and oil products redesign is an example.",
+  "introAr": "العبوة هي الإعلان الأخير قبل قرار الشراء. أصمم الملصق والعلبة بتسلسل واضح للمعلومات: الاسم أولاً، ثم نوع المنتج، ثم الفائدة. أجرب التصميم على نموذج ثلاثي الأبعاد قبل الطباعة لأتأكد من القراءة على الأسطح المنحنية. مشروع إعادة تصميم منتجات الأعشاب والزيوت مثال على ذلك. وأهتم بالتفاصيل التي تُنسى عادة: المساحة التي يغطيها الباركود، ونص المكونات، والتحذيرات، والهوامش التي تحتاجها المطبعة، حتى يخرج الملف جاهزاً ولا يعود من المطبعة بتعديل.",
+  "introEn": "The pack is the last ad before the buying decision. I design the label and box with a clear information order: name first, then product type, then benefit. I test the design on a 3D model before printing to check legibility on curved surfaces. The herbal and oil products redesign is an example. I also watch the details that usually get forgotten: the space the barcode takes, the ingredients text, the warnings and the bleed the printer needs, so the file leaves ready and does not come back from the press with a correction.",
   "includesAr": [
    "تصميم الملصق أو العلبة بمقاسات القالب",
    "نموذج ثلاثي الأبعاد للمراجعة",
    "نسخ بألوان أو نكهات متعددة",
    "ملف جاهز للطباعة مع الهوامش والقص",
-   "صور عرض للمتجر الإلكتروني"
+   "صور عرض للمتجر الإلكتروني",
+   "ترتيب معلومات المنتج والمكونات والباركود",
+   "نسخ بألوان أو نكهات متعددة من العبوة",
+   "صور عرض للمتجر الإلكتروني بعد الاعتماد",
+   "مراجعة الملف مع المطبعة قبل التشغيل"
   ],
   "includesEn": [
    "Label or box design to the die-line",
    "3D model for review",
    "Variants by color or flavor",
    "Print-ready file with bleed and cut lines",
-   "Display images for the online store"
+   "Display images for the online store",
+   "Product, ingredient and barcode information order",
+   "Variants of the pack in several colors or flavours",
+   "Store-ready product images after approval",
+   "A pre-press check of the file with your printer"
   ],
   "processAr": [
    "استلام المقاسات وقالب القص من المطبعة",
    "اتجاهان للتصميم على نموذج ثلاثي الأبعاد",
    "التعديل والاعتماد",
-   "تجهيز الملف للطباعة"
+   "تجهيز الملف للطباعة",
+   "مراجعة متطلبات المطبعة والمواد قبل التصميم",
+   "اختبار القراءة على أصغر مقاس ستُطبع عليه العبوة"
   ],
   "processEn": [
    "Get dimensions and the die-line from the printer",
    "Two design directions on a 3D model",
    "Revision and approval",
-   "Prepare the file for print"
+   "Prepare the file for print",
+   "Checking the printer's requirements and materials before design",
+   "A legibility test at the smallest size the pack will be printed"
   ],
   "faqAr": [
    [
@@ -254,6 +422,26 @@
    [
     "هل تصمم بالعربية والإنجليزية على العبوة؟",
     "نعم، مع مراعاة اتجاه القراءة وحجم الخط لكل لغة."
+   ],
+   [
+    "هل تجهز الملف للمطبعة؟",
+    "نعم، أسلّم ملفاً بالهوامش والقص والألوان المناسبة للطباعة، وأراجعه مع المطبعة إذا احتاج الأمر."
+   ],
+   [
+    "هل أرى العبوة قبل الطباعة؟",
+    "نعم، النموذج الثلاثي الأبعاد يعطيك صورة قريبة من النتيجة على الرف قبل دفع تكلفة الطباعة."
+   ],
+   [
+    "هل تصمم عبوات ثنائية اللغة؟",
+    "نعم، وثنائية اللغة على عبوة صغيرة تحتاج قرارات ترتيب دقيقة: أي نص يقود وأي نص يصغر. نتفق على ذلك مبكراً."
+   ],
+   [
+    "هل تصمم علبة أم ملصقاً فقط؟",
+    "حسب المنتج. بعض المنتجات تحتاج علبة كاملة، وبعضها ملصق على عبوة جاهزة، والفرق يؤثر في التصميم والتكلفة."
+   ],
+   [
+    "هل تساعدني في اختيار المادة أو التشطيب؟",
+    "أرشح الخيارات المناسبة للفئة السعرية، والقرار النهائي للمطبعة والمواد المتاحة عندك."
    ]
   ],
   "faqEn": [
@@ -268,6 +456,26 @@
    [
     "Do you design bilingual packs?",
     "Yes, with attention to reading direction and type size for each language."
+   ],
+   [
+    "Do you prepare print-ready files?",
+    "Yes. Files come with bleed, crop marks and the right color setup, and I review them with your printer if needed."
+   ],
+   [
+    "Can I see the pack before printing?",
+    "Yes. The 3D model gives you a close picture of the result on a shelf before you pay for a print run."
+   ],
+   [
+    "Do you design bilingual packs?",
+    "Yes, and two languages on a small pack need careful hierarchy decisions: which text leads and which shrinks. We settle that early."
+   ],
+   [
+    "Is it a full box or just a label?",
+    "It depends on the product. Some need a full carton, others a label on a stock container, and the difference changes both the design and the cost."
+   ],
+   [
+    "Can you help choose material or finish?",
+    "I recommend options that fit your price tier; the final call sits with your printer and the materials available to you."
    ]
   ]
  },
@@ -282,33 +490,45 @@
   "descEn": "Menu design for restaurants and cafés with clear structure and consistent identity, for print or mobile viewing. Example: Sultan Coffee Corner.",
   "h1Ar": "منيو يسهّل الاختيار ويرفع طلب الأصناف الأهم",
   "h1En": "A menu that makes choosing easy and lifts your key items",
-  "introAr": "المنيو الجيد يوجه العين إلى الأصناف التي تريد بيعها. أرتب الأقسام وأحدد التسلسل والمسافات وأبرز الأصناف المميزة دون ازدحام. أصمم النسخة المطبوعة ونسخة تناسب شاشة الموبايل وQR. مشروع سلطان كوفي كورنر يوضح أسلوبي: مساحات هادئة وخط واضح وهوية تظهر في كل صفحة.",
-  "introEn": "A good menu guides the eye to the items you want to sell. I organize sections, set hierarchy and spacing, and highlight signature items without clutter. I design a printed version and one that fits a phone screen and QR. Sultan Coffee Corner shows my approach: calm space, clear type and an identity on every page.",
+  "introAr": "المنيو الجيد يوجه العين إلى الأصناف التي تريد بيعها. أرتب الأقسام وأحدد التسلسل والمسافات وأبرز الأصناف المميزة دون ازدحام. أصمم النسخة المطبوعة ونسخة تناسب شاشة الموبايل وQR. مشروع سلطان كوفي كورنر يوضح أسلوبي: مساحات هادئة وخط واضح وهوية تظهر في كل صفحة. وأتعامل مع المنيو كأداة بيع: ترتيب الأقسام، وموضع الصنف الأعلى ربحاً، وحجم السعر مقارنة باسم الصنف، كلها قرارات تخدم الطلب لا الذوق وحده.",
+  "introEn": "A good menu guides the eye to the items you want to sell. I organize sections, set hierarchy and spacing, and highlight signature items without clutter. I design a printed version and one that fits a phone screen and QR. Sultan Coffee Corner shows my approach: calm space, clear type and an identity on every page. I treat the menu as a selling tool: section order, where the highest-margin item sits, and the size of the price against the name are decisions that serve the order, not taste alone.",
   "includesAr": [
    "تصميم صفحات المنيو بالمقاس المطلوب",
    "نسخة للموبايل ورمز QR",
    "تنسيق الأسعار والأقسام بالخط المناسب",
    "مراجعة الألوان للطباعة",
-   "ملفات قابلة للتحديث عند تغيير الأصناف"
+   "ملفات قابلة للتحديث عند تغيير الأصناف",
+   "ترتيب الأقسام وموضع الأصناف المميزة",
+   "نسخة قابلة للتحديث عند تغيير الأصناف أو الأسعار",
+   "مراجعة الألوان والتباين للطباعة والإضاءة داخل المكان",
+   "لافتات وأكواب وبطاقات تكمّل المنيو"
   ],
   "includesEn": [
    "Menu pages at your chosen size",
    "Mobile version and QR code",
    "Section and price layout in suitable type",
    "Color check for print",
-   "Editable files for when items change"
+   "Editable files for when items change",
+   "Section order and placement of signature items",
+   "An editable version for when items or prices change",
+   "A color and contrast check for print and for the room's lighting",
+   "Signs, cups and cards that match the menu"
   ],
   "processAr": [
    "استلام قائمة الأصناف وهوية المكان",
    "اقتراح التقسيم والتسلسل",
    "تصميم الصفحات ومراجعتها معك",
-   "تجهيز ملفات الطباعة والموبايل"
+   "تجهيز ملفات الطباعة والموبايل",
+   "مراجعة المنيو الحالي ومعرفة الأصناف التي تبيع فعلاً",
+   "تجربة التصميم على مقاس الموبايل قبل الطباعة"
   ],
   "processEn": [
    "Receive the item list and venue identity",
    "Propose structure and hierarchy",
    "Design pages and review with you",
-   "Prepare print and mobile files"
+   "Prepare print and mobile files",
+   "Reviewing the current menu and which items actually sell",
+   "Testing the design at phone size before printing"
   ],
   "faqAr": [
    [
@@ -322,6 +542,26 @@
    [
     "هل تصمم لافتات وبروشورات المكان؟",
     "نعم، ضمن نفس الهوية حتى يبدو المكان متسقاً."
+   ],
+   [
+    "هل أستطيع تعديل الأسعار بنفسي؟",
+    "نعم، أسلّم نسخة قابلة للتعديل مع شرح مختصر، وتقدر تغيّر السعر أو تضيف صنفاً دون كسر التصميم."
+   ],
+   [
+    "هل المنيو مناسب للمطبوع والموبايل؟",
+    "نعم، أصمم النسختين: مقاس مطبوع للطاولة أو الكاشير، ونسخة رأسية تُقرأ على شاشة الموبايل من رمز QR."
+   ],
+   [
+    "هل تصمم لافتات وبروشورات المكان؟",
+    "نعم، اللافتات والبطاقات والأكواب تُصمم بنفس الهوية حتى يبدو المكان متسقاً."
+   ],
+   [
+    "كم صفحة يحتاج المنيو؟",
+    "يعتمد على عدد الأصناف والأقسام. الأفضل غالباً منيو أقصر وأوضح من منيو طويل مزدحم، وأقترح التقسيم قبل التصميم."
+   ],
+   [
+    "هل تصمم منيو بالعربية والإنجليزية؟",
+    "نعم، والمنيو ثنائي اللغة يحتاج ترتيباً واضحاً: أي لغة تقود وأين توضع الثانية، حتى لا يصبح المكان مزدحماً."
    ]
   ],
   "faqEn": [
@@ -336,6 +576,26 @@
    [
     "Do you design signs and flyers too?",
     "Yes, in the same identity so the venue looks consistent."
+   ],
+   [
+    "Can I edit prices myself?",
+    "Yes. You get an editable version with a short guide, so you can change a price or add an item without breaking the design."
+   ],
+   [
+    "Does the menu work for print and mobile?",
+    "Both. I design a printed size for the table or the counter, and a vertical version that reads well on a phone from a QR code."
+   ],
+   [
+    "Do you design signs and flyers too?",
+    "Yes. Signs, cards and cups are designed in the same identity so the place feels consistent."
+   ],
+   [
+    "How many pages does a menu need?",
+    "It depends on the number of items and sections. A shorter, clearer menu usually beats a crowded one, and I suggest the split before designing."
+   ],
+   [
+    "Do you design bilingual menus?",
+    "Yes. A bilingual menu needs a clear hierarchy: which language leads and where the second sits, so the page does not become crowded."
    ]
   ]
  }
