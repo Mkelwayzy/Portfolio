@@ -32,7 +32,25 @@
   function fd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return String(s || ""); var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return String(s); } }
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
-  function copyBtn(text, label, done, cls) { var b = el("button", cls || "pc-cta", label); b.type = "button"; b.onclick = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); }); }; return b; }
+  /* A blocked clipboard used to fail silently: the button looked dead and the old clipboard
+     stayed in place, so a paste into the client's chat sent the previous quote. */
+  function copyBtn(text, label, done, cls) {
+    var b = el("button", cls || "pc-cta", label); b.type = "button";
+    b.onclick = function () {
+      var fin = function () { b.textContent = done; setTimeout(function () { b.textContent = label; }, 1500); };
+      var fallback = function () {
+        try {
+          var ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy"); ta.remove(); if (ok) fin();
+        } catch (e) {}
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(fin, fallback);
+      else fallback();
+    };
+    return b;
+  }
   /* ---------- bidi runs, the same rules the CV builder uses ---------- */
   var RR = /[\u0590-\u05FF\u0600-\u065F\u066A-\u06FF\u0700-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
   var LL = /[A-Za-z0-9\u00C0-\u024F\u0660-\u0669\u06F0-\u06F9]/;
@@ -454,9 +472,14 @@
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
+    var total = money(grand(o), o.u);
+    var subjOf = (o.p || o.c || o.f) + " - " + o.f;
+    var msg = (en
+      ? "Hi" + (o.c ? " " + o.c : "") + ",\n\nHere is the quote for " + (o.p || (o.i[0] && o.i[0][0]) || "") + " from " + o.f + ", total " + total + (o.x ? ", valid until " + fd(o.x) : "") + ".\nOpen it and approve it from here:\n"
+      : "أهلاً" + (o.c ? " " + o.c : "") + "،\n\nده عرض سعر " + (o.p || (o.i[0] && o.i[0][0]) || "") + " من " + o.f + " بإجمالي " + total + (o.x ? "، صالح حتى " + fd(o.x) : "") + ".\nافتحه ووافق عليه من هنا:\n") + url;
     box.appendChild(copyBtn(url, T.copy, T.copied));
-    box.appendChild(copyBtn((en ? "Quote from " : "عرض سعر من ") + o.f + (o.c ? (en ? " for " : " لـ ") + o.c : "") + "\n" + url, T.wamsg, T.copied));
-    var m = el("a", "pc-lnk", T.mail); m.href = "mailto:" + (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.ce) ? s.ce : "") + "?subject=" + encodeURIComponent(T.qt + " - " + o.f) + "&body=" + encodeURIComponent(url); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
+    box.appendChild(copyBtn(msg, T.wamsg, T.copied));
+    var m = el("a", "pc-lnk", T.mail); m.href = "mailto:" + (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.ce) ? s.ce : "") + "?subject=" + encodeURIComponent(T.qt + " - " + subjOf) + "&body=" + encodeURIComponent(msg); m.style.display = "inline-block"; m.style.marginTop = "10px"; box.appendChild(m);
     box.appendChild(el("p", "pc-pn", T.hint)); out.appendChild(box);
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
     if (window.BZP && BZP.sendData) {
