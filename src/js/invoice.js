@@ -199,7 +199,7 @@
      deadline, not a payment deadline, so it never lands in Pay by: the pay-by date is the
      client's payment date and only he knows it. The fee arrives as a visible draft line. */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
-    if (!rec || (rec.t !== "studio" && rec.t !== "bill")) return;
+    if (!rec || (rec.t !== "studio" && rec.t !== "bill" && rec.t !== "quote")) return;
     if (rec.c) S.client = String(rec.c).slice(0, 80);
     if (rec.p) S.project = String(rec.p).slice(0, 80);
     if (rec.u) S.cur = String(rec.u).slice(0, 8);
@@ -207,7 +207,15 @@
     if (rec.delivery) S.note = (en ? T.delivNote + ": " : T.delivNote + ": ") + (fd(rec.delivery) || String(rec.delivery).slice(0, 10));
     if (Number(rec.price) > 0) {
       S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);
-      draftNote = T.draft;
+      if (rec.t !== "quote") draftNote = T.draft;
+    }
+    /* a quote that was sent carries its own line items and its tax rate, so the invoice bills
+       the same work for the same money instead of a retyped fee and a guessed tax */
+    if (rec.t === "quote") {
+      if (Array.isArray(rec.items) && rec.items.length) {
+        S.items = rec.items.slice(0, 30).map(function (x) { return String(x[0]).slice(0, 80) + " \u2014 " + String(Math.round(Number(x[1]) * 100) / 100); }).join("\n");
+      }
+      S.rate = Number(rec.rate) > 0 ? String(rec.rate) : "";
     }
     var order = ["from", "client", "project", "no", "date", "due", "cur", "items", "rate", "note"];
     var ins = box.querySelectorAll("input, textarea");
