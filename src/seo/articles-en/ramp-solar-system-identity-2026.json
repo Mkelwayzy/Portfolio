@@ -1,0 +1,73 @@
+{
+ "title": "Ramp built its new identity in four weeks and left the logo alone",
+ "desc": "The fintech's in-house system, Solar System, fixes only the logo, the Lausanne typeface and a solar yellow, and lets everything else improvise.",
+ "kw": "Ramp Solar System, fintech branding, in-house identity, Lausanne typeface, Weltkern, Plex Mono",
+ "imgAlt": "Cover: a fixed yellow disc with orbiting type",
+ "cat": "Fintech identity",
+ "accent": "#e8b93f",
+ "lead": "Ramp, the fintech that sells AI-powered financial management, has a new visual identity called Solar System, developed entirely in-house in four weeks. Instead of a rulebook, the team built a system with three things it will not change and everything else open.",
+ "sections": [
+  {
+   "h": "What is fixed",
+   "p": [
+    "Foro3d reports that the system establishes the logo, the Lausanne typeface by Weltkern, and solar yellow as its immutable elements. Plex Mono comes in as a secondary typeface for figures and results, giving numbers a terminal feel that suits a product built on financial data.",
+    "The identity deliberately avoids glows and gradients, which is a statement in fintech, where AI products have spent three years signalling intelligence with luminous orbs and blurred light. Ramp's system instead reads as flat, typographic and fast.",
+    "The studio describes the brand as working like jazz: coherent but open to improvisation, a flexible, quick and iterative identity that can grow and adapt to any use rather than a rigid set of templates."
+   ]
+  },
+  {
+   "h": "Why in-house and why four weeks",
+   "p": [
+    "It's Nice That covered the same evolution under the line that Ramp's brand is more Blue Note than bank note, a comparison to the jazz record label's design history that matches the system's logic of a fixed frame with improvised content.",
+    "Building in-house in four weeks is a decision about control as much as speed. An external agency would have produced a broader brand book and a slower rollout; an internal team produced a working system it can extend every sprint, which is how software companies increasingly treat their brands.",
+    "Neither source gives the full component library, the motion behaviour or how the system is governed across product and marketing."
+   ]
+  },
+  {
+   "h": "Analysis: three fixed elements is a strong brief",
+   "p": [
+    "Analysis: most rebrands fail in year two because nobody can remember the rules. Reducing the invariants to a logo, a typeface and a colour is a governance decision disguised as a design one: anyone in the company can check whether they are on brand by asking three questions.",
+    "Analysis: the anti-glow position is the sharpest thing here. Financial AI branding has converged on gradients because they read as intelligence without saying anything, and a flat solar yellow is both harder to copy and more confident. It also photographs badly if the work is weak, which is a useful pressure on the team.",
+    "Analysis: the risk is coherence at scale. A jazz system depends on the taste of the people improvising, and a company that doubles in size will hire people who did not sit in the four-week room. The brand will be judged not on the launch, but on whether the hundredth landing page still looks like Ramp."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Solar System?",
+   "Ramp's new in-house visual identity, developed in four weeks."
+  ],
+  [
+   "What is fixed in the system?",
+   "The logo, the Lausanne typeface by Weltkern and solar yellow."
+  ],
+  [
+   "What is the secondary typeface?",
+   "Plex Mono, used for figures and results with a terminal feel."
+  ],
+  [
+   "What does it avoid?",
+   "Glows and gradients, which the brand rejects as a way to signal intelligence."
+  ],
+  [
+   "Who made it?",
+   "Ramp's own team, without an external agency."
+  ],
+  [
+   "Did the sources describe the logo change?",
+   "They describe the system and its fixed elements rather than a before-and-after of the mark."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Foro3d - Ramp unveils Solar System, its new in-house visual identity",
+   "u": "https://foro3d.com/en/2026/diciembre/ramp-presenta-solar-system-su-nueva-identidad-visual-creada-en-casa.html"
+  },
+  {
+   "t": "It's Nice That - Ramp's brand evolution is more Blue Note than bank note",
+   "u": "https://www.itsnicethat.com/articles/ramp-rebrand-graphic-design-sponsored-content-101226"
+  }
+ ],
+ "slug": "ramp-solar-system-identity-2026",
+ "words": 427
+}

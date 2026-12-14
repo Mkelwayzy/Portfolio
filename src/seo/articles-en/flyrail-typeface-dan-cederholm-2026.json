@@ -1,0 +1,77 @@
+{
+ "slug": "flyrail-typeface-dan-cederholm-2026",
+ "title": "Flyrail: a typeface that can spell a train",
+ "desc": "Dan Cederholm's new display face takes its lettering from vintage American Flyer model train cars, comes in five widths, and has alternate characters that draw an engine, a caboose and freight cars.",
+ "kw": "Flyrail typeface, Dan Cederholm, SimpleBits, display typeface, model train lettering",
+ "imgAlt": "Cover: heavy capital letters with a train-shaped ornament",
+ "cat": "Typography",
+ "accent": "#d9663f",
+ "lead": "Dan Cederholm has released a typeface called Flyrail, a heavy all-caps display face drawn from the hand-lettering found on vintage American Flyer model train cars. It ships in five widths, supports a wide set of languages with diacritics, and includes a set of alternate characters that let a line of type assemble itself into a train.",
+ "sections": [
+  {
+   "h": "What the typeface is",
+   "p": [
+    "Flyrail is an all-caps sans display family in five widths, according to the pre-release announcement on Cederholm's SimpleBits site. Five widths is a generous range for a display face: it lets a designer set a short word wide and loud, or fit a longer line without shrinking the type.",
+    "The language support is broader than most display faces offer, with diacritics for extended Latin. That matters for a face meant to be used on packaging, posters and shopfronts in markets outside the United States.",
+    "The alternates are the memorable part. Cederholm describes a 'type a train' feature, where alternate characters take the shapes of an engine, a caboose, passenger cars and freight cars, so a word can be built as a consist. It is a piece of playful engineering in the tradition of typefaces with pictorial alternates."
+   ]
+  },
+  {
+   "h": "Where the lettering comes from",
+   "p": [
+    "American Flyer was a model train maker, and the lettering on its cars and boxes was painted and printed for small surfaces: short words, tight spacing, heavy strokes that survive reproduction at a few millimetres.",
+    "Daring Fireball linked the release, which is how a typeface like this travels: not through a marketing campaign but through the people who notice type and pass it on. The Tanhow listing records the pre-release as well.",
+    "The pre-release went to members of Cederholm's Secret Club on 9 December. The sources do not state the retail price, the licence terms, or a general release date."
+   ]
+  },
+  {
+   "h": "Analysis: small-source type design is having a moment",
+   "p": [
+    "Analysis: Flyrail belongs to a category that has quietly grown: display faces drawn from a narrow, well-loved source by an independent designer rather than a foundry committee. The constraint is the point, because a source like model train lettering gives the designer a set of decisions to make instead of a blank page.",
+    "Analysis: the five widths are the practical bet. A single-width novelty face is bought, used once and forgotten; a family with widths can be used for a poster, a label and a sign by the same client, which is how independent typefaces earn a second and third licence.",
+    "Analysis: the train alternates will decide how the face is remembered. They are the kind of feature that makes a typeface shareable, and they also risk making it a novelty, used for one joke and dropped. The face has to work as plain capitals for the alternates to be a gift rather than a gimmick."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who made Flyrail?",
+   "Dan Cederholm, through his studio SimpleBits."
+  ],
+  [
+   "What kind of typeface is it?",
+   "A heavy all-caps sans display face."
+  ],
+  [
+   "What inspired it?",
+   "The hand-lettering on vintage American Flyer model train cars."
+  ],
+  [
+   "How many widths?",
+   "Five."
+  ],
+  [
+   "What are the train alternates?",
+   "Alternate characters shaped as an engine, a caboose, passenger cars and freight cars, so type can be set as a train."
+  ],
+  [
+   "How much does it cost?",
+   "The sources do not state a price or licence terms; the pre-release went to Secret Club members on 9 December."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "SimpleBits - Flyrail pre-release",
+   "u": "https://simplebits.com/n/flyrail-pre-release/"
+  },
+  {
+   "t": "Daring Fireball - Flyrail",
+   "u": "https://daringfireball.net/linked/2026/12/10/flyrail"
+  },
+  {
+   "t": "Tanhow - Flyrail release listing",
+   "u": "https://tanhow.com/news/f0cbe75a-b71d-4f86-8fbb-58583e4b3370"
+  }
+ ],
+ "words": 449
+}

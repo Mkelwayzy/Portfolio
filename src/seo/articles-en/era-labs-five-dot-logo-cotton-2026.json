@@ -1,0 +1,77 @@
+{
+ "title": "Era Labs gets a five-dot mark that moves with the fingers that touch it",
+ "desc": "Cotton designed the identity for the computing company around a hand print: five dots that spread and close with the hand, coloured from a fourth-generation iPod Shuffle.",
+ "kw": "Era Labs logo, Cotton design studio, five dot logo, tech brand identity, hand mark",
+ "imgAlt": "Cover: five dots arranged like fingertips",
+ "cat": "Brand identity",
+ "accent": "#5ac8b0",
+ "lead": "The design studio Cotton has built an identity for Era Labs around a simple idea: a handprint reduced to five dots. The dots sit where fingertips would land, and they spread and close the way a hand does, which makes the mark a small piece of interaction design as well as a logo.",
+ "sections": [
+  {
+   "h": "How the mark works",
+   "p": [
+    "Design Compass describes the system as five dots that move with the spread of a finger, so the logo has more than one state. That is unusual for a corporate identity and it is the whole point: a mark that can be posed reads as alive in a way a fixed geometric symbol cannot.",
+    "The colour is the second surprise. Abduzeedo reports the palette drawn from the fourth-generation iPod Shuffle, the small 2010 player that came in a set of bright anodised finishes. That is a deliberate reference to a specific moment in consumer electronics rather than to the usual technology blues.",
+    "Cotton's own project page shows the applications: the dots printed on a silver ring and on a pair of eyeglass frames, which is a test of whether a mark survives being scaled down to the width of a finger and wrapped around a curve."
+   ]
+  },
+  {
+   "h": "Why a hand for a computing company",
+   "p": [
+    "Era Labs works in computing infrastructure, a category where identities tend toward the abstract: nodes, grids, gradients, and the word 'scale' rendered as a diagram. A hand is the opposite choice, because it is the one part of the body everyone associates with touching a machine.",
+    "That gives the company something to say that its competitors cannot. Infrastructure is invisible by design, and brands in the category usually solve the invisibility problem with abstraction. A handprint solves it with a human reference, which is warmer and riskier: it invites the question of what the hand is doing.",
+    "The sources do not describe the typography, the motion behaviour in digital use, or the studio's own reasoning about the symbol beyond the form itself."
+   ]
+  },
+  {
+   "h": "Analysis: the constraint is the idea",
+   "p": [
+    "Analysis: the strength of the mark is that it has a rule. Five dots, one per finger, spread as the hand spreads. Rules like this make an identity easy to extend because every new application answers a question the rule already asks, and they make it hard to copy because the copy has to obey the same rule.",
+    "Analysis: the risk sits in reproduction. A mark made of five small dots depends on spacing and contrast, and it will be at its weakest on a favicon, an app icon or a low-resolution print job where the dots merge. The eyeglass frames are the right test, and the fact that the studio shows them suggests the mark survived.",
+    "Analysis: the iPod Shuffle reference is a bet on a shared memory. It dates the identity to a 2010 object on purpose, and it will read as nostalgia to one audience and as an arbitrary palette to another. That is a real trade, and it is the kind of decision that separates a studio identity from a template."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the identity?",
+   "Cotton, the design studio, for Era Labs."
+  ],
+  [
+   "What is the logo?",
+   "Five dots placed where fingertips would land, which spread and close with the hand."
+  ],
+  [
+   "Where does the colour come from?",
+   "The fourth-generation iPod Shuffle, the 2010 model sold in bright anodised finishes."
+  ],
+  [
+   "What applications are shown?",
+   "A silver ring and eyeglass frames, among others."
+  ],
+  [
+   "Why a hand?",
+   "It gives a computing infrastructure brand a human reference in a category that usually reaches for abstraction."
+  ],
+  [
+   "Did the sources describe the typography?",
+   "No, and they do not describe the motion behaviour in digital use."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Design Compass - Era Labs five-dot logo by Cotton",
+   "u": "https://designcompass.org/en/2026/12/14/era-labs-five-dot-logo-cotton-design/"
+  },
+  {
+   "t": "Abduzeedo - Era brand identity, five-dot hand mark by Cotton",
+   "u": "https://abduzeedo.com/era-brand-identity-five-dot-hand-mark-cotton"
+  },
+  {
+   "t": "Cotton - Era Labs case study",
+   "u": "https://cotton.design/work/era-labs"
+  }
+ ],
+ "slug": "era-labs-five-dot-logo-cotton-2026",
+ "words": 496
+}

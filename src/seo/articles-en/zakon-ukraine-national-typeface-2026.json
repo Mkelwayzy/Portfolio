@@ -1,0 +1,77 @@
+{
+ "title": "Ukraine gives its laws a typeface of their own",
+ "desc": "A national typeface called Zakon becomes mandatory for the official publication of Ukrainian laws, built on the legacy of Narbut, Krychevskyi and the Ukrainian typography school.",
+ "kw": "Zakon typeface, Ukraine national font, Ukrainian typography, Narbut, official typeface",
+ "imgAlt": "Cover: letterforms from a Cyrillic alphabet",
+ "cat": "Typography",
+ "accent": "#e8c15a",
+ "lead": "Ukraine has introduced a national typeface called Zakon, which will be mandatory for the official publication of the country's laws. The announcement was made on 13 December by Prime Minister Serhiy Koretskyi, and the rollout is phased.",
+ "sections": [
+  {
+   "h": "What was announced",
+   "p": [
+    "The Public reports that the typeface is now the required face for the official publication of legislation, and that its design draws on the legacy of Heorhii Narbut, Vasyl Krychevskyi and Vasyl Chebanik, three figures central to the Ukrainian graphic and typography tradition.",
+    "Ukranews and Kyiv24 describe the same decision, with the phase-in described as a gradual transition rather than a switch on a single date. Neither source publishes a specimen sheet in full, and none of them describes the letterforms in technical detail.",
+    "Narbut designed the banknotes and state graphics of the brief Ukrainian republic a century ago, and Krychevskyi worked across architecture, book design and the coat of arms. Naming them is a statement about lineage, not a decorative reference."
+   ]
+  },
+  {
+   "h": "Why a state would commission a typeface",
+   "p": [
+    "A country that publishes its laws in a face of its own is making a claim about legibility and about authorship at the same time. The legibility argument is straightforward: legal texts are read in poor conditions, often at small sizes on screens, and a face drawn for that job can beat a general-purpose one.",
+    "The authorship argument is cultural. Type design has been a quiet form of nation-building for two centuries, because a national alphabet carries the history of who printed what, in which language, under which rules. Ukraine's typographic school has a documented history, and a state face ties current legal publishing to it.",
+    "The sources do not report the cost, the designer or studio credited with the digital work, or whether the face will be released publicly for non-state use."
+   ]
+  },
+  {
+   "h": "Analysis: the hard part starts after the announcement",
+   "p": [
+    "Analysis: mandating a typeface is the easy half. The hard half is the migration, because every ministry, court and municipal office produces documents in its own templates, and a phased rollout means years in which both the old and the new face appear in official texts.",
+    "Analysis: the design test will be the numeral and the footnote. Legal publishing lives on article numbers, paragraph marks and dense references, and a face that is beautiful in a headline can fail at a 7-point citation. That is where a national typeface earns or loses its justification.",
+    "Analysis: naming Narbut is a claim about continuity that also sets a trap. A century-old graphic tradition is a strong foundation and an awkward model, because the conditions it was made for, letterpress and banknote engraving, are not the conditions of a statute database. The interesting question is how far the new face follows the legacy and where it deliberately departs from it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Zakon?",
+   "A Ukrainian national typeface, mandatory for the official publication of laws."
+  ],
+  [
+   "Who announced it?",
+   "Prime Minister Serhiy Koretskyi, on 13 December."
+  ],
+  [
+   "What is it based on?",
+   "The legacy of Heorhii Narbut, Vasyl Krychevskyi, Vasyl Chebanik and the Ukrainian typography school."
+  ],
+  [
+   "Is the change immediate?",
+   "No, the rollout is phased."
+  ],
+  [
+   "Who designed the digital face?",
+   "The sources do not name the designer or studio."
+  ],
+  [
+   "Will it be free to use?",
+   "The sources do not say whether it will be released publicly for non-state use."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Public - Ukrainian laws to be published in the national typeface Zakon",
+   "u": "https://thepublic.info/en/news/ukrainian-laws-will-be-officially-published-using-the-national-typeface-zakon-1797164942.html"
+  },
+  {
+   "t": "Ukranews - Ukraine introduces the national font Zakon",
+   "u": "https://ukranews.com/en/news/1193856-ukraine-is-introducing-the-national-font-zakon-which-is-mandatory-for-all-government-agencies"
+  },
+  {
+   "t": "Kyiv24 - Ukrainian laws to be published in Zakon typeface",
+   "u": "https://kyiv24.com/en/ukrainian-laws-to-be-published-in-zakon-typeface/"
+  }
+ ],
+ "slug": "zakon-ukraine-national-typeface-2026",
+ "words": 449
+}

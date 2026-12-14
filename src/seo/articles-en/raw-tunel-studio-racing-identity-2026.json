@@ -1,0 +1,77 @@
+{
+ "title": "A logotype drawn from racetrack layouts, for a Webflow agency called Tunnel",
+ "desc": "The studio .raw built Tunel Studio's identity from the brand's own name: a tunnel as shortcut, racing graphics as a language, and a green accent taken from the traffic light's go signal.",
+ "kw": ".raw studio, Tunel Studio branding, racetrack logotype, Webflow agency identity, neon green brand",
+ "imgAlt": "Cover: a racetrack curve beside a green accent line",
+ "cat": "Brand identity",
+ "accent": "#8ce05a",
+ "lead": "The Ljubljana studio .raw has designed the identity for Tunel Studio, a Webflow agency in Bosnia and Herzegovina. The starting point was the name: tunel is Bosnian for tunnel, and a tunnel is a shortcut through an obstacle, which is roughly the promise a performance-focused web agency makes.",
+ "sections": [
+  {
+   "h": "From the name to the system",
+   "p": [
+    "On its own case study, .raw explains the chain of reasoning. The tunnel suggested speed, optimisation and transformation, which led to the visual world of racing: precision, power, flow, and the road ahead. The custom logotype takes its structure from racetrack layouts, which is why the letterforms read as a circuit diagram at a glance.",
+    "The typographic system has three parts: a bold headline face with a technical feel, a clean geometric sans for reading, and a monospaced tertiary face for anything that should look measured. The foundation is dark mode, and the accent is a neon green borrowed from the go signal of a traffic light.",
+    "The brand values the studio was asked to carry were listed as high-end, efficient, serious, limitless and trustworthy. The Brand Identity's write-up quotes the agency's chief executive Nemanja Janjic saying that trust mattered most in the brief."
+   ]
+  },
+  {
+   "h": "Where the identity is applied",
+   "p": [
+    "The case study shows a business card, a keychain, a poster, a pitch deck, a car door and a photograph of a silver car carrying the line 'Award Winning Webflow Agency' in green. That last image is the clearest statement of intent: the identity is designed to sit on a vehicle, not only on a screen.",
+    "The studio describes the client as a Webflow Premium Partner and lists more than 85 projects. Tunel Studio's own site describes the company as an embedded growth partner for B2B and SaaS clients, and its Bosnian-language page calls itself the first Webflow Professional Partner agency in Bosnia and Herzegovina.",
+    "Neither source describes the identity's motion system or how it behaves inside the product interfaces the agency builds."
+   ]
+  },
+  {
+   "h": "Analysis: a name that does the work",
+   "p": [
+    "Analysis: this is a case where the name handed the studio a concept, and the discipline was in not overloading it. A tunnel and a racetrack are close enough to merge, and the design keeps them apart by using the tunnel as the idea and the track as the graphic language.",
+    "Analysis: the three-typeface system is the most practical decision in the project. A monospaced face signals measurement, which is what a performance agency sells, and it gives the identity somewhere to go when a page needs to show a number rather than a slogan.",
+    "Analysis: the green is a small risk taken well. Neon green on dark is a combination that has been fashionable in developer tooling for several years, so the identity will feel current now and may date faster than a quieter palette. The traffic-light justification gives it a reason, which is the difference between a trend and a choice."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the identity?",
+   "The studio .raw, based in Ljubljana and Paris."
+  ],
+  [
+   "Who is the client?",
+   "Tunel Studio, a Webflow agency in Bosnia and Herzegovina and a Webflow Premium Partner."
+  ],
+  [
+   "What inspired the logo?",
+   "The brand's name: tunel means tunnel in Bosnian, and the logotype is built from racetrack layouts."
+  ],
+  [
+   "Where does the green come from?",
+   "The go signal of a traffic light."
+  ],
+  [
+   "How many typefaces?",
+   "Three: a bold technical headline face, a geometric sans for reading and a monospaced face for technical detail."
+  ],
+  [
+   "Did the sources describe the motion system?",
+   "No, and they do not describe how the identity behaves inside product interfaces."
+  ]
+ ],
+ "sources": [
+  {
+   "t": ".raw - Tunel Studio case study",
+   "u": "https://www.rawlab.co/tunel-studio"
+  },
+  {
+   "t": "The Brand Identity - .raw's identity for Tunel Studio",
+   "u": "https://the-brandidentity.com/project/raws-identity-for-tunel-studio-is-inspired-by-racing-and-road-signage"
+  },
+  {
+   "t": "Tunel Studio - Webflow Professional Partner in Bosnia",
+   "u": "https://www.tunel.studio/ba"
+  }
+ ],
+ "slug": "raw-tunel-studio-racing-identity-2026",
+ "words": 468
+}
