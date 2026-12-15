@@ -1,0 +1,73 @@
+{
+ "title": "Production Type revives a 1950 French serif in 126 styles",
+ "desc": "Vendôme Nouveau redraws Vendôme, the text face Fonderie Olive made in 1950, from surviving printed specimens: three optical sizes, three widths and seven weights.",
+ "kw": "Vendôme Nouveau, Production Type, type revival, French serif, Fonderie Olive, typeface release",
+ "imgAlt": "Cover: leaning serif capitals in a specimen",
+ "cat": "Typography",
+ "accent": "#c9b48a",
+ "lead": "The Paris foundry Production Type has released Vendôme Nouveau, a 126-style revival of Vendôme, a French serif drawn in 1950. The foundry rebuilt it from surviving printed specimens rather than from original drawings, which is the harder and more honest way to bring a metal typeface back.",
+ "sections": [
+  {
+   "h": "What was Vendôme",
+   "p": [
+    "Vendôme was drawn by the sculptor and set designer François Ganeau under the art direction of Roger Excoffon at Fonderie Olive in Marseille. Olive had titling, advertising and display faces but no text typeface of its own, and the brief was to update the spiky French serif lettering used on signs and titles without letting it turn into a caricature.",
+    "The result was a face with a lean in the stems, serifs that end in abrupt points and thin strokes that waver. Olive advertised it with the line 'Le Vendôme vend', Vendôme sells, and it spread across book jackets, record sleeves, film posters and travel advertising.",
+    "Because metal type could only be cast so large, sign painters across France redrew Vendôme by hand for shopfronts, approximating its tilt and its plunging V. That afterlife is part of what the revival is recovering."
+   ]
+  },
+  {
+   "h": "How the new family is built",
+   "p": [
+    "Vendôme Nouveau comes in three optical sizes, Display, Text and Caption, each designed for type at a different scale. Each has three widths, Standard, Condensed and Compressed, and seven weights from ExtraLight to Black, all with matching italics, which is how the family reaches 126 styles.",
+    "The foundry lists Jean-Baptiste Levée as the designer, with a team of seven credited alongside him, and a release date of 12 November 2026. It covers more than 200 languages.",
+    "Production Type frames the project with the line 'Born in France. Raised eyebrows everywhere.', which is a fair summary of a face whose charm depends on things a type designer is trained to remove: the lean, the wobble, the pointed serifs."
+   ]
+  },
+  {
+   "h": "Analysis: optical sizes are the real work",
+   "p": [
+    "Analysis: the interesting decision is not the revival but the three optical sizes. A digital revival usually produces one family that is used at every size, and a face with this much personality suffers at both ends: too fragile at caption size, too blunt in a headline. Drawing separate Display, Text and Caption versions is expensive and it is the difference between a revival that gets used and one that gets admired.",
+    "Analysis: rebuilding from specimens rather than drawings changes what the typeface is. Original drawings would give a purer record of 1950 intent; specimens record what the printing actually looked like, including the degradation the founders designed against. The choice trades purity for evidence.",
+    "Analysis: 126 styles is also a commercial statement. An independent foundry in 2026 needs a family large enough to license repeatedly across a client's system, because single-style sales do not pay for a project of this size. The revival is a piece of design history and a product line at the same time, and the second is what makes the first possible."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Vendôme Nouveau?",
+   "A 126-style revival of Vendôme, a French serif from 1950, released by Production Type."
+  ],
+  [
+   "Who designed the original?",
+   "François Ganeau, under the art direction of Roger Excoffon at Fonderie Olive in Marseille."
+  ],
+  [
+   "What does the family contain?",
+   "Three optical sizes, three widths and seven weights with matching italics, covering more than 200 languages."
+  ],
+  [
+   "Who led the revival?",
+   "Jean-Baptiste Levée, with a team of seven credited on the project."
+  ],
+  [
+   "When was it released?",
+   "12 November 2026."
+  ],
+  [
+   "Why is it called Vendôme?",
+   "The original was promoted with the slogan 'Le Vendôme vend', Vendôme sells, and the name carried."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity - Production Type's Vendôme Nouveau revives a 1950 serif in 126 styles",
+   "u": "https://the-brandidentity.com/typeface/production-types-vendome-nouveau-revives-a-1950-serif-in-126-styles"
+  },
+  {
+   "t": "Production Type - Vendôme Nouveau",
+   "u": "https://productiontype.com/font/vendome-nouveau"
+  }
+ ],
+ "slug": "vendome-nouveau-production-type-revival-2026",
+ "words": 484
+}

@@ -1,0 +1,73 @@
+{
+ "title": "The brand identity brief is where most design projects quietly go wrong",
+ "desc": "What belongs in a brief before a brand identity project starts: the business problem, the audience, the real applications, the deliverables and the approver, plus the references that help.",
+ "kw": "brand identity brief, design brief template, how to brief a designer, brand project scope, design process",
+ "imgAlt": "Cover: a short document beside a pencil",
+ "cat": "Brand identity",
+ "accent": "#9fc48f",
+ "lead": "A brand identity project rarely fails in the design. It fails in the brief, months earlier, when a business asks for something that sounds clear and is not. The brief is the cheapest document in the project and the one that decides most of the outcome.",
+ "sections": [
+  {
+   "h": "Start with the problem, not the style",
+   "p": [
+    "A brief that says 'we want a modern identity that feels trustworthy' gives a designer almost nothing to work with, because a café, a manufacturer and a software company could all ask for exactly that and need three different answers.",
+    "Piar Medya's guide puts the useful inputs in a specific order: the business problem first, then the audience, the applications, the elements to keep, the deliverables, the timing and the person who approves. Style comes after, and it comes as references rather than adjectives.",
+    "The business problem is the part clients skip. 'Customers do not take us seriously next to bigger competitors' or 'our packaging looks cheap on the shelf' are problems a designer can solve. 'We need a refresh' is a mood."
+   ]
+  },
+  {
+   "h": "The parts people forget",
+   "p": [
+    "The applications list is where a project's real scope lives. If the identity will appear on a shopfront, a delivery van, a menu, an invoice and three social accounts, that is five very different tests, and a brief that lists none of them will produce a logo that only works on a laptop.",
+    "The approver is the second forgotten item. One named person who can say yes prevents the most expensive failure in design work: a project that is signed off by everyone and then reopened by someone who was never in the room.",
+    "The third is what to keep. Businesses often have one asset that carries real recognition, and a brief that does not say so invites a designer to remove it in the name of progress, which is how rebrands lose the only equity the brand had."
+   ]
+  },
+  {
+   "h": "Analysis: write down what you do not know",
+   "p": [
+    "Analysis: the most useful line in any brief is the list of open questions. A client who writes 'we do not know which of our three product lines should lead' has given the designer something to solve; a client who invents an answer to look decisive has moved the problem downstream, where it costs more.",
+    "Analysis: references need annotation. A folder of images says nothing on its own, and a designer will guess which quality you liked. One sentence per reference, on what to take and what to avoid, is worth more than twenty files.",
+    "Analysis: the brief is also a budget document, whether or not it mentions money. Every application listed, every language, every format and every approval round has a cost, and a brief that leaves them vague produces a quote that is either padded or wrong. Writing the scope down is how a client gets a price that means something."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should a brand identity brief contain?",
+   "The business problem, the audience, the applications, what to keep, the deliverables, the timing, the approver and annotated references."
+  ],
+  [
+   "How long should it be?",
+   "One to three pages. A longer document is usually a sign that the thinking is not finished."
+  ],
+  [
+   "Should it include visual references?",
+   "Yes, with a note on what to take from each one. Images without commentary get misread."
+  ],
+  [
+   "Who should write it?",
+   "The client writes the first version and resolves open questions with the designer, rather than prescribing the design."
+  ],
+  [
+   "Does the brief fix the price?",
+   "It fixes the scope, and scope is what the price is based on, so a vague brief produces a quote nobody can trust."
+  ],
+  [
+   "What if we do not know something?",
+   "Write it as an open question. That is more useful than an invented answer."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Piar Medya - How to write a brand identity design brief",
+   "u": "https://www.piarmedya.com/en/blog/how-to-write-a-brand-identity-design-brief"
+  },
+  {
+   "t": "Vertical Brands - Brand identity system: what it includes",
+   "u": "https://www.verticalbrands.co/blog/brand-identity-system"
+  }
+ ],
+ "slug": "brand-identity-brief-guide-2026",
+ "words": 461
+}

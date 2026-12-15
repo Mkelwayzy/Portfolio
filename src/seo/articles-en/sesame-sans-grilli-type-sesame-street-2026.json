@@ -1,0 +1,73 @@
+{
+ "title": "Sesame Street now has its own typeface, and the weights are named after Muppets",
+ "desc": "Grilli Type built Sesame Sans for Sesame Workshop: seven weights adapted from GT Standard, named from Elmo Light to Zoe Black, and not for sale to anyone else.",
+ "kw": "Sesame Sans, Grilli Type, Sesame Workshop, custom typeface, GT Standard, brand type",
+ "imgAlt": "Cover: seven letter strokes growing heavier",
+ "cat": "Typography",
+ "accent": "#e0a03f",
+ "lead": "Sesame Workshop has a typeface of its own. Grilli Type designed Sesame Sans, a custom family of seven weights adapted from its retail face GT Standard, and published the case study on 10 December. The weights carry Muppet names, from Elmo Light to Zoe Black.",
+ "sections": [
+  {
+   "h": "What the family is",
+   "p": [
+    "The seven weights are Light, Regular, Medium, Semibold, Bold, Heavy and Black. Grilli Type describes the result as a friendly but never childish family, which is the sentence that explains the whole project: a children's brand that also has to speak to parents, teachers and donors cannot use a display face that only works in a headline.",
+    "The lighter weights were drawn for reading, and the heavier ones carry the personality, which is how a type system serves two audiences without splitting into two typefaces. The case study also says the family was built to work across a much larger range of sizes than the previous system allowed.",
+    "One image in the launch post sets each weight on a sign beside a character's name, from Elmo Light to Ernie Black, which is the kind of detail that makes a corporate typeface travel further than its own press release."
+   ]
+  },
+  {
+   "h": "Why it is not for sale",
+   "p": [
+    "Sesame Sans is a commissioned brand typeface, not a retail one. FontAlternatives notes that it was built by modifying GT Standard, Grilli Type's own family, and that nobody outside Sesame Workshop can license it.",
+    "That is the standard arrangement for a brand of this size and it is worth understanding as a design decision rather than a commercial one. A custom face means the organisation controls every curve, can add characters and symbols as its needs change, and cannot be copied by a competitor who buys the same font.",
+    "Katie Dominguez, senior director of branded content at Sesame Workshop, framed the typeface in the case study as a storytelling tool that carries the mission into homes, classrooms and screens, rather than as a design element."
+   ]
+  },
+  {
+   "h": "Analysis: the hard part is the thin weights",
+   "p": [
+    "Analysis: the design problem here is not the expressive end. Anyone can draw a friendly heavy weight. The difficulty is making Light and Regular read well on a phone screen at small sizes for a five-year-old and a fifty-year-old at once, and that is where a custom commission earns its cost.",
+    "Analysis: adapting an existing retail family instead of drawing from zero is the pragmatic choice, and it is more common than the industry admits. It shortens the project, inherits tested spacing, and lets the foundry spend its time on the parts that need to be new. The trade is that the result carries the skeleton of a face the world already knows.",
+    "Analysis: the character names are not decoration. A type system used by hundreds of licensees and regional offices needs a vocabulary that anyone can remember and say out loud in a meeting, and 'Elmo Light' does that better than 'Weight 300'. It is the same reason design systems name tokens instead of numbering them."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who made Sesame Sans?",
+   "Grilli Type, for Sesame Workshop, the organisation behind Sesame Street."
+  ],
+  [
+   "How many weights?",
+   "Seven: Light, Regular, Medium, Semibold, Bold, Heavy and Black."
+  ],
+  [
+   "Can I license it?",
+   "No. It is a custom brand typeface, adapted from Grilli Type's GT Standard, and it is not for sale."
+  ],
+  [
+   "Why are the weights named after characters?",
+   "They run from Elmo Light to Zoe Black, which gives everyone using the system a name they can remember and say."
+  ],
+  [
+   "What was it designed for?",
+   "Reading at small sizes for children and adults, and working across a much wider range of sizes than the previous system."
+  ],
+  [
+   "When was it announced?",
+   "The case study was published on 10 December 2026."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Grilli Type - Sesame Workshop case study",
+   "u": "https://www.grillitype.com/case-study/sesame-street-sesame-workshop"
+  },
+  {
+   "t": "FontAlternatives - Sesame Sans, and five free alternatives",
+   "u": "https://fontalternatives.com/blog/sesame-sans-font/"
+  }
+ ],
+ "slug": "sesame-sans-grilli-type-sesame-street-2026",
+ "words": 485
+}

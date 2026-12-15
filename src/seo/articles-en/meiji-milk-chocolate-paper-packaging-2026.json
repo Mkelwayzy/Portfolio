@@ -1,0 +1,73 @@
+{
+ "title": "After a century in foil, Meiji wraps its milk chocolate in paper",
+ "desc": "Meiji will sell a limited run of its flagship Meiji Milk Chocolate bar in paper instead of aluminium foil, the first packaging switch of its kind in the product's 100-year history.",
+ "kw": "Meiji paper packaging, Meiji Milk Chocolate, packaging design, material change, Japan confectionery",
+ "imgAlt": "Cover: a chocolate bar in a paper wrap",
+ "cat": "Packaging",
+ "accent": "#b8623f",
+ "lead": "Meiji will release a limited quantity of its flagship Meiji Milk Chocolate bars wrapped in paper instead of aluminium foil, according to Kyodo News. The company describes it as the first such switch in the product's 100-year history.",
+ "sections": [
+  {
+   "h": "What is changing",
+   "p": [
+    "The change is to the direct wrap, the layer that touches the chocolate, not to the outer box. A paper release from the company describes the work as paper-based direct wrapping for the milk chocolate bar, sold as a limited run.",
+    "The reason given is supply. Meiji says the move reduces its reliance on overseas materials at a time of concern about supply chains. That is a materials decision first and a design decision second, which is the reverse of how packaging changes are usually announced.",
+    "The bar itself is not changing. This is a wrap substitution on a product that has been sold in the same format for a century, which is why the company is testing it in limited quantity rather than switching the line."
+   ]
+  },
+  {
+   "h": "Why the direct wrap is the hard part",
+   "p": [
+    "An outer box is a design problem: it can be redrawn, reprinted and swapped without touching the product. The direct wrap is a barrier problem. Aluminium foil keeps oxygen, moisture and light away from chocolate, and chocolate is sensitive to all three, including the fats that bloom white on the surface when a bar is stored badly.",
+    "Paper can do that job only with coatings, laminates or a different structure, and every one of those choices affects how the wrapper runs on a high-speed packing line. That is why a century-old product changing its inner wrap is a bigger engineering event than a new look on the shelf.",
+    "The coverage does not describe the barrier structure, the coating, or how the paper is being tested for shelf life, which are the questions a packaging engineer would ask first."
+   ]
+  },
+  {
+   "h": "Analysis: this is what sustainable packaging actually looks like",
+   "p": [
+    "Analysis: most packaging sustainability announcements are about visible materials, because that is what shoppers see and what marketing can photograph. The change that matters environmentally is usually hidden: the barrier layer, the laminate, the weight of the film. Meiji is changing the hidden layer, and doing it quietly in a limited run.",
+    "Analysis: the limited run is the honest part. A barrier change on a chocolate bar has to be proven over months of storage and shipping before it can go across a whole line, and a company that switched everything at once would be taking a risk with its flagship product's quality. Testing in public is slower and more credible.",
+    "Analysis: the design consequence is subtle. If paper becomes the direct wrap, the print quality on the inner surface, the fold behaviour and the way the bar looks when a shopper opens it all change, and that is a brand experience question disguised as a materials one. The bar people have opened for decades is about to feel different in the hand."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Meiji changing?",
+   "The direct wrap on its flagship Meiji Milk Chocolate bar, from aluminium foil to paper, in a limited release."
+  ],
+  [
+   "Is this the first time?",
+   "Meiji describes it as the first such switch in the product's 100-year history."
+  ],
+  [
+   "Why now?",
+   "The company says it reduces reliance on overseas materials amid supply concerns."
+  ],
+  [
+   "Is the chocolate changing?",
+   "No, the bar stays the same; only the wrap changes."
+  ],
+  [
+   "Is the whole line switching?",
+   "No, it is a limited quantity, which is how a barrier change is normally tested."
+  ],
+  [
+   "Did the coverage describe the paper's barrier structure?",
+   "No, and it does not describe shelf-life testing either."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Kyodo News - Meiji to trial paper packaging for chocolate bars for 1st time",
+   "u": "https://english.kyodonews.net/articles/-/93879"
+  },
+  {
+   "t": "PR Cast - Meiji develops paper-based direct wrapping for its milk chocolate bar",
+   "u": "https://pr-cast.jp/en/releases/7032"
+  }
+ ],
+ "slug": "meiji-milk-chocolate-paper-packaging-2026",
+ "words": 476
+}

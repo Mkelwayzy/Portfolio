@@ -1,0 +1,77 @@
+{
+ "title": "A logo is not a brand identity, and the difference shows up in the invoice",
+ "desc": "A plain guide to what a logo does, what a visual identity adds, and how to tell which one you actually need, with the questions to ask before commissioning either.",
+ "kw": "logo vs visual identity, brand identity guide, what is a logo, design system, brand guidelines",
+ "imgAlt": "Cover: a single mark beside a grid of applications",
+ "cat": "Brand identity",
+ "accent": "#8fb3d9",
+ "lead": "Most businesses that commission design think they are buying a logo, and most of the disappointment afterwards comes from that word. A logo identifies; a visual identity makes the identification repeatable across everything the business touches. The gap between the two is where most of the work, and most of the cost, actually lives.",
+ "sections": [
+  {
+   "h": "What a logo does",
+   "p": [
+    "A logo is a single mark whose job is recognition. It has to be reproducible at a favicon and on a sign, it has to survive being printed in one colour, and it has to be distinctive enough that a customer recognises it before reading the name.",
+    "That is a narrow job, and it is worth respecting. A mark that tries to explain the business, carry a tagline, show the product and signal the price will usually do none of those things well at 16 pixels.",
+    "Bare Creative puts the point simply: a logo is a single visual mark, and identity is the system of colour, type, imagery and tone that shapes how people perceive the brand."
+   ]
+  },
+  {
+   "h": "What a visual identity adds",
+   "p": [
+    "A visual identity is the set of decisions that lets someone else produce work that still looks like you: the palette and how it is used, the typefaces and their scale, the layout grid, the photographic treatment, the icons, and the rules that say what not to do.",
+    "BroHouse describes the failure this prevents: a business changes the logo, receives a polished file, and the brand still feels incoherent because every channel looks different. The logo was never able to fix that, because the problem belonged to the system.",
+    "The practical test is simple. If a new person joins your team and has to make a post, a quotation and a sign without asking you, do they have enough rules to do it? If not, you own a logo, not an identity."
+   ]
+  },
+  {
+   "h": "Analysis: how to tell which one you need",
+   "p": [
+    "Analysis: start from the applications, not from the mark. List every place the brand appears in the next twelve months, including the boring ones: invoices, delivery labels, a WhatsApp profile picture, a banner at an exhibition. If the list is long and produced by more than one person, you need a system, and the logo is one deliverable inside it.",
+    "Analysis: the second test is whether the business can describe itself in decisions rather than adjectives. A brief that says 'modern and trustworthy' gives a designer nothing, because a café, a factory and a software company could all ask for it. The useful inputs are who the customer is, where they meet the brand and which current material causes a problem.",
+    "Analysis: the third test is time. A logo can be drawn in a week; an identity that holds across print, screen and signage usually cannot, because the decisions have to be tested on real surfaces. A quote that treats them as the same job is either underpricing the system or overpricing the mark."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the difference in one sentence?",
+   "A logo identifies the business; a visual identity is the system that makes that identification consistent everywhere."
+  ],
+  [
+   "Do I need both?",
+   "If more than one person produces material for the brand, yes. A single-owner business with one channel can live with a mark for a while."
+  ],
+  [
+   "Is a brand guideline the same as an identity?",
+   "The guideline is the document that records the identity. The identity is the set of decisions; the document is how they travel."
+  ],
+  [
+   "How do I know if my identity is failing?",
+   "Material from different channels does not look related, or new work requires you to explain the brand each time."
+  ],
+  [
+   "What should a brief contain?",
+   "The business problem, the audience, the applications, what to keep, the deliverables, the approver and honest references."
+  ],
+  [
+   "Does a bigger identity cost more?",
+   "Usually, because more surfaces have to be tested and documented. That is the part clients underestimate."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Bare Creative - Logo design vs visual identity",
+   "u": "https://www.barecreative.co.uk/blog/news/logo-design-vs-visual-identity-clear-differences-strategic-roles-and-practical-guidance/"
+  },
+  {
+   "t": "BroHouse - Logo vs visual identity: the difference most brands ignore",
+   "u": "https://brohouse.com/blog/branding-logo-vs-visual-identity/"
+  },
+  {
+   "t": "Vertical Brands - Brand identity system: what it includes",
+   "u": "https://www.verticalbrands.co/blog/brand-identity-system"
+  }
+ ],
+ "slug": "logo-vs-visual-identity-guide-2026",
+ "words": 477
+}
