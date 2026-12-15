@@ -16,7 +16,7 @@
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
     confirmImport: "Restore replaces everything on this device. Continue?",
     needClient: "Add a client first, then add projects to it.", needTitle: "Give the project a title.",
-    attnLate: "days past the due date", attnDelivered: "delivered, not paid yet", attnNoPrice: "no price set yet",
+    attnTail: "past the due date", attnDelivered: "delivered, not paid yet", attnNoPrice: "no price set yet",
     attnLead: "still a lead after", attnQuote: "quoted, no answer for",
     allGood: "All clear", resume: "Continue where you left off", reminder: "Copy a reminder",
     reminderCopied: "Reminder copied", priceLow: "below what you usually charge for this type", priceHigh: "above your usual range for this type", priceOk: "inside your usual range for this type",
@@ -38,7 +38,7 @@
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
     confirmImport: "الاستعادة تستبدل كل شيء على هذا الجهاز. نكمل؟",
     needClient: "أضف عميلاً أولاً، ثم أضف له المشاريع.", needTitle: "اكتب اسم المشروع.",
-    attnLate: "يوماً بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnNoPrice: "بلا سعر محدد",
+    attnTail: "بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnNoPrice: "بلا سعر محدد",
     attnLead: "ما زال عميلاً محتملاً منذ", attnQuote: "عرض سعر بلا رد منذ",
     allGood: "كله تمام", resume: "أكمل من حيث توقفت", reminder: "انسخ تذكيراً",
     reminderCopied: "تم نسخ التذكير", priceLow: "أقل من سعرك المعتاد لهذا النوع", priceHigh: "أعلى من نطاقك المعتاد لهذا النوع", priceOk: "داخل نطاقك المعتاد لهذا النوع",
@@ -70,6 +70,7 @@
     if (typeof x.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.due)) o.due = x.due;
     o.status = (typeof x.status === "string" && FLOW.indexOf(x.status) >= 0) ? x.status : "lead";
     o.at = typeof x.at === "number" && isFinite(x.at) ? x.at : Date.now();
+    if (typeof x.qat === "number" && isFinite(x.qat)) o.qat = x.qat;
     return o;
   }
   function load() {
@@ -157,13 +158,16 @@
       var d = pd(p.due);
       if (p.status !== "paid" && d) {
         var late = daysFrom(d, t);
-        if (late > 0) add(p, 2, late + " " + T.attnLate, "late", late);
+        if (late > 0) add(p, 2, days(late) + " " + T.attnTail, "late", late);
       }
       if (p.status === "delivered") add(p, 1, T.attnDelivered, "unpaid", 0);
       if (p.status !== "lead" && p.status !== "paid" && !p.price) add(p, 1, T.attnNoPrice, "noprice", 0);
       var age = p.at ? Math.floor((Date.now() - p.at) / 86400000) : -1;
       if (p.status === "lead" && age >= 7) add(p, 0, T.attnLead + " " + days(age), "lead", age);
-      if (p.status === "quoted" && age >= 5) add(p, 0, T.attnQuote + " " + days(age), "quote", age);
+      // A quote is only as old as the day he marked it sent. Falling back to the row date would tell a
+      // client "the quote I sent 6 days ago" when he sent it yesterday.
+      var qAge = p.qat ? Math.floor((Date.now() - p.qat) / 86400000) : age;
+      if (p.status === "quoted" && qAge >= 5) add(p, 0, T.attnQuote + " " + days(qAge), "quote", qAge);
     });
     // one row per project, every reason on it, so nothing looks counted twice
     return order.map(function (k) { var it = map[k]; it.why = it.reasons.join(" · "); return it; })
@@ -191,14 +195,14 @@
     var c = clientOf(p.cid), who = (c && c.n) || (c && c.co) || (en ? "there" : "أستاذ/ة");
     var money = p.price ? num(p.price) + " " + curOf(p) : "";
     if (en) {
-      if (kind === "late") return "Hi " + who + ",\n\nA quick note about " + p.title + (money ? " (" + money + ")" : "") + ". It was due " + fd(p.due) + ", " + n + " days ago. Could you let me know where it stands?\n\nThanks,\nMostafa";
+      if (kind === "late") return "Hi " + who + ",\n\nA quick update on " + p.title + ": it was due " + fd(p.due) + " and I am " + days(n) + " behind. I will send you the new delivery date as soon as it is set.\n\nSorry for the delay,\nMostafa";
       if (kind === "unpaid") return "Hi " + who + ",\n\n" + p.title + " was delivered" + (money ? " and the invoice is " + money : "") + ". Could you confirm the payment date?\n\nThanks,\nMostafa";
-      if (kind === "quote") return "Hi " + who + ",\n\nJust following up on the quote for " + p.title + (money ? " (" + money + ")" : "") + " that I sent " + n + " days ago. Happy to adjust the scope if something does not fit.\n\nThanks,\nMostafa";
+      if (kind === "quote") return "Hi " + who + ",\n\nJust following up on the quote for " + p.title + (money ? " (" + money + ")" : "") + (p.qat ? " that I sent " + days(n) + " ago" : "") + ". Happy to adjust the scope if something does not fit.\n\nThanks,\nMostafa";
       return "Hi " + who + ",\n\nChecking in about " + p.title + ". Is it still something you would like to do?\n\nThanks,\nMostafa";
     }
-    if (kind === "late") return "السلام عليكم " + who + "،\n\nبخصوص " + p.title + (money ? " (" + money + ")" : "") + ": كان المفروض التسليم " + fd(p.due) + "، وده " + days(n) + " فاتوا. ممكن أعرف الوضع؟\n\nشكراً،\nمصطفى";
+    if (kind === "late") return "السلام عليكم " + who + "،\n\nتحديث سريع بخصوص " + p.title + ": كان المفروض التسليم " + fd(p.due) + " وأنا متأخر " + days(n) + ". هبعتلك ميعاد التسليم الجديد أول ما يثبت.\n\nمعلش على التأخير،\nمصطفى";
     if (kind === "unpaid") return "السلام عليكم " + who + "،\n\n" + p.title + " اتسلّم" + (money ? " والفاتورة " + money : "") + ". ممكن تأكيد ميعاد الدفع؟\n\nشكراً،\nمصطفى";
-    if (kind === "quote") return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص عرض سعر " + p.title + (money ? " (" + money + ")" : "") + " اللي بعته قبل " + days(n) + ". لو النطاق مش مناسب أقدر أعدله.\n\nشكراً،\nمصطفى";
+    if (kind === "quote") return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص عرض سعر " + p.title + (money ? " (" + money + ")" : "") + (p.qat ? " اللي بعته قبل " + days(n) : "") + ". لو النطاق مش مناسب أقدر أعدله.\n\nشكراً،\nمصطفى";
     return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص " + p.title + ". لسه الموضوع ماشي؟\n\nشكراً،\nمصطفى";
   }
   function copyText(txt, btn, ok) {
@@ -320,7 +324,7 @@
           var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
           if (ix >= 0 && ix < FLOW.length - 1) {
             var nx = el("button", "pc-mini", T.next); nx.type = "button";
-            nx.onclick = function () { p.status = FLOW[ix + 1]; save(); render(); };
+            nx.onclick = function () { p.status = FLOW[ix + 1]; if (p.status === "quoted" && !p.qat) p.qat = Date.now(); save(); render(); };
             acts.appendChild(nx);
           }
           var qp = el("button", "pc-mini", T.quote); qp.type = "button";
@@ -456,9 +460,13 @@
       if (price !== "" && (!isFinite(price) || price < 0)) price = "";
       if (p) {
         p.cid = state.cid; p.title = state.title.trim(); p.type = state.type; p.price = price;
-        p.cur = (state.cur || "").trim(); p.due = state.due; p.status = state.status;
+        p.cur = (state.cur || "").trim(); p.due = state.due;
+        if (state.status === "quoted" && p.status !== "quoted" && !p.qat) p.qat = Date.now();
+        p.status = state.status;
       } else {
-        ST.projects.unshift({ id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, at: Date.now() });
+        var np = { id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, at: Date.now() };
+        if (state.status === "quoted") np.qat = Date.now();
+        ST.projects.unshift(np);
       }
       ST.last = p ? p.id : ST.projects[0].id;
       save(); showProjectForm = false; editing = null; render();
