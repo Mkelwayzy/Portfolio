@@ -3,12 +3,12 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied", fromSaved: "Start from a saved quote",
-    days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there", sent: "Mark as sent", logged: "Logged", logH: "Quotes you have chased", logNone: "Nothing recorded yet. Copy a message and mark it as sent, and the quote appears here.", logNote: "Saved on this device only. No account, nothing is sent.", due: "ready for the next message", del: "Delete"
+    days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], linkLbl: "Quote link (optional)", linkLine: "If it is easier, here it is again:", tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there", sent: "Mark as sent", logged: "Logged", logH: "Quotes you have chased", logNone: "Nothing recorded yet. Copy a message and mark it as sent, and the quote appears here.", logNote: "Saved on this device only. No account, nothing is sent.", due: "ready for the next message", del: "Delete"
   } : {
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
-    days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: "", sent: "سجّل إنك بعتّها", logged: "تم التسجيل", logH: "عروض تابعت فيها", logNone: "مفيش حاجة متسجلة. انسخ رسالة وسجّل إنك بعتّها، وهتلاقي العرض هنا.", logNote: "محفوظ على الجهاز ده فقط. بلا حساب، ومفيش أي إرسال.", due: "جاهز للرسالة الجاية", del: "حذف"
+    days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], linkLbl: "رابط عرض السعر (اختياري)", linkLine: "لو حبيت تفتحه تاني:", tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: "", sent: "سجّل إنك بعتّها", logged: "تم التسجيل", logH: "عروض تابعت فيها", logNone: "مفيش حاجة متسجلة. انسخ رسالة وسجّل إنك بعتّها، وهتلاقي العرض هنا.", logNote: "محفوظ على الجهاز ده فقط. بلا حساب، ومفيش أي إرسال.", due: "جاهز للرسالة الجاية", del: "حذف"
   };
-  var S = { client: "", me: "", project: "", price: "", cur: "SAR", tone: 0, qd: "", qx: "" };
+  var S = { client: "", me: "", project: "", price: "", cur: "SAR", tone: 0, qd: "", qx: "", link: "" };
   /* The tool used to leave no trace of what was chased. Each message he sends can be logged here,
      with the quote it belongs to, so the next nudge knows what already went out and when. */
   var LKEY = "mk_fu_log_v1", LOG = [];
@@ -27,13 +27,15 @@
     var enQx = qx ? (qxPast ? " The quote's validity ended on " + qx + ", so I'd need to check the price again." : " The price holds until " + qx + ".") : "";
     var arQx = qx ? (qxPast ? " انتهت صلاحية العرض في " + qx + "، فسأحتاج لمراجعة السعر." : " السعر ساري حتى " + qx + ".") : "";
     var pj = p || T.sample, F = S.tone === 1, sign = me ? "\n" + me : "";
+    /* A follow-up that does not carry the link again makes the client go hunting for the first message. */
+    var lk = String(S.link || "").trim(), linkLine = lk ? "\n\n" + T.linkLine + " " + lk : "";
     if (en) {
       var hi = F ? "Hi " + (c || "there") + "," : "Dear " + (c || "Sir/Madam") + ",", q = money ? " (" + money + ")" : "";
       return [
-        hi + "\n\nI hope you're doing well. I wanted to follow up on the quote I sent" + enQd + " for " + pj + q + ". Did you get a chance to look at it? I'm happy to answer any question." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
-        hi + "\n\nJust a gentle reminder about the quote for " + pj + q + ". If something needs adjusting, such as scope, timing or budget, tell me and I'll see what I can do. If it's easier, we can talk for 10 minutes." + enQx + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
-        hi + "\n\nI'm checking in one more time on " + pj + q + ". I'm planning my schedule for the coming weeks and want to know if I should keep a slot for you. A quick yes, no or not now helps a lot." + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
-        hi + "\n\nI haven't heard back, so I'll assume the timing isn't right for " + pj + " and I'll close the quote for now. If things change, message me anytime and we'll pick it up. Wishing you all the best with it." + (F ? "\n\nTake care!" : "\n\nKind regards,") + sign
+        hi + "\n\nI hope you're doing well. I wanted to follow up on the quote I sent" + enQd + " for " + pj + q + ". Did you get a chance to look at it? I'm happy to answer any question." + linkLine + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nJust a gentle reminder about the quote for " + pj + q + ". If something needs adjusting, such as scope, timing or budget, tell me and I'll see what I can do. If it's easier, we can talk for 10 minutes." + enQx + linkLine + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nI'm checking in one more time on " + pj + q + ". I'm planning my schedule for the coming weeks and want to know if I should keep a slot for you. A quick yes, no or not now helps a lot." + linkLine + (F ? "\n\nThanks!" : "\n\nBest regards,") + sign,
+        hi + "\n\nI haven't heard back, so I'll assume the timing isn't right for " + pj + " and I'll close the quote for now. If things change, message me anytime and we'll pick it up. Wishing you all the best with it." + linkLine + (F ? "\n\nTake care!" : "\n\nKind regards,") + sign
       ];
     }
     var q2 = money ? " (" + money + ")" : "", sign2 = me ? "\n" + me : "";
@@ -41,19 +43,19 @@
       /* Friendly: Egyptian colloquial, the way he actually writes to a client he knows. */
       var h2 = ("أهلاً " + (c || "") + "،").replace(/\s+،/, "،"), end = "\n\nتسلم!";
       return [
-        h2 + "\n\nأتمنى تكون بخير. حبيت أتابع معاك بخصوص عرض السعر اللي بعتهولك" + arQd + " عن " + pj + q2 + ". هل قدرت تشوفه؟ وأنا جاهز لأي سؤال." + end + sign2,
-        h2 + "\n\nتذكير بسيط بعرض سعر " + pj + q2 + ". لو في أي حاجة محتاجة تتعدل، زي النطاق أو الموعد أو الميزانية، قولّي وأشوف إيه الممكن. ولو أسهل نتكلم عشر دقايق، أنا موجود." + arQx + end + sign2,
-        h2 + "\n\nباطمّن عليك مرة أخيرة بخصوص " + pj + q2 + ". بنظّم جدولي للأسابيع الجاية وعايز أعرف لو أحجز لك مكان. كلمة سريعة، آه أو لأ أو مش دلوقتي، هتفيدني جداً." + end + sign2,
-        h2 + "\n\nلسه ماوصلنيش رد، فهفترض إن التوقيت مش مناسب بخصوص " + pj + " وهقفل العرض مؤقتاً. لو الظروف اتغيرت كلمني في أي وقت ونكمل من عند ما وقفنا. بتمنالك التوفيق." + "\n\nتسلم!" + sign2
+        h2 + "\n\nأتمنى تكون بخير. حبيت أتابع معاك بخصوص عرض السعر اللي بعتهولك" + arQd + " عن " + pj + q2 + ". هل قدرت تشوفه؟ وأنا جاهز لأي سؤال." + linkLine + end + sign2,
+        h2 + "\n\nتذكير بسيط بعرض سعر " + pj + q2 + ". لو في أي حاجة محتاجة تتعدل، زي النطاق أو الموعد أو الميزانية، قولّي وأشوف إيه الممكن. ولو أسهل نتكلم عشر دقايق، أنا موجود." + arQx + linkLine + end + sign2,
+        h2 + "\n\nباطمّن عليك مرة أخيرة بخصوص " + pj + q2 + ". بنظّم جدولي للأسابيع الجاية وعايز أعرف لو أحجز لك مكان. كلمة سريعة، آه أو لأ أو مش دلوقتي، هتفيدني جداً." + linkLine + end + sign2,
+        h2 + "\n\nلسه ماوصلنيش رد، فهفترض إن التوقيت مش مناسب بخصوص " + pj + " وهقفل العرض مؤقتاً. لو الظروف اتغيرت كلمني في أي وقت ونكمل من عند ما وقفنا. بتمنالك التوفيق." + linkLine + "\n\nتسلم!" + sign2
       ];
     }
     /* Formal: standard Arabic, for a company or a client he has not met. */
     var hf = "السلام عليكم" + (c ? " أستاذ/ة " + c : "") + "،", ef = "\n\nمع خالص التحية،";
     return [
-      hf + "\n\nأرجو أن تكون بخير. أتابع معكم بخصوص عرض السعر الذي أرسلته" + arQd + " عن " + pj + q2 + ". هل تمكنتم من الاطلاع عليه؟ وأنا على استعداد للإجابة عن أي سؤال." + ef + sign2,
-      hf + "\n\nتذكير ودّي بعرض سعر " + pj + q2 + ". إن كان هناك ما يحتاج إلى تعديل، سواء في النطاق أو الموعد أو الميزانية، فأخبروني وسأرى ما يمكن عمله. وإن كان أسهل، يمكننا التحدث عشر دقائق." + arQx + ef + sign2,
-      hf + "\n\nأتأكد معكم مرة أخيرة بخصوص " + pj + q2 + ". أنظّم جدولي للأسابيع القادمة وأودّ معرفة إن كان عليّ حجز مكان لكم. ردّ سريع بنعم أو لا أو ليس الآن يساعدني كثيراً." + ef + sign2,
-      hf + "\n\nلم يصلني ردّ، لذا سأفترض أن التوقيت غير مناسب بخصوص " + pj + " وسأغلق العرض مؤقتاً. إن تغيّرت الظروف راسلوني في أي وقت ونكمل من حيث توقفنا. أتمنى لكم التوفيق." + ef + sign2
+      hf + "\n\nأرجو أن تكون بخير. أتابع معكم بخصوص عرض السعر الذي أرسلته" + arQd + " عن " + pj + q2 + ". هل تمكنتم من الاطلاع عليه؟ وأنا على استعداد للإجابة عن أي سؤال." + linkLine + ef + sign2,
+      hf + "\n\nتذكير ودّي بعرض سعر " + pj + q2 + ". إن كان هناك ما يحتاج إلى تعديل، سواء في النطاق أو الموعد أو الميزانية، فأخبروني وسأرى ما يمكن عمله. وإن كان أسهل، يمكننا التحدث عشر دقائق." + arQx + linkLine + ef + sign2,
+      hf + "\n\nأتأكد معكم مرة أخيرة بخصوص " + pj + q2 + ". أنظّم جدولي للأسابيع القادمة وأودّ معرفة إن كان عليّ حجز مكان لكم. ردّ سريع بنعم أو لا أو ليس الآن يساعدني كثيراً." + linkLine + ef + sign2,
+      hf + "\n\nلم يصلني ردّ، لذا سأفترض أن التوقيت غير مناسب بخصوص " + pj + " وسأغلق العرض مؤقتاً. إن تغيّرت الظروف راسلوني في أي وقت ونكمل من حيث توقفنا. أتمنى لكم التوفيق." + linkLine + ef + sign2
     ];
   }
   var box = el("div", "pc-c"), res = el("div");
@@ -71,6 +73,7 @@
     });
   }
   var g = el("div", "mg-in"); [["client", "text"], ["me", "text"], ["project", "text"], ["price", "number"], ["cur", "text"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
+  var linkF = field(T.linkLbl, "link", "text"); g.appendChild(linkF);
   box.appendChild(g);
   var qs = []; try { qs = JSON.parse(localStorage.getItem("mk-pricing-quotes-v1") || "[]"); } catch (e) {}
   qs = qs.filter(function (q) { return q && (q.client || q.project) && q.price; }).slice(0, 4);
@@ -133,6 +136,7 @@
     if (rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) > 0) S.price = String(Number(rec.price));
     var cu = rec.u || rec.cur; if (cu) S.cur = String(cu).slice(0, 8);
     if (rec.d) S.qd = String(rec.d); if (rec.x) S.qx = String(rec.x);
+    if (rec.url) S.link = String(rec.url).slice(0, 600);
     Object.keys(INP).forEach(function (k) { INP[k].value = S[k]; });
     update();
   });
