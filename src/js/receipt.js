@@ -11,6 +11,7 @@
     date: "Payment date", no: "Receipt number",
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied", vatLbl: "Includes VAT", rateLbl: "VAT rate % (optional)",
+    inc: "Add to the income tracker", incDone: "Added to the income tracker.", incDup: "This payment is already in the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
     paidThrough: "Paid through this receipt's date", balanceAfter: "Balance after this payment",
@@ -30,6 +31,7 @@
     date: "تاريخ الدفع", no: "رقم الإيصال",
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ", vatLbl: "منها ضريبة", rateLbl: "نسبة الضريبة % (اختياري)",
+    inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
     paidThrough: "المدفوع حتى تاريخ الإيصال", balanceAfter: "المتبقي بعد هذه الدفعة",
@@ -190,6 +192,26 @@
   var printB = el("button", "pc-t", T.print); printB.type = "button";
   var copyB = el("button", "pc-t", T.copy); copyB.type = "button";
   row.appendChild(saveB); row.appendChild(printB); row.appendChild(copyB);
+  /* A receipt is the record of money that actually arrived, so it can carry the payment into the
+     income tracker. The schedule writes its planned rows to the same store; the tracker warns when
+     a received payment lands on the same day as a planned one, so the two cannot hide each other. */
+  var incB = el("button", "pc-t", T.inc); incB.type = "button";
+  incB.onclick = function () {
+    if (!ready()) { note.textContent = T.need; return; }
+    var key = "mk_income_v1", list = [];
+    try { list = JSON.parse(localStorage.getItem(key) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
+    var k = "receipt|" + String(S.no);
+    if (list.some(function (r) { return r && r.k === k; })) { note.textContent = T.incDup; return; }
+    var rec = { id: "i" + Date.now(), c: String(S.client).trim(), a: n(S.amount), cur: S.cur, d: S.date, s: "paid",
+      n: (T.docTitle + " " + S.no).slice(0, 60), src: "receipt", k: k };
+    if (vatOf() > 0) { rec.tx = n(S.rate); rec.nt = Math.round((n(S.amount) - vatOf()) * 100) / 100; }
+    list.unshift(rec);
+    try { localStorage.setItem(key, JSON.stringify(list.slice(0, 2000))); } catch (e) { note.textContent = T.incFail; return; }
+    var a2 = el("a", "pc-t", T.incOpen); a2.href = (en ? "/en" : "") + "/income-tracker/"; a2.style.marginTop = "8px";
+    var wrap = el("div"); wrap.appendChild(el("p", "pc-pn", T.incDone)); wrap.appendChild(a2);
+    incB.replaceWith(wrap);
+  };
+  row.appendChild(incB);
   box.appendChild(row);
   root.appendChild(box);
 
