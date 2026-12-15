@@ -207,9 +207,13 @@
     if (vatOf() > 0) { rec.tx = n(S.rate); rec.nt = Math.round((n(S.amount) - vatOf()) * 100) / 100; }
     list.unshift(rec);
     try { localStorage.setItem(key, JSON.stringify(list.slice(0, 2000))); } catch (e) { note.textContent = T.incFail; return; }
-    var a2 = el("a", "pc-t", T.incOpen); a2.href = (en ? "/en" : "") + "/income-tracker/"; a2.style.marginTop = "8px";
-    var wrap = el("div"); wrap.appendChild(el("p", "pc-pn", T.incDone)); wrap.appendChild(a2);
-    incB.replaceWith(wrap);
+    /* The confirmation belongs on the status line above the buttons, not inside the button row:
+       a paragraph in that row would take a cell and leave the four actions out of line. The button
+       itself becomes the next step, so the row keeps its shape. */
+    note.textContent = T.incDone;
+    var a2 = el("a", "pc-t", T.incOpen); a2.href = (en ? "/en" : "") + "/income-tracker/";
+    a2.style.textDecoration = "none";
+    incB.replaceWith(a2);
   };
   row.appendChild(incB);
   box.appendChild(row);
