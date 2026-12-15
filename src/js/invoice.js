@@ -176,7 +176,7 @@
       var hrow = el("div", "pc-row");
       var rb = el("button", "pc-t", T.toRcpt); rb.type = "button";
       rb.onclick = function () {
-        BZP.sendData("receipt", { t: "inv", c: S.client.trim(), p: S.project.trim(), cur: c, total: t.total, no: S.no.trim() });
+        BZP.sendData("receipt", { t: "inv", c: S.client.trim(), p: S.project.trim(), cur: c, total: t.total, no: S.no.trim(), rate: t.rate, sub: t.sub, tax: t.tax });
       };
       var lb = el("button", "pc-t", T.toLate); lb.type = "button";
       lb.onclick = function () {

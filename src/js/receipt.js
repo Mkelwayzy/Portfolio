@@ -10,7 +10,7 @@
     sec2: "The payment", amount: "Amount paid", cur: "Currency", method: "Payment method", ref: "Quote, agreement or invoice number (optional)",
     date: "Payment date", no: "Receipt number",
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
-    save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
+    save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied", vatLbl: "Includes VAT", rateLbl: "VAT rate % (optional)",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
     paidThrough: "Paid through this receipt's date", balanceAfter: "Balance after this payment",
@@ -29,7 +29,7 @@
     sec2: "الدفعة", amount: "المبلغ المدفوع", cur: "العملة", method: "طريقة الدفع", ref: "رقم العرض أو الاتفاق أو الفاتورة (اختياري)",
     date: "تاريخ الدفع", no: "رقم الإيصال",
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
-    save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
+    save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ", vatLbl: "منها ضريبة", rateLbl: "نسبة الضريبة % (اختياري)",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
     paidThrough: "المدفوع حتى تاريخ الإيصال", balanceAfter: "المتبقي بعد هذه الدفعة",
@@ -62,7 +62,10 @@
     LIST.forEach(function (r) { if (String(r.no || "").indexOf(base) === 0) c++; });
     return base + "-" + ("0" + (c + 1)).slice(-2);
   }
-  var S = { from: "", client: "", project: "", amount: "", cur: "SAR", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", note: "" };
+  var S = { from: "", client: "", project: "", amount: "", cur: "SAR", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", rate: "", note: "" };
+  /* A payment against an invoice that carried tax includes that tax. The invoice knows the rate,
+     so the receipt can say how much of what arrived is VAT instead of leaving it unstated. */
+  function vatOf() { var r = n(S.rate); return r > 0 ? Math.round(n(S.amount) * r / (100 + r) * 100) / 100 : 0; }
 
   function keyOf(r) { return (String(r.client || "").trim().toLowerCase() + "|" + String(r.project || "").trim().toLowerCase()); }
   function sums() {
@@ -117,6 +120,7 @@
     rows()[0].forEach(function (r) { L.push(r[0] + ": " + r[1]); });
     L.push("");
     L.push(T.amount + ": " + amt(n(S.amount), S.cur));
+    if (vatOf() > 0) L.push(T.vatLbl + " (" + num(n(S.rate)) + "%): " + amt(vatOf(), S.cur));
     L.push(T.paidThrough + ": " + amt(f.paidThrough, f.cur));
     if (f.total > 0) L.push(T.totalS + ": " + amt(f.total, f.cur));
     if (f.balAfter != null) L.push((f.balAfter < 0 ? T.over : T.balanceAfter) + ": " + amt(Math.abs(f.balAfter), f.cur));
@@ -127,6 +131,7 @@
   function docHtml() {
     var f = facts(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
     var money2 = "<tr><th>" + esc(T.amount) + "</th><td><b>" + esc(amt(n(S.amount), S.cur)) + "</b></td></tr>" +
+      (vatOf() > 0 ? "<tr><th>" + esc(T.vatLbl + " (" + num(n(S.rate)) + "%)") + "</th><td>" + esc(amt(vatOf(), S.cur)) + "</td></tr>" : "") +
       "<tr><th>" + esc(T.paidThrough) + "</th><td>" + esc(amt(f.paidThrough, f.cur)) + "</td></tr>" +
       (f.total > 0 ? "<tr><th>" + esc(T.totalS) + "</th><td>" + esc(amt(f.total, f.cur)) + "</td></tr>" : "") +
       (f.balAfter != null ? "<tr><th>" + esc(f.balAfter < 0 ? T.over : T.balanceAfter) + "</th><td><b>" + esc(amt(Math.abs(f.balAfter), f.cur)) + "</b></td></tr>" : "");
@@ -175,6 +180,7 @@
   var totalF = field(T.total, "total", "number");
   var totalLab = totalF.querySelector("span");
   g3.appendChild(totalF);
+  g3.appendChild(field(T.rateLbl, "rate", "number"));
   g3.appendChild(field(T.note, "note", "text", T.notePh));
   box.appendChild(g3);
 
@@ -194,7 +200,7 @@
     if (!ready()) { note.textContent = T.need; return; }
     var dup = LIST.some(function (r) { return String(r.no) === String(S.no); });
     if (dup) { note.textContent = T.dup; return; }
-    LIST.unshift({ id: "r" + Date.now(), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), note: S.note });
+    LIST.unshift({ id: "r" + Date.now(), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note });
     store(LIST);
     note.textContent = T.saved;
     S.no = nextNo(); S.amount = ""; rebuild(); update();
@@ -227,6 +233,7 @@
       head.appendChild(el("div", "rc-no", T.no + " " + S.no));
       doc.appendChild(head);
       doc.appendChild(el("div", "rc-amt", amt(n(S.amount), S.cur)));
+      if (vatOf() > 0) { var vline = el("div", "rc-row"); vline.appendChild(el("span", "", T.vatLbl + " (" + num(n(S.rate)) + "%)")); vline.appendChild(el("b", "", amt(vatOf(), S.cur))); doc.appendChild(vline); }
       rows()[0].forEach(function (r) {
         var line = el("div", "rc-row");
         line.appendChild(el("span", "", r[0]));
@@ -269,7 +276,7 @@
       bOpen.onclick = function () {
         S.from = r.from || ""; S.client = r.client || ""; S.project = r.project || ""; S.amount = String(r.amount || "");
         S.cur = r.cur || S.cur; S.method = r.method || "transfer"; S.ref = r.ref || ""; S.date = r.date || TODAY;
-        S.no = r.no || S.no; S.total = r.total ? String(r.total) : ""; S.note = r.note || "";
+        S.no = r.no || S.no; S.total = r.total ? String(r.total) : ""; S.rate = r.rate ? String(r.rate) : ""; S.note = r.note || "";
         rebuild(); update();
       };
       var bDel = el("button", "", T.del); bDel.type = "button";
@@ -288,7 +295,7 @@
   /* rebuilding the form keeps the fields in sync when a saved receipt is opened */
   function rebuild() {
     var ins = box.querySelectorAll("input, select");
-    var order = ["from", "client", "project", "amount", "cur", "method", "date", "no", "ref", "total", "note"];
+    var order = ["from", "client", "project", "amount", "cur", "method", "date", "no", "ref", "total", "rate", "note"];
     for (var i = 0; i < order.length && i < ins.length; i++) {
       var k = order[i]; if (S[k] != null) ins[i].value = S[k];
     }
@@ -303,6 +310,7 @@
     if (rec.cur && CURS.indexOf(String(rec.cur)) > -1) S.cur = String(rec.cur);
     if (Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "inv" && rec.no) S.ref = String(rec.no).slice(0, 40);
+    if (rec.t === "inv" && Number(rec.rate) > 0) S.rate = String(rec.rate);
     if (rec.t === "studio" && Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "sch") {
       if (Number(rec.amt) > 0) S.amount = String(Math.round(Number(rec.amt) * 100) / 100);
