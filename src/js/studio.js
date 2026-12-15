@@ -198,11 +198,14 @@
       if (kind === "late") return "Hi " + who + ",\n\nA quick update on " + p.title + ": it was due " + fd(p.due) + " and I am " + days(n) + " behind. I will send you the new delivery date as soon as it is set.\n\nSorry for the delay,\nMostafa";
       if (kind === "unpaid") return "Hi " + who + ",\n\n" + p.title + " was delivered" + (money ? " and the invoice is " + money : "") + ". Could you confirm the payment date?\n\nThanks,\nMostafa";
       if (kind === "quote") return "Hi " + who + ",\n\nJust following up on the quote for " + p.title + (money ? " (" + money + ")" : "") + (p.qat ? " that I sent " + days(n) + " ago" : "") + ". Happy to adjust the scope if something does not fit.\n\nThanks,\nMostafa";
+      // A missing price is his own gap, not a question for the client: the job may already be running.
+      if (kind === "noprice") return "Note to self: " + p.title + " for " + who + " has no price yet. Set it in the studio so the money side of it works.";
       return "Hi " + who + ",\n\nChecking in about " + p.title + ". Is it still something you would like to do?\n\nThanks,\nMostafa";
     }
     if (kind === "late") return "السلام عليكم " + who + "،\n\nتحديث سريع بخصوص " + p.title + ": كان المفروض التسليم " + fd(p.due) + " وأنا متأخر " + days(n) + ". هبعتلك ميعاد التسليم الجديد أول ما يثبت.\n\nمعلش على التأخير،\nمصطفى";
     if (kind === "unpaid") return "السلام عليكم " + who + "،\n\n" + p.title + " اتسلّم" + (money ? " والفاتورة " + money : "") + ". ممكن تأكيد ميعاد الدفع؟\n\nشكراً،\nمصطفى";
     if (kind === "quote") return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص عرض سعر " + p.title + (money ? " (" + money + ")" : "") + (p.qat ? " اللي بعته قبل " + days(n) : "") + ". لو النطاق مش مناسب أقدر أعدله.\n\nشكراً،\nمصطفى";
+    if (kind === "noprice") return "تذكير لنفسي: " + p.title + " لـ " + who + " لسه بلا سعر. سجّل السعر في الاستوديو عشان حساب الفلوس يظبط.";
     return "السلام عليكم " + who + "،\n\nبتابع معاك بخصوص " + p.title + ". لسه الموضوع ماشي؟\n\nشكراً،\nمصطفى";
   }
   function copyText(txt, btn, ok) {
