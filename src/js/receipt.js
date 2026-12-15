@@ -11,7 +11,7 @@
     date: "Payment date", no: "Receipt number",
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied", vatLbl: "Includes VAT", rateLbl: "VAT rate % (optional)",
-    inc: "Add to the income tracker", incDone: "Added to the income tracker.", incDup: "This payment is already in the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
+    inc: "Add to the income tracker", incDone: "Added to the income tracker.", incDup: "This payment is already in the income tracker.", incPaidA: "This client already has a paid payment recorded on this date (", incPaidB: "). I did not add this one, so the month is not counted twice. Check the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
     paidThrough: "Paid through this receipt's date", balanceAfter: "Balance after this payment",
@@ -31,7 +31,7 @@
     date: "تاريخ الدفع", no: "رقم الإيصال",
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ", vatLbl: "منها ضريبة", rateLbl: "نسبة الضريبة % (اختياري)",
-    inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
+    inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incPaidA: "العميل عنده دفعة مدفوعة مسجلة في نفس اليوم (", incPaidB: "). مش هضيفها عشان الشهر مايتحسبش مرتين. راجع كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
     paidThrough: "المدفوع حتى تاريخ الإيصال", balanceAfter: "المتبقي بعد هذه الدفعة",
@@ -200,8 +200,23 @@
     if (!ready()) { note.textContent = T.need; return; }
     var key = "mk_income_v1", list = [];
     try { list = JSON.parse(localStorage.getItem(key) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
-    var k = "receipt|" + String(S.no);
+    /* The key is the receipt's own content, not the number on it: the number is editable, so two
+       different projects can carry the same one and the second would be swallowed as a duplicate. */
+    function low(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
+    var k = ["receipt", low(S.client), low(S.project), S.date, n(S.amount), S.cur, low(S.no)].join("|");
     if (list.some(function (r) { return r && r.k === k; })) { note.textContent = T.incDup; return; }
+    /* Money already recorded as paid for this client on this date would be counted twice. Flag it
+       and add nothing, rather than guessing whether the two rows are the same payment. */
+    var paidSameDay = list.filter(function (r) {
+      return r && r.s === "paid" && r.k !== k && low(r.c) === low(S.client) && String(r.d || "") === String(S.date || "");
+    })[0];
+    if (paidSameDay) {
+      note.textContent = T.incPaidA + num(n(paidSameDay.a)) + " " + (paidSameDay.cur || S.cur) + T.incPaidB;
+      var a3 = el("a", "pc-t", T.incOpen); a3.href = (en ? "/en" : "") + "/income-tracker/";
+      a3.style.textDecoration = "none";
+      incB.replaceWith(a3);
+      return;
+    }
     var rec = { id: "i" + Date.now(), c: String(S.client).trim(), a: n(S.amount), cur: S.cur, d: S.date, s: "paid",
       n: (T.docTitle + " " + S.no).slice(0, 60), src: "receipt", k: k };
     if (vatOf() > 0) { rec.tx = n(S.rate); rec.nt = Math.round((n(S.amount) - vatOf()) * 100) / 100; }
