@@ -11,6 +11,7 @@
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
     expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
     proj: "Project name (optional)", agr: "Put this in the agreement", inv: "Put this in the invoice",
+    pkg: "Package", pkgPh: "Same name groups items, for example Monthly packages", pkgTot: "Package total",
     agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
     acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
   } : {
@@ -23,6 +24,7 @@
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
     expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
     proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق", inv: "حط ده في الفاتورة",
+    pkg: "الباقة", pkgPh: "نفس الاسم بيجمّع البنود، مثلاً الباقات الشهرية", pkgTot: "إجمالي الباقة",
     agrNote: "الاتفاق بياخد العميل والمشروع والبنود والسعر قبل الضريبة. الضريبة تفضل على الفاتورة.",
     acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
   };
@@ -166,17 +168,30 @@
           draw(h, xr, H - (top + 50 * k), 7.2, true, grey, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
         });
         var ry = top + rowH;
+        function gTotOf(name) { return o.i.reduce(function (a, r) { return String(r[3] || "").trim() === name ? a + (Number(r[1]) || 0) * (Number(r[2]) || 0) : a; }, 0); }
+        var lastG = "", band = 0;
         o.i.forEach(function (r, idx) {
           var qty = Number(r[1]) || 0, pr = Number(r[2]) || 0, amt = qty * pr;
+          var g = String(r[3] || "").trim();
+          if (g && g !== lastG) {
+            page.drawRectangle({ x: M, y: H - ry - rowH, width: span, height: rowH, color: col(P, soft) });
+            draw(fit(g, 8.4, true, span - 32 * k), rtl ? W - M - 16 * k : M + 16 * k, H - (ry + 50 * k), 8.4, true, ink, rtl ? "right" : "left");
+            ry += rowH; lastG = g; band = 0;
+          }
           var vals = [String(r[0]), String(qty), money(pr), money(amt)];
           if (rtl) vals = vals.slice().reverse();
-          if (idx % 2 === 1) page.drawRectangle({ x: M, y: H - ry - rowH, width: span, height: rowH, color: col(P, "#fafbfc") });
+          if (band % 2 === 1) page.drawRectangle({ x: M, y: H - ry - rowH, width: span, height: rowH, color: col(P, "#fafbfc") });
           vals.forEach(function (v, i) {
             var cl = cols[i], xr = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 * k : xs[i] + 16 * k) : (rtl ? xs[i] + 16 * k : xs[i] + span * cl.w - 16 * k);
             var isName = i === (rtl ? 3 : 0), sz = isName ? 8.2 : 7.7, txtv = isName ? fit(v, sz, true, span * cl.w - 32 * k) : v;
             draw(txtv, xr, H - (ry + 50 * k), sz, isName, ink, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
           });
-          ry += rowH;
+          ry += rowH; band++;
+          var laterG = g && o.i.slice(idx + 1).some(function (x) { return String(x[3] || "").trim() === g; });
+          if (g && !laterG) {
+            draw(T.pkgTot + ": " + money(gTotOf(g), o.u), rtl ? W - M : M, H - (ry + 34 * k), 8, true, grey, rtl ? "right" : "left");
+            ry += 56 * k;
+          }
         });
         page.drawLine({ start: { x: M, y: H - ry }, end: { x: W - M, y: H - ry }, thickness: 0.7, color: col(P, line) });
         ry += 92 * k;
@@ -289,11 +304,19 @@
       txt(h, ax, top + 50, 30, 700, grey, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
     });
     var ry = top + rowH;
+    function gTotOf(name) { return o.i.reduce(function (a, r) { return String(r[3] || "").trim() === name ? a + (Number(r[1]) || 0) * (Number(r[2]) || 0) : a; }, 0); }
+    var lastG = "", band = 0;
     o.i.forEach(function (r, k) {
       var qty = Number(r[1]) || 0, pr = Number(r[2]) || 0, amt = qty * pr;
+      var g = String(r[3] || "").trim();
+      if (g && g !== lastG) {
+        x2.fillStyle = soft; x2.fillRect(M, ry, span, rowH);
+        txt(g, rtl ? W - M - 16 : M + 16, ry + 50, 34, 700, ink, rtl ? "right" : "left");
+        ry += rowH; lastG = g; band = 0;
+      }
       var vals = [String(r[0]), String(qty), money(pr), money(amt)];
       if (rtl) vals = vals.slice().reverse();
-      if (k % 2 === 1) { x2.fillStyle = "#fafbfc"; x2.fillRect(M, ry, span, rowH); }
+      if (band % 2 === 1) { x2.fillStyle = "#fafbfc"; x2.fillRect(M, ry, span, rowH); }
       vals.forEach(function (v, i) {
         var cl = cols[i];
         var ax = cl.a === "start" ? (rtl ? xs[i] + span * cl.w - 16 : xs[i] + 16) : (rtl ? xs[i] + 16 : xs[i] + span * cl.w - 16);
@@ -301,7 +324,9 @@
         if (i === (rtl ? 3 : 0)) { var maxw = span * cl.w - 32; if (x2.measureText(t3).width > maxw) { x2.font = "400 34px " + FONT; while (t3.length > 4 && x2.measureText(t3 + "…").width > maxw) t3 = t3.slice(0, -1); t3 += "…"; } }
         txt(t3, ax, ry + 50, i === (rtl ? 3 : 0) ? 34 : 32, i === (rtl ? 3 : 0) ? 600 : 400, ink, cl.a === "start" ? (rtl ? "right" : "left") : (rtl ? "left" : "right"));
       });
-      ry += rowH;
+      ry += rowH; band++;
+      var laterG = g && o.i.slice(k + 1).some(function (x) { return String(x[3] || "").trim() === g; });
+      if (g && !laterG) { txt(T.pkgTot + ": " + money(gTotOf(g), o.u), midX, ry + 34, 32, 700, grey); ry += 56; }
     });
     x2.strokeStyle = line; x2.beginPath(); x2.moveTo(M, ry); x2.lineTo(W - M, ry); x2.stroke();
     ry += 92;
@@ -385,7 +410,16 @@
     var d = el("div", "ql-top"); d.appendChild(el("h2", "", T.qt)); d.appendChild(el("span", "ql-d", T.date + ": " + fd(o.d))); box.appendChild(d);
     box.appendChild(el("p", "ql-m", T.by + ": " + o.f + (o.c ? "   |   " + T.to + ": " + o.c : "") + (o.p ? "   |   " + o.p : "")));
     var tb = el("table", "ql-t"), hd = el("tr"); [T.desc, T.qty, T.price, T.total].forEach(function (h) { hd.appendChild(el("th", "", h)); }); tb.appendChild(hd);
-    o.i.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("td", "", String(r[0]))); tr.appendChild(el("td", "", String(r[1]))); tr.appendChild(el("td", "", money(Number(r[2]) || 0))); tr.appendChild(el("td", "", money((Number(r[1]) || 0) * (Number(r[2]) || 0)))); tb.appendChild(tr); });
+    function gTotOf(name) { return o.i.reduce(function (a, r) { return String(r[3] || "").trim() === name ? a + (Number(r[1]) || 0) * (Number(r[2]) || 0) : a; }, 0); }
+    var lastG = "";
+    o.i.forEach(function (r, idx) {
+      var g = String(r[3] || "").trim();
+      if (g && g !== lastG) { var gr = el("tr", "ql-grp"), gd = el("td", "", g); gd.colSpan = 4; gr.appendChild(gd); tb.appendChild(gr); }
+      var tr = el("tr"); tr.appendChild(el("td", "", String(r[0]))); tr.appendChild(el("td", "", String(r[1]))); tr.appendChild(el("td", "", money(Number(r[2]) || 0))); tr.appendChild(el("td", "", money((Number(r[1]) || 0) * (Number(r[2]) || 0)))); tb.appendChild(tr);
+      var later = g && o.i.slice(idx + 1).some(function (x) { return String(x[3] || "").trim() === g; });
+      if (g && !later) { var sr = el("tr", "ql-gsub"), sd = el("td", "", T.pkgTot); sd.colSpan = 3; sr.appendChild(sd); sr.appendChild(el("td", "", money(gTotOf(g), o.u))); tb.appendChild(sr); }
+      lastG = g;
+    });
     box.appendChild(tb);
     if (taxPct(o) > 0) { box.appendChild(el("p", "ql-sub", T.sub + ": " + money(tot(o), o.u))); box.appendChild(el("p", "ql-sub", T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u))); }
     var total = money(grand(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
@@ -435,8 +469,14 @@
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", ce: "", p: "", u: "SAR", n: "", x: "", t: "", ps: "", i: [["", 1, ""], ["", 1, ""]] };
+  var s = { f: "", e: "", c: "", ce: "", p: "", u: "SAR", n: "", x: "", t: "", ps: "", i: [["", 1, "", ""], ["", 1, "", ""]] };
   var out = el("div", "ql-out");
+  function refreshPk() {
+    var dl = document.getElementById("ql-pk"); if (!dl) return;
+    var seen = {}, frag = document.createDocumentFragment();
+    s.i.forEach(function (r) { var g = String(r[3] || "").trim(); if (g && !seen[g]) { seen[g] = 1; var o = el("option"); o.value = g; frag.appendChild(o); } });
+    dl.textContent = ""; dl.appendChild(frag);
+  }
   function build() {
     document.documentElement.classList.remove("ql-open");
     root.textContent = ""; var box = el("div", "pc-c");
@@ -454,10 +494,16 @@
       var a = el("input"); a.type = "text"; a.placeholder = T.desc + (T.ph[k] ? ": " + T.ph[k] : ""); a.value = r[0]; a.maxLength = 80; a.setAttribute("aria-label", T.desc); a.oninput = function () { r[0] = a.value; };
       var b = el("input"); b.type = "number"; b.min = "1"; b.value = r[1]; b.setAttribute("aria-label", T.qty); b.oninput = function () { r[1] = b.value; };
       var c = el("input"); c.type = "number"; c.min = "0"; c.step = "any"; c.placeholder = T.price; c.value = r[2]; c.setAttribute("aria-label", T.price); c.oninput = function () { r[2] = c.value; };
-      var x = el("button", "pc-lnk", T.rm); x.type = "button"; x.onclick = function () { if (s.i.length > 1) { s.i.splice(k, 1); build(); } };
-      line.appendChild(a); line.appendChild(b); line.appendChild(c); line.appendChild(x); box.appendChild(line);
+      var x = el("button", "pc-lnk ql-rm", T.rm); x.type = "button"; x.onclick = function () { if (s.i.length > 1) { s.i.splice(k, 1); build(); } };
+      /* the package sits under the item name, labelled, so it reads as part of this line and not the next one */
+      var g = el("input"); g.type = "text"; g.placeholder = T.pkgPh; g.value = r[3] || ""; g.maxLength = 40; g.setAttribute("aria-label", T.pkg); g.setAttribute("list", "ql-pk");
+      g.oninput = function () { r[3] = g.value; refreshPk(); };
+      var gw = el("label", "ql-pkg"); gw.appendChild(el("span", "", T.pkg)); gw.appendChild(g);
+      line.appendChild(a); line.appendChild(gw); line.appendChild(b); line.appendChild(c); line.appendChild(x); box.appendChild(line);
     });
-    var ab = el("button", "pc-t", T.add); ab.type = "button"; ab.onclick = function () { if (s.i.length < 30) { s.i.push(["", 1, ""]); build(); } }; box.appendChild(ab);
+    var dl = el("datalist"); dl.id = "ql-pk"; box.appendChild(dl);
+    refreshPk();
+    var ab = el("button", "pc-t", T.add); ab.type = "button"; ab.onclick = function () { if (s.i.length < 30) { s.i.push(["", 1, "", ""]); build(); } }; box.appendChild(ab);
     box.appendChild(field(T.taxf, s.t, "0", "number", function (v) { s.t = v; }));
     box.appendChild(field(T.psf, s.ps, "", "ta", function (v) { s.ps = v; }));
     box.appendChild(field(T.note, s.n, "", "ta", function (v) { s.n = v; }));
@@ -466,7 +512,12 @@
   }
   function make() {
     out.textContent = "";
-    var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) { return [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])]; });
+    var items = s.i.filter(function (r) { return r[0].trim() && Number(r[2]) >= 0 && String(r[2]) !== ""; }).map(function (r) {
+      var it = [r[0].trim(), Math.max(1, Number(r[1]) || 1), Number(r[2])];
+      var g = String(r[3] || "").trim().slice(0, 40);
+      if (g) it.push(g);
+      return it;
+    });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
     var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), p: s.p.trim().slice(0, 80), u: s.u.trim(), n: s.n.trim(), x: s.x, t: Number(s.t) > 0 ? Math.min(100, Number(s.t)) : 0, ps: s.ps.trim().slice(0, 300), d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
