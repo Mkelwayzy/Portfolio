@@ -499,7 +499,10 @@
       var g = el("input"); g.type = "text"; g.placeholder = T.pkgPh; g.value = r[3] || ""; g.maxLength = 40; g.setAttribute("aria-label", T.pkg); g.setAttribute("list", "ql-pk");
       g.oninput = function () { r[3] = g.value; refreshPk(); };
       var gw = el("label", "ql-pkg"); gw.appendChild(el("span", "", T.pkg)); gw.appendChild(g);
-      line.appendChild(a); line.appendChild(gw); line.appendChild(b); line.appendChild(c); line.appendChild(x); box.appendChild(line);
+      /* the two numbers carry a caption at all times: a price typed into the quantity box multiplies the quote */
+      var bw = el("label", "ql-num"); bw.appendChild(el("span", "", T.qty)); bw.appendChild(b);
+      var cw = el("label", "ql-num"); cw.appendChild(el("span", "", T.price)); cw.appendChild(c);
+      line.appendChild(a); line.appendChild(gw); line.appendChild(bw); line.appendChild(cw); line.appendChild(x); box.appendChild(line);
     });
     var dl = el("datalist"); dl.id = "ql-pk"; box.appendChild(dl);
     refreshPk();
