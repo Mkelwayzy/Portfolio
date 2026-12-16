@@ -70,5 +70,31 @@
       try { return new File([rec.blob], rec.name || "artwork.png", { type: rec.blob.type || "image/png" }); } catch (e) { return null; }
     }
   };
+
+  /* His own name, studio and email are the same on every document. They are typed once here and
+     filled in the next time any tool asks for them, on this device only. */
+  var ME = {
+    "اسمك أو اسم الاستوديو": "mk_me_v1", "Your name or studio": "mk_me_v1",
+    "بريدك الإلكتروني (لرد العميل)": "mk_me_mail_v1", "Your email (for the client's reply)": "mk_me_mail_v1"
+  };
+  function meFill() {
+    var ls = document.querySelectorAll("label.ql-f");
+    for (var i = 0; i < ls.length; i++) {
+      var sp = ls[i].querySelector("span"), inp = ls[i].querySelector("input,textarea");
+      if (!sp || !inp || inp.getAttribute("data-me")) continue;
+      var key = ME[(sp.textContent || "").trim()];
+      if (!key) continue;
+      inp.setAttribute("data-me", key);
+      var saved = "";
+      try { saved = localStorage.getItem(key) || ""; } catch (e) {}
+      if (saved && !inp.value) { inp.value = saved; inp.dispatchEvent(new Event("input", { bubbles: true })); }
+      inp.addEventListener("input", function () {
+        try { localStorage.setItem(this.getAttribute("data-me"), this.value); } catch (e) {}
+      });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", meFill);
+  else meFill();
+  setTimeout(meFill, 400);
   window.BZP = P;
 })();

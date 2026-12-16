@@ -3,6 +3,7 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     s1: "The project", me: "Your name or studio", client: "Client name", project: "Project name", date: "Brief date",
+    cem: "Client email (optional, to send the questions)", sendAsk: "Send the questions by email",
     s2: "What they need", biz: "What the business does", aud: "Who it speaks to", refs: "References and competitors", win: "What success looks like",
     s3: "The work", deliv: "Deliverables, one per line", deadline: "Deadline", budget: "Budget they mentioned",
     out: "The brief", copy: "Copy the brief", copied: "Copied", print: "Print or save as PDF", title: "Design brief",
@@ -25,6 +26,7 @@
          "Who signs it off, and how many people will give feedback?"]
   } : {
     s1: "المشروع", me: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع", date: "تاريخ البريف",
+    cem: "بريد العميل (اختياري، لإرسال الأسئلة)", sendAsk: "أرسل الأسئلة بالإيميل",
     s2: "إيه اللي محتاجينه", biz: "الشركة بتعمل إيه", aud: "بتكلم مين", refs: "مراجع ومنافسين", win: "النجاح شكله إيه",
     s3: "الشغل", deliv: "المخرجات، كل واحد في سطر", deadline: "الموعد النهائي", budget: "الميزانية اللي ذكروها",
     out: "البريف", copy: "انسخ البريف", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "بريف تصميم",
@@ -46,7 +48,7 @@
          "إيه الميزانية اللي محدداها للمشروع ده؟",
          "مين اللي بيوافق، وكام واحد هيبعت ملاحظات؟"]
   };
-  var S = { me: "", client: "", project: "", date: (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })(), biz: "", aud: "", refs: "", win: "", deliv: "", deadline: "", budget: "" };
+  var S = { me: "", client: "", project: "", cem: "", date: (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })(), biz: "", aud: "", refs: "", win: "", deliv: "", deadline: "", budget: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return String(s || ""); var d = new Date(+p[0], +p[1] - 1, +p[2]); if (isNaN(d)) return String(s || ""); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function cp(txt, b, done) { var d = function () { b.textContent = done; setTimeout(function () { b.textContent = b.getAttribute("data-l") || b.textContent; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(txt).then(d, d); else { var ta = el("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); d(); } }
@@ -61,6 +63,7 @@
   }
   var g1 = el("div", "mg-in");
   g1.appendChild(field(T.me, "me", "text")); g1.appendChild(field(T.client, "client", "text"));
+  g1.appendChild(field(T.cem, "cem", "email"));
   g1.appendChild(field(T.project, "project", "text")); g1.appendChild(field(T.date, "date", "date"));
   box.appendChild(el("h2", "", T.s1)); box.appendChild(g1);
   box.appendChild(el("h2", "", T.s2));
@@ -126,7 +129,15 @@
     var pre2 = el("pre", "rv-m", askText()); pre2.setAttribute("dir", "auto"); out.appendChild(pre2);
     var ab = el("button", "pc-t", T.ask); ab.type = "button"; ab.setAttribute("data-l", T.ask);
     ab.onclick = function () { cp(pre2.textContent, ab, T.asked); };
-    out.appendChild(ab);
+    /* the questions are the first thing he sends a new client, so they go out from here rather
+       than through a copy and a paste into another window */
+    var mail = el("a", "pc-t", T.sendAsk);
+    mail.href = "mailto:" + (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.cem.trim()) ? S.cem.trim() : "") +
+      "?subject=" + encodeURIComponent(T.title + (S.project.trim() ? " - " + S.project.trim() : "")) +
+      "&body=" + encodeURIComponent(askText());
+    mail.style.textDecoration = "none";
+    var askRow = el("div", "pc-row"); askRow.appendChild(ab); askRow.appendChild(mail);
+    out.appendChild(askRow);
     var tip = el("p", "pc-pn", T.rel + " "); var a = el("a", "", T.rel.split(":")[1] ? T.rel.split(":")[1].trim() : ""); a.href = T.href; tip.textContent = T.rel.split(":")[0] + ": "; tip.appendChild(a); out.appendChild(tip);
     out.appendChild(el("p", "pc-pn", T.priv));
   }
@@ -146,5 +157,6 @@
     put(T.client, rec.c);
     put(T.project, rec.p);
     put(T.me, rec.f || "");
+    put(T.cem, rec.em || "");
   });
 })();

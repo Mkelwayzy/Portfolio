@@ -334,7 +334,7 @@
           qp.onclick = function () { var c = clientOf(p.cid); sendToQuote({ c: (c && (c.co || c.n)) || "", em: (c && c.em) || "", cur: curOf(p), title: p.title, price: p.price }); };
           acts.appendChild(qp);
           var bp = el("button", "pc-mini", T.brf); bp.type = "button";
-          bp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("brief", { t: "client", c: (c && (c.co || c.n)) || "", p: p.title || "" }); };
+          bp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("brief", { t: "client", c: (c && (c.co || c.n)) || "", p: p.title || "", em: (c && c.em) || "" }); };
           acts.appendChild(bp);
           var fp = el("button", "pc-mini", T.follow); fp.type = "button";
           fp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("quote-followup", { t: "follow", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
