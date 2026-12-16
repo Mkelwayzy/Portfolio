@@ -16,7 +16,8 @@
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
     confirmImport: "Restore replaces everything on this device. Continue?",
     needClient: "Add a client first, then add projects to it.", needTitle: "Give the project a title.",
-    attnTail: "past the due date", attnDelivered: "delivered, not paid yet", attnNoPrice: "no price set yet",
+    attnTail: "past the due date", attnDelivered: "delivered, not paid yet", attnPart: "delivered, still owed", attnNoPrice: "no price set yet",
+    paidLbl2: "Received", leftLbl2: "Left",
     attnLead: "still a lead after", attnQuote: "quoted, no answer for",
     allGood: "All clear", resume: "Continue where you left off", reminder: "Copy a reminder",
     reminderCopied: "Reminder copied", priceLow: "below what you usually charge for this type", priceHigh: "above your usual range for this type", priceOk: "inside your usual range for this type",
@@ -38,7 +39,8 @@
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
     confirmImport: "الاستعادة تستبدل كل شيء على هذا الجهاز. نكمل؟",
     needClient: "أضف عميلاً أولاً، ثم أضف له المشاريع.", needTitle: "اكتب اسم المشروع.",
-    attnTail: "بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnNoPrice: "بلا سعر محدد",
+    attnTail: "بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnPart: "تم التسليم وباقي مبلغ", attnNoPrice: "بلا سعر محدد",
+    paidLbl2: "اتقبض", leftLbl2: "الباقي",
     attnLead: "ما زال عميلاً محتملاً منذ", attnQuote: "عرض سعر بلا رد منذ",
     allGood: "كله تمام", resume: "أكمل من حيث توقفت", reminder: "انسخ تذكيراً",
     reminderCopied: "تم نسخ التذكير", priceLow: "أقل من سعرك المعتاد لهذا النوع", priceHigh: "أعلى من نطاقك المعتاد لهذا النوع", priceOk: "داخل نطاقك المعتاد لهذا النوع",
@@ -103,6 +105,31 @@
   }
   function clientOf(id) { for (var i = 0; i < ST.clients.length; i++) if (ST.clients[i].id === id) return ST.clients[i]; return null; }
   function projOf(id) { for (var i = 0; i < ST.projects.length; i++) if (ST.projects[i].id === id) return ST.projects[i]; return null; }
+  /* Money received is already recorded: every receipt he saves carries the client and the project.
+     Reading them here is what makes a part-paid job show as part paid instead of fully owed or paid. */
+  function low2(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function receipts() {
+    try { var l = JSON.parse(localStorage.getItem("mk-receipts-v1") || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+  }
+  function receivedFor(p) {
+    var c = clientOf(p.cid), who = low2(c && (c.co || c.n));
+    var title = low2(p.title), cur = String(curOf(p) || "").toUpperCase();
+    if (!who || !title) return 0;
+    return receipts().reduce(function (a, r) {
+      if (!r || low2(r.client) !== who || low2(r.project) !== title) return a;
+      if (cur && r.cur && String(r.cur).toUpperCase() !== cur) return a;
+      return a + (Number(r.amount) || 0);
+    }, 0);
+  }
+  /* A project he marked paid by hand counts as fully paid, as it always has. One he has not is
+     counted by the receipts against it, never more than its price. */
+  function paidOf(p) {
+    var v = Number(p.price) || 0;
+    if (!(v > 0)) return 0;
+    if (p.status === "paid") return v;
+    return Math.min(v, receivedFor(p));
+  }
+  function openOf(p) { return Math.max(0, (Number(p.price) || 0) - paidOf(p)); }
   function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "SAR"; }
   function clientLabel(p) { var c = clientOf(p.cid); return (c && (c.co || c.n)) || T.chooseClient; }
   /* Arabic counts need the whole ladder: one, two, three to ten, eleven and up */
@@ -120,7 +147,9 @@
       var v = Number(p.price) || 0, k = curOf(p), d = pd(p.due);
       if (d && (!last || d.getTime() > last.getTime())) last = d;
       if (!(v > 0)) return;
-      if (p.status === "paid") paid[k] = (paid[k] || 0) + v; else open[k] = (open[k] || 0) + v;
+      var got = paidOf(p), left = openOf(p);
+      if (got > 0) paid[k] = (paid[k] || 0) + got;
+      if (left > 0) open[k] = (open[k] || 0) + left;
     });
     var parts = [];
     var push = function (label, m) { Object.keys(m).filter(function (k) { return m[k] > 0; }).forEach(function (k) { parts.push(label + ": " + "\u2066" + num(m[k]) + " " + k + "\u2069"); }); };
@@ -133,8 +162,9 @@
     var byCur = {}, lateN = 0, activeN = 0, t = today();
     ST.projects.forEach(function (p) {
       if (p.status === "active" || p.status === "delivered") activeN++;
-      if (p.status !== "paid") {
-        var k = curOf(p); byCur[k] = (byCur[k] || 0) + (Number(p.price) || 0);
+      var left = openOf(p);
+      if (left > 0) {
+        var k = curOf(p); byCur[k] = (byCur[k] || 0) + left;
         var d = pd(p.due); if (d && daysFrom(d, t) > 0) lateN++;
       }
     });
@@ -160,7 +190,7 @@
         var late = daysFrom(d, t);
         if (late > 0) add(p, 2, days(late) + " " + T.attnTail, "late", late);
       }
-      if (p.status === "delivered") add(p, 1, T.attnDelivered, "unpaid", 0);
+      if (p.status === "delivered" && openOf(p) > 0) add(p, 1, (paidOf(p) > 0 ? T.attnPart + " " + num(openOf(p)) + " " + curOf(p) : T.attnDelivered), "unpaid", 0);
       if (p.status !== "lead" && p.status !== "paid" && !p.price) add(p, 1, T.attnNoPrice, "noprice", 0);
       var age = p.at ? Math.floor((Date.now() - p.at) / 86400000) : -1;
       if (p.status === "lead" && age >= 7) add(p, 0, T.attnLead + " " + days(age), "lead", age);
@@ -324,6 +354,9 @@
           if (p.price && p.due) mline.appendChild(document.createTextNode(" · "));
           if (p.due) { var md = el("span", "st-iso", fd(p.due)); md.setAttribute("dir", en ? "ltr" : "rtl"); mline.appendChild(md); }
           if (mline.childNodes.length) card.appendChild(mline);
+          if (paidOf(p) > 0 && openOf(p) > 0) {
+            card.appendChild(el("span", "st-proj-m", T.paidLbl2 + ": \u2066" + num(paidOf(p)) + " " + curOf(p) + "\u2069 · " + T.leftLbl2 + ": \u2066" + num(openOf(p)) + " " + curOf(p) + "\u2069"));
+          }
           var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
           if (ix >= 0 && ix < FLOW.length - 1) {
             var nx = el("button", "pc-mini", T.next); nx.type = "button";
