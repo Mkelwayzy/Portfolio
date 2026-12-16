@@ -1,0 +1,73 @@
+{
+ "title": "What actually goes into a brand guidelines document",
+ "desc": "A practical list of what a brand guidelines document should contain, who owns it, how it is versioned, and the two sections that decide whether anyone uses it.",
+ "kw": "brand guidelines, brand book contents, visual identity guidelines, design system documentation, brand style guide",
+ "imgAlt": "Cover: an open guideline spread with swatches",
+ "cat": "Brand identity",
+ "accent": "#8fb98f",
+ "lead": "A brand guidelines document is the difference between an identity and a folder of files. It is also the part of a brand project most likely to be written badly, because it is produced at the end, when the budget is nearly gone and everyone wants to move on.",
+ "sections": [
+  {
+   "h": "The core sections",
+   "p": [
+    "The foundations come first: the logo and its permitted versions, clear space and minimum size, the colour palette with print and screen values, the typefaces with a scale, and the imagery direction. Each of these needs a rule and an example of the rule being broken, because a rule without a counter-example gets interpreted generously.",
+    "Then the applications: stationery, social templates, packaging, signage, presentation decks, email. This is where the document earns its money, because applications are what a team actually has to produce.",
+    "Vertical Brands describes the wider system well: the guideline is one of three core documents, alongside tone of voice guidance and a toolkit of ready-made templates, and it only works with a named owner and one place where the files live."
+   ]
+  },
+  {
+   "h": "The two sections people skip",
+   "p": [
+    "The first is tone of voice. Most visual guidelines stop at the logo and leave language to chance, which is why a brand can look consistent and sound like four different companies on the same day. A short section with three do and three don't examples is enough to start.",
+    "The second is the ownership section: who approves exceptions, where the current files are, and what version this document is. Without it, an old PDF circulates for years and every department applies a different generation of the identity.",
+    "The most useful page in any guideline is usually the last one, listing what is still undecided. It tells a new designer where they are allowed to invent, which is information a fixed rulebook cannot give."
+   ]
+  },
+  {
+   "h": "Analysis: a guideline is a product, not a deliverable",
+   "p": [
+    "Analysis: the documents that survive are the ones designed to be used under pressure. A 90-page PDF with beautiful mockups fails because nobody opens it to answer a question in five minutes; a 20-page document with a searchable index and a table of the twelve most common questions gets used every week.",
+    "Analysis: the version control point is underrated. An identity changes, and a guideline that does not say which version it is becomes a source of errors rather than a cure. The cheapest fix is a version number on the cover and one canonical folder, which costs nothing and prevents most of the drift.",
+    "Analysis: the strongest argument for writing guidelines carefully is that they outlive the designer. A brand will be applied for years by people who never met the person who drew it, and the document is the only thing standing between the identity and slow, well-meaning erosion. That is why the boring pages matter more than the pretty ones."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should a brand guideline contain?",
+   "Logo versions and clear space, colour values, type scale, imagery direction, applications, tone of voice and ownership."
+  ],
+  [
+   "How long should it be?",
+   "As short as it can be while still answering the questions a team asks weekly. Length is not a sign of quality."
+  ],
+  [
+   "Should it include tone of voice?",
+   "Yes. Visual rules alone produce brands that look consistent and sound inconsistent."
+  ],
+  [
+   "Who owns it?",
+   "A named person or team, with a single location for the current files and a rule for approving exceptions."
+  ],
+  [
+   "Does it need version control?",
+   "Yes. Without a version number, old copies circulate and the identity drifts."
+  ],
+  [
+   "What if something is undecided?",
+   "List it. Telling people where they may invent is more useful than pretending every case is covered."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Vertical Brands - Brand identity system: what it includes and how to build one",
+   "u": "https://www.verticalbrands.co/blog/brand-identity-system"
+  },
+  {
+   "t": "Piar Medya - How to write a brand identity design brief",
+   "u": "https://www.piarmedya.com/en/blog/how-to-write-a-brand-identity-design-brief"
+  }
+ ],
+ "slug": "brand-guidelines-contents-guide-2026",
+ "words": 461
+}

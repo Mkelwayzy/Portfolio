@@ -1,0 +1,73 @@
+{
+ "title": "How to choose an Arabic typeface, and why it is usually the wrong one",
+ "desc": "A practical guide to picking Arabic type for a brand: separate the logo face from the text face, match the style to the sector, plan the Latin pairing, and check the licence before you fall in love.",
+ "kw": "Arabic typeface, Arabic typography guide, choosing Arabic fonts, bilingual branding, Arabic logo type",
+ "imgAlt": "Cover: two scripts sharing a baseline",
+ "cat": "Typography",
+ "accent": "#c9a96a",
+ "lead": "In an Arabic identity, the typeface is not a detail. The name in the logo, the headings on a website and the text in a profile are all read before they are understood, and they decide whether the brand feels modern, formal or borrowed. The most common failure is not bad taste: it is a carefully chosen Latin face next to an Arabic one that happened to be available.",
+ "sections": [
+  {
+   "h": "Two typefaces, not one",
+   "p": [
+    "The first decision is to separate the logo face from the text face. A logo can use a distinctive or custom Arabic face that carries personality, while body text needs a face designed to be read at small sizes across long paragraphs, and those are different jobs with different drawing constraints.",
+    "Creative's guide makes the same split and adds the point most projects miss: the Arabic face should be chosen with its Latin companion in mind, or both should be drawn to balance. Choosing them separately produces a bilingual identity that looks like two brands sharing an office.",
+    "Mahmoud Nasr's account of the underlying problem is the most useful thing a designer can read on this: Arabic is often treated as English written backwards, the layout is built in English and the Arabic is poured in afterwards, and then lines collide, letters break and numbers jump."
+   ]
+  },
+  {
+   "h": "Matching the style to the sector",
+   "p": [
+    "Arabic type styles carry associations, and using them carelessly is like choosing a blackletter face for a bank. Modern geometric Kufic reads as technical and contemporary, which suits technology, contracting and industry; Naskh and its simplified forms read as clear and authentic, which suits long text and formal institutions; Thuluth and the calligraphic styles read as heritage and ceremony.",
+    "The practical rule is to decide what the brand is claiming before choosing a style. A start-up claiming modernity that sets its name in a heritage calligraphic face is arguing with itself, and customers notice even when they cannot name the problem.",
+    "For screen use, the guide's advice is specific: prefer typefaces drawn for screens, keep the number of weights low, and confirm the licence covers web embedding, because a desktop licence is not a web licence."
+   ]
+  },
+  {
+   "h": "Analysis: the licence is a design decision",
+   "p": [
+    "Analysis: the last question people ask is the one that decides whether the identity survives: who owns the typeface and what does the licence allow. A brand that cannot embed its Arabic face on its own website, or cannot extend it to a new product line without renegotiating, has bought a look rather than a system.",
+    "Analysis: custom Arabic type is more affordable than most clients assume, and it is the only route to a mark that a competitor cannot license. For a Gulf or Egyptian brand competing on distinctiveness, a drawn wordmark is often better value than a premium retail family with a licence that expires.",
+    "Analysis: the bilingual test should happen before approval, not after. Set the same sentence in Arabic and English at the same weight, on the same baseline, at the same size, and look at the two together. If one looks heavier, shorter or busier, the pairing is wrong, and no amount of layout will fix it later."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Should the logo and text use the same Arabic typeface?",
+   "Not necessarily. The logo can carry personality; the text face must be readable at small sizes."
+  ],
+  [
+   "Which Arabic style suits a technology brand?",
+   "Modern geometric Kufic, which reads as technical and contemporary."
+  ],
+  [
+   "What is the most common bilingual mistake?",
+   "Designing the layout in English and pouring the Arabic in afterwards, which breaks lines, letters and numbers."
+  ],
+  [
+   "What licence should I check?",
+   "Both commercial and web use, since a desktop licence does not cover web embedding."
+  ],
+  [
+   "Is custom Arabic type expensive?",
+   "Often less than clients expect, and it is the only way to get a mark a competitor cannot license."
+  ],
+  [
+   "How do I test a pairing?",
+   "Set the same sentence in both languages at the same weight, baseline and size, and compare them side by side."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Creative - Choosing Arabic typefaces for brand identity and websites",
+   "u": "https://creative.com.eg/en/arabic-typography-branding-guide/"
+  },
+  {
+   "t": "Mahmoud Nasr - Arabic typography: choosing and pairing Arabic and Latin fonts",
+   "u": "https://mahmoudnasr.com/arabic-typography/"
+  }
+ ],
+ "slug": "arabic-typeface-choice-guide-2026",
+ "words": 514
+}

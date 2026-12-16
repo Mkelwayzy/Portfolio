@@ -1,0 +1,73 @@
+{
+ "title": "A newspaper's custom typeface goes on sale after six years of daily use",
+ "desc": "FaceType and Schriftlabor have released Newsroom, the reworked superfamily they drew for Der Standard: four families, 62 styles, variable fonts and a Greek extension.",
+ "kw": "Newsroom typeface, Der Standard, FaceType, Schriftlabor, editorial typeface, STMatilda",
+ "imgAlt": "Cover: a masthead set in a sharp serif",
+ "cat": "Typography",
+ "accent": "#c9803f",
+ "lead": "A custom typeface is a set of answers to one client's problems, which is why most of them never leave the building. The Austrian daily Der Standard has done the opposite: the superfamily drawn for it in 2019 and 2020, used on paper and on the web since, has been reworked and put on sale under the name Newsroom.",
+ "sections": [
+  {
+   "h": "What is being sold",
+   "p": [
+    "Newsroom comes from two Viennese foundries, FaceType and Schriftlabor. It has four families, Title, Text, Sans and Grande, all with matching italics, and 62 styles, each built as a variable font with a weight axis.",
+    "The Text family covers Latin plus modern and polytonic Greek, which is unusual in an editorial release and points at a specific market: publications that set classical references or run Greek quotations and need them to sit next to the Latin without changing voice.",
+    "The original, STMatilda, was a five-family system of 60 fonts for the newspaper, with separate faces for section heads, information graphics, text, titles and the display size. The commercial version condenses that into four, which is a sensible edit: a paper needs a Ressortkopf face, a customer does not."
+   ]
+  },
+  {
+   "h": "The people behind it",
+   "p": [
+    "STMatilda was designed by Marcus Sterz of FaceType with Miriam Surányi, Lisa Schultz and Rainer Erich Scheichelbauer of Schriftlabor, with font production by Tamir Hassan. The commission included a redesign of the masthead and took about two years.",
+    "For the retail version, Sérgio Martins drew Newsroom Grande Italic, Tamara Pilz handled refinement and production, Myrthe Van Rompaey updated the kerning and Kostas Bartsokas added polytonic Greek, reworking an earlier draft by Schultz.",
+    "The Font News critique is worth reading for the reservations: Grande and Title read like two cuts of one interpolation, there is no optical-size axis in the files, and there are no narrow widths. Those are the gaps a buyer should know about before licensing."
+   ]
+  },
+  {
+   "h": "Analysis: six years of proof is the product",
+   "p": [
+    "Analysis: what FaceType and Schriftlabor are really selling is not the letterforms but the evidence. A new editorial typeface has to be trusted with a newspaper's entire typographic system, and no specimen can demonstrate that. Six years of daily production at Der Standard can, and that is a claim almost no retail release can make.",
+    "Analysis: the missing optical-size axis is the interesting omission. A family designed for one newspaper's sizes does not need to interpolate between them, because the sizes were known. Selling it to other publications means selling a system tuned to someone else's page, which is the honest limitation of every custom-to-retail conversion.",
+    "Analysis: the price of the transition is visible in the naming. STMatilda is gone, and with it the association with the paper, which is a loss for the foundries' marketing and a gain for every editor who would rather their paper did not look like Der Standard. That trade is the whole business model of a retail editorial face."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Newsroom?",
+   "A typeface superfamily released by FaceType and Schriftlabor, reworked from STMatilda, the custom family made for Der Standard."
+  ],
+  [
+   "How many styles?",
+   "62, across four families: Title, Text, Sans and Grande, each a variable font with a weight axis."
+  ],
+  [
+   "What languages does it cover?",
+   "Latin, plus modern and polytonic Greek in the Text family."
+  ],
+  [
+   "Who designed the original?",
+   "Marcus Sterz with Miriam Surányi, Lisa Schultz and Rainer Erich Scheichelbauer, with production by Tamir Hassan."
+  ],
+  [
+   "How long was it in use before release?",
+   "Der Standard has used it in print since 2020, so about six years of daily production."
+  ],
+  [
+   "What are the criticisms?",
+   "No optical-size axis and no narrow widths, and Grande and Title read as two cuts of one interpolation."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Font News - Newsroom: Der Standard's typefaces, now on sale",
+   "u": "https://www.thefontnews.com/critique/newsroom"
+  },
+  {
+   "t": "Newsroom Typeface - FAQ",
+   "u": "https://newsroom-font.com/faq.html"
+  }
+ ],
+ "slug": "newsroom-typeface-der-standard-2026",
+ "words": 469
+}
