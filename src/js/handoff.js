@@ -184,16 +184,18 @@
 text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 0); y += 80;
     ruleLine(); y += 70;
     text(en ? "What is in this folder" : "اللي جوه الفولدر", 54, 700, ink, 0); y += 70;
-    rows.forEach(function (r) {
+    /* The guide goes to the client. It lists what is in the pack; the empty slots are his own
+       checklist on screen and must not print as "not included" on the client's page. */
+    rows.filter(function (r) { return r.it && (r.state === "found" || r.state === "unverif"); }).forEach(function (r) {
       if (y > H - 720) return;
       var s = r.slot;
       var title = en ? s.en : s.ar;
-      var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
+      var file = targetPath(r.it);
       var purpose = en ? s.pe : s.pa;
       text(title, 48, 700, ink, 0); y += 52;
       // a file path is Latin: draw it left to right so "01-logos/..." keeps its order
       if ("direction" in x) x.direction = "ltr";
-      font(36, 400); x.fillStyle = r.it ? soft : accent; x.textAlign = rtl ? "right" : "left";
+      font(36, 400); x.fillStyle = soft; x.textAlign = rtl ? "right" : "left";
       x.fillText(file, rtl ? W - M : M, y);
       if ("direction" in x) x.direction = rtl ? "rtl" : "ltr";
       y += 46;
@@ -366,13 +368,13 @@ text((tplLabel()) + "  ·  v" + (S.ver || "1") + "  ·  " + iso, 44, 400, soft, 
           draw(tplLabel() + "  ·  v" + (S.ver || "1") + "  ·  " + iso, lx, H - y * k, 44 * k, false, soft, al); y += 80;
           page.drawLine({ start: { x: M, y: H - y * k }, end: { x: W - M, y: H - y * k }, thickness: 0.7, color: col(P, rule) }); y += 70;
           draw(en ? "What is in this folder" : "اللي جوه الفولدر", lx, H - y * k, 54 * k, true, ink, al); y += 70;
-          rows.forEach(function (r) {
+          rows.filter(function (r) { return r.it && (r.state === "found" || r.state === "unverif"); }).forEach(function (r) {
             if (y > 3508 - 720) return;
             var s = r.slot, title = en ? s.en : s.ar;
-            var file = r.it ? targetPath(r.it) : (en ? "not included" : "غير موجود");
+            var file = targetPath(r.it);
             var purpose = en ? s.pe : s.pa;
             draw(title, lx, H - y * k, 48 * k, true, ink, al); y += 52;
-            draw(file, lx, H - y * k, 36 * k, false, r.it ? soft : accent, al, true); y += 46;
+            draw(file, lx, H - y * k, 36 * k, false, soft, al, true); y += 46;
             draw(purpose, lx, H - y * k, 36 * k, false, soft, al); y += 66;
             page.drawLine({ start: { x: M, y: H - (y - 20) * k }, end: { x: W - M, y: H - (y - 20) * k }, thickness: 0.5, color: col(P, faint) }); y += 10;
           });
