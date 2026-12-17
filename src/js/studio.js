@@ -11,6 +11,7 @@
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
     projectWord: "project", projectsWord: "projects", paidLbl: "Paid", openLbl: "Outstanding", lastLbl: "Last job",
+    stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects and the receipts saved on this device.", stmtDate: "As at",
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
     backupHint: "One file holds every client, project and payment. It stays on your device. Keep it private.",
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
@@ -34,6 +35,7 @@
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
     projectWord: "مشروع", projectsWord: "مشاريع", paidLbl: "مدفوع", openLbl: "متبقي", lastLbl: "آخر عمل",
+    stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات المحفوظة على الجهاز ده.", stmtDate: "بتاريخ",
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
     backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات. يبقى على جهازك. احفظه في مكان خاص.",
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
@@ -246,6 +248,39 @@
 
   function stat(v, l, cls) { var d = el("div", "st-stat" + (cls ? " " + cls : "")); d.appendChild(el("b", "", v)); d.appendChild(el("span", "", l)); return d; }
 
+  /* One client, every project, what was agreed, what came in and what is left. It reads exactly the
+     numbers the board reads, so the page he sends and the screen he works from cannot disagree. */
+  function openStatement(c) {
+    var ps = ST.projects.filter(function (p) { return p.cid === c.id; });
+    var me = ""; try { me = localStorage.getItem("mk_me_v1") || ""; } catch (e) {}
+    var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
+    var q = 0, r = 0, l = 0, rNoPrice = 0;
+    var rows = ps.map(function (p) {
+      var price = Number(p.price) || 0, got = receivedFor(p), left = price > 0 ? Math.max(0, price - Math.min(price, got)) : null;
+      if (price > 0) { q += price; l += left; } else { rNoPrice += got; }
+      r += price > 0 ? Math.min(price, got) : got;
+      var cur = curOf(p);
+      return "<tr><td>" + esc(p.title) + (price > 0 ? "" : "<br><small>" + esc(T.stmtNoPrice) + "</small>") + "</td><td>" + esc(T[STATUSLBL[p.status]] || "") + "</td>" +
+        "<td class='n'>" + (price > 0 ? "\u2066" + esc(num(price) + " " + cur) + "\u2069" : "—") + "</td>" +
+        "<td class='n'>" + (got > 0 ? "\u2066" + esc(num(got) + " " + cur) + "\u2069" : "—") + "</td>" +
+        "<td class='n'>" + (left == null ? "—" : "\u2066" + esc(num(left) + " " + cur) + "\u2069") + "</td></tr>";
+    }).join("");
+    var cur0 = (ST.projects.filter(function (p) { return p.cid === c.id; })[0] || {}).cur || c.cur || "SAR";
+    var today = new Date(), ds = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+    var html = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.stmtT) + " - " + esc(c.co || c.n) + "</title>" +
+      "<style>body{font:14px/1.7 system-ui,'Segoe UI',Arial;padding:32px;color:#111;max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}.m{color:#666;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{padding:8px 6px;border-bottom:1px solid #e3e3e3;text-align:" + (en ? "left" : "right") + "}th{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em}.n{font-variant-numeric:tabular-nums;white-space:nowrap}tr.t td{font-weight:700;border-top:2px solid #111;border-bottom:none}.note{color:#666;font-size:12px;margin-top:22px}small{color:#a3352b}@media(max-width:560px){body{padding:16px;font-size:13px}h1{font-size:19px}table{font-size:12px}th,td{padding:6px 4px}.n{white-space:normal}tr.t .n{white-space:nowrap;font-size:11px}}</style></head><body>" +
+      "<h1>" + esc(T.stmtT) + "</h1><p class='m'>" + esc(me || "") + (me ? " · " : "") + esc(T.stmtDate) + " " + esc(fd(ds)) + "</p>" +
+      "<p><b>" + esc(c.co || c.n) + "</b>" + (c.co && c.n ? "<br>" + esc(c.n) : "") + (c.em ? "<br>" + esc(c.em) : "") + "</p>" +
+      (ps.length ? "<table><thead><tr><th>" + esc(T.stmtH) + "</th><th>" + esc(T.status) + "</th><th class='n'>" + esc(T.stmtQ) + "</th><th class='n'>" + esc(T.stmtR) + "</th><th class='n'>" + esc(T.stmtL) + "</th></tr></thead><tbody>" + rows +
+        "<tr class='t'><td colspan='2'>" + esc(T.stmtTot) + "</td><td class='n'>\u2066" + esc(num(q) + " " + cur0) + "\u2069</td><td class='n'>\u2066" + esc(num(r) + " " + cur0) + "\u2069</td><td class='n'>\u2066" + esc(num(l) + " " + cur0) + "\u2069</td></tr></tbody></table>"
+        : "<p>" + esc(T.stmtNone) + "</p>") +
+      "<p class='note'>" + esc(T.stmtNote) + (rNoPrice > 0 ? "<br>" + esc(num(rNoPrice) + " " + cur0) + " " + esc(T.stmtR) + " " + esc(T.stmtNoPrice) : "") + "</p></body></html>";
+    var w = window.open("", "_blank");
+    if (!w) return;
+    w.document.write(html); w.document.close(); w.focus();
+    setTimeout(function () { try { w.print(); } catch (e) {} }, 350);
+  }
+
   function render() {
     root.textContent = "";
     var t = totals();
@@ -311,6 +346,8 @@
         if (mline) info.appendChild(el("span", "st-client-m", mline));
         row.appendChild(info);
         var acts = el("div", "st-acts");
+        var stb = el("button", "pc-mini", T.stmt); stb.type = "button"; stb.onclick = function () { openStatement(c); };
+        acts.appendChild(stb);
         var qc = el("button", "pc-mini", T.quote); qc.type = "button";
         qc.onclick = function () { sendToQuote({ c: c.co || c.n, em: c.em, cur: c.cur, note: c.note }); };
         acts.appendChild(qc);
