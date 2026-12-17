@@ -1,0 +1,73 @@
+{
+ "title": "A cultural strategy firm built its identity on patterns made by sound",
+ "desc": "The Collected Works gave Space Doctors a generative identity based on Chladni figures, with a custom tool that renders new patterns on demand instead of a fixed set of graphics.",
+ "kw": "Space Doctors identity, The Collected Works, Chladni patterns, generative branding, cultural strategy",
+ "imgAlt": "Cover: geometric sand patterns on deep green",
+ "cat": "Brand identity",
+ "accent": "#5fd1a0",
+ "lead": "Space Doctors began as a semiotics practice and now works as a cultural strategy consultancy, reading patterns in culture for large brands. The Collected Works gave it an identity built on a literal version of that idea: Chladni figures, the geometric shapes that appear when sound vibrates a plate covered in sand.",
+ "sections": [
+  {
+   "h": "What the identity is",
+   "p": [
+    "A Chladni figure is a hidden structure made visible: the sand settles along the still points and forms precise shapes that were there in the vibration all along. As a metaphor for cultural analysis it is unusually exact, which is why it is the centre of the system rather than a decorative motif.",
+    "Rather than drawing a fixed set of patterns, the studio built Space Doctors its own generator, which renders new figures on demand for square and circular plates, as stills or seamless animated loops, in the brand's approved colours.",
+    "The palette is a deep green field with mint lines, which makes the figures read as measurements rather than decoration, and keeps the identity legible when it has to sit on a slide or a report cover."
+   ]
+  },
+  {
+   "h": "Why a generator",
+   "p": [
+    "A consultancy produces a lot of documents, and an identity based on images would run out of approved assets quickly. A generator turns that problem into an asset: the team can produce something new and on-brand for any deck, and no two are identical.",
+    "That also solves the recognition problem. Firms in strategy and research tend to look alike because their work is invisible, and a system that produces distinctive but repeatable imagery gives them something to be recognised by.",
+    "The studio describes the goal as an identity that encourages people to look a little closer, with a practical, repeatable set of tools the team can use across everything it creates."
+   ]
+  },
+  {
+   "h": "Analysis: generative systems fail on governance, not on looks",
+   "p": [
+    "Analysis: a generator is only useful if the team can run it. Most generative brand systems die because they live in a designer's script that nobody else can operate, and the identity quietly reverts to a logo and a colour. The deliverable that decides this one's fate is the interface, not the patterns.",
+    "Analysis: the Chladni reference carries a risk of looking scientific in a way that overclaims. Cultural strategy is not physics, and a firm that dresses its analysis in the visual language of laboratory measurement can look more rigorous than its methods. The work is good enough that the metaphor earns its place, but it is doing persuasive work as well as descriptive work.",
+    "Analysis: the most valuable part is the animation. Consultancies increasingly sell ideas through film and motion, and a system that produces seamless loops from a rule is worth more to a firm than a static pattern library. That is where this identity will actually be seen."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the identity?",
+   "The Collected Works, working between New York and New Orleans."
+  ],
+  [
+   "What is a Chladni figure?",
+   "The geometric pattern formed when sound vibration makes particles on a plate settle along the still points."
+  ],
+  [
+   "Why that reference?",
+   "It is a visual version of what Space Doctors does: making hidden cultural patterns visible."
+  ],
+  [
+   "What is unusual about the system?",
+   "It is a generator, not a fixed set of graphics, so the team can render new figures on demand."
+  ],
+  [
+   "What does it output?",
+   "Stills and seamless animated loops for square and circular plates, in approved colours."
+  ],
+  [
+   "What is the risk?",
+   "That the scientific language of the metaphor makes the firm's analysis look more rigorous than it is."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "World Brand Design - Making the invisible visible: a new identity for Space Doctors",
+   "u": "https://worldbranddesign.com/making-the-invisible-visible-a-new-identity-for-space-doctors"
+  },
+  {
+   "t": "Abduzeedo - Space Doctors brand identity tunes into culture",
+   "u": "https://abduzeedo.com/space-doctors-brand-identity-tunes-culture"
+  }
+ ],
+ "slug": "space-doctors-collected-works-identity-2026",
+ "words": 453
+}

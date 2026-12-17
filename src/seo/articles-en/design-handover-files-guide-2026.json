@@ -1,0 +1,73 @@
+{
+ "title": "What you should actually receive at the end of a design project",
+ "desc": "A checklist for the handover: which files, which licences, which fonts and which rights, and why the last five per cent of a project decides whether you can use the work.",
+ "kw": "design handover, design files checklist, file ownership, font licence, brand assets",
+ "imgAlt": "Cover: a folder of labelled files",
+ "cat": "Brand identity",
+ "accent": "#c9b06a",
+ "lead": "The end of a design project is usually the least designed part of it. Everyone is tired, the invoice is due, and a folder arrives with files named final-final. Two years later the business discovers it cannot open the source file, does not own the typeface and has no idea which version is the real logo.",
+ "sections": [
+  {
+   "h": "Files, in the formats you need them",
+   "p": [
+    "You should receive the working source files, not only exports. For a logo that means the vector file, editable, with text converted where appropriate, plus PDF, SVG and high-resolution PNG versions for print, web and social.",
+    "Ask for the versions in the arrangements you will actually use: horizontal, stacked, one colour, and a mark without the wordmark. A brand that only owns a horizontal lockup ends up stretching it into a square, which is how logos get quietly damaged over years.",
+    "Vertical Brands makes the organisational point well: a system only works if it has a single place where files live and a named owner. A handover that delivers a zip file and no structure fails the first time someone needs the dark version."
+   ]
+  },
+  {
+   "h": "Licences and rights",
+   "p": [
+    "Typefaces are the most common gap. A desktop licence is not a web licence, a web licence is not an app licence, and a client who assumes otherwise is exposed the moment the site launches. Ask for the licence documents, not a verbal assurance.",
+    "The second gap is ownership. Confirm in writing that you own the artwork and can modify it, and be clear about any third-party elements: stock images, illustrations, icons, or a typeface that cannot be transferred.",
+    "If a custom typeface was drawn for the brand, the handover should state who owns it and what happens if you change agencies, because a brand that cannot use its own typeface without permission does not own its identity."
+   ]
+  },
+  {
+   "h": "Analysis: handover is where projects are quietly lost",
+   "p": [
+    "Analysis: the reason handover goes wrong is that it is treated as delivery rather than design. A one-page index, a folder structure and a short readme explaining which file is used where take an hour to make and prevent most of the calls that arrive six months later.",
+    "Analysis: the most valuable document is not the brand book. It is the short list of what is still open: the applications that were never designed, the languages not covered, the formats nobody tested. That list tells the next person where they are allowed to invent, and it protects the identity from being improvised badly.",
+    "Analysis: the last five per cent is also a commercial issue. A business that cannot use its files will commission the work again, and the second commission is always more expensive than a proper handover would have been. The cheapest moment to ask for everything is before the final payment."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What files should I get for a logo?",
+   "Editable vector source, PDF, SVG and high-resolution PNG, in horizontal, stacked and one-colour versions."
+  ],
+  [
+   "Do I own the typefaces?",
+   "Usually not. You own a licence, and the terms matter: desktop, web and app licences are separate."
+  ],
+  [
+   "What about stock images and illustrations?",
+   "Ask for the licence terms and whether they transfer to you and your channels."
+  ],
+  [
+   "What if the typeface was custom made?",
+   "The handover should say who owns it and what happens if you change agencies."
+  ],
+  [
+   "What is the most useful handover document?",
+   "A short index plus a list of what was never designed or tested, so the next person knows what is open."
+  ],
+  [
+   "When should I ask for all of this?",
+   "Before the final payment, while the project still has leverage."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Vertical Brands - Brand identity system: what it includes and how to build one",
+   "u": "https://www.verticalbrands.co/blog/brand-identity-system"
+  },
+  {
+   "t": "Piar Medya - How to write a brand identity design brief",
+   "u": "https://www.piarmedya.com/en/blog/how-to-write-a-brand-identity-design-brief"
+  }
+ ],
+ "slug": "design-handover-files-guide-2026",
+ "words": 451
+}

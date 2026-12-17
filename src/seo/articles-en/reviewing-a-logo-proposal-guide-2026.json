@@ -1,0 +1,77 @@
+{
+ "title": "How to review a logo proposal without guessing",
+ "desc": "A practical way to judge a logo you did not draw: test it at the sizes it will live at, in one colour, next to your competitors, and against the brief rather than your taste.",
+ "kw": "logo review, how to choose a logo, logo critique, design approval, brand identity decision",
+ "imgAlt": "Cover: a mark shown at three sizes",
+ "cat": "Brand identity",
+ "accent": "#a9b8d9",
+ "lead": "Most logo decisions are made in a room, in five minutes, on a large screen, by people who will never see the logo the way a customer will. The proposal is usually judged at a size and a resolution that does not exist in real life, which is how a mark that looks confident in a presentation turns into a smudge on a phone.",
+ "sections": [
+  {
+   "h": "Test it where it will actually live",
+   "p": [
+    "The first pass is scale. Ask for the mark at 16 pixels, at the size of a favicon, on a business card, and on a shopfront. A logo that fails at the smallest size is not a logo, whatever it looks like on a wall.",
+    "The second pass is one colour. Ask for black on white and white on black before you look at anything else. Colour hides weak shapes, and a mark that depends on a gradient or a shadow will fail on an embroidered cap, a rubber stamp or a single-colour invoice.",
+    "The third pass is the shelf. Put the mark beside the logos of three competitors, at the same size, and look at the group rather than at yours. If it disappears, it is too quiet; if it looks like it belongs to a different category, it is saying the wrong thing."
+   ]
+  },
+  {
+   "h": "Judge it against the brief, not your taste",
+   "p": [
+    "A proposal is an answer to a question, and the only fair test is whether it answers that question. If the brief said the brand must feel trustworthy to institutional buyers, ask which decisions in the mark produce that, and whether the designer can explain them without reaching for adjectives.",
+    "BroHouse's account of the logo-versus-identity problem is a useful corrective here: most disappointment comes from expecting one mark to fix a system, and no logo can carry consistency that the surrounding design does not provide.",
+    "Ask for the reasoning in one page. A designer who can explain the construction, the typeface and the colour choices in plain language is showing you the system behind the mark, which is what you are actually buying."
+   ]
+  },
+  {
+   "h": "Analysis: the questions that save the project",
+   "p": [
+    "Analysis: the most useful question in a review is 'what would you change if we had more time', because it reveals the compromises the designer already knows about. A designer who says nothing is either finished or not being honest.",
+    "Analysis: the second is 'how does this behave when we need to add a product line'. Identities are extended far more often than they are replaced, and a mark with no room to grow becomes a redesign in two years, which is the most expensive possible outcome.",
+    "Analysis: the third is about ownership. Before approving, confirm you are receiving the files, the licence for the typefaces and the right to modify the work, because a mark you cannot legally alter is a mark you will pay for twice. That question belongs in the review, not in the handover."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What sizes should I ask to see?",
+   "At least 16 pixels, business-card size and shopfront size, plus a one-colour version."
+  ],
+  [
+   "Should I compare it with competitors?",
+   "Yes, at the same size and in a group. It shows whether the mark is distinctive in its category."
+  ],
+  [
+   "What if I just do not like it?",
+   "Separate taste from the brief. Ask which decisions answer the brief and whether they can be explained."
+  ],
+  [
+   "What is a warning sign?",
+   "A mark that only works in colour, or a designer who cannot explain the construction in plain language."
+  ],
+  [
+   "What should I confirm before approving?",
+   "That you receive the files, the typeface licences and the right to modify the work."
+  ],
+  [
+   "Why ask about adding a product line?",
+   "Because identities are extended more often than replaced, and a mark with no room to grow becomes a redesign."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "BroHouse - Logo vs visual identity: the difference most brands ignore",
+   "u": "https://brohouse.com/blog/branding-logo-vs-visual-identity/"
+  },
+  {
+   "t": "Bare Creative - Logo design vs visual identity",
+   "u": "https://www.barecreative.co.uk/blog/news/logo-design-vs-visual-identity-clear-differences-strategic-roles-and-practical-guidance/"
+  },
+  {
+   "t": "Piar Medya - How to write a brand identity design brief",
+   "u": "https://www.piarmedya.com/en/blog/how-to-write-a-brand-identity-design-brief"
+  }
+ ],
+ "slug": "reviewing-a-logo-proposal-guide-2026",
+ "words": 470
+}

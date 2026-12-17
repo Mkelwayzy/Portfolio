@@ -1,0 +1,73 @@
+{
+ "title": "Aglet Arabic: a mechanical Latin typeface meets Ruq'aa handwriting",
+ "desc": "TPTQ Arabic and XYZ Type have released an Arabic counterpart to Aglet, keeping the squared counters and stiff baseline while taking the blunt diagonals from Ruq'aa handwriting.",
+ "kw": "Aglet Arabic, TPTQ Arabic, XYZ Type, Arabic typeface, bilingual type design",
+ "imgAlt": "Cover: Arabic letterforms with circular terminals",
+ "cat": "Typography",
+ "accent": "#8fb8c9",
+ "lead": "TPTQ Arabic and XYZ Type have published Aglet Arabic, the Arabic counterpart to Jesse Ragan's Aglet Sans and Aglet Slab. It is TPTQ's first release with a foundry other than its sister company Typotheque, and the interesting part is the problem it had to solve: how to make a mechanical typeface feel Arabic without making it look broken.",
+ "sections": [
+  {
+   "h": "What carries over from the Latin",
+   "p": [
+    "In Aglet, roundness is structural rather than decorative: the letterforms are built on rhythmic diagonal strokes and circular terminals, which gives a mechanical face a friendly character. Aglet Arabic keeps that logic, and the mechanical side is visible in squared, fairly geometric counterforms and a stiff baseline.",
+    "The design decision that makes it work is the opposite move. Where the construction is rigid, the Arabic takes its cues from Ruq'aa handwriting: blunt diagonal strokes and some more fluid letter constructions, which is where the human hand enters the system.",
+    "XYZ Type's specimen shows the family handling Persian and Arabic text at display and text sizes, with tabular numerals, fractions and case-sensitive punctuation among the OpenType features."
+   ]
+  },
+  {
+   "h": "Why an Arabic companion is hard",
+   "p": [
+    "An Arabic counterpart is not a translation of a Latin design. Arabic is cursive, connects contextually, and has a different rhythm, so a Latin face's spacing logic cannot simply be transferred. Most bilingual families end up as two typefaces that share a name and little else.",
+    "TPTQ's approach is to find the equivalent of a property rather than its shape. If the Latin's friendliness comes from circular terminals, the Arabic's comes from the way strokes end and letters flow, and the studio says the handwriting reference is at the core of what makes Aglet Arabic what it is.",
+    "That is the useful lesson for anyone commissioning bilingual work: the pairing has to be designed as an argument about character, not as a match of weights."
+   ]
+  },
+  {
+   "h": "Analysis: this is what a real bilingual family costs",
+   "p": [
+    "Analysis: a collaboration between two foundries, each with its own specialism, is the honest way to build a bilingual family and the reason most brands never get one. The cost is not the drawing; it is the negotiation between two sets of construction rules that do not want to agree.",
+    "Analysis: Aglet Arabic's stiffness is a risk in a market where Arabic display type is often judged on calligraphic fluency. A squared, geometric Arabic face can read as modern and precise or as awkward and foreign depending on the letter, and the Ruq'aa gestures are what tip it toward the first.",
+    "Analysis: for brands working in Arabic and English, families like this are the practical alternative to a custom commission, and they are usually better than picking two unrelated faces and hoping the layout holds. The pairing question is the one most bilingual identities still get wrong."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Aglet Arabic?",
+   "An Arabic counterpart to XYZ Type's Aglet Sans and Aglet Slab, released by TPTQ Arabic."
+  ],
+  [
+   "Who designed the Latin original?",
+   "Jesse Ragan, for XYZ Type."
+  ],
+  [
+   "What is distinctive about it?",
+   "Squared geometric counterforms and a stiff baseline, softened by blunt diagonal strokes drawn from Ruq'aa handwriting."
+  ],
+  [
+   "Is this TPTQ's first collaboration?",
+   "It is the first with a foundry other than its sister company Typotheque."
+  ],
+  [
+   "What does it support?",
+   "Arabic and Persian text, with OpenType features including tabular numerals, fractions and case-sensitive punctuation."
+  ],
+  [
+   "Why is a bilingual family hard to make?",
+   "Arabic is cursive and contextual, so a Latin face's spacing and rhythm cannot be transferred directly."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "TPTQ Arabic - Aglet Arabic, a collaboration with XYZ Type",
+   "u": "https://tptq-arabic.com/blog/aglet_arabic_a_collaboration_with_xyz_type"
+  },
+  {
+   "t": "XYZ Type - Aglet Arabic",
+   "u": "https://xyztype.com/fonts/aglet/aglet_arabic"
+  }
+ ],
+ "slug": "aglet-arabic-tptq-xyz-type-2026",
+ "words": 446
+}
