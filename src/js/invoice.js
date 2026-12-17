@@ -20,7 +20,8 @@
     draft: "Draft from a studio project: that line is the whole project fee, not one stage. Change the amount to the stage you are billing, and set the pay-by date yourself.",
     delivNote: "Delivery date",
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
-    priv: "Computed in your browser. Nothing is uploaded and no account is needed."
+    priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
+    gotLbl: "Already received for this project", leftLbl: "Still owed before this invoice", overLbl: "This invoice is more than what is left on the job"
   } : {
     s1: "الطرفان", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
     s2: "الفاتورة", no: "رقم الفاتورة", date: "تاريخ الفاتورة", due: "آخر ميعاد للسداد", cur: "العملة",
@@ -40,13 +41,32 @@
     draft: "مسودة من مشروع في الاستوديو: السطر ده قيمة المشروع كله، مش دفعة واحدة. عدّل المبلغ على الدفعة اللي بتفوترها، وحدّد آخر ميعاد للسداد بنفسك.",
     delivNote: "تاريخ التسليم",
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
-    priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب."
+    priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
+    gotLbl: "اتقبض من هذا المشروع", leftLbl: "الباقي قبل هذه الفاتورة", overLbl: "الفاتورة دي أكبر من الباقي على المشروع"
   };
   var today = new Date(), iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
   var S = { from: "", client: "", project: "", no: "INV-" + iso(today).replace(/-/g, ""), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(/,/g, "").replace(/،/g, "")); return isFinite(x) && x > 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  /* An invoice sent after a deposit must not bill the deposit again. The receipts he already
+     saved are the record of what came in, so the invoice reads them before it is sent. */
+  function low(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function savedReceipts() { try { var a = JSON.parse(localStorage.getItem("mk-receipts-v1") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function receivedInfo() {
+    var who = low(S.client), proj = low(S.project), cur = String(S.cur || "").toUpperCase();
+    if (!who || !proj) return null;
+    var got = 0, total = 0;
+    savedReceipts().forEach(function (r) {
+      if (!r || low(r.client) !== who || low(r.project) !== proj) return;
+      if (cur && r.cur && String(r.cur).toUpperCase() !== cur) return;
+      got += n(r.amount);
+      total = Math.max(total, n(r.total));
+    });
+    if (!(got > 0)) return null;
+    got = Math.round(got * 100) / 100;
+    return { got: got, left: total > 0 ? Math.max(0, Math.round((total - got) * 100) / 100) : null };
+  }
   function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function cur() { return (String(S.cur).trim() || "SAR").slice(0, 8); }
@@ -153,6 +173,11 @@
       var w = el("div", "rv-n" + (i === rows.length - 1 ? "" : " over"));
       w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
     });
+    var ri = receivedInfo();
+    if (ri) {
+      out.appendChild(el("p", "pc-pn", T.gotLbl + ": " + amt(ri.got, c) + (ri.left != null ? " · " + T.leftLbl + ": " + amt(ri.left, c) : "")));
+      if (ri.left != null && t.total > ri.left + 0.004) out.appendChild(el("p", "pc-pn", T.overLbl + " (" + amt(ri.left, c) + ")"));
+    }
     out.appendChild(el("h2", "", T.h));
     var pre = el("pre", "rv-m", textOut()); out.appendChild(pre);
     var row = el("div", "pc-row");
