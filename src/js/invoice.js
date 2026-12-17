@@ -22,7 +22,9 @@
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
     gotLbl: "Already received for this project", leftLbl: "Still owed before this invoice", overLbl: "This invoice is more than what is left on the job",
-    saveInv: "Record this invoice", invSaved: "Recorded. It shows on the client statement.", invSame: "Recorded as {no} on {date}. The number stays the same.", invFail: "The browser refused to save it. Check private browsing."
+    saveInv: "Record this invoice", invSaved: "Recorded. It shows on the client statement.", invSame: "Recorded as {no} on {date}. The number stays the same.", invFail: "The browser refused to save it. Check private browsing.",
+    invNew: "New invoice for this project", invNewDone: "A new invoice, {no}. The one before keeps its own number.",
+    invJobH: "Already recorded for this job", invUpd: "Updated {no} to the figures on screen."
   } : {
     s1: "الطرفان", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع",
     s2: "الفاتورة", no: "رقم الفاتورة", date: "تاريخ الفاتورة", due: "آخر ميعاد للسداد", cur: "العملة",
@@ -45,10 +47,22 @@
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
     gotLbl: "اتقبض من هذا المشروع", leftLbl: "الباقي قبل هذه الفاتورة", overLbl: "الفاتورة دي أكبر من الباقي على المشروع",
     saveInv: "سجّل الفاتورة", invSaved: "اتسجلت. هتظهر في كشف حساب العميل.", invSame: "مسجلة برقم {no} بتاريخ {date}، والرقم بيفضل زي ما هو.",
-    invFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص."
+    invFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.",
+    invNew: "فاتورة جديدة لنفس المشروع", invNewDone: "فاتورة جديدة برقم {no}. اللي قبلها بيفضل برقمه.",
+    invJobH: "مسجل قبل كده على المشروع ده", invUpd: "اتحدّثت {no} بالأرقام اللي على الشاشة."
   };
   var today = new Date(), iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-  var S = { pid: "", from: "", client: "", project: "", no: "INV-" + iso(today).replace(/-/g, ""), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
+  function newDraft() { return "inv" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  /* A number belongs to one invoice, not to a date: two installments of the same job issued the
+     same day get INV-20261217 and INV-20261217-02 instead of sharing one number. */
+  function nextNo() {
+    var base = "INV-" + iso(today).replace(/-/g, ""), taken = {};
+    savedInvoices().forEach(function (r) { if (r && r.no) taken[String(r.no)] = 1; });
+    if (!taken[base]) return base;
+    for (var i = 2; i < 100; i++) { var c2 = base + "-" + ("0" + i).slice(-2); if (!taken[c2]) return c2; }
+    return base + "-" + String(Date.now()).slice(-4);
+  }
+  var S = { draft: newDraft(), pid: "", from: "", client: "", project: "", no: nextNo(), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(/,/g, "").replace(/،/g, "")); return isFinite(x) && x > 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
@@ -59,19 +73,10 @@
   /* An invoice used to disappear when the tab closed: nothing recorded that it was ever issued.
      Recording it is what lets the client statement say what was invoiced and under which number,
      and it is what stops the same job being billed twice under two different numbers. */
-  var IKEY = "mk-invoices-v1";
-  function savedInvoices() { try { var a = JSON.parse(localStorage.getItem(IKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function storeInvoices(a) { try { localStorage.setItem(IKEY, JSON.stringify(a.slice(0, 2000))); return true; } catch (e) { return false; } }
+  function savedInvoices() { try { var a = JSON.parse(localStorage.getItem("mk-invoices-v1") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function storeInvoices(a) { try { localStorage.setItem("mk-invoices-v1", JSON.stringify(a.slice(0, 2000))); return true; } catch (e) { return false; } }
   function itemsSig() { return lines().map(function (x) { return low(x.d) + " " + x.a; }).join(" / "); }
-  /* The same client, project, total and billed lines are the same invoice, whatever number is
-     typed into the box: two equal milestones differ in their line text, so they stay two. */
-  function rkey(c, p, tot, cur, items) {
-    return [low(c), low(p), Math.round(Number(tot) * 100) / 100, String(cur || "").toUpperCase(), low(items)].join("|");
-  }
-  function sameInvoice(t) {
-    var k = rkey(S.client, S.project, t.total, cur(), itemsSig());
-    return savedInvoices().filter(function (r) { return r && r.k === k; })[0] || null;
-  }
+
   function receivedInfo() {
     var who = low(S.client), proj = low(S.project), cur = String(S.cur || "").toUpperCase();
     if (!S.pid && (!who || !proj)) return null;
@@ -116,25 +121,47 @@
   /* Recording is idempotent on the invoice itself, not on the number typed: if this client,
      project, total and these lines are already in the record, that record wins and its number
      is the number the invoice carries. */
+  /* The identity of the invoice being composed is the record. Recording it twice, or printing it
+     after copying it, updates that one record. Two installments are two identities, so a second
+     real invoice of the same amount in the same words is never swallowed by the first. */
+  function mine() {
+    var list = savedInvoices();
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === S.draft) return list[i];
+    return null;
+  }
   function record(quiet) {
     var t = totals(), c = cur();
     if (!(t.sub > 0) || !String(S.no).trim()) return null;
-    var k = rkey(S.client, S.project, t.total, c, itemsSig());
-    var found = savedInvoices().filter(function (r) { return r && r.k === k; })[0];
+    var list = savedInvoices(), found = null, i;
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].id === S.draft) { found = list[i]; break; }
     var nf = document.getElementById("ivNo");
     if (found) {
       if (String(S.no).trim() !== found.no) { S.no = found.no; if (nf) nf.value = found.no; }
-      if (!quiet) update();
+      found.client = String(S.client).trim(); found.project = String(S.project).trim(); found.pid = String(S.pid || "");
+      if (S.date) found.date = S.date; found.due = S.due || ""; found.cur = c;
+      found.sub = Math.round(t.sub * 100) / 100; found.rate = t.rate; found.tax = Math.round(t.tax * 100) / 100;
+      found.total = Math.round(t.total * 100) / 100; found.items = itemsSig().slice(0, 400);
+      found.note = String(S.note || "").trim().slice(0, 140);
+      if (!storeInvoices(list)) { if (!quiet) { lastMsg = T.invFail; update(); } return null; }
+      if (!quiet) { lastMsg = T.invUpd.replace("{no}", found.no); update(); }
       return found;
     }
-    var rec = { id: "n" + Date.now(), no: String(S.no).trim(), client: String(S.client).trim(), project: String(S.project).trim(),
+    var rec = { id: S.draft, no: String(S.no).trim(), client: String(S.client).trim(), project: String(S.project).trim(),
       pid: String(S.pid || ""), date: S.date || "", due: S.due || "", cur: c, sub: Math.round(t.sub * 100) / 100,
       rate: t.rate, tax: Math.round(t.tax * 100) / 100, total: Math.round(t.total * 100) / 100,
-      items: itemsSig().slice(0, 400), note: String(S.note || "").trim().slice(0, 140), k: k, ts: Date.now() };
-    var list = savedInvoices(); list.unshift(rec);
+      items: itemsSig().slice(0, 400), note: String(S.note || "").trim().slice(0, 140), ts: Date.now() };
+    list.unshift(rec);
     if (!storeInvoices(list)) { if (!quiet) { lastMsg = T.invFail; update(); } return null; }
     if (!quiet) { lastMsg = T.invSaved.replace("{no}", rec.no); update(); }
     return rec;
+  }
+  /* What this job already has on record, so a second installment is a decision, not a surprise. */
+  function jobInvoices() {
+    var who = low(S.client), proj = low(S.project), pid = S.pid;
+    return savedInvoices().filter(function (r) {
+      if (!r) return false;
+      return pid ? r.pid === pid : (low(r.client) === who && low(r.project) === proj);
+    }).slice(0, 6);
   }
 
   function textOut() {
@@ -174,7 +201,7 @@
   function field(label, key, type, ph) {
     var w = el("label", "ql-f"); w.appendChild(el("span", "", label));
     var i = document.createElement("input"); i.type = type; i.value = S[key]; if (ph) i.placeholder = ph;
-    if (key === "no") { i.id = "ivNo"; i.addEventListener("input", function () { noTouched = true; }); }
+    if (key === "no" || key === "date" || key === "due") i.id = "iv" + key.charAt(0).toUpperCase() + key.slice(1);
     if (type === "number") { i.setAttribute("inputmode", "decimal"); i.min = "0"; i.step = "any"; }
     i.maxLength = 80;
     i.addEventListener("input", function () { S[key] = i.value; update(); });
@@ -201,25 +228,16 @@
   ni.addEventListener("input", function () { S.note = ni.value; update(); }); nl.appendChild(ni); box.appendChild(nl);
   var note = el("p", "pc-pn", ""); note.setAttribute("role", "status"); box.appendChild(note);
   var lastMsg = "";
-  var noTouched = false;
   var draftNote = "";
   root.appendChild(box); root.appendChild(out);
 
   function update() {
     var t = totals(), ok = ready();
     var missing = t.L.filter(function (x) { return !x.has; });
-    /* Same job, same money: the number that was already issued comes back instead of a fresh one
-       dated today, which would look like a second invoice for the same work. */
-    var dupRec = ok ? sameInvoice(t) : null;
-    if (dupRec && !noTouched && String(S.no).trim() !== dupRec.no) {
-      S.no = dupRec.no;
-      var nf0 = document.getElementById("ivNo"); if (nf0) nf0.value = dupRec.no;
-    }
     var msg = "";
     if (!ok) msg = T.none;
     else if (!S.no.trim()) msg = T.badNo;
     else if (missing.length) msg = T.noAmt + missing.map(function (x) { return "«" + x.d + "»"; }).join(en ? ", " : "، ");
-    else if (dupRec) msg = T.invSame.replace("{no}", dupRec.no).replace("{date}", fd(dupRec.date));
     note.textContent = msg || draftNote;
     out.textContent = "";
     if (!ok) return;
@@ -255,8 +273,35 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
       else { var t2 = el("textarea"); t2.value = txt; document.body.appendChild(t2); t2.select(); try { document.execCommand("copy"); } catch (e) {} t2.remove(); done(); }
     };
-    row.appendChild(sb); row.appendChild(pb); row.appendChild(cb); out.appendChild(row);
+    row.appendChild(sb); row.appendChild(pb); row.appendChild(cb);
+    /* A second installment of the same job is a new invoice with its own number, so the way to
+       start one has to exist. It is only offered once this one is on record. */
+    var already = !!mine();
+    if (already) {
+      var nb = el("button", "pc-t", T.invNew); nb.type = "button";
+      nb.onclick = function () {
+        S.draft = newDraft(); S.no = nextNo(); S.date = iso(new Date()); S.due = "";
+        ["No", "Date", "Due"].forEach(function (k) {
+          var f2 = document.getElementById("iv" + k);
+          if (f2) f2.value = k === "No" ? S.no : k === "Date" ? S.date : "";
+        });
+        lastMsg = T.invNewDone.replace("{no}", S.no);
+        update();
+      };
+      row.appendChild(nb);
+    }
+    out.appendChild(row);
     if (lastMsg) { var ml = el("p", "pc-pn", lastMsg); ml.setAttribute("role", "status"); out.appendChild(ml); lastMsg = ""; }
+    var others = jobInvoices().filter(function (r) { return r.id !== S.draft; });
+    if (others.length) {
+      var jw = el("div", "pc-pn");
+      jw.appendChild(el("b", "", T.invJobH));
+      var jl = el("ul", "rc-list");
+      others.forEach(function (r) {
+        jl.appendChild(el("li", "", (String(r.no || "")) + " · " + amt(Number(r.total) || 0, r.cur || cur()) + (r.date ? " · " + fd(r.date) : "")));
+      });
+      jw.appendChild(jl); out.appendChild(jw);
+    }
     /* The invoice used to be where the chain stopped: the receipt and the late fee both
        asked for the same client, total and date again. Carry them across instead. */
     if (window.BZP && BZP.sendData) {

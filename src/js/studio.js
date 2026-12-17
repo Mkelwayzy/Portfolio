@@ -11,8 +11,8 @@
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
     projectWord: "project", projectsWord: "projects", paidLbl: "Paid", openLbl: "Outstanding", lastLbl: "Last job",
-    stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects and the receipts saved on this device.", stmtDate: "As at",
-    stmtInvH: "Recorded invoices", stmtInvNo: "Invoice no.", stmtInvDate: "Date", stmtInvAmt: "Amount", stmtInvTot: "Total invoiced",
+    stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects, the receipts and the invoices recorded on this device.", stmtDate: "As at",
+    stmtInvH: "Recorded invoices", stmtInvNo: "Invoice no.", stmtInvDate: "Date", stmtInvAmt: "Amount", stmtInvTot: "Recorded total",
     stmtInvNone: "No invoices are recorded for this client. Any invoice issued before the tool kept a record is not listed here.",
     stmtInvMiss: "No recorded invoice:", stmtInvGone: "not in the list above",
     delInv: function (n) { return " It has " + n + (n === 1 ? " recorded invoice" : " recorded invoices") + " for this client, which " + (n === 1 ? "stays" : "stay") + " in the record and still appears on the client statement."; },
@@ -40,8 +40,8 @@
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
     projectWord: "مشروع", projectsWord: "مشاريع", paidLbl: "مدفوع", openLbl: "متبقي", lastLbl: "آخر عمل",
-    stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات المحفوظة على الجهاز ده.", stmtDate: "بتاريخ",
-    stmtInvH: "الفواتير المسجلة", stmtInvNo: "رقم الفاتورة", stmtInvDate: "التاريخ", stmtInvAmt: "المبلغ", stmtInvTot: "إجمالي الفواتير",
+    stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات والفواتير المسجلة على الجهاز ده.", stmtDate: "بتاريخ",
+    stmtInvH: "الفواتير المسجلة", stmtInvNo: "رقم الفاتورة", stmtInvDate: "التاريخ", stmtInvAmt: "المبلغ", stmtInvTot: "إجمالي المسجل",
     stmtInvNone: "مفيش فواتير مسجلة للعميل ده. أي فاتورة اتعملت قبل ما الأداة تحتفظ بسجل مش موجودة هنا.",
     stmtInvMiss: "بدون فاتورة مسجلة:", stmtInvGone: "مش في القائمة فوق",
     delInv: function (n) { return n === 1 ? " وعليه فاتورة واحدة مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه." : n === 2 ? " وعليه فاتورتين مسجلتين للعميل، وهتفضلوا في السجل ويظهروا في كشف حسابه." : n <= 10 ? " وعليه " + n + " فواتير مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه." : " وعليه " + n + " فاتورة مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه."; },
@@ -324,7 +324,7 @@
       var rc = String(r.cur || cur0), amt = Number(r.total) || 0;
       invTot[rc] = (invTot[rc] || 0) + amt;
       var gone = r.pid ? !projOf(r.pid) : !ST.projects.some(function (q) { return q.cid === c.id && low2(q.title) === low2(r.project); });
-      invRows += "<tr><td>" + esc(r.project || "") + (gone ? "<br><small class='g'>" + esc(T.stmtInvGone) + "</small>" : "") + "</td><td>" + esc(r.no || "") + "</td><td>" + esc(fd(r.date) || "") + "</td>" +
+      invRows += "<tr><td>" + esc(r.project || "") + (gone ? "<br><small class='g'>" + esc(T.stmtInvGone) + "</small>" : "") + "</td><td class='iw'>" + esc(r.no || "") + "</td><td>" + esc(fd(r.date) || "") + "</td>" +
         "<td class='n'>\u2066" + esc(num(amt) + " " + rc) + "\u2069</td></tr>";
     });
     var invTotTxt = Object.keys(invTot).map(function (k) { return "\u2066" + num(invTot[k]) + " " + k + "\u2069"; }).join(" · ");
@@ -336,7 +336,7 @@
       (invs.length && missing.length ? "<p class='note'>" + esc(T.stmtInvMiss) + " " + esc(missing.join(en ? ", " : "، ")) + "</p>" : "");
     var today = new Date(), ds = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
     var html = "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.stmtT) + " - " + esc(c.co || c.n) + "</title>" +
-      "<style>body{font:14px/1.7 system-ui,'Segoe UI',Arial;padding:32px;color:#111;max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}.m{color:#666;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{padding:8px 6px;border-bottom:1px solid #e3e3e3;text-align:" + (en ? "left" : "right") + "}th{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em}.n{font-variant-numeric:tabular-nums;white-space:nowrap}tr.t td{font-weight:700;border-top:2px solid #111;border-bottom:none}.note{color:#666;font-size:12px;margin-top:22px}h2{font-size:15px;margin:26px 0 0}small{color:#a3352b}small.g{color:#666}@media(max-width:560px){body{padding:16px;font-size:13px}h1{font-size:19px}table{font-size:12px}th,td{padding:6px 4px}.n{white-space:normal}tr.t .n{white-space:nowrap;font-size:11px}}</style></head><body>" +
+      "<style>body{font:14px/1.7 system-ui,'Segoe UI',Arial;padding:32px;color:#111;max-width:760px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}.m{color:#666;margin:0 0 18px}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{padding:8px 6px;border-bottom:1px solid #e3e3e3;text-align:" + (en ? "left" : "right") + "}th{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.04em}.n{font-variant-numeric:tabular-nums;white-space:nowrap}tr.t td{font-weight:700;border-top:2px solid #111;border-bottom:none}.note{color:#666;font-size:12px;margin-top:22px}h2{font-size:15px;margin:26px 0 0}small{color:#a3352b}small.g{color:#666}@media(max-width:560px){body{padding:16px;font-size:13px}h1{font-size:19px}table{font-size:12px}th,td{padding:6px 4px}td.iw{font-size:11px;overflow-wrap:anywhere}.n{white-space:normal}tr.t .n{white-space:nowrap;font-size:10px}}</style></head><body>" +
       "<h1>" + esc(T.stmtT) + "</h1><p class='m'>" + esc(me || "") + (me ? " · " : "") + esc(T.stmtDate) + " " + esc(fd(ds)) + "</p>" +
       "<p><b>" + esc(c.co || c.n) + "</b>" + (c.co && c.n ? "<br>" + esc(c.n) : "") + (c.em ? "<br>" + esc(c.em) : "") + "</p>" +
       (ps.length ? "<table><thead><tr><th>" + esc(T.stmtH) + "</th><th>" + esc(T.status) + "</th><th class='n'>" + esc(T.stmtQ) + "</th><th class='n'>" + esc(T.stmtR) + "</th><th class='n'>" + esc(T.stmtL) + "</th></tr></thead><tbody>" + rows +
