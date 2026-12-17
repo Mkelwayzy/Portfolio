@@ -6,7 +6,7 @@
     board: "Needs attention today", boardEmpty: "Nothing needs attention. Add a client and a project to start.",
     noClients: "No clients yet. Add the first one below.",
     noProjects: "No projects yet. Pick a client and add the first project.",
-    addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Note",
+    addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Private note (never sent to the client)",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
@@ -35,7 +35,7 @@
     board: "يحتاج انتباهك اليوم", boardEmpty: "لا شيء يحتاج انتباهك الآن. أضف عميلاً ومشروعاً للبدء.",
     noClients: "لا يوجد عملاء بعد. أضف أول عميل بالأسفل.",
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
-    addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة",
+    addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة خاصة (مش بتتبعت للعميل)",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
@@ -419,7 +419,9 @@
         var stb = el("button", "pc-mini", T.stmt); stb.type = "button"; stb.onclick = function () { openStatement(c); };
         acts.appendChild(stb);
         var qc = el("button", "pc-mini", T.quote); qc.type = "button";
-        qc.onclick = function () { sendToQuote({ c: c.co || c.n, em: c.em, cur: c.cur, note: c.note }); };
+        /* The client's note is his own: what he knows about the person, not terms for them.
+           It must never ride into the quote, where the client reads every word. */
+        qc.onclick = function () { sendToQuote({ c: c.co || c.n, em: c.em, cur: c.cur }); };
         acts.appendChild(qc);
         var ed = el("button", "pc-mini", T.edit); ed.type = "button"; ed.onclick = function () { editing = { client: c }; showClientForm = true; showProjectForm = false; render(); }; acts.appendChild(ed);
         var rm = el("button", "pc-mini", T.del); rm.type = "button";
