@@ -144,11 +144,35 @@
     var c = clientOf(p.cid), who = low2(c && (c.co || c.n));
     var title = low2(p.title), cur = String(curOf(p) || "").toUpperCase();
     if (!who || !title) return 0;
+    /* Two projects of one client can share a title; a receipt with no id then belongs to the
+       first of them, so the money is counted once and the statement total stays right. */
+    var twin = ST.projects.filter(function (q) { return q.cid === p.cid && low2(q.title) === title; })[0];
     return receipts().reduce(function (a, r) {
-      if (!r || low2(r.client) !== who || low2(r.project) !== title) return a;
+      if (!r) return a;
+      /* A receipt written after this change carries the project id, so it keeps counting for the
+         job after the title is edited. One written before it has only the names, and still counts
+         through them. A receipt is added once, by one path or the other. */
+      var same = r.pid ? r.pid === p.id : (twin === p && low2(r.client) === who && low2(r.project) === title);
+      if (!same) return a;
       if (cur && r.cur && String(r.cur).toUpperCase() !== cur) return a;
       return a + (Number(r.amount) || 0);
     }, 0);
+  }
+  /* Receipts saved before the id was stored get it now, wherever the client and the title point at
+     exactly one project, so renaming that project later cannot make its payments disappear. */
+  function linkReceipts() {
+    var list = receipts(), changed = false;
+    list.forEach(function (r) {
+      if (!r || r.pid) return;
+      var who = low2(r.client), title = low2(r.project);
+      if (!who || !title) return;
+      var hits = ST.projects.filter(function (p) {
+        var c = clientOf(p.cid);
+        return low2(p.title) === title && low2(c && (c.co || c.n)) === who;
+      });
+      if (hits.length === 1) { r.pid = hits[0].id; changed = true; }
+    });
+    if (changed) { try { localStorage.setItem("mk-receipts-v1", JSON.stringify(list)); } catch (e) {} }
   }
   /* A project he marked paid by hand counts as fully paid, as it always has. One he has not is
      counted by the receipts against it, never more than its price. */
@@ -327,6 +351,7 @@
   }
 
   function render() {
+    linkReceipts();
     root.textContent = "";
     var t = totals();
 
@@ -462,7 +487,7 @@
           iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), delivery: p.due || "" }); };
           acts.appendChild(iv);
           var rc = el("button", "pc-mini", T.rcpt); rc.type = "button";
-          rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "" }); };
+          rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "" }); };
           acts.appendChild(rc);
           var ed = el("button", "pc-mini", T.edit); ed.type = "button";
           ed.onclick = function () { editing = p.id; showProjectForm = true; showClientForm = false; render(); };

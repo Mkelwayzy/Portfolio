@@ -64,7 +64,7 @@
     LIST.forEach(function (r) { if (String(r.no || "").indexOf(base) === 0) c++; });
     return base + "-" + ("0" + (c + 1)).slice(-2);
   }
-  var S = { from: "", client: "", project: "", amount: "", cur: "SAR", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", rate: "", note: "" };
+  var S = { pid: "", from: "", client: "", project: "", amount: "", cur: "SAR", method: "transfer", ref: "", date: TODAY, no: nextNo(), total: "", rate: "", note: "" };
   /* A payment against an invoice that carried tax includes that tax. The invoice knows the rate,
      so the receipt can say how much of what arrived is VAT instead of leaving it unstated. */
   function vatOf() { var r = n(S.rate); return r > 0 ? Math.round(n(S.amount) * r / (100 + r) * 100) / 100 : 0; }
@@ -241,7 +241,7 @@
     if (!ready()) { note.textContent = T.need; return; }
     var dup = LIST.some(function (r) { return String(r.no) === String(S.no); });
     if (dup) { note.textContent = T.dup; return; }
-    LIST.unshift({ id: "r" + Date.now(), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note });
+    LIST.unshift({ id: "r" + Date.now(), pid: S.pid || "", no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note });
     store(LIST);
     note.textContent = T.saved;
     S.no = nextNo(); S.amount = ""; rebuild(); update();
@@ -315,7 +315,7 @@
       var txt = el("span", "", (String(r.client || "—")) + " · " + amt(n(r.amount), r.cur) + " · " + (fd(r.date) || "") + " · " + String(r.no || ""));
       var bOpen = el("button", "", T.load); bOpen.type = "button";
       bOpen.onclick = function () {
-        S.from = r.from || ""; S.client = r.client || ""; S.project = r.project || ""; S.amount = String(r.amount || "");
+        S.pid = r.pid || ""; S.from = r.from || ""; S.client = r.client || ""; S.project = r.project || ""; S.amount = String(r.amount || "");
         S.cur = r.cur || S.cur; S.method = r.method || "transfer"; S.ref = r.ref || ""; S.date = r.date || TODAY;
         S.no = r.no || S.no; S.total = r.total ? String(r.total) : ""; S.rate = r.rate ? String(r.rate) : ""; S.note = r.note || "";
         rebuild(); update();
@@ -346,6 +346,9 @@
      because that is the day the receipt is written. */
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || (rec.t !== "inv" && rec.t !== "sch" && rec.t !== "studio")) return;
+    /* The studio project id travels with the payment, so the receipt keeps counting for that
+       project even after its title changes. */
+    if (rec.pid) S.pid = String(rec.pid).slice(0, 40);
     if (rec.c) S.client = String(rec.c).slice(0, 80);
     if (rec.p) S.project = String(rec.p).slice(0, 80);
     if (rec.cur && CURS.indexOf(String(rec.cur)) > -1) S.cur = String(rec.cur);

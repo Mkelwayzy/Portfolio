@@ -74,10 +74,14 @@
   }
   function receivedInfo() {
     var who = low(S.client), proj = low(S.project), cur = String(S.cur || "").toUpperCase();
-    if (!who || !proj) return null;
+    if (!S.pid && (!who || !proj)) return null;
     var got = 0, total = 0;
     savedReceipts().forEach(function (r) {
-      if (!r || low(r.client) !== who || low(r.project) !== proj) return;
+      if (!r) return;
+      /* The project id follows the job through a rename; a receipt written before it existed
+         still matches on the names. One receipt is counted once, never through both. */
+      var same = S.pid ? r.pid === S.pid : (low(r.client) === who && low(r.project) === proj);
+      if (!same) return;
       if (cur && r.cur && String(r.cur).toUpperCase() !== cur) return;
       got += n(r.amount);
       total = Math.max(total, n(r.total));
@@ -259,7 +263,7 @@
       var hrow = el("div", "pc-row");
       var rb = el("button", "pc-t", T.toRcpt); rb.type = "button";
       rb.onclick = function () {
-        BZP.sendData("receipt", { t: "inv", c: S.client.trim(), p: S.project.trim(), cur: c, total: t.total, no: S.no.trim(), rate: t.rate, sub: t.sub, tax: t.tax });
+        BZP.sendData("receipt", { t: "inv", c: S.client.trim(), p: S.project.trim(), pid: S.pid || "", cur: c, total: t.total, no: S.no.trim(), rate: t.rate, sub: t.sub, tax: t.tax });
       };
       var lb = el("button", "pc-t", T.toLate); lb.type = "button";
       lb.onclick = function () {
