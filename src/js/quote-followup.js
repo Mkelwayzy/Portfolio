@@ -131,6 +131,7 @@
   update(); renderLog();
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || (rec.t !== "follow" && rec.t !== "quote" && rec.t !== "client")) return;
+    if (rec.f) S.me = String(rec.f).slice(0, 60);
     if (rec.c) S.client = rec.c;
     var pj = rec.p || rec.title; if (pj) S.project = String(pj).slice(0, 60);
     if (rec.price !== "" && rec.price != null && isFinite(Number(rec.price)) && Number(rec.price) > 0) S.price = String(Number(rec.price));

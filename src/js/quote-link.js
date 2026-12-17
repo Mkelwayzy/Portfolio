@@ -543,7 +543,9 @@
     var pv = el("a", "pc-lnk", T.qt); pv.href = url; pv.style.display = "inline-block"; if (root.getAttribute("data-base")) { pv.target = "_blank"; pv.rel = "noopener"; } box.appendChild(pv);
     if (window.BZP && BZP.sendData) {
       var fb = el("button", "pc-t", T.fu); fb.type = "button"; fb.style.display = "flex"; fb.style.width = "100%"; fb.style.marginTop = "12px";
-      fb.onclick = function () { BZP.sendData("quote-followup", { t: "quote", c: o.c, p: o.p || (o.i[0] && o.i[0][0]) || "", price: grand(o), u: o.u, d: o.d, x: o.x || "", url: url }); };
+      /* his name travels with the quote: a follow-up message that ends "Best regards," with no
+         name under it is worse than no follow-up at all */
+      fb.onclick = function () { BZP.sendData("quote-followup", { t: "quote", f: o.f || "", c: o.c, p: o.p || (o.i[0] && o.i[0][0]) || "", price: grand(o), u: o.u, d: o.d, x: o.x || "", url: url }); };
       box.appendChild(fb);
       /* the schedule and the agreement live behind the client view of the link; the person who
          wrote the quote should be able to hand it on without opening their own link first */

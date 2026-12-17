@@ -75,6 +75,7 @@
      filled in the next time any tool asks for them, on this device only. */
   var ME = {
     "اسمك أو اسم الاستوديو": "mk_me_v1", "Your name or studio": "mk_me_v1",
+    "اسمك": "mk_me_v1", "Your name": "mk_me_v1",
     "بريدك الإلكتروني (لرد العميل)": "mk_me_mail_v1", "Your email (for the client's reply)": "mk_me_mail_v1"
   };
   function meFill() {
