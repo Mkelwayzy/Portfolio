@@ -551,7 +551,7 @@
          wrote the quote should be able to hand it on without opening their own link first */
       var nx = el("div", "pc-row"); nx.style.marginTop = "8px";
       var sb = el("button", "pc-t", T.sched); sb.type = "button";
-      sb.onclick = function () { BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: o.p || "", price: grand(o), u: o.u || "", d: o.d || "", tax: taxPct(o), sub: tot(o) }); };
+      sb.onclick = function () { BZP.sendData("payment-schedule", { t: "quote", c: o.c || "", p: o.p || "", price: grand(o), u: o.u || "", d: o.d || "", tax: taxPct(o), sub: tot(o), ps: o.ps || "" }); };
       nx.appendChild(sb);
       var ab = el("button", "pc-t", T.agr); ab.type = "button";
       ab.onclick = function () { BZP.sendData("agreement", { t: "quote", f: o.f || "", c: o.c || "", p: o.p || "", u: o.u || "", price: taxPct(o) > 0 ? tot(o) : grand(o), scope: o.i.map(function (r) { return String(r[0]); }).join("\n").slice(0, 600) }); };

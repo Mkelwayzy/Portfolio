@@ -3,19 +3,19 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     client: "Client name", project: "Project name", price: "Project price", cur: "Currency", dep: "Deposit (%)", fin: "Final payment (%)", ms: "Milestone payments in between", start: "Start date", gap: "Days between payments",
-    rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
+    qpsNote: "The quote you came from already says:", rh: "Your schedule", lbl: "Payment", dl: "Due", am: "Amount", pc: "%", deposit: "Deposit", mile: "Milestone", final: "Final payment", total: "Total", none: "Enter the price to see the schedule.",
     bad: "Deposit and final payment add up to more than 100%.", sumh: "Summary to send", taxIn: "This price includes", taxWord: "tax", taxPre: "Before tax", sumTax: "Tax", sumIncl: "Total (tax included)", copy: "Copy summary", copied: "Copied", dlt: "Download .txt", lf: "Late fee", lfBtn: "Add a late fee", odNote: "These rows are past their due date. This tool does not know whether they were paid, so only add a late fee to one that has not arrived.", toInc: "Add to income tracker", incDone: "Open the income tracker", rcBtn: "Make a receipt", rcNote: "A payment that arrived can go into a receipt with the client, the project and the agreed total already in it. Add a late fee only to a row that has not arrived.",
     incN: function (n) { return n + (n === 1 ? " payment added to the income tracker" : " payments added to the income tracker"); }, incDup: function (n) { return n === 1 ? "One was already there." : n + " were already there."; }, incHref: "/en/income-tracker/", tip: "Tip: tie the final payment to delivery of the final files.",
     hi: function (c) { return "Hi" + (c ? " " + c : "") + ","; }, intro: function (p) { return "Here is the payment schedule for " + (p || "the project") + ":"; }, tot: "Total", out: "Please confirm and I will send the first invoice details.", due: "due", lc: "en-GB"
   } : {
     client: "اسم العميل", project: "اسم المشروع", price: "سعر المشروع", cur: "العملة", dep: "العربون (%)", fin: "الدفعة النهائية (%)", ms: "عدد الدفعات بينهما", start: "تاريخ البدء", gap: "الأيام بين الدفعات",
-    rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
+    qpsNote: "عرض السعر اللي جاي منه مكتوب فيه:", rh: "جدولك", lbl: "الدفعة", dl: "الاستحقاق", am: "المبلغ", pc: "%", deposit: "العربون", mile: "دفعة", final: "الدفعة النهائية", total: "الإجمالي", none: "أدخل السعر لتظهر الدفعات.",
     bad: "العربون والدفعة النهائية مجموعهما أكثر من 100%.", sumh: "الملخص لإرساله", taxIn: "السعر شامل ضريبة", taxWord: "", taxPre: "قبل الضريبة", sumTax: "ضريبة", sumIncl: "الإجمالي شامل الضريبة", copy: "انسخ الملخص", copied: "تم النسخ", dlt: "تحميل .txt", lf: "غرامة التأخير", lfBtn: "أضف غرامة تأخير", odNote: "دي الدفعات اللي فات تاريخ استحقاقها. الأداة مش عارفة إذا كانت اتقبضت ولا لأ، فحُط غرامة تأخير على اللي لسه مجاش بس.", toInc: "أضف إلى كشف الدخل", incDone: "افتح كشف الدخل", rcBtn: "اعمل إيصال", rcNote: "أي دفعة وصلت تقدر تطلع لها إيصال باسم العميل والمشروع والإجمالي جاهزين. وغرامة التأخير حُطها على الدفعة اللي لسه مجاتش بس.",
     incN: function (n) { return n === 1 ? "أُضيفت دفعة واحدة إلى كشف الدخل" : n === 2 ? "أُضيفت دفعتان إلى كشف الدخل" : n >= 3 && n <= 10 ? "أُضيفت " + n + " دفعات إلى كشف الدخل" : "أُضيفت " + n + " دفعة إلى كشف الدخل"; }, incDup: function (n) { return n === 1 ? "وواحدة كانت موجودة بالفعل." : "و" + n + " كانت موجودة بالفعل."; }, incHref: "/income-tracker/", tip: "نصيحة: اربط الدفعة النهائية بتسليم الملفات النهائية.",
     hi: function (c) { return "أهلاً" + (c ? " " + c : "") + "،"; }, intro: function (p) { return "هذا جدول دفعات " + (p || "المشروع") + ":"; }, tot: "الإجمالي", out: "أرجو التأكيد لأرسل لك تفاصيل الدفعة الأولى.", due: "الاستحقاق", lc: "ar-EG-u-nu-latn"
   };
   var today = new Date(); function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  var S = { client: "", project: "", price: "", cur: "SAR", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14", tax: 0, sub: 0 };
+  var S = { client: "", project: "", price: "", cur: "SAR", dep: "40", fin: "30", ms: "1", start: iso(today), gap: "14", tax: 0, sub: 0, qps: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
@@ -100,7 +100,18 @@
     bt.appendChild(c); bt.appendChild(d); bt.appendChild(ib); res.appendChild(bt);
   }
   var g = el("div", "mg-in"); [["client", "text"], ["project", "text"], ["price", "number"], ["cur", "text"], ["dep", "number"], ["fin", "number"], ["ms", "number"], ["start", "date"], ["gap", "number"]].forEach(function (k) { g.appendChild(field(T[k[0]], k[0], k[1])); });
-  box.appendChild(g); box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box); update();
+  box.appendChild(g);
+  var qpsNote = el("p", "pc-pn", ""); qpsNote.style.display = "none"; box.appendChild(qpsNote);
+  box.appendChild(el("p", "pc-pn", T.tip)); box.appendChild(el("h2", "", T.rh)); box.appendChild(res); root.appendChild(box);
+  /* the quote's own split, shown where he sets the percentages, so the two documents agree */
+  var rawUpdate = update;
+  update = function () {
+    rawUpdate();
+    if (!S.qps) { qpsNote.style.display = "none"; return; }
+    qpsNote.style.display = "";
+    qpsNote.textContent = T.qpsNote + " " + S.qps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).join(" · ");
+  };
+  update();
   if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
     if (!rec || rec.t !== "quote") return;
     if (rec.c) S.client = rec.c;
@@ -109,6 +120,9 @@
     if (rec.u) S.cur = rec.u;
     S.tax = Number(rec.tax) > 0 ? Math.min(100, Number(rec.tax)) : 0;
     S.sub = Number(rec.sub) > 0 ? Number(rec.sub) : 0;
+    /* The quote may already promise a split in words. Showing it here is what stops him sending
+       the client a quote that says 50/50 and a schedule that says 40/30/30. */
+    if (rec.ps) S.qps = String(rec.ps).slice(0, 300);
     var ins = g.querySelectorAll("input"), keys = ["client", "project", "price", "cur", "dep", "fin", "ms", "start", "gap"];
     keys.forEach(function (k, i) { if (ins[i]) ins[i].value = S[k]; });
     update();
