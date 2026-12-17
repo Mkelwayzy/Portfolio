@@ -6,10 +6,10 @@
     items: "Line items", desc: "Item", qty: "Qty", price: "Unit price", add: "+ Add item", rm: "Remove", total: "Total", make: "Create quote link",
     link: "Quote link", copy: "Copy link", copied: "Copied", mail: "Open in email", hint: "Send this link to your client. The quote is stored inside the link itself, so it stays exactly as you wrote it. Nothing is saved on the site.",
     need: "Add your name and at least one item with a price.", qt: "Quote", date: "Date", by: "From", to: "For", appr: "Approve this quote", appr2: "Approve by email", copyr: "Copy approval text", ok: "Quote approved on",
-    sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + q.d + ", total " + tot + ". Please go ahead."; },
+    sub: "Approval subject", abody: function (q, tot) { return "I approve the quote from " + q.f + " dated " + fd(q.d) + ", total " + tot + ". Please go ahead."; },
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
-    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
+    expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", expNo: "Approval is closed on this quote: its validity date has passed. Ask for an updated quote before approving anything.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
     proj: "Project name (optional)", agr: "Put this in the agreement", inv: "Put this in the invoice",
     pkg: "Package", pkgPh: "Same name groups items, for example Monthly packages", pkgTot: "Package total",
     agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
@@ -19,10 +19,10 @@
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
     link: "رابط عرض السعر", copy: "نسخ الرابط", copied: "تم النسخ", mail: "افتح في البريد", hint: "أرسل هذا الرابط لعميلك. عرض السعر محفوظ داخل الرابط نفسه فيبقى كما كتبته. لا يُحفظ شيء على الموقع.",
     need: "اكتب اسمك وبنداً واحداً على الأقل بسعر.", qt: "عرض سعر", date: "التاريخ", by: "من", to: "إلى", appr: "الموافقة على العرض", appr2: "وافق عبر البريد", copyr: "انسخ نص الموافقة", ok: "تمت الموافقة بتاريخ",
-    sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + q.d + " بإجمالي " + tot + ". يرجى البدء."; },
+    sub: "عنوان الموافقة", abody: function (q, tot) { return "أوافق على عرض السعر المقدم من " + q.f + " بتاريخ " + fd(q.d) + " بإجمالي " + tot + ". يرجى البدء."; },
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
-    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
+    expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", expNo: "الموافقة مقفولة على العرض ده لأن تاريخ صلاحيته عدّى. اطلب عرضاً محدثاً قبل أي موافقة.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
     proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق", inv: "حط ده في الفاتورة",
     pkg: "الباقة", pkgPh: "نفس الاسم بيجمّع البنود، مثلاً الباقات الشهرية", pkgTot: "إجمالي الباقة",
     agrNote: "الاتفاق بياخد العميل والمشروع والبنود والسعر قبل الضريبة. الضريبة تفضل على الفاتورة.",
@@ -424,12 +424,17 @@
     if (taxPct(o) > 0) { box.appendChild(el("p", "ql-sub", T.sub + ": " + money(tot(o), o.u))); box.appendChild(el("p", "ql-sub", T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u))); }
     var total = money(grand(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
     if (o.ps) { box.appendChild(el("h3", "ql-h3", T.psh)); o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).forEach(function (l) { box.appendChild(el("p", "ql-ps", l)); }); }
-    if (o.x) { var ex = fd(o.x), td = new Date(), expd = new Date(o.x) < new Date(td.getFullYear(), td.getMonth(), td.getDate()); box.appendChild(el("p", "ql-exp" + (expd ? " ql-exp-bad" : ""), T.exp + ": " + ex + (expd ? " - " + T.expired : ""))); }
+    var td = new Date(), expd = !!o.x && new Date(o.x) < new Date(td.getFullYear(), td.getMonth(), td.getDate());
+    if (o.x) { var ex = fd(o.x); box.appendChild(el("p", "ql-exp" + (expd ? " ql-exp-bad" : ""), T.exp + ": " + ex + (expd ? " - " + T.expired : ""))); }
     if (o.n) box.appendChild(el("p", "pc-pn", o.n));
-    var body = T.abody(o, total), subj = T.qt + " - " + o.f + " - " + o.d;
+    var body = T.abody(o, total), subj = T.qt + " - " + o.f + " - " + fd(o.d);
     var row = el("div", "ql-acts");
     var hasMail = o.e && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.e);
-    if (hasMail) {
+    /* A quote whose validity date has passed must not collect an approval: the client would be
+       accepting a price that is no longer offered. The email and copy actions close with it. */
+    if (expd) {
+      row.appendChild(el("p", "ql-exp ql-exp-bad", T.expNo));
+    } else if (hasMail) {
       var a = el("a", "pc-cta", T.appr2); a.href = "mailto:" + o.e + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); row.appendChild(a);
       row.appendChild(copyBtn(body, T.copyr, T.copied, "pc-lnk"));
     } else {
