@@ -20,6 +20,9 @@
     savedH: "Saved payments", del: "Delete", delSure: "Confirm", load: "Open",
     need: "Add the client and an amount above zero.",
     saved: "Saved. The receipt is ready to print or copy.",
+    noStudio: "The receipt is ready to print or copy, but no project on your studio board has this client and project name, so the board will not count this payment. Check the names, or add the project in the studio.",
+    dupPay: "A receipt for the same client, project, amount and date is already saved. If this is the same payment, saving it again would count it twice. Save it anyway?",
+    dupPayNo: "Nothing was saved. Open the saved receipt if you need it.",
     dup: "A receipt with this number is already saved. Change the number or open the saved one.",
     warnTotal: "The agreed total is less than what has been paid for this project. Check the numbers.",
     otherCur: "Saved payments for this project in other currencies are counted separately.",
@@ -40,6 +43,9 @@
     savedH: "الدفعات المحفوظة", del: "حذف", delSure: "تأكيد", load: "افتح",
     need: "اكتب اسم العميل ومبلغاً أكبر من صفر.",
     saved: "اتحفظت. الإيصال جاهز للطباعة أو النسخ.",
+    noStudio: "الإيصال جاهز للطباعة أو النسخ، لكن مفيش مشروع في الاستوديو بنفس اسم العميل والمشروع، فالجواب مش هيحسب الدفعة دي. راجع الأسماء أو أضف المشروع في الاستوديو.",
+    dupPay: "في إيصال محفوظ بنفس العميل والمشروع والمبلغ والتاريخ. لو دي نفس الدفعة، حفظها تاني هيحسبها مرتين. تحفظ برضه؟",
+    dupPayNo: "مااتحفظش حاجة. افتح الإيصال المحفوظ لو محتاجه.",
     dup: "في إيصال محفوظ بنفس الرقم ده. غيّر الرقم أو افتح المحفوظ.",
     warnTotal: "إجمالي المشروع أقل من المدفوع فيه. راجع الأرقام.",
     otherCur: "في دفعات محفوظة للمشروع ده بعملات تانية، محسوبة لوحدها.",
@@ -237,14 +243,39 @@
   var out = el("div", "pc-c"); out.setAttribute("aria-live", "polite"); root.appendChild(out);
   var savedBox = el("div", "pc-c"); savedBox.id = "rcSaved"; root.appendChild(savedBox);
 
+  /* A payment is only counted on the studio board if the receipt points at the project. When the
+     client and project names point at exactly one project, the receipt links itself; when they
+     point at none, he is told, because a payment that is saved but never counted is the worst
+     thing this tool can do quietly. */
+  function lw(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function studioMatch() {
+    var db = {}; try { db = JSON.parse(localStorage.getItem("mk-studio-v1") || "{}") || {}; } catch (e) { return []; }
+    var projs = Array.isArray(db.projects) ? db.projects : [], cls = Array.isArray(db.clients) ? db.clients : [];
+    var who = lw(S.client), title = lw(S.project);
+    if (!who || !title) return [];
+    return projs.filter(function (p) {
+      if (!p || lw(p.title) !== title) return false;
+      var c = cls.filter(function (x) { return x && x.id === p.cid; })[0];
+      return lw(c && (c.co || c.n)) === who;
+    });
+  }
   saveB.onclick = function () {
     if (!ready()) { note.textContent = T.need; return; }
     var dup = LIST.some(function (r) { return String(r.no) === String(S.no); });
     if (dup) { note.textContent = T.dup; return; }
-    LIST.unshift({ id: "r" + Date.now(), pid: S.pid || "", no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note });
+    /* The same payment saved twice would count twice on the board and on the statement, so it is
+       asked about rather than assumed either way. */
+    var dupPay = LIST.some(function (r) {
+      return r && lw(r.client) === lw(S.client) && lw(r.project) === lw(S.project) &&
+        Number(r.amount) === n(S.amount) && String(r.date) === String(S.date) && String(r.cur) === String(S.cur);
+    });
+    if (dupPay && !confirm(T.dupPay)) { note.textContent = T.dupPayNo; return; }
+    var m = studioMatch();
+    var rec = { id: "r" + Date.now(), pid: S.pid || (m.length === 1 ? m[0].id : ""), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note };
+    LIST.unshift(rec);
     store(LIST);
-    note.textContent = T.saved;
-    S.no = nextNo(); S.amount = ""; rebuild(); update();
+    note.textContent = m.length ? T.saved : T.noStudio;
+    S.pid = ""; S.no = nextNo(); S.amount = ""; rebuild(); update();
   };
   printB.onclick = function () {
     if (!ready()) { note.textContent = T.need; return; }
