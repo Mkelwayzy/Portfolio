@@ -10,7 +10,7 @@
     vnote: "This page shows the quote as encoded in its link on the date shown. Approving opens a reply email (or copies text) that you send yourself. Nothing is recorded on the site.",
     bad: "This quote link is not valid.", newq: "Create your own quote link", ph: ["Logo design", "Social media kit"],
     expf: "Quote valid until (optional)", exp: "Valid until", expired: "This quote has expired. Ask for an updated one.", expNo: "Approval is closed on this quote: its validity date has passed. Ask for an updated quote before approving anything.", taxf: "Tax or VAT (%)", sub: "Subtotal", taxl: "Tax", psf: "Payment schedule (optional, one stage per line)", psh: "Payment schedule", print: "Print or save as PDF", wamsg: "Copy WhatsApp message", fu: "Follow-up messages", sched: "Payment schedule", copyNoMail: "Copy approval text (no reply address)",
-    proj: "Project name (optional)", agr: "Put this in the agreement", inv: "Put this in the invoice",
+    proj: "Project name (optional)", agr: "Put this in the agreement", inv: "Put this in the invoice", toStudio: "The client said yes: put it in the studio",
     pkg: "Package", pkgPh: "Same name groups items, for example Monthly packages", pkgTot: "Package total",
     agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
     acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
@@ -23,7 +23,7 @@
     vnote: "تعرض هذه الصفحة عرض السعر كما هو مشفّر في رابطها بالتاريخ الظاهر. الموافقة تفتح رسالة بريد أو تنسخ نصاً ترسله أنت بنفسك. لا يُسجَّل شيء على الموقع.",
     bad: "رابط عرض السعر غير صالح.", newq: "أنشئ رابط عرض سعر خاص بك", ph: ["تصميم شعار", "حزمة سوشيال ميديا"],
     expf: "العرض صالح حتى (اختياري)", exp: "صالح حتى", expired: "انتهى هذا العرض. اطلب عرضاً محدّثاً.", expNo: "الموافقة مقفولة على العرض ده لأن تاريخ صلاحيته عدّى. اطلب عرضاً محدثاً قبل أي موافقة.", taxf: "الضريبة أو القيمة المضافة (%)", sub: "الإجمالي قبل الضريبة", taxl: "الضريبة", psf: "جدول الدفعات (اختياري، مرحلة في كل سطر)", psh: "جدول الدفعات", print: "طباعة أو حفظ PDF", wamsg: "نسخ رسالة واتساب", fu: "رسائل المتابعة", sched: "جدول الدفعات", copyNoMail: "انسخ نص الموافقة (لا بريد للرد)",
-    proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق", inv: "حط ده في الفاتورة",
+    proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق", inv: "حط ده في الفاتورة", toStudio: "العميل وافق: حطها في الاستوديو",
     pkg: "الباقة", pkgPh: "نفس الاسم بيجمّع البنود، مثلاً الباقات الشهرية", pkgTot: "إجمالي الباقة",
     agrNote: "الاتفاق بياخد العميل والمشروع والبنود والسعر قبل الضريبة. الضريبة تفضل على الفاتورة.",
     acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
@@ -562,6 +562,14 @@
           items: o.i.map(function (r) { return [String(r[0]), Math.round((Number(r[1]) || 1) * (Number(r[2]) || 0) * 100) / 100]; }) });
       };
       nx.appendChild(iv);
+      /* An approved quote becomes a real job without a figure being retyped: same client, same
+         money, same scope, and it lands as active work because the client said yes. */
+      var stb = el("button", "pc-t", T.toStudio); stb.type = "button";
+      stb.onclick = function () {
+        BZP.sendData("studio", { t: "quote-ok", c: o.c || "", em: o.e || "", p: o.p || (o.i[0] && o.i[0][0]) || "", u: o.u || "",
+          price: grand(o), scope: (o.i.map(function (r) { return String(r[0]); }).join(" · ").slice(0, 88) + " · " + money(grand(o), o.u)).slice(0, 120) });
+      };
+      nx.appendChild(stb);
       box.appendChild(nx);
       box.appendChild(el("p", "pc-pn", T.agrNote));
     }

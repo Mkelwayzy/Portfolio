@@ -8,6 +8,8 @@
     noProjects: "No projects yet. Pick a client and add the first project.",
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Private note (never sent to the client)",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
+    scope: "Scope or note (optional)",
+    fromQuote: "From an approved quote: check the price, the scope and the stage, then save.",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", closed: "Closed", next: "Next stage",
     closeIt: "Close it", reopen: "Reopen", closeHint: "Closed keeps the job and its history, and stops the reminders.",
@@ -44,6 +46,8 @@
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
     addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة خاصة (مش بتتبعت للعميل)",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
+    scope: "النطاق أو ملاحظة (اختياري)",
+    fromQuote: "جاي من عرض سعر تمت الموافقة عليه: راجع السعر والنطاق والمرحلة وبعدين احفظ.",
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", closed: "مغلق", next: "المرحلة التالية",
     closeIt: "إغلاق", reopen: "إعادة فتح", closeHint: "الإغلاق بيحفظ المشروع وتاريخه، وبيوقف التذكيرات.",
@@ -80,7 +84,7 @@
   var TYPEK = ["brand", "social", "packaging", "menu", "3d", "cv", "other"];
   var FLOW = ["lead", "quoted", "active", "delivered", "paid", "closed"];
   var STATUSLBL = { lead: "lead", quoted: "quoted", active: "activeS", delivered: "delivered", paid: "paid", closed: "closed" };
-  var ST = load(), notice = "", editing = null, showClientForm = false, showProjectForm = false;
+  var ST = load(), notice = "", editing = null, showClientForm = false, showProjectForm = false, pending = null;
 
   function blank() { return { v: 1, clients: [], projects: [], payments: [], last: "" }; }
   function cleanItem(x) {
@@ -583,8 +587,11 @@
   function projectForm() {
     var f = el("div", "st-form");
     var p = editing ? projOf(editing) : null;
-    var state = p ? { cid: p.cid || "", title: p.title || "", type: p.type || "brand", price: p.price === 0 || p.price ? String(p.price) : "", cur: p.cur || "", due: p.due || "", status: p.status || "lead" }
-      : { cid: (ST.clients[0] || {}).id || "", title: "", type: "brand", price: "", cur: "", due: "", status: "lead" };
+    var base = p ? { cid: p.cid || "", title: p.title || "", type: p.type || "brand", price: p.price === 0 || p.price ? String(p.price) : "", cur: p.cur || "", due: p.due || "", status: p.status || "lead", note: p.note || "" }
+      : (pending || { cid: (ST.clients[0] || {}).id || "", title: "", type: "brand", price: "", cur: "", due: "", status: "lead", note: "" });
+    var state = { cid: base.cid || "", title: base.title || "", type: base.type || "brand",
+      price: (base.price === 0 || base.price) ? String(base.price) : "", cur: base.cur || "", due: base.due || "",
+      status: base.status || "lead", note: base.note || "" };
 
     var cw = el("label", "ql-f"); cw.appendChild(el("span", "", T.client));
     var sel = el("select");
@@ -619,6 +626,10 @@
     var di = el("input"); di.type = "date"; di.value = state.due; di.oninput = function () { state.due = di.value; };
     dw.appendChild(di); f.appendChild(dw);
 
+    var nw = el("label", "ql-f"); nw.appendChild(el("span", "", T.scope));
+    var ni = el("input"); ni.type = "text"; ni.maxLength = 120; ni.value = state.note; ni.oninput = function () { state.note = ni.value; };
+    nw.appendChild(ni); f.appendChild(nw);
+
     var sw = el("label", "ql-f"); sw.appendChild(el("span", "", T.status));
     var ss = el("select");
     FLOW.forEach(function (k) { var o = el("option", "", T[STATUSLBL[k]]); o.value = k; if (k === state.status) o.selected = true; ss.appendChild(o); });
@@ -650,19 +661,19 @@
       if (price !== "" && (!isFinite(price) || price < 0)) price = "";
       if (p) {
         p.cid = state.cid; p.title = state.title.trim(); p.type = state.type; p.price = price;
-        p.cur = (state.cur || "").trim(); p.due = state.due;
+        p.cur = (state.cur || "").trim(); p.due = state.due; p.note = (state.note || "").trim().slice(0, 120);
         if (state.status === "quoted" && p.status !== "quoted" && !p.qat) p.qat = Date.now();
         p.status = state.status;
       } else {
-        var np = { id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, at: Date.now() };
+        var np = { id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, note: (state.note || "").trim().slice(0, 120), at: Date.now() };
         if (state.status === "quoted") np.qat = Date.now();
         ST.projects.unshift(np);
       }
       ST.last = p ? p.id : ST.projects[0].id;
-      save(); showProjectForm = false; editing = null; render();
+      pending = null; save(); showProjectForm = false; editing = null; render();
     };
     row.appendChild(ok);
-    var no = el("button", "pc-t", T.cancel); no.type = "button"; no.onclick = function () { showProjectForm = false; editing = null; render(); }; row.appendChild(no);
+    var no = el("button", "pc-t", T.cancel); no.type = "button"; no.onclick = function () { pending = null; showProjectForm = false; editing = null; render(); }; row.appendChild(no);
     f.appendChild(row);
     return f;
   }
@@ -779,5 +790,21 @@
     return s;
   }
 
+  /* A quote the client approved arrives here as a real job: the same client, the same money and
+     the same scope, with nothing retyped. It lands as active work, because the client said yes. */
+  if (window.BZP && BZP.takeData) BZP.takeData().then(function (rec) {
+    if (!rec || rec.t !== "quote-ok") return;
+    var who = low2(rec.c || ""), cl = null;
+    if (who) cl = ST.clients.filter(function (x) { return low2(x.co || x.n) === who; })[0] || null;
+    if (!cl && String(rec.c || "").trim()) {
+      cl = { id: uid(), n: "", co: String(rec.c).trim().slice(0, 60), em: String(rec.em || "").slice(0, 80), ph: "", cur: String(rec.u || "SAR").slice(0, 8), note: "", at: Date.now() };
+      ST.clients.unshift(cl); save();
+    }
+    var price = Number(rec.price);
+    pending = { cid: cl ? cl.id : ((ST.clients[0] || {}).id || ""), title: String(rec.p || "").slice(0, 60),
+      type: "brand", price: isFinite(price) && price >= 0 ? String(price) : "", cur: String(rec.u || "").slice(0, 8),
+      due: "", status: "active", note: String(rec.scope || "").slice(0, 120) };
+    editing = null; showProjectForm = true; showClientForm = false; notice = T.fromQuote; render();
+  });
   render();
 })();
