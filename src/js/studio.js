@@ -18,9 +18,9 @@
     delInv: function (n) { return " It has " + n + (n === 1 ? " recorded invoice" : " recorded invoices") + " for this client, which " + (n === 1 ? "stays" : "stay") + " in the record and still appears on the client statement."; },
     delInvC: function (n) { return " " + (n === 1 ? "Its 1 recorded invoice stays" : "Its " + n + " recorded invoices stay") + " in the record, but this client and their statement will be gone."; },
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
-    backupHint: "One file holds every client, project and payment. It stays on your device. Keep it private.",
+    backupHint: "One file holds every client, project, payment and recorded invoice, plus your studio name. It stays on your device. Keep it private.",
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
-    confirmImport: "Restore replaces everything on this device. Continue?",
+    confirmImport: "Restore replaces the clients, projects, payments and invoices on this device. Continue?",
     needClient: "Add a client first, then add projects to it.", needTitle: "Give the project a title.",
     attnTail: "past the due date", attnDelivered: "delivered, not paid yet", attnPart: "delivered, still owed", attnNoPrice: "no price set yet",
     paidLbl2: "Received", leftLbl2: "Left",
@@ -47,9 +47,9 @@
     delInv: function (n) { return n === 1 ? " وعليه فاتورة واحدة مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه." : n === 2 ? " وعليه فاتورتين مسجلتين للعميل، وهتفضلوا في السجل ويظهروا في كشف حسابه." : n <= 10 ? " وعليه " + n + " فواتير مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه." : " وعليه " + n + " فاتورة مسجلة للعميل، وهتفضل في السجل وتظهر في كشف حسابه."; },
     delInvC: function (n) { return n === 1 ? " وفاتورته المسجلة هتفضل في السجل، لكن العميل ده وكشف حسابه هيتشالوا." : " وفواتيره المسجلة (" + n + ") هتفضل في السجل، لكن العميل ده وكشف حسابه هيتشالوا."; },
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
-    backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات. يبقى على جهازك. احفظه في مكان خاص.",
+    backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات والفواتير المسجلة، واسم الاستوديو. يبقى على جهازك. احفظه في مكان خاص.",
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
-    confirmImport: "الاستعادة تستبدل كل شيء على هذا الجهاز. نكمل؟",
+    confirmImport: "الاستعادة تستبدل العملاء والمشاريع والمدفوعات والفواتير على هذا الجهاز. نكمل؟",
     needClient: "أضف عميلاً أولاً، ثم أضف له المشاريع.", needTitle: "اكتب اسم المشروع.",
     attnTail: "بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnPart: "تم التسليم وباقي مبلغ", attnNoPrice: "بلا سعر محدد",
     paidLbl2: "اتقبض", leftLbl2: "الباقي",
@@ -637,8 +637,15 @@
     var s = el("section", "st-card");
     s.appendChild(el("h2", "", T.backup));
     var row = el("div", "mg-in");
+    /* The backup used to hold the clients and projects only, so a restore on a new phone brought
+       the jobs back and left every payment behind: the board read every job as unpaid again.
+       One file now carries the money too, and a file from before this still restores. */
     var ex = el("button", "pc-t", T.exportB); ex.type = "button";
-    ex.onclick = function () { dl("studio-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(ST, null, 2)); };
+    ex.onclick = function () {
+      var d = { v: 2, at: new Date().toISOString(), studio: ST, receipts: receipts(), invoices: invoices(), me: "" };
+      try { d.me = localStorage.getItem("mk_me_v1") || ""; } catch (e) {}
+      dl("studio-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(d, null, 2));
+    };
     row.appendChild(ex);
     var im = el("button", "pc-t", T.importB); im.type = "button";
     var inp = el("input"); inp.type = "file"; inp.accept = "application/json,.json"; inp.hidden = true;
@@ -649,16 +656,27 @@
       var rd = new FileReader();
       rd.onload = function () {
         try {
-          var o = JSON.parse(String(rd.result));
-          if (!o || o.v !== 1 || !Array.isArray(o.clients) || !Array.isArray(o.projects)) throw new Error("bad");
-          var prevRaw = localStorage.getItem(KEY), wrote = false;
+          var o = JSON.parse(String(rd.result)), studio = null, recs = null, invs = null, me = null;
+          if (o && o.v === 2 && o.studio && Array.isArray(o.studio.clients) && Array.isArray(o.studio.projects)) {
+            studio = o.studio;
+            if (Array.isArray(o.receipts)) recs = o.receipts;
+            if (Array.isArray(o.invoices)) invs = o.invoices;
+            if (typeof o.me === "string") me = o.me;
+          } else if (o && o.v === 1 && Array.isArray(o.clients) && Array.isArray(o.projects)) {
+            studio = o;   /* a file from before the money was included still restores the jobs */
+          } else throw new Error("bad");
+          var keys = [KEY, "mk-receipts-v1", "mk-invoices-v1"], prev = {};
+          keys.forEach(function (k) { try { prev[k] = localStorage.getItem(k); } catch (e) { prev[k] = null; } });
           try {
-            localStorage.setItem(KEY, JSON.stringify(o)); wrote = true;
+            localStorage.setItem(KEY, JSON.stringify(studio));
             var next = load();
-            if (!next.clients.length && !next.projects.length && (o.clients.length || o.projects.length)) throw new Error("bad");
+            if (!next.clients.length && !next.projects.length && (studio.clients.length || studio.projects.length)) throw new Error("bad");
+            if (recs) localStorage.setItem("mk-receipts-v1", JSON.stringify(recs.slice(0, 2000)));
+            if (invs) localStorage.setItem("mk-invoices-v1", JSON.stringify(invs.slice(0, 2000)));
+            if (me != null) localStorage.setItem("mk_me_v1", me);
             ST = next; notice = T.restored;
           } catch (e) {
-            if (wrote) { try { if (prevRaw === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, prevRaw); } catch (x) {} }
+            keys.forEach(function (k) { try { if (prev[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, prev[k]); } catch (x) {} });
             ST = load(); notice = T.badFile;
           }
         } catch (e) { notice = T.badFile; }
