@@ -197,6 +197,12 @@
     return Math.min(v, receivedFor(p));
   }
   function openOf(p) { return Math.max(0, (Number(p.price) || 0) - paidOf(p)); }
+  /* A quote is not a debt. Money is only owed on work the client accepted, or on a job money has
+     already come in for; a lead or an unanswered quote is a hope, and the board must not add it
+     to what he is owed. */
+  function accepted(p) {
+    return p.status === "active" || p.status === "delivered" || p.status === "paid" || paidOf(p) > 0;
+  }
   function curOf(p) { var c = p && p.cur; if (c) return c; var cl = clientOf(p && p.cid); return (cl && cl.cur) || "SAR"; }
   function clientLabel(p) { var c = clientOf(p.cid); return (c && (c.co || c.n)) || T.chooseClient; }
   /* Arabic counts need the whole ladder: one, two, three to ten, eleven and up */
@@ -214,7 +220,7 @@
       var v = Number(p.price) || 0, k = curOf(p), d = pd(p.due);
       if (d && (!last || d.getTime() > last.getTime())) last = d;
       if (!(v > 0)) return;
-      var got = paidOf(p), left = openOf(p);
+      var got = paidOf(p), left = accepted(p) ? openOf(p) : 0;
       if (got > 0) paid[k] = (paid[k] || 0) + got;
       if (left > 0) open[k] = (open[k] || 0) + left;
     });
@@ -229,7 +235,7 @@
     var byCur = {}, lateN = 0, activeN = 0, t = today();
     ST.projects.forEach(function (p) {
       if (p.status === "active" || p.status === "delivered") activeN++;
-      var left = openOf(p);
+      var left = accepted(p) ? openOf(p) : 0;
       if (left > 0) {
         var k = curOf(p); byCur[k] = (byCur[k] || 0) + left;
         var d = pd(p.due); if (d && daysFrom(d, t) > 0) lateN++;
@@ -321,8 +327,9 @@
     var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
     var q = 0, r = 0, l = 0, rNoPrice = 0;
     var rows = ps.map(function (p) {
-      var price = Number(p.price) || 0, got = receivedFor(p), left = price > 0 ? Math.max(0, price - Math.min(price, got)) : null;
-      if (price > 0) { q += price; l += left; } else { rNoPrice += got; }
+      /* A quote he never got a yes on is not money the client owes, so it carries no balance here */
+      var price = Number(p.price) || 0, got = receivedFor(p), left = price > 0 && accepted(p) ? Math.max(0, price - Math.min(price, got)) : null;
+      if (price > 0 && accepted(p)) { q += price; l += left || 0; } else if (!(price > 0)) { rNoPrice += got; }
       r += price > 0 ? Math.min(price, got) : got;
       var cur = curOf(p);
       return "<tr><td>" + esc(p.title) + (price > 0 ? "" : "<br><small>" + esc(T.stmtNoPrice) + "</small>") + "</td><td>" + esc(T[STATUSLBL[p.status]] || "") + "</td>" +
