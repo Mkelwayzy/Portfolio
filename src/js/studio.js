@@ -8,7 +8,7 @@
     noProjects: "No projects yet. Pick a client and add the first project.",
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Private note (never sent to the client)",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
-    scope: "Scope or note (optional)",
+    scope: "Scope or note (optional)", taxLbl: "Tax included % (optional)",
     fromQuote: "From an approved quote: check the price, the scope and the stage, then save.",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", closed: "Closed", next: "Next stage",
@@ -46,7 +46,7 @@
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
     addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة خاصة (مش بتتبعت للعميل)",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
-    scope: "النطاق أو ملاحظة (اختياري)",
+    scope: "النطاق أو ملاحظة (اختياري)", taxLbl: "الضريبة المشمولة % (اختياري)",
     fromQuote: "جاي من عرض سعر تمت الموافقة عليه: راجع السعر والنطاق والمرحلة وبعدين احفظ.",
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", closed: "مغلق", next: "المرحلة التالية",
@@ -99,6 +99,7 @@
     if (typeof x.cid === "string") o.cid = x.cid;
     if (typeof x.title === "string") o.title = x.title.slice(0, 60);
     if (typeof x.type === "string" && TYPEK.indexOf(x.type) >= 0) o.type = x.type;
+    if (typeof x.tax === "number" && isFinite(x.tax) && x.tax >= 0 && x.tax <= 100) o.tax = x.tax;
     if (typeof x.price === "number" && isFinite(x.price) && x.price >= 0) o.price = x.price;
     else if (typeof x.price === "string" && x.price.trim() !== "" && isFinite(Number(x.price))) o.price = Number(x.price);
     if (typeof x.due === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.due)) o.due = x.due;
@@ -530,7 +531,7 @@
           sp.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("payment-schedule", { t: "quote", c: (c && (c.co || c.n)) || "", p: p.title || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p) }); };
           acts.appendChild(sp);
           var iv = el("button", "pc-mini", T.inv); iv.type = "button";
-          iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), delivery: p.due || "" }); };
+          iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), delivery: p.due || "", tax: (typeof p.tax === "number" && p.tax > 0) ? p.tax : "" }); };
           acts.appendChild(iv);
           var rc = el("button", "pc-mini", T.rcpt); rc.type = "button";
           rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "" }); };
@@ -587,11 +588,11 @@
   function projectForm() {
     var f = el("div", "st-form");
     var p = editing ? projOf(editing) : null;
-    var base = p ? { cid: p.cid || "", title: p.title || "", type: p.type || "brand", price: p.price === 0 || p.price ? String(p.price) : "", cur: p.cur || "", due: p.due || "", status: p.status || "lead", note: p.note || "" }
-      : (pending || { cid: (ST.clients[0] || {}).id || "", title: "", type: "brand", price: "", cur: "", due: "", status: "lead", note: "" });
+    var base = p ? { cid: p.cid || "", title: p.title || "", type: p.type || "brand", price: p.price === 0 || p.price ? String(p.price) : "", cur: p.cur || "", due: p.due || "", status: p.status || "lead", note: p.note || "", tax: p.tax || "" }
+      : (pending || { cid: (ST.clients[0] || {}).id || "", title: "", type: "brand", price: "", cur: "", due: "", status: "lead", note: "", tax: "" });
     var state = { cid: base.cid || "", title: base.title || "", type: base.type || "brand",
       price: (base.price === 0 || base.price) ? String(base.price) : "", cur: base.cur || "", due: base.due || "",
-      status: base.status || "lead", note: base.note || "" };
+      status: base.status || "lead", note: base.note || "", tax: (base.tax === 0 || base.tax) ? String(base.tax) : "" };
 
     var cw = el("label", "ql-f"); cw.appendChild(el("span", "", T.client));
     var sel = el("select");
@@ -617,6 +618,11 @@
     var pw = el("label", "ql-f"); pw.appendChild(el("span", "", T.price));
     var pi = el("input"); pi.type = "number"; pi.inputMode = "decimal"; pi.min = "0"; pi.step = "any"; pi.value = state.price;
     pi.oninput = function () { state.price = pi.value; check(); }; pw.appendChild(pi); f.appendChild(pw);
+
+    var tw2 = el("label", "ql-f"); tw2.appendChild(el("span", "", T.taxLbl));
+    var ti2 = el("input"); ti2.type = "number"; ti2.inputMode = "decimal"; ti2.min = "0"; ti2.max = "100"; ti2.step = "any";
+    ti2.value = state.tax; ti2.oninput = function () { state.tax = ti2.value; };
+    tw2.appendChild(ti2); f.appendChild(tw2);
 
     var cuw = el("label", "ql-f"); cuw.appendChild(el("span", "", T.currency));
     var cui = el("input"); cui.type = "text"; cui.maxLength = 8; cui.placeholder = (clientOf(state.cid) || {}).cur || "SAR"; cui.value = state.cur;
@@ -662,10 +668,11 @@
       if (p) {
         p.cid = state.cid; p.title = state.title.trim(); p.type = state.type; p.price = price;
         p.cur = (state.cur || "").trim(); p.due = state.due; p.note = (state.note || "").trim().slice(0, 120);
+        p.tax = (Number(state.tax) > 0 && Number(state.tax) <= 100) ? Number(state.tax) : 0;
         if (state.status === "quoted" && p.status !== "quoted" && !p.qat) p.qat = Date.now();
         p.status = state.status;
       } else {
-        var np = { id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, note: (state.note || "").trim().slice(0, 120), at: Date.now() };
+        var np = { id: uid(), cid: state.cid, title: state.title.trim(), type: state.type, price: price, cur: (state.cur || "").trim(), due: state.due, status: state.status, note: (state.note || "").trim().slice(0, 120), tax: (Number(state.tax) > 0 && Number(state.tax) <= 100) ? Number(state.tax) : 0, at: Date.now() };
         if (state.status === "quoted") np.qat = Date.now();
         ST.projects.unshift(np);
       }
@@ -803,7 +810,7 @@
     var price = Number(rec.price);
     pending = { cid: cl ? cl.id : ((ST.clients[0] || {}).id || ""), title: String(rec.p || "").slice(0, 60),
       type: "brand", price: isFinite(price) && price >= 0 ? String(price) : "", cur: String(rec.u || "").slice(0, 8),
-      due: "", status: "active", note: String(rec.scope || "").slice(0, 120) };
+      due: "", status: "active", note: String(rec.scope || "").slice(0, 120), tax: (Number(rec.tax) > 0 && Number(rec.tax) <= 100) ? Number(rec.tax) : "" };
     editing = null; showProjectForm = true; showClientForm = false; notice = T.fromQuote; render();
   });
   render();

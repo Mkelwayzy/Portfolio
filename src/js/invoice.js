@@ -22,6 +22,8 @@
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
     gotLbl: "Already received for this project", leftLbl: "Still owed before this invoice", overLbl: "This invoice is more than what is left on the job",
+    inclLbl: "The price already includes this tax", inclOn: "Read as tax-included: {net} before tax + {tax} tax ({rate}%) = {total}.", inclOff: "The tax is added on top of the figure.",
+    docIncl: "Includes tax", docNet: "Before tax",
     saveInv: "Record this invoice", invSaved: "Recorded. It shows on the client statement.", invSame: "Recorded as {no} on {date}. The number stays the same.", invFail: "The browser refused to save it. Check private browsing.",
     invNew: "New invoice for this project", invNewDone: "A new invoice, {no}. The one before keeps its own number.",
     invJobH: "Already recorded for this job", invUpd: "Updated {no} to the figures on screen."
@@ -46,6 +48,8 @@
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
     gotLbl: "اتقبض من هذا المشروع", leftLbl: "الباقي قبل هذه الفاتورة", overLbl: "الفاتورة دي أكبر من الباقي على المشروع",
+    inclLbl: "المبلغ شامل الضريبة دي", inclOn: "مقروء كسعر شامل الضريبة: {net} قبل الضريبة + {tax} ضريبة ({rate}%) = {total}.", inclOff: "الضريبة بتتضاف على المبلغ.",
+    docIncl: "منها ضريبة", docNet: "قبل الضريبة",
     saveInv: "سجّل الفاتورة", invSaved: "اتسجلت. هتظهر في كشف حساب العميل.", invSame: "مسجلة برقم {no} بتاريخ {date}، والرقم بيفضل زي ما هو.",
     invFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.",
     invNew: "فاتورة جديدة لنفس المشروع", invNewDone: "فاتورة جديدة برقم {no}. اللي قبلها بيفضل برقمه.",
@@ -62,7 +66,7 @@
     for (var i = 2; i < 100; i++) { var c2 = base + "-" + ("0" + i).slice(-2); if (!taken[c2]) return c2; }
     return base + "-" + String(Date.now()).slice(-4);
   }
-  var S = { draft: newDraft(), pid: "", from: "", client: "", project: "", no: nextNo(), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
+  var S = { draft: newDraft(), pid: "", incl: false, from: "", client: "", project: "", no: nextNo(), date: iso(today), due: "", cur: "SAR", items: "", rate: "", note: "" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(/,/g, "").replace(/،/g, "")); return isFinite(x) && x > 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
@@ -111,11 +115,20 @@
     });
     return out.slice(0, 30);
   }
+  /* A studio project's price is the money he collects, tax included, so the invoice must not add
+     tax on top of it again: it backs the tax out and shows the split. He can say the figure is
+     before tax instead, and the invoice says which way it read. */
   function totals() {
-    var L = lines(), sub = 0;
-    L.forEach(function (x) { sub += x.a; });
-    var r = Math.max(0, n(S.rate)), tax = sub * r / 100;
-    return { L: L, sub: sub, rate: r, tax: tax, total: sub + tax };
+    var L = lines(), entered = 0;
+    L.forEach(function (x) { entered += x.a; });
+    var r = Math.max(0, n(S.rate));
+    if (S.incl && r > 0) {
+      var net = Math.round(entered / (1 + r / 100) * 100) / 100;
+      var tx = Math.round((entered - net) * 100) / 100;
+      return { L: L, sub: net, entered: entered, rate: r, tax: tx, total: entered, incl: true };
+    }
+    var tax = entered * r / 100;
+    return { L: L, sub: entered, entered: entered, rate: r, tax: tax, total: entered + tax, incl: false };
   }
   function ready() { return totals().sub > 0; }
   /* Recording is idempotent on the invoice itself, not on the number typed: if this client,
@@ -184,7 +197,7 @@
   function docHtml() {
     var t = totals(), c = cur();
     var rows = t.L.map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td class='a'>" + (x.has ? amt(x.a, c) : "") + "</td></tr>"; }).join("");
-    var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)") + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>";
+    var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)" + (t.incl ? " · " + T.docIncl : "")) + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>";
     var meta = [];
     if (S.no.trim()) meta.push(esc(T.noLbl) + " " + esc(S.no.trim()));
     if (S.date) meta.push(esc(T.date) + " " + esc(fd(S.date)));
@@ -223,6 +236,11 @@
   box.appendChild(el("h2", "", T.s3));
   var g3 = el("div", "mg-in"); g3.appendChild(field(T.rate, "rate", "number"));
   box.appendChild(g3);
+  var incW = el("label", "ql-f"); incW.style.flexDirection = "row"; incW.style.alignItems = "center"; incW.style.gap = "10px";
+  var incC = document.createElement("input"); incC.type = "checkbox"; incC.checked = !!S.incl; incC.id = "ivIncl";
+  incC.addEventListener("change", function () { S.incl = incC.checked; update(); });
+  incW.appendChild(incC); incW.appendChild(el("span", "", T.inclLbl));
+  box.appendChild(incW);
   var nl = el("label", "ql-f"); nl.appendChild(el("span", "", T.note));
   var ni = document.createElement("input"); ni.type = "text"; ni.value = S.note; ni.placeholder = T.notePh; ni.maxLength = 140;
   ni.addEventListener("input", function () { S.note = ni.value; update(); }); nl.appendChild(ni); box.appendChild(nl);
@@ -244,6 +262,9 @@
     var c = cur(), rows = [[T.sub, amt(t.sub, c)]];
     if (t.rate > 0) rows.push([T.tax + " (" + f(t.rate) + "%)", amt(t.tax, c)]);
     rows.push([T.total, amt(t.total, c)]);
+    if (t.rate > 0) out.appendChild(el("p", "pc-pn", t.incl
+      ? T.inclOn.replace("{net}", amt(t.sub, c)).replace("{tax}", amt(t.tax, c)).replace("{rate}", f(t.rate)).replace("{total}", amt(t.total, c))
+      : T.inclOff));
     rows.forEach(function (x, i) {
       var w = el("div", "rv-n" + (i === rows.length - 1 ? "" : " over"));
       w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
@@ -338,6 +359,12 @@
     if (rec.u) S.cur = String(rec.u).slice(0, 8);
     if (rec.t === "bill" && rec.line) S.items = String(rec.line).slice(0, 160);
     if (rec.delivery) S.note = (en ? T.delivNote + ": " : T.delivNote + ": ") + (fd(rec.delivery) || String(rec.delivery).slice(0, 10));
+    /* A studio project's price is what he collects, tax included, so the invoice reads it that
+       way and backs the tax out instead of adding it again. */
+    if (rec.t === "studio" && Number(rec.tax) > 0) {
+      S.rate = String(Math.min(100, Number(rec.tax))); S.incl = true;
+      var ic = document.getElementById("ivIncl"); if (ic) ic.checked = true;   /* the toggle must say what the invoice is doing */
+    }
     if (Number(rec.price) > 0) {
       S.items = String(rec.p || (en ? "Project fee" : "قيمة المشروع")).slice(0, 80) + " \u2014 " + String(Math.round(Number(rec.price) * 100) / 100);
       if (rec.t !== "quote") draftNote = T.draft;

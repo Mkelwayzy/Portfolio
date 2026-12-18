@@ -567,7 +567,7 @@
       var stb = el("button", "pc-t", T.toStudio); stb.type = "button";
       stb.onclick = function () {
         BZP.sendData("studio", { t: "quote-ok", c: o.c || "", em: o.e || "", p: o.p || (o.i[0] && o.i[0][0]) || "", u: o.u || "",
-          price: grand(o), scope: (o.i.map(function (r) { return String(r[0]); }).join(" · ").slice(0, 88) + " · " + money(grand(o), o.u)).slice(0, 120) });
+          price: grand(o), tax: taxPct(o) || "", scope: (o.i.map(function (r) { return String(r[0]); }).join(" · ").slice(0, 88) + " · " + money(grand(o), o.u)).slice(0, 120) });
       };
       nx.appendChild(stb);
       box.appendChild(nx);
