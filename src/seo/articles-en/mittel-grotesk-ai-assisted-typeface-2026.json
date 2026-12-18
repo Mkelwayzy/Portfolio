@@ -1,0 +1,69 @@
+{
+ "title": "A typeface drawn from an enamel sign, with an AI agent doing the engineering",
+ "desc": "Mittel Grotesk was drawn by hand in Paper, with Claude generating the remaining glyphs and the variable axes, in an account of what that division of labour actually felt like.",
+ "kw": "Mittel Grotesk, variable font, AI type design, signage typeface, type design process",
+ "imgAlt": "Cover: transit-sign letterforms in four widths",
+ "cat": "Typography",
+ "accent": "#c9c27a",
+ "lead": "Mittel Grotesk is a signage-inspired grotesk drawn for a brand called Plyed. What makes it worth reading about is not the letterforms but the process the designer describes: the key letters were drawn by hand, an AI agent drew most of the rest and handled the engineering, and the type editor was opened only at the end.",
+ "sections": [
+  {
+   "h": "What the designer says he did",
+   "p": [
+    "Writing on Codrops, Federico Valla describes needing a headline face with squared shoulders, flat terminals and a slightly mechanical rhythm, the kind of letters read off an enamel platform sign. Nothing off the shelf fitted and a full custom commission was a month he did not have.",
+    "The division of labour he chose was to draw the shapes that set the character of the face and judge everything else, while the model worked in the same file, drawing the remaining glyphs and the variations and handling the conversion into a working font.",
+    "That last part is the honest claim. Most of a typeface project is not drawing, it is spacing, kerning, interpolation and mastering, and that is exactly the work he says he handed over."
+   ]
+  },
+  {
+   "h": "Why the source matters",
+   "p": [
+    "Enamel signage is a good constraint for a grotesk because those letters were designed under pressure: read at distance, reproduced in vitreous enamel, and simplified until nothing decorative survived. A face derived from them inherits a logic rather than a style.",
+    "The design tokens mentioned in the account suggest the workflow was systematic from the start, with the face's parameters defined before glyphs were generated. That is the only way a partially generated family stays coherent.",
+    "The coverage does not publish a specimen with spacing detail, so it is not possible to judge from it whether the generated glyphs hold up in text, which is where a signage grotesk usually falls apart."
+   ]
+  },
+  {
+   "h": "Analysis: the interesting question is authorship, not quality",
+   "p": [
+    "Analysis: this is the first widely shared account of an AI-assisted typeface that does not either celebrate or denounce the tool. It reports a division of labour, and the division it reports is the one that makes sense: taste and judgement stay with the designer, repetition and mastering go to the machine.",
+    "Analysis: the risk is invisible inconsistency. A generated glyph can look right in isolation and be wrong in a word, and spacing errors only appear at text sizes in long passages. Any designer taking this route has to budget the time they saved into proofing, or the face will fail in exactly the place it was meant to be used.",
+    "Analysis: for the wider industry the signal is about price, not art. If the engineering half of type design can be compressed, custom type becomes affordable for mid-sized brands that previously could only license, and that changes what a small studio can sell. The craft does not disappear; the bottleneck moves."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is Mittel Grotesk?",
+   "A signage-inspired grotesk drawn for the brand Plyed, with squared shoulders and flat terminals."
+  ],
+  [
+   "What was unusual about the process?",
+   "The key letters were drawn by hand and an AI agent drew the remaining glyphs and handled the engineering."
+  ],
+  [
+   "Where was it published?",
+   "As a first-person account by Federico Valla on Codrops, on 17 December."
+  ],
+  [
+   "Why enamel signage?",
+   "Those letters were designed to be read at distance and simplified, which gives a face a logic rather than a style."
+  ],
+  [
+   "What is the risk of the method?",
+   "Generated glyphs can look right alone and be wrong in a word, so spacing needs more proofing."
+  ],
+  [
+   "Does the coverage show it in text?",
+   "No, so its performance in long passages cannot be judged from the article."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Codrops - Letters off an enamel sign: designing Mittel Grotesk with an AI agent",
+   "u": "https://tympanus.net/codrops/2026/12/17/mittel-grotesk-variable-font/"
+  }
+ ],
+ "slug": "mittel-grotesk-ai-assisted-typeface-2026",
+ "words": 457
+}

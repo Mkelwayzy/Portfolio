@@ -1,0 +1,73 @@
+{
+ "title": "Rolling out a new identity inside a company is the part nobody plans",
+ "desc": "A practical guide to launching a brand internally: who owns it, what gets replaced first, how staff find out, and why the rollout usually fails in email signatures rather than in advertising.",
+ "kw": "brand rollout, internal brand launch, rebrand implementation, brand governance, identity rollout",
+ "imgAlt": "Cover: a rollout checklist beside a screen",
+ "cat": "Brand identity",
+ "accent": "#9fc4d9",
+ "lead": "A new identity is approved in a meeting and then has to survive a company. That second part is where most of the money and most of the failure live, because an identity is not applied by the people who designed it: it is applied by a receptionist making a badge, an engineer writing a proposal, and whoever runs the social account.",
+ "sections": [
+  {
+   "h": "Decide who owns it before launch",
+   "p": [
+    "The single strongest predictor of a rollout that works is a named owner with the authority to say no. Without one, every department negotiates its own version, and within a year the brand has four tints of the same blue and three logo arrangements.",
+    "Vertical Brands makes the same point in system terms: the identity needs a single place where files live and a named person accountable for them. That is not bureaucracy, it is the difference between a document and a working system.",
+    "The owner also needs a rule for exceptions. If a department has a legitimate reason to break the rules, there should be a route to ask, and the answer should be recorded, so the next request does not start from scratch."
+   ]
+  },
+  {
+   "h": "Sequence the replacement by visibility, not by convenience",
+   "p": [
+    "Everything cannot change on day one, so the order matters. Start with what the outside world sees first and what costs least to change: the website, social profiles, email signatures, the documents that leave the building, the signage at the entrance.",
+    "Then move to the expensive, slow assets: vehicles, uniforms, shopfronts, packaging print runs. These should be replaced as they wear out, which is how a small business can afford a rebrand at all, and it is why a phased rollout is a budget strategy rather than a compromise.",
+    "Somewhere in that list is the item everyone forgets: the places the brand appears without anyone deciding. Directory listings, invoice templates, delivery labels, the sign above a warehouse door, the profile picture on a personal account that a customer still associates with the company."
+   ]
+  },
+  {
+   "h": "Analysis: internal launch is a communication job, not a design one",
+   "p": [
+    "Analysis: staff who do not understand why the identity changed will apply it badly, not out of malice but because they have no way to judge a decision they were not part of. A short internal session that shows the old and the new, and explains the problem it solves, is worth more than another page of guidelines.",
+    "Analysis: the most useful internal artefact is not the brand book. It is a one-page list of what to do this week: where to get the files, what to replace now, what to leave until it wears out, and who to ask. That page gets read; the 90-page document does not.",
+    "Analysis: measure the rollout by exceptions, not by compliance. If departments keep asking for permission to do something different, either the rules are too rigid or the training was too thin, and both are fixable. If nobody asks anything, the identity has probably been quietly ignored."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the first thing to change?",
+   "What the outside world sees and what costs least: website, social profiles, email signatures, outgoing documents and entrance signage."
+  ],
+  [
+   "What gets replaced later?",
+   "Expensive or slow assets such as vehicles, uniforms, shopfronts and packaging, usually as they wear out."
+  ],
+  [
+   "Who should own the rollout?",
+   "One named person with the authority to approve or refuse exceptions."
+  ],
+  [
+   "Why do internal launches fail?",
+   "Staff are not told why the identity changed, so they cannot judge how to apply it."
+  ],
+  [
+   "What is the most useful document?",
+   "A one-page list of what to do this week, where the files are, and who to ask."
+  ],
+  [
+   "How do you know it is working?",
+   "By the quality of the exceptions people ask for, not by how many rules are followed."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Vertical Brands - Brand identity system: what it includes and how to build one",
+   "u": "https://www.verticalbrands.co/blog/brand-identity-system"
+  },
+  {
+   "t": "Piar Medya - How to write a brand identity design brief",
+   "u": "https://www.piarmedya.com/en/blog/how-to-write-a-brand-identity-design-brief"
+  }
+ ],
+ "slug": "brand-rollout-inside-company-guide-2026",
+ "words": 475
+}

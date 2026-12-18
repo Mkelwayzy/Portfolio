@@ -1,0 +1,73 @@
+{
+ "title": "Designing a brand in Arabic and English is not a translation job",
+ "desc": "What changes when an identity has to work in two scripts: separate the logo type from the text type, plan both scripts together, and test them on one baseline before approval.",
+ "kw": "bilingual branding, Arabic and English brand design, Arabic typography, bilingual logo, brand identity",
+ "imgAlt": "Cover: two scripts on one baseline",
+ "cat": "Brand identity",
+ "accent": "#c9a86a",
+ "lead": "Most bilingual identities in the Arab world are built in English and then translated into Arabic, and the result is a layout that collides with itself: lines that do not fit, letters that break, numbers that jump. The problem is rarely taste. It is that Arabic is treated as English written backwards.",
+ "sections": [
+  {
+   "h": "Start from both scripts, not from one",
+   "p": [
+    "The most common failure is sequence. A layout is designed in English, the Arabic is poured in afterwards, and suddenly the spacing, the line breaks and the visual weight are all wrong for a script that connects and has its own rhythm.",
+    "The fix is procedural rather than aesthetic: decide the typeface pairing before the layout, and set the same sentence in both languages at the same size and weight before approving anything. If one looks heavier, shorter or busier, the pairing is wrong and no amount of layout will fix it later.",
+    "For the logo, the decision is separate from the text. A wordmark can use a distinctive Arabic face, while body text needs a face drawn for reading at small sizes, and using one for both jobs is where most bilingual identities look amateur."
+   ]
+  },
+  {
+   "h": "What to check before you commit",
+   "p": [
+    "Arabic numerals, dates and units behave differently from Latin ones, and a brand that shows prices, phone numbers or measurements needs to decide early whether it is using Arabic-Indic or Western digits, and apply that consistently everywhere.",
+    "The Latin companion matters as much as the Arabic. A pairing where the two scripts share weight and colour but not structure reads as two brands sharing an office; a pairing drawn to balance reads as one brand in two languages.",
+    "The last check is the licence. A desktop licence does not cover web embedding, and a brand that cannot put its own typeface on its own site has bought a look rather than a system."
+   ]
+  },
+  {
+   "h": "Analysis: the Arabic side is where quality shows",
+   "p": [
+    "Analysis: a bilingual identity is judged by its weaker half, and the Arabic half is usually the weaker one because it is added last by someone who does not read it fluently. That is a management problem disguised as a design problem, and the fix is to give the Arabic the same time as the Latin.",
+    "Analysis: the commercial cost of getting it wrong is specific in the Gulf. A brand that sets its Arabic name badly signals that the market is secondary, and customers read that faster than they read the logo.",
+    "Analysis: the practical route for a mid-sized brand is a well-made bilingual family with a tested pairing rather than two unrelated retail faces, and the better route is a drawn wordmark for the name plus a licensed family for text. Custom Arabic type is less expensive than most clients assume, and it is the only way to get a mark a competitor cannot license."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the most common bilingual mistake?",
+   "Designing the layout in English and adding the Arabic afterwards, which breaks spacing, line breaks and weight."
+  ],
+  [
+   "Should the logo and text use the same Arabic face?",
+   "No. The wordmark can be distinctive; the text face must be readable at small sizes."
+  ],
+  [
+   "How do I test a pairing?",
+   "Set the same sentence in both scripts at the same size, weight and baseline, and compare them side by side."
+  ],
+  [
+   "What about numerals?",
+   "Decide early between Arabic-Indic and Western digits, and apply it consistently across prices, dates and phone numbers."
+  ],
+  [
+   "What licence do I need?",
+   "Commercial and web use; a desktop licence does not cover web embedding."
+  ],
+  [
+   "Is custom Arabic type expensive?",
+   "Often less than clients expect, and it is the only way to own a mark nobody can license."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Creative - Choosing Arabic typefaces for brand identity and websites",
+   "u": "https://creative.com.eg/en/arabic-typography-branding-guide/"
+  },
+  {
+   "t": "Mahmoud Nasr - Arabic typography: choosing and pairing Arabic and Latin fonts",
+   "u": "https://mahmoudnasr.com/arabic-typography/"
+  }
+ ],
+ "slug": "bilingual-brand-design-guide-2026",
+ "words": 458
+}
