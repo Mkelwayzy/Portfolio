@@ -9,7 +9,8 @@
     addClient: "Add a client", name: "Name", company: "Company", email: "Email", phone: "Phone", currency: "Currency", note: "Private note (never sent to the client)",
     addProject: "Add a project", client: "Client", chooseClient: "No client", title: "Project title", type: "Type", price: "Price", due: "Delivery date", status: "Stage",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", quote: "Quote", brf: "Brief", follow: "Follow-up", sched: "Schedule", inv: "Invoice", rcpt: "Receipt",
-    lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", next: "Next stage",
+    lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", closed: "Closed", next: "Next stage",
+    closeIt: "Close it", reopen: "Reopen", closeHint: "Closed keeps the job and its history, and stops the reminders.",
     projectWord: "project", projectsWord: "projects", paidLbl: "Paid", openLbl: "Outstanding", lastLbl: "Last job",
     stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects, the receipts and the invoices recorded on this device.", stmtDate: "As at",
     stmtInvH: "Recorded invoices", stmtInvNo: "Invoice no.", stmtInvDate: "Date", stmtInvAmt: "Amount", stmtInvTot: "Recorded total",
@@ -44,7 +45,8 @@
     addClient: "أضف عميلاً", name: "الاسم", company: "الشركة", email: "الإيميل", phone: "الهاتف", currency: "العملة", note: "ملاحظة خاصة (مش بتتبعت للعميل)",
     addProject: "أضف مشروعاً", client: "العميل", chooseClient: "بلا عميل", title: "اسم المشروع", type: "النوع", price: "السعر", due: "تاريخ التسليم", status: "المرحلة",
     save: "حفظ", cancel: "إلغاء", edit: "تعديل", del: "حذف", quote: "عرض سعر", brf: "بريف", follow: "متابعة", sched: "جدول الدفعات", inv: "فاتورة", rcpt: "إيصال",
-    lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", next: "المرحلة التالية",
+    lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", closed: "مغلق", next: "المرحلة التالية",
+    closeIt: "إغلاق", reopen: "إعادة فتح", closeHint: "الإغلاق بيحفظ المشروع وتاريخه، وبيوقف التذكيرات.",
     projectWord: "مشروع", projectsWord: "مشاريع", paidLbl: "مدفوع", openLbl: "متبقي", lastLbl: "آخر عمل",
     stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات والفواتير المسجلة على الجهاز ده.", stmtDate: "بتاريخ",
     stmtInvH: "الفواتير المسجلة", stmtInvNo: "رقم الفاتورة", stmtInvDate: "التاريخ", stmtInvAmt: "المبلغ", stmtInvTot: "إجمالي المسجل",
@@ -76,8 +78,8 @@
   };
   var KEY = "mk-studio-v1", QK = "mk-pricing-quotes-v1";
   var TYPEK = ["brand", "social", "packaging", "menu", "3d", "cv", "other"];
-  var FLOW = ["lead", "quoted", "active", "delivered", "paid"];
-  var STATUSLBL = { lead: "lead", quoted: "quoted", active: "activeS", delivered: "delivered", paid: "paid" };
+  var FLOW = ["lead", "quoted", "active", "delivered", "paid", "closed"];
+  var STATUSLBL = { lead: "lead", quoted: "quoted", active: "activeS", delivered: "delivered", paid: "paid", closed: "closed" };
   var ST = load(), notice = "", editing = null, showClientForm = false, showProjectForm = false;
 
   function blank() { return { v: 1, clients: [], projects: [], payments: [], last: "" }; }
@@ -258,6 +260,7 @@
       if (it.reasons.indexOf(why) < 0) it.reasons.push(why);
     }
     ST.projects.forEach(function (p) {
+      if (p.status === "closed") return;   /* closed on purpose: no reminders, no nagging */
       var d = pd(p.due);
       if (p.status !== "paid" && d) {
         var late = daysFrom(d, t);
@@ -327,8 +330,11 @@
     var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
     var q = 0, r = 0, l = 0, rNoPrice = 0;
     var rows = ps.map(function (p) {
-      /* A quote he never got a yes on is not money the client owes, so it carries no balance here */
-      var price = Number(p.price) || 0, got = receivedFor(p), left = price > 0 && accepted(p) ? Math.max(0, price - Math.min(price, got)) : null;
+      /* A quote he never got a yes on is not money the client owes, so it carries no balance here.
+         What came in is read the same way the board reads it, so a job he marked paid by hand is
+         not shown to the client as unpaid. */
+      var price = Number(p.price) || 0, got = price > 0 ? paidOf(p) : receivedFor(p);
+      var left = price > 0 && accepted(p) ? Math.max(0, price - Math.min(price, got)) : null;
       if (price > 0 && accepted(p)) { q += price; l += left || 0; } else if (!(price > 0)) { rNoPrice += got; }
       r += price > 0 ? Math.min(price, got) : got;
       var cur = curOf(p);
@@ -471,6 +477,7 @@
       var pipe = el("div", "st-pipe");
       FLOW.forEach(function (f) {
         var list = ST.projects.filter(function (p) { return p.status === f; });
+        if (f === "closed" && !list.length) return;   /* only show the column once something is closed */
         var col = el("div", "st-col"), ch = el("div", "st-col-h");
         ch.appendChild(el("b", "", T[STATUSLBL[f]])); ch.appendChild(el("i", "", String(list.length))); col.appendChild(ch);
         if (!list.length) col.appendChild(el("p", "st-empty", "—"));
@@ -489,10 +496,22 @@
             card.appendChild(el("span", "st-proj-m", T.paidLbl2 + ": \u2066" + num(paidOf(p)) + " " + curOf(p) + "\u2069 · " + T.leftLbl2 + ": \u2066" + num(openOf(p)) + " " + curOf(p) + "\u2069"));
           }
           var acts = el("div", "st-acts"), ix = FLOW.indexOf(f);
-          if (ix >= 0 && ix < FLOW.length - 1) {
+          if (ix >= 0 && ix < FLOW.length - 1 && f !== "paid" && f !== "closed") {
             var nx = el("button", "pc-mini", T.next); nx.type = "button";
             nx.onclick = function () { p.status = FLOW[ix + 1]; if (p.status === "quoted" && !p.qat) p.qat = Date.now(); save(); render(); };
             acts.appendChild(nx);
+          }
+          /* A client who went quiet needs somewhere to go that is not the delete button: closed
+             keeps the job, its price and its history, and stops the reminders. */
+          if (f === "lead" || f === "quoted") {
+            var cl = el("button", "pc-mini", T.closeIt); cl.type = "button"; cl.title = T.closeHint;
+            cl.onclick = function () { p.status = "closed"; save(); render(); };
+            acts.appendChild(cl);
+          }
+          if (f === "closed") {
+            var ro = el("button", "pc-mini", T.reopen); ro.type = "button";
+            ro.onclick = function () { p.status = "quoted"; if (!p.qat) p.qat = Date.now(); save(); render(); };
+            acts.appendChild(ro);
           }
           var qp = el("button", "pc-mini", T.quote); qp.type = "button";
           qp.onclick = function () { var c = clientOf(p.cid); sendToQuote({ c: (c && (c.co || c.n)) || "", em: (c && c.em) || "", cur: curOf(p), title: p.title, price: p.price }); };
