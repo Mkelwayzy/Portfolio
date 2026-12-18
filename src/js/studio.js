@@ -20,6 +20,12 @@
     backup: "Backup and transfer", exportB: "Download all data", importB: "Restore from a file",
     backupHint: "One file holds every client, project, payment and recorded invoice, plus your studio name. It stays on your device. Keep it private.",
     restored: "Data restored on this device.", badFile: "That file is not a studio backup. Nothing was changed.",
+    bkHolds: "This file holds:",
+    bkU: { client: ["client", "clients"], project: ["project", "projects"], payment: ["payment", "payments"],
+      invoice: ["recorded invoice", "recorded invoices"], income: ["income payment", "income payments"],
+      rate: ["exchange rate", "exchange rates"], quote: ["saved quote", "saved quotes"], plan: ["installment plan", "installment plans"] },
+    bkName: "your studio name", bkMail: "your reply email", bkEmpty: "This file carries no data.",
+    bkReplace: "Replace what is on this device", bkCancel: "Cancel",
     confirmImport: "Restore replaces the clients, projects, payments and invoices on this device. Continue?",
     needClient: "Add a client first, then add projects to it.", needTitle: "Give the project a title.",
     attnTail: "past the due date", attnDelivered: "delivered, not paid yet", attnPart: "delivered, still owed", attnNoPrice: "no price set yet",
@@ -49,6 +55,14 @@
     backup: "نسخة احتياطية ونقل البيانات", exportB: "تحميل كل البيانات", importB: "استعادة من ملف",
     backupHint: "ملف واحد فيه كل العملاء والمشاريع والمدفوعات والفواتير المسجلة، واسم الاستوديو. يبقى على جهازك. احفظه في مكان خاص.",
     restored: "تمت استعادة البيانات على هذا الجهاز.", badFile: "هذا الملف ليس نسخة من الاستوديو. لم يتغير شيء.",
+    bkHolds: "هذا الملف يحتوي على:",
+    bkU: { client: ["عميل", "عميلان", "عملاء", "عميلاً"], project: ["مشروع", "مشروعان", "مشاريع", "مشروعاً"],
+      payment: ["دفعة", "دفعتان", "دفعات", "دفعة"], invoice: ["فاتورة مسجلة", "فاتورتان مسجلتان", "فواتير مسجلة", "فاتورة مسجلة"],
+      income: ["دفعة في كشف الدخل", "دفعتان في كشف الدخل", "دفعات في كشف الدخل", "دفعة في كشف الدخل"],
+      rate: ["سعر تحويل", "سعرا تحويل", "أسعار تحويل", "سعر تحويل"], quote: ["عرض سعر محفوظ", "عرضان محفوظان", "عروض أسعار محفوظة", "عرض سعر محفوظ"],
+      plan: ["خطة أقساط", "خطتان للأقساط", "خطط أقساط", "خطة أقساط"] },
+    bkName: "اسم الاستوديو", bkMail: "بريد الرد", bkEmpty: "هذا الملف لا يحتوي على بيانات.",
+    bkReplace: "استبدل المحفوظ على هذا الجهاز", bkCancel: "إلغاء",
     confirmImport: "الاستعادة تستبدل العملاء والمشاريع والمدفوعات والفواتير على هذا الجهاز. نكمل؟",
     needClient: "أضف عميلاً أولاً، ثم أضف له المشاريع.", needTitle: "اكتب اسم المشروع.",
     attnTail: "بعد تاريخ التسليم", attnDelivered: "تم التسليم ولم يُدفع بعد", attnPart: "تم التسليم وباقي مبلغ", attnNoPrice: "بلا سعر محدد",
@@ -633,58 +647,107 @@
       a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
     } catch (e) {}
   }
+  /* One file for the whole device: the studio, the money, the income ledger, the saved pricing
+     quotes, the installment plans and the two remembered fields. Each tool keeps its own file too;
+     this one is the superset, and a restore writes only what the file actually carries. */
+  var BK_KEYS = [KEY, "mk-receipts-v1", "mk-invoices-v1", "mk_income_v1", "mk_income_rates_v1", "mk-pricing-quotes-v1", "mk-inst-v1", "mk_me_v1", "mk_me_mail_v1"];
+  function rdJSON(k, dflt) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? dflt : v; } catch (e) { return dflt; } }
+  function readPack(o) {
+    if (!o) return null;
+    var studio = null;
+    if ((o.v === 2 || o.v === 3) && o.studio && Array.isArray(o.studio.clients) && Array.isArray(o.studio.projects)) studio = o.studio;
+    else if (o.v === 1 && Array.isArray(o.clients) && Array.isArray(o.projects)) studio = o;
+    if (!studio) return null;
+    var pk = { studio: studio };
+    if (Array.isArray(o.receipts)) pk.receipts = o.receipts;
+    if (Array.isArray(o.invoices)) pk.invoices = o.invoices;
+    if (Array.isArray(o.income)) pk.income = o.income;
+    if (o.rates && typeof o.rates === "object" && !Array.isArray(o.rates)) pk.rates = o.rates;
+    if (Array.isArray(o.quotes)) pk.quotes = o.quotes;
+    if (Array.isArray(o.installments)) pk.installments = o.installments;
+    if (typeof o.me === "string") pk.me = o.me;
+    if (typeof o.mail === "string") pk.mail = o.mail;
+    return pk;
+  }
   function backupUI() {
     var s = el("section", "st-card");
     s.appendChild(el("h2", "", T.backup));
     var row = el("div", "mg-in");
-    /* The backup used to hold the clients and projects only, so a restore on a new phone brought
-       the jobs back and left every payment behind: the board read every job as unpaid again.
-       One file now carries the money too, and a file from before this still restores. */
     var ex = el("button", "pc-t", T.exportB); ex.type = "button";
     ex.onclick = function () {
-      var d = { v: 2, at: new Date().toISOString(), studio: ST, receipts: receipts(), invoices: invoices(), me: "" };
-      try { d.me = localStorage.getItem("mk_me_v1") || ""; } catch (e) {}
+      var d = { v: 3, at: new Date().toISOString(), studio: ST, receipts: receipts(), invoices: invoices(),
+        income: rdJSON("mk_income_v1", []), rates: rdJSON("mk_income_rates_v1", {}),
+        quotes: rdJSON("mk-pricing-quotes-v1", []), installments: rdJSON("mk-inst-v1", []), me: "", mail: "" };
+      try { d.me = localStorage.getItem("mk_me_v1") || ""; d.mail = localStorage.getItem("mk_me_mail_v1") || ""; } catch (e) {}
       dl("studio-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(d, null, 2));
     };
     row.appendChild(ex);
     var im = el("button", "pc-t", T.importB); im.type = "button";
     var inp = el("input"); inp.type = "file"; inp.accept = "application/json,.json"; inp.hidden = true;
+    var pv = el("div", ""); pv.id = "stBkPreview";
     im.onclick = function () { inp.click(); };
     inp.onchange = function () {
       var file = inp.files && inp.files[0]; if (!file) return;
-      if (!confirm(T.confirmImport)) { inp.value = ""; return; }
       var rd = new FileReader();
       rd.onload = function () {
-        try {
-          var o = JSON.parse(String(rd.result)), studio = null, recs = null, invs = null, me = null;
-          if (o && o.v === 2 && o.studio && Array.isArray(o.studio.clients) && Array.isArray(o.studio.projects)) {
-            studio = o.studio;
-            if (Array.isArray(o.receipts)) recs = o.receipts;
-            if (Array.isArray(o.invoices)) invs = o.invoices;
-            if (typeof o.me === "string") me = o.me;
-          } else if (o && o.v === 1 && Array.isArray(o.clients) && Array.isArray(o.projects)) {
-            studio = o;   /* a file from before the money was included still restores the jobs */
-          } else throw new Error("bad");
-          var keys = [KEY, "mk-receipts-v1", "mk-invoices-v1"], prev = {};
-          keys.forEach(function (k) { try { prev[k] = localStorage.getItem(k); } catch (e) { prev[k] = null; } });
+        var pk = null;
+        try { pk = readPack(JSON.parse(String(rd.result))); } catch (e) { pk = null; }
+        inp.value = "";
+        if (!pk) { notice = T.badFile; render(); return; }
+        /* Nothing is replaced until he has seen, in his own numbers, what the file carries. */
+        pv.textContent = "";
+        var lines = [];
+        /* Arabic counts take the whole ladder: one, two, three to ten, eleven and up. */
+        function add(n, key) {
+          if (!(n > 0)) return;
+          var a = T.bkU[key];
+          if (a.length > 2 && n === 2) { lines.push(a[1]); return; }   /* Arabic dual takes no numeral */
+          var f = n === 1 ? 0 : (a.length > 2 ? (n <= 10 ? 2 : 3) : 1);
+          lines.push(n + " " + a[f]);
+        }
+        add(pk.studio.clients.length, "client");
+        add(pk.studio.projects.length, "project");
+        if (pk.receipts) add(pk.receipts.length, "payment");
+        if (pk.invoices) add(pk.invoices.length, "invoice");
+        if (pk.income) add(pk.income.length, "income");
+        if (pk.rates) add(Object.keys(pk.rates).length, "rate");
+        if (pk.quotes) add(pk.quotes.length, "quote");
+        if (pk.installments) add(pk.installments.length, "plan");
+        if (pk.me) lines.push(T.bkName);
+        if (pk.mail) lines.push(T.bkMail);
+        pv.appendChild(el("p", "pc-pn", T.bkHolds + " " + (lines.length ? lines.join(" · ") : T.bkEmpty)));
+        var brow = el("div", "pc-row");
+        var ok = el("button", "pc-t on", T.bkReplace); ok.type = "button";
+        ok.onclick = function () {
+          var prev = {};
+          BK_KEYS.forEach(function (k) { try { prev[k] = localStorage.getItem(k); } catch (e) { prev[k] = null; } });
           try {
-            localStorage.setItem(KEY, JSON.stringify(studio));
+            localStorage.setItem(KEY, JSON.stringify(pk.studio));
             var next = load();
-            if (!next.clients.length && !next.projects.length && (studio.clients.length || studio.projects.length)) throw new Error("bad");
-            if (recs) localStorage.setItem("mk-receipts-v1", JSON.stringify(recs.slice(0, 2000)));
-            if (invs) localStorage.setItem("mk-invoices-v1", JSON.stringify(invs.slice(0, 2000)));
-            if (me != null) localStorage.setItem("mk_me_v1", me);
+            if (!next.clients.length && !next.projects.length && (pk.studio.clients.length || pk.studio.projects.length)) throw new Error("bad");
+            if (pk.receipts) localStorage.setItem("mk-receipts-v1", JSON.stringify(pk.receipts.slice(0, 2000)));
+            if (pk.invoices) localStorage.setItem("mk-invoices-v1", JSON.stringify(pk.invoices.slice(0, 2000)));
+            if (pk.income) localStorage.setItem("mk_income_v1", JSON.stringify(pk.income.slice(0, 2000)));
+            if (pk.rates) localStorage.setItem("mk_income_rates_v1", JSON.stringify(pk.rates));
+            if (pk.quotes) localStorage.setItem("mk-pricing-quotes-v1", JSON.stringify(pk.quotes.slice(0, 500)));
+            if (pk.installments) localStorage.setItem("mk-inst-v1", JSON.stringify(pk.installments.slice(0, 500)));
+            if (pk.me != null) localStorage.setItem("mk_me_v1", pk.me);
+            if (pk.mail != null) localStorage.setItem("mk_me_mail_v1", pk.mail);
             ST = next; notice = T.restored;
           } catch (e) {
-            keys.forEach(function (k) { try { if (prev[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, prev[k]); } catch (x) {} });
+            BK_KEYS.forEach(function (k) { try { if (prev[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, prev[k]); } catch (x) {} });
             ST = load(); notice = T.badFile;
           }
-        } catch (e) { notice = T.badFile; }
-        inp.value = ""; render();
+          render();
+        };
+        var no = el("button", "pc-t", T.bkCancel); no.type = "button";
+        no.onclick = function () { pv.textContent = ""; };
+        brow.appendChild(ok); brow.appendChild(no); pv.appendChild(brow);
       };
       rd.readAsText(file);
     };
     row.appendChild(im); row.appendChild(inp); s.appendChild(row);
+    s.appendChild(pv);
     s.appendChild(el("p", "pc-pn", T.backupHint));
     if (notice) { var n = el("p", "pc-smart", notice); n.setAttribute("role", "status"); s.appendChild(n); }
     return s;
