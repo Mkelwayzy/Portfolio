@@ -11,6 +11,7 @@
     date: "Payment date", no: "Receipt number",
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied", vatLbl: "Includes VAT", rateLbl: "VAT rate % (optional)",
+    netLbl: "Before tax", inclOn: "Read as tax-included: {net} before tax + {tax} tax ({rate}%) = {total}.",
     inc: "Add to the income tracker", incDone: "Added to the income tracker.", incDup: "This payment is already in the income tracker.", incPaidA: "This client already has a paid payment recorded on this date (", incPaidB: "). I did not add this one, so the month is not counted twice. Check the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
@@ -34,6 +35,7 @@
     date: "تاريخ الدفع", no: "رقم الإيصال",
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ", vatLbl: "منها ضريبة", rateLbl: "نسبة الضريبة % (اختياري)",
+    netLbl: "قبل الضريبة", inclOn: "مقروء كسعر شامل الضريبة: {net} قبل الضريبة + {tax} ضريبة ({rate}%) = {total}.",
     inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incPaidA: "العميل عنده دفعة مدفوعة مسجلة في نفس اليوم (", incPaidB: "). مش هضيفها عشان الشهر مايتحسبش مرتين. راجع كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
@@ -128,7 +130,10 @@
     rows()[0].forEach(function (r) { L.push(r[0] + ": " + r[1]); });
     L.push("");
     L.push(T.amount + ": " + amt(n(S.amount), S.cur));
-    if (vatOf() > 0) L.push(T.vatLbl + " (" + num(n(S.rate)) + "%): " + amt(vatOf(), S.cur));
+    if (vatOf() > 0) {
+      L.push(T.netLbl + ": " + amt(Math.round((n(S.amount) - vatOf()) * 100) / 100, S.cur));
+      L.push(T.vatLbl + " (" + num(n(S.rate)) + "%): " + amt(vatOf(), S.cur));
+    }
     L.push(T.paidThrough + ": " + amt(f.paidThrough, f.cur));
     if (f.total > 0) L.push(T.totalS + ": " + amt(f.total, f.cur));
     if (f.balAfter != null) L.push((f.balAfter < 0 ? T.over : T.balanceAfter) + ": " + amt(Math.abs(f.balAfter), f.cur));
@@ -139,7 +144,7 @@
   function docHtml() {
     var f = facts(), rws = rows()[0].map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
     var money2 = "<tr><th>" + esc(T.amount) + "</th><td><b>" + esc(amt(n(S.amount), S.cur)) + "</b></td></tr>" +
-      (vatOf() > 0 ? "<tr><th>" + esc(T.vatLbl + " (" + num(n(S.rate)) + "%)") + "</th><td>" + esc(amt(vatOf(), S.cur)) + "</td></tr>" : "") +
+      (vatOf() > 0 ? "<tr><th>" + esc(T.netLbl) + "</th><td>" + esc(amt(Math.round((n(S.amount) - vatOf()) * 100) / 100, S.cur)) + "</td></tr><tr><th>" + esc(T.vatLbl + " (" + num(n(S.rate)) + "%)") + "</th><td>" + esc(amt(vatOf(), S.cur)) + "</td></tr>" : "") +
       "<tr><th>" + esc(T.paidThrough) + "</th><td>" + esc(amt(f.paidThrough, f.cur)) + "</td></tr>" +
       (f.total > 0 ? "<tr><th>" + esc(T.totalS) + "</th><td>" + esc(amt(f.total, f.cur)) + "</td></tr>" : "") +
       (f.balAfter != null ? "<tr><th>" + esc(f.balAfter < 0 ? T.over : T.balanceAfter) + "</th><td><b>" + esc(amt(Math.abs(f.balAfter), f.cur)) + "</b></td></tr>" : "");
@@ -305,7 +310,13 @@
       head.appendChild(el("div", "rc-no", T.no + " " + S.no));
       doc.appendChild(head);
       doc.appendChild(el("div", "rc-amt", amt(n(S.amount), S.cur)));
-      if (vatOf() > 0) { var vline = el("div", "rc-row"); vline.appendChild(el("span", "", T.vatLbl + " (" + num(n(S.rate)) + "%)")); vline.appendChild(el("b", "", amt(vatOf(), S.cur))); doc.appendChild(vline); }
+      if (vatOf() > 0) {
+        var vline = el("div", "rc-row"); vline.appendChild(el("span", "", T.vatLbl + " (" + num(n(S.rate)) + "%)")); vline.appendChild(el("b", "", amt(vatOf(), S.cur))); doc.appendChild(vline);
+        doc.appendChild(el("p", "pc-pn", T.inclOn
+          .replace("{net}", amt(Math.round((n(S.amount) - vatOf()) * 100) / 100, S.cur))
+          .replace("{tax}", amt(vatOf(), S.cur)).replace("{rate}", num(n(S.rate)))
+          .replace("{total}", amt(n(S.amount), S.cur))));
+      }
       rows()[0].forEach(function (r) {
         var line = el("div", "rc-row");
         line.appendChild(el("span", "", r[0]));
@@ -385,7 +396,7 @@
     if (rec.cur && CURS.indexOf(String(rec.cur)) > -1) S.cur = String(rec.cur);
     if (Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "inv" && rec.no) S.ref = String(rec.no).slice(0, 40);
-    if (rec.t === "inv" && Number(rec.rate) > 0) S.rate = String(rec.rate);
+    if (Number(rec.rate) > 0) S.rate = String(Math.min(100, Number(rec.rate)));
     if (rec.t === "studio" && Number(rec.total) > 0) S.total = String(Math.round(Number(rec.total) * 100) / 100);
     if (rec.t === "sch") {
       if (Number(rec.amt) > 0) S.amount = String(Math.round(Number(rec.amt) * 100) / 100);

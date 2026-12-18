@@ -534,7 +534,7 @@
           iv.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("invoice", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", price: (typeof p.price === "number" && p.price > 0) ? p.price : "", u: curOf(p), delivery: p.due || "", tax: (typeof p.tax === "number" && p.tax > 0) ? p.tax : "" }); };
           acts.appendChild(iv);
           var rc = el("button", "pc-mini", T.rcpt); rc.type = "button";
-          rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "" }); };
+          rc.onclick = function () { var c = clientOf(p.cid); if (!window.BZP || !BZP.sendData) return; BZP.sendData("receipt", { t: "studio", c: (c && (c.co || c.n)) || "", p: p.title || "", pid: p.id || "", cur: curOf(p), total: (typeof p.price === "number" && p.price > 0) ? p.price : "", rate: (typeof p.tax === "number" && p.tax > 0) ? p.tax : "" }); };
           acts.appendChild(rc);
           var ed = el("button", "pc-mini", T.edit); ed.type = "button";
           ed.onclick = function () { editing = p.id; showProjectForm = true; showClientForm = false; render(); };
