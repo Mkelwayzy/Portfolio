@@ -3,14 +3,14 @@
   var en = root.getAttribute("data-ui") === "en", KEY = "mk_income_v1", RK = "mk_income_rates_v1";
   var T = en ? {
     client: "Client", amount: "Amount", cur: "Currency", date: "Date", status: "Status", note: "Note (optional)", paid: "Paid", pending: "Not paid yet", add: "Add payment",
-    month: "Month", all: "All months", rates: "Exchange rates to EGP (you type them)", rateHint: "How many EGP is 1 unit. Type the rate you actually got.", inEgp: "In EGP",
+    month: "Month", all: "All months",
     rec: "Received this month", pend: "Still owed this month", owe: "Who still owes you", none: "No payments yet. Add your first one above.", noOwe: "Nobody owes you anything.",
     mark: "Mark paid", unmark: "Mark unpaid", del: "Delete", need: "Enter a client name and an amount above zero.", norate: "Enter the rate for this currency to count it.", cnt: "Payments",
     copy: "Copy summary", copied: "Copied", csv: "Download CSV", priv: "Saved on this device only. No account, and the tool never handles money.", egp: "EGP", sumh: "Summary", tot: "Total", list: "Payments", netLbl: "after tax", netSum: "Total after tax", grossSum: "Total including tax", dupNote: "A payment on the same day as a scheduled payment for this client - check it is not the same payment.",
     clientCol: "Client", conf: "Delete this payment?", lc: "en-GB", fromPlan: "From the payment schedule"
   } : {
     client: "العميل", amount: "المبلغ", cur: "العملة", date: "التاريخ", status: "الحالة", note: "ملاحظة (اختياري)", paid: "مدفوع", pending: "لم يُدفع بعد", add: "أضف دفعة",
-    month: "الشهر", all: "كل الشهور", rates: "أسعار التحويل إلى الجنيه (تكتبها أنت)", rateHint: "كم جنيهاً تساوي وحدة واحدة. اكتب السعر الذي حصلت عليه فعلاً.", inEgp: "بالجنيه",
+    month: "الشهر", all: "كل الشهور",
     rec: "المستلم هذا الشهر", pend: "المتبقي عند العملاء هذا الشهر", owe: "من عليه فلوس لك", none: "لا توجد دفعات بعد. أضف أول دفعة بالأعلى.", noOwe: "لا أحد عليه مبلغ لك.",
     mark: "تم الدفع", unmark: "إلغاء الدفع", del: "حذف", need: "اكتب اسم العميل ومبلغاً أكبر من صفر.", norate: "اكتب سعر هذه العملة لتدخل في الحساب.", cnt: "عدد الدفعات",
     copy: "انسخ الملخص", copied: "تم النسخ", csv: "تحميل CSV", priv: "محفوظ على هذا الجهاز فقط. بلا حساب، والأداة لا تتعامل مع أي أموال.", egp: "جنيه", sumh: "الملخص", tot: "الإجمالي", list: "الدفعات", netLbl: "صافي بعد الضريبة", netSum: "الإجمالي صافي بعد الضريبة", grossSum: "الإجمالي شامل الضريبة", dupNote: "دفعة في نفس يوم دفعة مجدولة لنفس العميل، راجع إنها مش نفس الدفعة.",
@@ -213,7 +213,7 @@
       out.appendChild(el("h2", "", T.owe));
       var names = Object.keys(t.by);
       if (!names.length) out.appendChild(el("p", "pc-pn", T.noOwe));
-      else { var ot = el("table", "ps-t"), oh = el("tr"); [T.clientCol, T.amount, T.inEgp].forEach(function (h) { oh.appendChild(el("th", "", h)); }); ot.appendChild(oh);
+      else { var ot = el("table", "ps-t"), oh = el("tr"); [T.clientCol, T.amount, (en ? "In " + BASE : "بـ " + BASE)].forEach(function (h) { oh.appendChild(el("th", "", h)); }); ot.appendChild(oh);
         names.forEach(function (k) { var tr = el("tr"); tr.appendChild(el("td", "", k)); tr.appendChild(el("td", "", Object.keys(t.by[k].o).map(function (c) { return f(t.by[k].o[c]) + " " + c; }).join(" + "))); tr.appendChild(el("td", "", t.by[k].e ? f(t.by[k].e) : "-")); ot.appendChild(tr); }); out.appendChild(ot); }
       out.appendChild(el("h2", "", T.list));
       var rows = P.filter(inM).sort(function (a, b) { return a.d < b.d ? 1 : -1; });
