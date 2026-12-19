@@ -14,7 +14,7 @@
     lead: "Lead", quoted: "Quoted", activeS: "Active", delivered: "Delivered", paid: "Paid", closed: "Closed", next: "Next stage",
     closeIt: "Close it", reopen: "Reopen", closeHint: "Closed keeps the job and its history, and stops the reminders.",
     projectWord: "project", projectsWord: "projects", paidLbl: "Paid", openLbl: "Outstanding", lastLbl: "Last job",
-    stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects, the receipts and the invoices recorded on this device.", stmtDate: "As at",
+    owes: "Who owes you", stmt: "Client statement", stmtT: "Client statement", stmtH: "Projects", stmtQ: "Agreed", stmtR: "Received", stmtL: "Left", stmtTot: "Totals", stmtNone: "No projects for this client yet.", stmtNoPrice: "no agreed price", stmtNote: "This is a statement of the account, not a tax invoice. Figures come from the projects, the receipts and the invoices recorded on this device.", stmtDate: "As at",
     stmtInvH: "Recorded invoices", stmtInvNo: "Invoice no.", stmtInvDate: "Date", stmtInvAmt: "Amount", stmtInvTot: "Recorded total",
     stmtInvNone: "No invoices are recorded for this client. Any invoice issued before the tool kept a record is not listed here.",
     stmtInvMiss: "No recorded invoice:", stmtInvGone: "not in the list above",
@@ -52,7 +52,7 @@
     lead: "عميل محتمل", quoted: "تم عرض السعر", activeS: "جارٍ", delivered: "تم التسليم", paid: "مدفوع", closed: "مغلق", next: "المرحلة التالية",
     closeIt: "إغلاق", reopen: "إعادة فتح", closeHint: "الإغلاق بيحفظ المشروع وتاريخه، وبيوقف التذكيرات.",
     projectWord: "مشروع", projectsWord: "مشاريع", paidLbl: "مدفوع", openLbl: "متبقي", lastLbl: "آخر عمل",
-    stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات والفواتير المسجلة على الجهاز ده.", stmtDate: "بتاريخ",
+    owes: "مين عليه فلوس", stmt: "كشف حساب", stmtT: "كشف حساب عميل", stmtH: "المشاريع", stmtQ: "المتفق عليه", stmtR: "اتقبض", stmtL: "الباقي", stmtTot: "الإجماليات", stmtNone: "مفيش مشاريع للعميل ده لسه.", stmtNoPrice: "بلا سعر متفق عليه", stmtNote: "ده كشف حساب وليس فاتورة ضريبية. الأرقام جاية من المشاريع والإيصالات والفواتير المسجلة على الجهاز ده.", stmtDate: "بتاريخ",
     stmtInvH: "الفواتير المسجلة", stmtInvNo: "رقم الفاتورة", stmtInvDate: "التاريخ", stmtInvAmt: "المبلغ", stmtInvTot: "إجمالي المسجل",
     stmtInvNone: "مفيش فواتير مسجلة للعميل ده. أي فاتورة اتعملت قبل ما الأداة تحتفظ بسجل مش موجودة هنا.",
     stmtInvMiss: "بدون فاتورة مسجلة:", stmtInvGone: "مش في القائمة فوق",
@@ -450,6 +450,9 @@
         var acts = el("div", "st-acts");
         var stb = el("button", "pc-mini", T.stmt); stb.type = "button"; stb.onclick = function () { openStatement(c); };
         acts.appendChild(stb);
+        /* the balance view lives in its own tool: link it where he is already looking at a client */
+        var wob = el("a", "pc-mini", T.owes); wob.href = (en ? "/en" : "") + "/who-owes/"; wob.style.textDecoration = "none";
+        acts.appendChild(wob);
         var qc = el("button", "pc-mini", T.quote); qc.type = "button";
         /* The client's note is his own: what he knows about the person, not terms for them.
            It must never ride into the quote, where the client reads every word. */
