@@ -3,30 +3,30 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     s1: "The project", client: "Client name (optional)", project: "Project name (optional)", price: "Project price", cur: "Currency",
-    s2: "What happened", dep: "Deposit already received", work: "Share of the work delivered %", kill: "Cancellation fee %", costs: "Your costs already paid (optional)", costsRow: "Your costs already paid (not in the total)",
-    s3: "The numbers", workV: "Value of the work delivered", killV: "Cancellation fee", owed: "Total owed to you", depV: "Deposit received", bal: "Still due", refund: "To refund",
+    s2: "What happened", dep: "Deposit already received", work: "Share of the work delivered %", kill: "Cancellation fee % (of the project price)", costs: "Your costs already paid (optional)", costsRow: "Your costs already paid (not in the total)",
+    s3: "The numbers", workV: "Value of the work delivered", killV: "Cancellation fee", ofPrice: "of the project price", owed: "Total owed to you", depV: "Deposit received", bal: "Still due", refund: "To refund",
     none: "Enter the project price to see the numbers.",
     warnOver: "The total owed is more than the project price. Check the two percentages: they should not add up to more than 100% unless that is what your agreement says.",
     warnNeg: "The deposit covers the whole amount, so there is nothing more to collect.",
     msgH: "The message to the client", copy: "Copy the message", copied: "Copied", toAgr: "Put these terms in the agreement",
-    msg: function (c, p, w, k, owed, dep, bal, cur, refund) {
+    msg: function (c, p, w, k, owed, dep, bal, cur, refund, kp) {
       var g = c ? " " + c : "";
-      return "Hi" + g + ",\n\nSince" + (p ? " " + p : " the project") + " is stopping here, this is where the numbers land. The work delivered so far comes to " + w + ", and the cancellation fee we agreed is " + k + ", so the total for the work up to today is " + owed + ". You have paid " + dep + ", so " + (refund ? "there is " + bal + " to refund to you" : "there is " + bal + " still due") + ".\n\nIf that matches your side, I will send the files delivered so far and close the project. Tell me if you read it differently.";
+      return "Hi" + g + ",\n\nSince" + (p ? " " + p : " the project") + " is stopping here, this is where the numbers land. The work delivered so far comes to " + w + ", and the cancellation fee we agreed, " + kp + "% of the project price, comes to " + k + ", so the total for the work up to today is " + owed + ". You have paid " + dep + ", so " + (refund ? "there is " + bal + " to refund to you" : "there is " + bal + " still due") + ".\n\nIf that matches your side, I will send the files delivered so far and close the project. Tell me if you read it differently.";
     },
     tip: "Tip: put the cancellation terms in the agreement before the project starts, with the same percentages you use here. Then this message is not a negotiation, it is the clause.",
     href: "/en/agreement/", rel: "Put the clause in the agreement",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed."
   } : {
     s1: "المشروع", client: "اسم العميل (اختياري)", project: "اسم المشروع (اختياري)", price: "سعر المشروع", cur: "العملة",
-    s2: "إيه اللي حصل", dep: "العربون المستلم", work: "نسبة الشغل المسلَّم %", kill: "نسبة غرامة الإلغاء %", costs: "تكاليف دفعتها بالفعل (اختياري)", costsRow: "تكاليف دفعتها بالفعل (مش داخل في الإجمالي)",
-    s3: "الأرقام", workV: "قيمة الشغل المسلَّم", killV: "غرامة الإلغاء", owed: "إجمالي المستحق لك", depV: "العربون المستلم", bal: "الباقي لك", refund: "المطلوب رده",
+    s2: "إيه اللي حصل", dep: "العربون المستلم", work: "نسبة الشغل المسلَّم %", kill: "نسبة غرامة الإلغاء % (من سعر المشروع)", costs: "تكاليف دفعتها بالفعل (اختياري)", costsRow: "تكاليف دفعتها بالفعل (مش داخل في الإجمالي)",
+    s3: "الأرقام", workV: "قيمة الشغل المسلَّم", killV: "غرامة الإلغاء", ofPrice: "من سعر المشروع", owed: "إجمالي المستحق لك", depV: "العربون المستلم", bal: "الباقي لك", refund: "المطلوب رده",
     none: "اكتب سعر المشروع لتظهر الأرقام.",
     warnOver: "الإجمالي المستحق أكبر من سعر المشروع. راجع النسبتين: مجموعهما مش المفروض يعدّي 100% إلا لو ده اللي مكتوب في اتفاقك.",
     warnNeg: "العربون بيغطي المبلغ كله، فمفيش باقي تحصّله.",
     msgH: "الرسالة للعميل", copy: "انسخ الرسالة", copied: "تم النسخ", toAgr: "حط الشروط دي في الاتفاق",
-    msg: function (c, p, w, k, owed, dep, bal, cur, refund) {
+    msg: function (c, p, w, k, owed, dep, bal, cur, refund, kp) {
       var g = c ? " " + c : "";
-      return "أهلاً" + g + "،\n\nبما إن" + (p ? " مشروع " + p : " المشروع") + " واقف هنا، دي الأرقام النهائية. الشغل اللي اتسلّم لحد دلوقتي = " + w + "، وغرامة الإلغاء المتفق عليها = " + k + "، فيبقى إجمالي المستحق عن الشغل لحد النهارده " + owed + ". أنت دفعت " + dep + "، فيبقى " + (refund ? "المطلوب أرده لك " + bal : "الباقي ليّا " + bal) + ".\n\nلو ده مطابق للي عندك، هبعت لك الملفات اللي اتسلّمت وأقفل المشروع. قول لي لو شايفها بشكل تاني.";
+      return "أهلاً" + g + "،\n\nبما إن" + (p ? " مشروع " + p : " المشروع") + " واقف هنا، دي الأرقام النهائية. الشغل اللي اتسلّم لحد دلوقتي = " + w + "، وغرامة الإلغاء المتفق عليها (" + kp + "% من سعر المشروع) = " + k + "، فيبقى إجمالي المستحق عن الشغل لحد النهارده " + owed + ". أنت دفعت " + dep + "، فيبقى " + (refund ? "المطلوب أرده لك " + bal : "الباقي ليّا " + bal) + ".\n\nلو ده مطابق للي عندك، هبعت لك الملفات اللي اتسلّمت وأقفل المشروع. قول لي لو شايفها بشكل تاني.";
     },
     tip: "نصيحة: اكتب شروط الإلغاء في الاتفاق قبل ما المشروع يبدأ، وبنفس النسب اللي بتستخدمها هنا. ساعتها الرسالة دي مش تفاوض، دي بند متفق عليه.",
     href: "/agreement/", rel: "حط البند في الاتفاق",
@@ -68,14 +68,14 @@
     out.textContent = ""; var c = calc(), C = cur();
     if (!(c.price > 0)) { out.appendChild(el("p", "pc-pn", T.none)); return; }
     out.appendChild(el("h2", "", T.s3));
-    var rows = [[T.workV + " (" + f(c.work) + "%)", amt(c.workV, C)], [T.killV + " (" + f(c.kill) + "%)", amt(c.killV, C)], [T.owed, amt(c.owed, C)], [T.depV, amt(c.dep, C)]];
+    var rows = [[T.workV + " (" + f(c.work) + "%)", amt(c.workV, C)], [T.killV + " (" + f(c.kill) + "% " + T.ofPrice + ")", amt(c.killV, C)], [T.owed, amt(c.owed, C)], [T.depV, amt(c.dep, C)]];
     if (n(S.costs) > 0) rows.push([T.costsRow, amt(n(S.costs), C)]);
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
     var bal = el("div", "rv-n"); bal.appendChild(el("div", "pc-pn", c.refund ? T.refund : T.bal)); bal.appendChild(el("div", "", amt(c.bal, C))); out.appendChild(bal);
     if (c.over) out.appendChild(el("p", "mg-msg bad", T.warnOver));
     else if (c.short && !c.refund) out.appendChild(el("p", "pc-pn", T.warnNeg));
     out.appendChild(el("h2", "", T.msgH));
-    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.project.trim(), amt(c.workV, C), amt(c.killV, C), amt(c.owed, C), amt(c.dep, C), amt(c.bal, C), C, c.refund));
+    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.project.trim(), amt(c.workV, C), amt(c.killV, C), amt(c.owed, C), amt(c.dep, C), amt(c.bal, C), C, c.refund, f(c.kill)));
     out.appendChild(pre);
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () {
