@@ -68,7 +68,7 @@
     out.textContent = ""; var c = calc(), C = cur();
     if (!(c.price > 0)) { out.appendChild(el("p", "pc-pn", T.none)); return; }
     out.appendChild(el("h2", "", T.s3));
-    var rows = [[T.workV + " (" + f(c.work) + "%)", amt(c.workV, C)], [T.killV + " (" + f(c.kill) + "% " + T.ofPrice + ")", amt(c.killV, C)], [T.owed, amt(c.owed, C)], [T.depV, amt(c.dep, C)]];
+    var rows = [[T.workV + " (" + f(c.work) + "% " + T.ofPrice + ")", amt(c.workV, C)], [T.killV + " (" + f(c.kill) + "% " + T.ofPrice + ")", amt(c.killV, C)], [T.owed, amt(c.owed, C)], [T.depV, amt(c.dep, C)]];
     if (n(S.costs) > 0) rows.push([T.costsRow, amt(n(S.costs), C)]);
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
     var bal = el("div", "rv-n"); bal.appendChild(el("div", "pc-pn", c.refund ? T.refund : T.bal)); bal.appendChild(el("div", "", amt(c.bal, C))); out.appendChild(bal);

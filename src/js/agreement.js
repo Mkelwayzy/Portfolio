@@ -27,7 +27,7 @@
       revsNoPrice: function (n) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Any further round is agreed in writing before the work continues."; },
       due: function (d, n) { return "Delivery is planned for " + d + ". The client sends feedback within " + n + (n === 1 ? " day" : " days") + " of receiving each stage; later feedback can move the delivery date."; },
       own: "Copyright in the delivered work passes to the client when the final payment arrives. Until then the work stays the designer's. The designer may show the work in a portfolio and on social media unless the client asks otherwise in writing.",
-      cancel: function (k) { return "If the client cancels after work has started, the deposit is not refunded and the work completed so far is billed at " + k + "% of the fee."; },
+      cancel: function (k) { return "If the client cancels after work has started, the deposit is not refunded, the work completed so far is billed at its full value, and a cancellation fee of " + k + "% of the project price is added to it."; },
       late: function (r, g) { return "Payments more than " + g + (g === 1 ? " day" : " days") + " late carry a fee of " + r + "% per month on the unpaid amount."; },
       lateNone: "Invoices are payable by the date written on them.",
       note: "This is a plain-language agreement, not legal advice. Read it, change what does not fit your project, and have a lawyer look at it if the amount or the client calls for that."
@@ -56,7 +56,7 @@
       revsNoPrice: function (n) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة تُتفق كتابةً قبل استكمال الشغل."; },
       due: function (d, n) { return "التسليم المخطط له " + d + ". يرسل العميل ملاحظاته خلال " + (n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n <= 10 ? n + " أيام" : n + " يوماً") + " من استلام كل مرحلة، والملاحظات المتأخرة قد تُحرّك تاريخ التسليم."; },
       own: "تنتقل حقوق استخدام العمل للعميل عند وصول الدفعة النهائية، وإلى ذلك الحين يبقى العمل ملكاً للمصمم. ويجوز للمصمم عرض العمل في البورتفوليو وعلى السوشيال ميديا إلا لو طلب العميل غير ذلك كتابةً.",
-      cancel: function (k) { return "لو ألغى العميل بعد بدء الشغل، لا يُرد العربون ويُحسب الشغل المنفَّذ بنسبة " + k + "% من قيمة العمل."; },
+      cancel: function (k) { return "لو ألغى العميل بعد بدء الشغل، لا يُرد العربون، ويُحسب الشغل المنفَّذ بقيمته الكاملة، وتُضاف عليها غرامة إلغاء بنسبة " + k + "% من سعر المشروع."; },
       late: function (r, g) { return "أي دفعة تتأخر أكثر من " + (g === 1 ? "يوم واحد" : g === 2 ? "يومين" : g <= 10 ? g + " أيام" : g + " يوماً") + " عليها غرامة " + r + "% شهرياً على المبلغ غير المسدد."; },
       lateNone: "تُسدد الفواتير في التاريخ المكتوب عليها.",
       note: "هذا اتفاق بصياغة واضحة وليس استشارة قانونية. اقرأه، وعدّل ما لا يناسب مشروعك، وراجعه مع محامٍ لو المبلغ أو العميل يستدعي ذلك."
