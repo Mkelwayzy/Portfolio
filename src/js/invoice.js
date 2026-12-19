@@ -199,7 +199,7 @@
     var rows = t.L.map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td class='a'>" + (x.has ? amt(x.a, c) : "") + "</td></tr>"; }).join("");
     var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)" + (t.incl ? " · " + T.docIncl : "")) + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>";
     var meta = [];
-    if (S.no.trim()) meta.push(esc(T.noLbl) + " " + esc(S.no.trim()));
+    if (S.no.trim()) meta.push(esc(T.noLbl) + " <bdi style='white-space:nowrap'>" + esc(S.no.trim()) + "</bdi>");
     if (S.date) meta.push(esc(T.date) + " " + esc(fd(S.date)));
     if (S.due) meta.push(esc(T.pay) + " " + esc(fd(S.due)));
     return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + (S.no.trim() ? " " + esc(S.no.trim()) : "") + "</title>" +

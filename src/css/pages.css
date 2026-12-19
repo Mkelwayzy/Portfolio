@@ -228,6 +228,11 @@ html[dir=rtl] footer.f .fc h2,html[dir=rtl] footer.f .fr{font-family:inherit;let
 .rc-doc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);margin:8px 0}
 .rc-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:15px;font-weight:700;margin-bottom:6px}
 .rc-no{font-size:13px;color:var(--mut);font-weight:500}
+/* a receipt number is one token: never let Arabic wrap split it at the hyphen */
+.rc-num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.rc-numgrp{white-space:nowrap}
+/* isolate: in an Arabic line a piece must never be split and interleaved with its neighbours */
+.rc-pc,.rc-sep{white-space:nowrap;unicode-bidi:isolate}
 .rc-amt{font-size:24px;font-weight:800;margin:6px 0 10px}
 .rc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .rc-row:last-child{border-bottom:0}

@@ -161,7 +161,7 @@
       (f.balAfter != null ? "<tr><th>" + esc(f.balAfter < 0 ? T.over : T.balanceAfter) + "</th><td><b>" + esc(amt(Math.abs(f.balAfter), f.cur)) + "</b></td></tr>" : "");
     return "<!doctype html><html dir='" + (en ? "ltr" : "rtl") + "' lang='" + (en ? "en" : "ar") + "'><head><meta charset='utf-8'><title>" + esc(T.docTitle) + " " + esc(S.no) + "</title>" +
       "<style>@page{size:A4;margin:18mm}body{font:14px/1.7 system-ui,'Segoe UI',Arial;color:#111;max-width:170mm}h1{font-size:20px;margin:0 0 2px}.no{color:#555;font-size:12px;margin:0 0 14px}table{width:100%;border-collapse:collapse;margin:0 0 12px}th,td{text-align:start;padding:7px 0;border-bottom:1px solid #e4e4e4;font-weight:400;vertical-align:top}th{color:#555;width:42%}.note{margin-top:18px;color:#555;font-size:12px;border-top:1px solid #ddd;padding-top:8px}</style></head><body>" +
-      "<h1>" + esc(T.docTitle) + "</h1><p class='no'>" + esc(T.no) + " " + esc(S.no) + "</p><table>" + rws + "</table><table>" + money2 + "</table><p class='note'>" + esc(T.notInvoice) + "</p></body></html>";
+      "<h1>" + esc(T.docTitle) + "</h1><p class='no'>" + esc(T.no) + " <bdi style='white-space:nowrap'>" + esc(S.no) + "</bdi></p><table>" + rws + "</table><table>" + money2 + "</table><p class='note'>" + esc(T.notInvoice) + "</p></body></html>";
   }
 
   /* ---- form ---- */
@@ -334,7 +334,7 @@
       var doc = el("div", "rc-doc");
       var head = el("div", "rc-head");
       head.appendChild(el("div", "", T.docTitle));
-      head.appendChild(el("div", "rc-no", T.no + " " + S.no));
+      var hno = el("div", "rc-no"); hno.appendChild(document.createTextNode(T.no + " ")); hno.appendChild(el("bdi", "rc-num", String(S.no))); head.appendChild(hno);
       doc.appendChild(head);
       doc.appendChild(el("div", "rc-amt", amt(n(S.amount), S.cur)));
       if (vatOf() > 0) {
@@ -381,7 +381,15 @@
     var ul = el("ul", "rc-list");
     LIST.slice(0, 40).forEach(function (r) {
       var li = el("li");
-      var txt = el("span", "", (String(r.client || "—")) + " · " + amt(n(r.amount), r.cur) + " · " + (fd(r.date) || "") + " · " + String(r.no || ""));
+      /* each piece is one unbreakable unit: in Arabic a long line must break between them,
+         never inside a date or a receipt number, and never leaving a "·" with nothing after it */
+      var txt = el("span", "rc-line");
+      [String(r.client || "—"), amt(n(r.amount), r.cur), (fd(r.date) || "")].forEach(function (pc, i) {
+        if (i) txt.appendChild(document.createTextNode(" "));
+        txt.appendChild(el("span", "rc-pc", (i ? "· " : "") + pc));
+      });
+      txt.appendChild(document.createTextNode(" "));
+      var grp = el("span", "rc-numgrp"); grp.appendChild(el("bdi", "rc-num", String(r.no || ""))); txt.appendChild(grp);
       var bOpen = el("button", "", T.load); bOpen.type = "button";
       bOpen.onclick = function () {
         S.pid = r.pid || ""; S.from = r.from || ""; S.client = r.client || ""; S.project = r.project || ""; S.amount = String(r.amount || "");
