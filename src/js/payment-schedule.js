@@ -53,7 +53,7 @@
       var rw = el("div", "ps-btns"); res.appendChild(el("p", "pc-pn", T.rcNote));
       r.forEach(function (x) {
         var rb = el("button", "pc-t", T.rcBtn + " (" + x.l + ")"); rb.type = "button";
-        rb.onclick = function () { BZP.sendData("receipt", { t: "sch", c: S.client.trim(), p: S.project.trim(), cur: (S.cur || "").trim(), amt: x.a, total: n(S.price), note: x.l }); };
+        rb.onclick = function () { BZP.sendData("receipt", { t: "sch", c: S.client.trim(), p: S.project.trim(), cur: (S.cur || "").trim(), amt: x.a, total: n(S.price), note: x.l, rate: S.tax > 0 ? S.tax : "" }); };
         rw.appendChild(rb);
       });
       res.appendChild(rw);
