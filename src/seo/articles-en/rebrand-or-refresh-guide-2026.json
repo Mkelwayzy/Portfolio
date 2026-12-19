@@ -1,0 +1,65 @@
+{
+ "title": "When to rebuild a brand identity and when a refresh is enough",
+ "desc": "A practical guide to the difference: what to measure first, what to keep, and why a refresh chosen for a strategic problem costs more than a rebuild.",
+ "kw": "rebrand or refresh, brand identity audit, distinctive brand assets, when to change a logo, rebranding decision",
+ "imgAlt": "Cover: two parallel lines, one of them changing",
+ "cat": "Brand identity",
+ "accent": "#5f7fbf",
+ "lead": "Every brand reaches a moment when someone says the logo looks dated. The useful question is not whether it looks dated but whether it is still recognised and still tells you apart. The answer decides whether you need a rebuild or a refresh.",
+ "sections": [
+  {
+   "h": "Start from distinctive assets, not from looks",
+   "p": [
+    "Distinctive assets are the elements people recognise before they read the name: a colour, a shape, a letterform, a phrase, a sound, even a cropping style. They are what builds memory and reduces how much advertising you need.",
+    "The practical test is simple. Show the element alone, with no name, to someone in your audience and ask who it belongs to. If they know, it is an asset worth protecting. If they do not, it is decoration you can change without loss.",
+    "The most common mistake is building a new identity around elements nobody recognises while treating the elements people do recognise as baggage. The result is a tidy identity that carries no old memory and builds no new one quickly."
+   ]
+  },
+  {
+   "h": "Refresh versus rebuild",
+   "p": [
+    "A refresh fits when the strategy is right, the distinctive assets are strong, and the problem is execution: heavy letters in a thumbnail, a colour that fails on screen, a layout system that does not scale, applications that have drifted. That is technical work and can be done in weeks.",
+    "A rebuild is necessary when what the brand sells or who it sells to has changed, or when the assets themselves carry a meaning you no longer want. Better letterforms will not fix a message that is wrong.",
+    "The dividing test: write in one sentence what changed in the business. If the answer is 'nothing, but it looks cleaner now', you are refreshing. If the answer is 'our audience and the value we sell', you are rebuilding, and it should be managed as a rebuild."
+   ]
+  },
+  {
+   "h": "Analysis: the cost of the wrong choice",
+   "p": [
+    "The wrong refresh is one that happens when the problem is strategic. It spends budget and attention, creates a feeling of movement without change, and a year later the same question returns.",
+    "The wrong rebuild happens when the problem is operational. The brand loses assets the market already knows in exchange for nothing, and rebuilding that recognition takes years.",
+    "The working rule: never start with the visuals. Start with what people already know about you, decide what you are keeping before deciding what you are changing, and write that decision down before anyone opens a design application."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "How do I know I need a rebuild rather than a refresh?",
+   "If what you sell or who you sell to has changed, or your assets carry a meaning you no longer want, it is a rebuild."
+  ],
+  [
+   "What is a distinctive asset?",
+   "An element an audience recognises before reading the name, such as a colour, shape, letterform or sound."
+  ],
+  [
+   "How do I test an asset?",
+   "Show it alone, without the name, to someone in your audience and ask who it belongs to."
+  ],
+  [
+   "Is a refresh always cheaper?",
+   "No. A refresh applied to a strategic problem spends budget and brings the same question back a year later."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Transform magazine - Unmistakable starts with who you really are",
+   "u": "https://www.transformmagazine.net/articles/2026/unmistakable-starts-with-who-you-really-are/"
+  },
+  {
+   "t": "Creative Boom - Booms & Shakes: 2026, a year of consolidation and craft",
+   "u": "https://www.creativeboom.com/news/booms-shakes-2026-wrapped-from-industry-consolidation-to-a-new-focus-on-craft/"
+  }
+ ],
+ "slug": "rebrand-or-refresh-guide-2026",
+ "words": 413
+}

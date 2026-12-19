@@ -1,0 +1,65 @@
+{
+ "title": "GANMA! changed only its colour, and kept the shape on purpose",
+ "desc": "The Japanese manga app marked thirteen years with a new identity: a vivid gradient instead of yellow and the line 'if you're going to read manga', while the symbol and lettering stay as they were.",
+ "kw": "GANMA rebrand, app icon design, Comicsma, manga app identity, gradient logo",
+ "imgAlt": "Cover: an app symbol in a vivid gradient",
+ "cat": "Brand identity",
+ "accent": "#e0b03f",
+ "lead": "Most identity work starts by changing the shape. Japan's manga app GANMA! did the opposite: it kept the symbol and the lettering exactly as they were, changed the colour, and added a tagline.",
+ "sections": [
+  {
+   "h": "What changed exactly",
+   "p": [
+    "Comicsma announced the new identity for GANMA! on 18 December, days after the app passed its thirteenth anniversary on 12 December and entered its fourteenth year.",
+    "The stated change is colour: the symbol and wordmark moved from yellow to vivid gradient colours, because the app needs to be easier to spot on a phone screen. The shape of the symbol and the design of the GANMA! letters were left alone, and a trace of the yellow survives in the gradient so existing readers are not disoriented.",
+    "The new tagline is 'マンガ、読むなら', roughly 'if you're going to read manga', written to surface the app at the moment someone decides what to read. The company also added '推しコミ', a feature for supporting creators and their series, from 14 December."
+   ]
+  },
+  {
+   "h": "Why colour alone is a smart decision",
+   "p": [
+    "An app icon is not a logo in the traditional sense. It is a small square on a crowded screen, where colour is the fastest signal and the shape is a detail a user reads after finding the icon at all.",
+    "Changing only the colour means existing users do not lose their place and new users get a clearer signal. That is a rare middle path: enough movement to be noticed, little enough to avoid being lost.",
+    "Yellow has a long history in this category as an attention signal, but it has become crowded in an app drawer. A vivid gradient reads as motion and leaves room for colour variants later."
+   ]
+  },
+  {
+   "h": "Analysis: what did not change",
+   "p": [
+    "The company says more than 460 original series have come out of the app, some of which reached television. The app sells content rather than an interface, which is why it does not need a full rebuild.",
+    "The practical lesson is that a successful digital product's identity sometimes needs a signal rather than a revolution. But that only works when the name and symbol are already known; a brand nobody recognises does not earn a colour change.",
+    "There is a practical test ahead. A gradient needs to survive being rendered at 40 pixels, in dark mode, and in a screenshot shared on social media, and it needs to stay distinguishable from the other reading apps sitting beside it. The company will find out quickly whether the new colour does that work, because an icon either gets tapped or it does not."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What changed in GANMA!'s identity?",
+   "The colour of the symbol and wordmark moved from yellow to a vivid gradient, and a new tagline was added, while the symbol shape and lettering stayed the same."
+  ],
+  [
+   "When was it announced?",
+   "On 18 December 2026, days after the app's thirteenth anniversary on 12 December."
+  ],
+  [
+   "What is the new tagline?",
+   "'マンガ、読むなら', roughly 'if you're going to read manga'."
+  ],
+  [
+   "Who announced it?",
+   "Comicsma, the company that operates the app."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "コミスマ - マンガアプリ「GANMA!」ブランドリニューアルのお知らせ",
+   "u": "https://www.comisma.com/news/2026_1218/"
+  },
+  {
+   "t": "GENIC PRESS - マンガアプリGANMA!がリブランディング",
+   "u": "https://genicpress.com/2412989/"
+  }
+ ],
+ "slug": "ganma-manga-app-rebrand-2026",
+ "words": 427
+}
