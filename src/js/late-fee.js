@@ -23,6 +23,9 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  /* an amount is one left-to-right unit inside an Arabic sentence, or the currency jumps to the
+     front and the client reads "SAR 15.33" instead of "15.33 SAR" */
+  function m2(x, cur) { var t = f(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
   /* the client reads this notice, so the date is written the way a person writes it */
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return String(s || ""); var x = new Date(+p[0], +p[1] - 1, +p[2]); if (isNaN(x)) return String(s || ""); return x.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function d(s) { var p = String(s).split("-"); if (p.length !== 3) return NaN; return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
@@ -50,11 +53,13 @@
     if (late <= 0) { out.appendChild(el("p", "pc-pn", T.inGrace(raw, gr))); return; }
     var r = n(S.rate), fee = S.type === "0" ? amt * r / 100 * (late / 30) : S.type === "1" ? amt * r / 100 * late : r;
     fee = Math.round(fee * 100) / 100;
-    var rows = [[T.late, T.days(raw)]];
-    if (gr > 0) rows.push([T.charge, T.days(late)]);
-    rows.push([T.fee, f(fee) + " " + cur]); rows.push([T.total, f(amt + fee) + " " + cur]);
+    /* the same form in the table and in the notice: a card that says "يومان" in one place and
+       "يومين" in the other reads like a mistake */
+    var rows = [[T.late, T.daysAdv(raw)]];
+    if (gr > 0) rows.push([T.charge, T.daysAdv(late)]);
+    rows.push([T.fee, m2(fee, cur)]); rows.push([T.total, m2(amt + fee, cur)]);
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.style.fontSize = i === 2 ? "30px" : "20px"; w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
-    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, fd(S.due), T.daysAdv(raw), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
+    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), m2(amt, cur), fd(S.due), T.daysAdv(raw), m2(fee, cur), m2(amt + fee, cur), fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); };
     out.appendChild(cb);
