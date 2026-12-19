@@ -12,7 +12,7 @@
     sec3: "The project total", total: "Agreed total for the project (optional)", note: "Note on the receipt (optional)", totalS: "Agreed total for the project", noteS: "Note", notePh: "For example: deposit, second milestone",
     save: "Save this payment", print: "Print or save as PDF", copy: "Copy the text", copied: "Copied", vatLbl: "Includes VAT", rateLbl: "VAT rate % (optional)",
     netLbl: "Before tax", inclOn: "Read as tax-included: {net} before tax + {tax} tax ({rate}%) = {total}.",
-    inc: "Add to the income tracker", incDone: "Added to the income tracker.", incDup: "This payment is already in the income tracker.", incPaidA: "This client already has a paid payment recorded on this date (", incPaidB: "). I did not add this one, so the month is not counted twice. Check the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
+    inc: "Add to the income tracker", incDone: "Added to the income tracker.", notInIncome: "This payment is not in your income tracker yet: add it with the button beside this line.", incDup: "This payment is already in the income tracker.", incPaidA: "This client already has a paid payment recorded on this date (", incPaidB: "). I did not add this one, so the month is not counted twice. Check the income tracker.", incFail: "The browser refused to save it. Check private browsing.", incOpen: "Open the income tracker",
     h: "The receipt", docTitle: "Payment receipt",
     paid: "Paid to date", paidNow: "Paid including this receipt", left: "Remaining", over: "Over the agreed total", none: "No payments saved yet.",
     paidThrough: "Paid through this receipt's date", balanceAfter: "Balance after this payment",
@@ -36,7 +36,7 @@
     sec3: "قيمة المشروع", total: "إجمالي قيمة المشروع (اختياري)", note: "ملاحظة على الإيصال (اختياري)", totalS: "إجمالي قيمة المشروع", noteS: "ملاحظة", notePh: "مثلاً: عربون، الدفعة التانية",
     save: "احفظ الدفعة", print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ", vatLbl: "منها ضريبة", rateLbl: "نسبة الضريبة % (اختياري)",
     netLbl: "قبل الضريبة", inclOn: "مقروء كسعر شامل الضريبة: {net} قبل الضريبة + {tax} ضريبة ({rate}%) = {total}.",
-    inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incPaidA: "العميل عنده دفعة مدفوعة مسجلة في نفس اليوم (", incPaidB: "). مش هضيفها عشان الشهر مايتحسبش مرتين. راجع كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
+    inc: "أضف إلى كشف الدخل", incDone: "أُضيفت إلى كشف الدخل.", notInIncome: "الدفعة دي لسه مش في كشف الدخل: ضيفها بالزر اللي جنب السطر ده.", incDup: "الدفعة موجودة بالفعل في كشف الدخل.", incPaidA: "العميل عنده دفعة مدفوعة مسجلة في نفس اليوم (", incPaidB: "). مش هضيفها عشان الشهر مايتحسبش مرتين. راجع كشف الدخل.", incFail: "المتصفح رفض الحفظ. جرّب من غير وضع التصفح الخاص.", incOpen: "افتح كشف الدخل",
     h: "الإيصال", docTitle: "إيصال سداد",
     paid: "المدفوع حتى الآن", paidNow: "المدفوع بعد هذه الدفعة", left: "المتبقي", over: "زيادة عن إجمالي المشروع", none: "مفيش دفعات محفوظة لسه.",
     paidThrough: "المدفوع حتى تاريخ الإيصال", balanceAfter: "المتبقي بعد هذه الدفعة",
@@ -89,6 +89,17 @@
     return { byCur: out, other: other, cur: S.cur };
   }
   function ready() { return !!(String(S.client).trim() && n(S.amount) > 0); }
+  /* The identity of an income row is the receipt's own content, not the number on it: the number is
+     editable, so two projects can carry the same one without being the same payment. */
+  function lw(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
+  function incKeyOf(o) { return ["receipt", lw(o.client), lw(o.project), o.date, n(o.amount), o.cur, lw(o.no)].join("|"); }
+  function inIncome(o) {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem("mk_income_v1") || "[]"); } catch (e) { return false; }
+    if (!Array.isArray(list)) return false;
+    var k = incKeyOf(o);
+    return list.some(function (r) { return r && r.k === k; });
+  }
 
   function rows() {
     var L = [], R = [];
@@ -206,40 +217,53 @@
   /* A receipt is the record of money that actually arrived, so it can carry the payment into the
      income tracker. The schedule writes its planned rows to the same store; the tracker warns when
      a received payment lands on the same day as a planned one, so the two cannot hide each other. */
+  var lastSaved = null;
+  /* The link goes beside the confirmation, not in place of the button: replacing the button left
+     no way to add a second payment without reloading the page. */
+  function addOpenLink() {
+    var a = el("a", "", " " + T.incOpen);
+    a.href = (en ? "/en" : "") + "/income-tracker/";
+    note.appendChild(a);
+  }
   var incB = el("button", "pc-t", T.inc); incB.type = "button";
   incB.onclick = function () {
-    if (!ready()) { note.textContent = T.need; return; }
+    /* Saving clears the form, so the payment that was just saved is kept here: the income button
+       must work on it without him reopening the receipt from the saved list. */
+    var src = null;
+    if (ready()) src = { client: S.client, project: S.project, date: S.date, amount: n(S.amount), cur: S.cur, no: S.no, rate: n(S.rate) };
+    else if (lastSaved) src = lastSaved;
+    else { note.textContent = T.need; return; }
     var key = "mk_income_v1", list = [];
     try { list = JSON.parse(localStorage.getItem(key) || "[]"); if (!Array.isArray(list)) list = []; } catch (e) { list = []; }
     /* The key is the receipt's own content, not the number on it: the number is editable, so two
        different projects can carry the same one and the second would be swallowed as a duplicate. */
-    function low(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase(); }
-    var k = ["receipt", low(S.client), low(S.project), S.date, n(S.amount), S.cur, low(S.no)].join("|");
+    function low(v) { return lw(v); }
+    var k = incKeyOf(src);
     if (list.some(function (r) { return r && r.k === k; })) { note.textContent = T.incDup; return; }
     /* Money already recorded as paid for this client on this date would be counted twice. Flag it
        and add nothing, rather than guessing whether the two rows are the same payment. */
     var paidSameDay = list.filter(function (r) {
-      return r && r.s === "paid" && r.k !== k && low(r.c) === low(S.client) && String(r.d || "") === String(S.date || "");
+      /* Only a row that could be this same payment blocks it: same client, same day and the same
+         amount. Two different amounts on one day are two payments, not a double count. */
+      return r && r.s === "paid" && r.k !== k && low(r.c) === lw(src.client) &&
+        String(r.d || "") === String(src.date || "") && Number(r.a) === n(src.amount);
     })[0];
     if (paidSameDay) {
-      note.textContent = T.incPaidA + num(n(paidSameDay.a)) + " " + (paidSameDay.cur || S.cur) + T.incPaidB;
-      var a3 = el("a", "pc-t", T.incOpen); a3.href = (en ? "/en" : "") + "/income-tracker/";
-      a3.style.textDecoration = "none";
-      incB.replaceWith(a3);
+      note.textContent = T.incPaidA + num(n(paidSameDay.a)) + " " + (paidSameDay.cur || src.cur) + T.incPaidB;
+      addOpenLink();
       return;
     }
-    var rec = { id: "i" + Date.now(), c: String(S.client).trim(), a: n(S.amount), cur: S.cur, d: S.date, s: "paid",
-      n: (T.docTitle + " " + S.no).slice(0, 60), src: "receipt", k: k };
-    if (vatOf() > 0) { rec.tx = n(S.rate); rec.nt = Math.round((n(S.amount) - vatOf()) * 100) / 100; }
+    var rec = { id: "i" + Date.now(), c: String(src.client).trim(), a: n(src.amount), cur: src.cur, d: src.date, s: "paid",
+      n: (T.docTitle + " " + src.no).slice(0, 60), src: "receipt", k: k };
+    var srate = Number(src.rate) || 0;
+    if (srate > 0) { var svat = Math.round(n(src.amount) * srate / (100 + srate) * 100) / 100; rec.tx = srate; rec.nt = Math.round((n(src.amount) - svat) * 100) / 100; }
     list.unshift(rec);
     try { localStorage.setItem(key, JSON.stringify(list.slice(0, 2000))); } catch (e) { note.textContent = T.incFail; return; }
     /* The confirmation belongs on the status line above the buttons, not inside the button row:
        a paragraph in that row would take a cell and leave the four actions out of line. The button
        itself becomes the next step, so the row keeps its shape. */
-    note.textContent = T.incDone;
-    var a2 = el("a", "pc-t", T.incOpen); a2.href = (en ? "/en" : "") + "/income-tracker/";
-    a2.style.textDecoration = "none";
-    incB.replaceWith(a2);
+    note.textContent = T.incDone; lastSaved = null;
+    addOpenLink();
   };
   row.appendChild(incB);
   box.appendChild(row);
@@ -279,7 +303,10 @@
     var rec = { id: "r" + Date.now(), pid: S.pid || (m.length === 1 ? m[0].id : ""), no: S.no, from: S.from, client: S.client, project: S.project, amount: n(S.amount), cur: S.cur, method: S.method, ref: S.ref, date: S.date, total: n(S.total), rate: n(S.rate), note: S.note };
     LIST.unshift(rec);
     store(LIST);
-    note.textContent = m.length ? T.saved : T.noStudio;
+    /* A payment he saved but never carried into the income tracker would leave his monthly income
+       short without a word, so the receipt says which one this is. */
+    note.textContent = (m.length ? T.saved : T.noStudio) + (inIncome(rec) ? "" : " " + T.notInIncome);
+    lastSaved = { client: rec.client, project: rec.project, date: rec.date, amount: rec.amount, cur: rec.cur, no: rec.no, rate: rec.rate };
     S.pid = ""; S.no = nextNo(); S.amount = ""; rebuild(); update();
   };
   printB.onclick = function () {
