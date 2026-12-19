@@ -17,7 +17,9 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : NaN; }
   function f(x, d) { if (!isFinite(x)) return T.none; var r = Math.round(x * Math.pow(10, d == null ? 2 : d)) / Math.pow(10, d == null ? 2 : d); return r.toLocaleString("en-US", { maximumFractionDigits: d == null ? 2 : d }); }
-  function m(x) { return isFinite(x) ? f(x) + " " + S.cur : T.none; }
+  /* an amount is one left-to-right unit inside an Arabic sentence, or the currency jumps in front */
+  function m2(x, cur) { var t = f(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
+  function m(x) { return isFinite(x) ? m2(x, S.cur) : T.none; }
   function calc() {
     var c = n(S.cost), p = n(S.price), d = n(S.disc) || 0, fee = (n(S.fee) || 0) / 100, mm = (isFinite(n(S.minm)) ? n(S.minm) : 0) / 100, u = n(S.units), fx = n(S.fixed);
     if (!(c >= 0) || !(p > 0)) return null;

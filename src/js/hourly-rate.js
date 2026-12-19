@@ -18,7 +18,9 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x, d) { if (!isFinite(x)) return "-"; d = d == null ? 2 : d; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("en-US", { maximumFractionDigits: d }); }
-  function m(x) { return f(x) + " " + S.cur; }
+  /* an amount is one left-to-right unit inside an Arabic sentence, or the currency jumps in front */
+  function m2(x, cur) { var t = f(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
+  function m(x) { return m2(x, S.cur); }
   function calc(extraRev, mult, hmult) { var h = n(S.work) + n(S.rev) * (extraRev || 1) + n(S.chat) + n(S.adm); h *= hmult || 1; var p = n(S.price), net = p * (1 - n(S.fee) / 100) - n(S.exp); return { h: h, net: net, rate: h > 0 ? net / h : NaN }; }
   var out, rootBox = el("div", "pc-c");
   function field(label, key, type) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el("input"); i.type = type; if (type === "number") { i.setAttribute("inputmode", "decimal"); i.step = "any"; i.min = "0"; } i.value = S[key]; i.maxLength = 12; i.oninput = function () { S[key] = i.value; update(); }; w.appendChild(i); return w; }

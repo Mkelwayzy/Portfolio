@@ -14,6 +14,8 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  /* an amount is one left-to-right unit inside an Arabic sentence, or the currency jumps in front */
+  function m2(x, cur) { var t = f(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
   var box = el("div", "pc-c"), g = el("div", "mg-in"), out = el("div", "pc-c"), rateIn;
   out.setAttribute("aria-live", "polite");
   function field(label, key, type, opts) {
@@ -32,7 +34,7 @@
     out.textContent = ""; var amt = n(S.amt), r = n(S.rate), cur = (S.cur.trim() || "SAR").slice(0, 8);
     if (!(amt > 0) || S.rate === "") { out.appendChild(el("p", "pc-pn", T.none)); return; }
     var net = S.mode === "0" ? amt : amt / (1 + r / 100), gross = S.mode === "0" ? amt * (1 + r / 100) : amt, tax = gross - net;
-    var rows = [[T.net, f(net) + " " + cur], [T.tax + " (" + r + "%)", f(tax) + " " + cur], [T.gross, f(gross) + " " + cur]];
+    var rows = [[T.net, m2(net, cur)], [T.tax + " (" + r + "%)", m2(tax, cur)], [T.gross, m2(gross, cur)]];
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.style.fontSize = i === 2 ? "30px" : "20px"; w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
     var txt = rows.map(function (x) { return x[0] + ": " + x[1]; }).join("\n");
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
