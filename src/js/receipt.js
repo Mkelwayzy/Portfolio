@@ -19,6 +19,10 @@
     todayH: "Standing today", todayPaid: "Total paid so far", todayLeft: "Remaining today",
     todayNote: "This is the project as it stands now, after every payment recorded since this receipt. It is not part of the receipt above.",
     savedH: "Saved payments", del: "Delete", delSure: "Confirm", load: "Open",
+    delBoth: "Delete both", delOnly: "Receipt only",
+    delIncAsk: "This payment is also in your income tracker. Deleting the receipt can delete that entry too.",
+    delIncBoth: "Deleted the receipt and its entry in the income tracker.",
+    delIncKeep: "Deleted the receipt. Its entry is still in the income tracker.",
     need: "Add the client and an amount above zero.",
     saved: "Saved. The receipt is ready to print or copy.",
     noStudio: "The receipt is ready to print or copy, but no project on your studio board has this client and project name, so the board will not count this payment. Check the names, or add the project in the studio.",
@@ -43,6 +47,10 @@
     todayH: "حالة الحساب النهارده", todayPaid: "إجمالي المدفوع حتى الآن", todayLeft: "المتبقي النهارده",
     todayNote: "ده حساب المشروع دلوقتي بعد كل الدفعات المسجلة بعد الإيصال، وليس جزءاً من الإيصال.",
     savedH: "الدفعات المحفوظة", del: "حذف", delSure: "تأكيد", load: "افتح",
+    delBoth: "امسح الاتنين", delOnly: "الإيصال بس",
+    delIncAsk: "الدفعة دي كمان في كشف الدخل. مسح الإيصال ممكن يمسحها من هناك كمان.",
+    delIncBoth: "اتمسح الإيصال والدفعة اللي في كشف الدخل.",
+    delIncKeep: "اتمسح الإيصال. الدفعة لسه في كشف الدخل.",
     need: "اكتب اسم العميل ومبلغاً أكبر من صفر.",
     saved: "اتحفظت. الإيصال جاهز للطباعة أو النسخ.",
     noStudio: "الإيصال جاهز للطباعة أو النسخ، لكن مفيش مشروع في الاستوديو بنفس اسم العميل والمشروع، فالجواب مش هيحسب الدفعة دي. راجع الأسماء أو أضف المشروع في الاستوديو.",
@@ -398,11 +406,48 @@
         rebuild(); update();
       };
       var bDel = el("button", "", T.del); bDel.type = "button";
-      var armed = false;
-      bDel.onclick = function () {
-        if (!armed) { armed = true; bDel.textContent = T.delSure; setTimeout(function () { if (armed) { armed = false; bDel.textContent = T.del; } }, 3000); return; }
+      var armed = false, keepB = null;
+      /* A payment that is also in the income tracker must not leave a phantom entry behind when the
+         receipt goes: the tracker would keep counting money that no longer exists here. The confirm
+         step says what happens and lets him choose, rather than deleting money data silently. */
+      /* read at click time: a payment can be added to the income tracker after this row was drawn */
+      function incHere() { return inIncome(r); }
+      function resetDel() {
+        armed = false; bDel.textContent = T.del;
+        if (note.textContent === T.delIncAsk) note.textContent = "";
+        if (keepB && keepB.parentNode) keepB.parentNode.removeChild(keepB);
+        keepB = null;
+      }
+      function doDelete(withIncome) {
         LIST = LIST.filter(function (x) { return x.id !== r.id; });
-        store(LIST); update();
+        store(LIST);
+        var msg = "";
+        if (withIncome) {
+          try {
+            var inc = JSON.parse(localStorage.getItem("mk_income_v1") || "[]");
+            if (Array.isArray(inc)) {
+              var k = incKeyOf(r), kept = inc.filter(function (x) { return !(x && x.k === k); });
+              if (kept.length !== inc.length) { localStorage.setItem("mk_income_v1", JSON.stringify(kept)); msg = T.delIncBoth; }
+            }
+          } catch (e) { msg = ""; }
+        } else if (incHere()) msg = T.delIncKeep;
+        update();
+        if (msg) note.textContent = msg;
+      }
+      bDel.onclick = function () {
+        if (!armed) {
+          armed = true;
+          if (incHere()) {
+            note.textContent = T.delIncAsk;
+            bDel.textContent = T.delBoth;
+            keepB = el("button", "", T.delOnly); keepB.type = "button";
+            keepB.onclick = function () { doDelete(false); };
+            acts.appendChild(keepB);
+          } else bDel.textContent = T.delSure;
+          setTimeout(function () { if (armed) resetDel(); }, 6000);
+          return;
+        }
+        doDelete(incHere());
       };
       var acts = el("span", "rc-acts"); acts.appendChild(bOpen); acts.appendChild(bDel);
       li.appendChild(txt); li.appendChild(acts);
