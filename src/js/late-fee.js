@@ -3,15 +3,19 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     amt: "Invoice amount", cur: "Currency", due: "Due date", chk: "Check date (today by default)", type: "Late fee type", grace: "Grace days", rate: "Rate or fee", client: "Client name (optional)", inv: "Invoice number (optional)",
-    ty: ["Percent per month", "Percent per day", "Flat fee"], late: "Days overdue", charge: "Days the fee is charged on", fee: "Late fee", total: "Total now due", none: "Enter the invoice amount and the due date.", ontime: "Not overdue yet. No late fee applies.", inGrace: function (n, g) { return T.days(n) + " overdue, still inside the " + g + "-day grace period, so no late fee yet."; },
+    ty: ["Percent per month", "Percent per day", "Flat fee"], late: "Days overdue", charge: "Days the fee is charged on", fee: "Late fee", total: "Total now due", none: "Enter the invoice amount and the due date.", ontime: "Not overdue yet. No late fee applies.", inGrace: function (n, g) { return T.daysAdv(n) + " overdue, still inside the " + g + "-day grace period, so no late fee yet."; },
     copy: "Copy reminder", copied: "Copied", print: "Print or save as PDF", title: "Late payment notice", vat: "Add the tax line with the VAT calculator", tip: "Tip: a late fee only works if it is written in your quote or contract before the project starts. Without that, use the reminder as a polite nudge and keep the fee for the next agreement.", href: "/en/quote-link/", rel: "Create a dated quote link", warn: "Check your local law: some countries cap late fees or require the fee to be agreed in writing.",
     days: function (n) { return n + (n === 1 ? " day" : " days"); },
+    /* after a verb or as an adverb the dual is "يومين", not "يومان": "تأخرت يومين", "متأخرة يومين" */
+    daysAdv: function (n) { return n + (n === 1 ? " day" : " days"); },
     msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "Hi" + (c ? " " + c : "") + ",\n\nA friendly reminder that " + (inv ? "invoice " + inv : "the invoice") + " for " + amt + " was due on " + due + " and is now " + late + " overdue. " + (hasFee ? "As agreed, a late fee of " + fee + " applies, so the total now due is " + tot + ". " : "The total due is " + tot + ". ") + "Please let me know when I can expect the payment, or if anything is blocking it.\n\nThank you."; }
   } : {
     amt: "مبلغ الفاتورة", cur: "العملة", due: "تاريخ الاستحقاق", chk: "تاريخ الفحص (اليوم افتراضياً)", type: "نوع غرامة التأخير", grace: "أيام السماح", rate: "النسبة أو المبلغ", client: "اسم العميل (اختياري)", inv: "رقم الفاتورة (اختياري)",
-    ty: ["نسبة في الشهر", "نسبة في اليوم", "مبلغ ثابت"], late: "أيام التأخير", charge: "الأيام المحسوب عليها الغرامة", fee: "غرامة التأخير", total: "الإجمالي المستحق الآن", none: "أدخل مبلغ الفاتورة وتاريخ الاستحقاق.", ontime: "لم تتأخر بعد. لا غرامة حالياً.", inGrace: function (n, g) { return "متأخرة " + T.days(n) + "، ولسه داخل أيام السماح (" + g + "). لا غرامة حالياً."; },
+    ty: ["نسبة في الشهر", "نسبة في اليوم", "مبلغ ثابت"], late: "أيام التأخير", charge: "الأيام المحسوب عليها الغرامة", fee: "غرامة التأخير", total: "الإجمالي المستحق الآن", none: "أدخل مبلغ الفاتورة وتاريخ الاستحقاق.", ontime: "لم تتأخر بعد. لا غرامة حالياً.", inGrace: function (n, g) { return "متأخرة " + T.daysAdv(n) + "، ولسه داخل أيام السماح (" + g + "). لا غرامة حالياً."; },
     copy: "انسخ التذكير", copied: "تم النسخ", print: "طباعة أو حفظ PDF", title: "إشعار تأخير السداد", vat: "أضف سطر الضريبة من حاسبة الضريبة", tip: "نصيحة: غرامة التأخير لا تنفع إلا إذا كانت مكتوبة في عرض السعر أو العقد قبل بدء المشروع. وإلا فاستخدم الرسالة كتذكير مهذب واحتفظ بالغرامة للاتفاق القادم.", href: "/quote-link/", rel: "أنشئ رابط عرض سعر مؤرخ", warn: "راجع القانون في بلدك: بعض الدول تحدد سقفاً للغرامة أو تشترط الاتفاق عليها كتابةً.",
     days: function (n) { return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; },
+    /* after a verb or as an adverb the dual is "يومين", not "يومان": "تأخرت يومين", "متأخرة يومين" */
+    daysAdv: function (n) { return n === 1 ? "يوم واحد" : n === 2 ? "يومين" : n >= 3 && n <= 10 ? n + " أيام" : n + " يوماً"; },
     msg: function (c, inv, amt, due, late, fee, tot, hasFee) { return "أهلاً" + (c ? " " + c : "") + "،\n\nتذكير ودّي بأن الفاتورة" + (inv ? " " + inv : "") + " بمبلغ " + amt + " كان موعد استحقاقها " + due + " وقد تأخرت " + late + ". " + (hasFee ? "حسب الاتفاق تُضاف غرامة تأخير قدرها " + fee + "، فيصبح الإجمالي المستحق الآن " + tot + ". " : "الإجمالي المستحق " + tot + ". ") + "أخبرني متى يمكنني توقع الدفع، أو إن كان هناك ما يعطّله.\n\nشكراً لك."; }
   };
   var today = new Date(); var iso = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
@@ -50,7 +54,7 @@
     if (gr > 0) rows.push([T.charge, T.days(late)]);
     rows.push([T.fee, f(fee) + " " + cur]); rows.push([T.total, f(amt + fee) + " " + cur]);
     rows.forEach(function (x, i) { var w = el("div", "rv-n" + (i === 2 ? "" : " over")); w.style.fontSize = i === 2 ? "30px" : "20px"; w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w); });
-    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, fd(S.due), T.days(raw), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
+    var pre = el("pre", "rv-m", T.msg(S.client.trim(), S.inv.trim(), f(amt) + " " + cur, fd(S.due), T.daysAdv(raw), f(fee) + " " + cur, f(amt + fee) + " " + cur, fee > 0)); pre.setAttribute("dir", "auto"); out.appendChild(pre);
     var cb = el("button", "pc-t", T.copy); cb.type = "button";
     cb.onclick = function () { var done = function () { cb.textContent = T.copied; setTimeout(function () { cb.textContent = T.copy; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, function () {}); };
     out.appendChild(cb);
