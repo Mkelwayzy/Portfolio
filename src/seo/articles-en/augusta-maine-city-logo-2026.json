@@ -1,0 +1,65 @@
+{
+ "title": "An American city replaced its cursive logo with a badge that meets accessibility rules",
+ "desc": "Augusta, Maine, retired a red brush-script logo after two decades for a circular badge with the State House, City Hall and the bridge, because new accessibility rules arrive in 2027.",
+ "kw": "Augusta Maine logo, city logo design, accessibility ADA, municipal branding, logo redesign",
+ "imgAlt": "Cover: a circular badge of buildings and a skyline",
+ "cat": "Brand identity",
+ "accent": "#2f7f7a",
+ "lead": "A city rarely changes its logo because of a law. That is what happened in Augusta, Maine: new accessibility rules make the old mark unusable, so the change is compliance rather than taste.",
+ "sections": [
+  {
+   "h": "What changed",
+   "p": [
+    "City councillors approved a new logo on 17 December, and it will roll out gradually in the new year across the website, materials and signage.",
+    "The new mark is a circular badge with a thick dark teal outline. The State House sits in the centre with its gold dome, City Hall to the left, the Cony Flatiron building on the right, pale green trees filling the gaps, a slice of Memorial Bridge across the bottom and a curve of light blue standing in for the Kennebec River.",
+    "Beside the circle, 'CITY OF' sits small above 'AUGUSTA' and 'MAINE' in wide, heavy capitals with no serifs, in the same dark teal."
+   ]
+  },
+  {
+   "h": "Why the old logo was a problem",
+   "p": [
+    "The previous mark was the word Augusta in a loose red brush script, finished with an exclamation point and underlined by three blue swooshes meant to suggest the river. It was cheerful and looked like a bumper sticker, and it was hard for people who cannot see well.",
+    "A rebranding committee led the work, and the stated reason is that Americans with Disabilities Act standards change in 2027 to require web content that is more usable with screen readers. The city's communications director, Haley Gauvin, compared accessibility compliance to having a wheelchair-accessible building.",
+    "Early drafts had clouds. Residents looked at them and saw UFOs, so the clouds went, along with a grey background, and City Hall was redrawn because people could not tell it was City Hall."
+   ]
+  },
+  {
+   "h": "Analysis: accessibility as a design brief",
+   "p": [
+    "Most city logo changes start from a political fight or a marketing campaign. Starting from accessibility gives the decision a clear standard: can the mark be read, and can it be described to a screen reader?",
+    "That protects the project from an argument about taste, because it moves the judgment from whether we like it to whether it works. It is the lesson many brands still need, since they treat accessibility as a final step rather than a first condition.",
+    "The next test is practical: will the mark be printed small on an official document? Circular badges with dense detail read on a sign and fail on paper, which will decide whether the badge survives or needs a simplified version."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What did Augusta approve?",
+   "A new city logo, approved by councillors on 17 December 2026, rolling out gradually in the new year."
+  ],
+  [
+   "Why the change?",
+   "Americans with Disabilities Act standards change in 2027 to require more accessible content, and the old brush-script mark did not comply."
+  ],
+  [
+   "What does the new logo show?",
+   "The State House, City Hall, the Cony Flatiron building, Memorial Bridge and the Kennebec River, inside a dark teal circle."
+  ],
+  [
+   "Did the design change during the process?",
+   "Yes. Clouds and a grey background were removed after resident feedback, and City Hall was redrawn because it was not recognisable."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Central Maine - Augusta to roll out new logo in new year",
+   "u": "https://www.centralmaine.com/2026/12/19/augusta-to-roll-out-new-logo-in-new-year/"
+  },
+  {
+   "t": "1000logos - How Augusta, Maine, Swapped Its Cursive Logo for a Skyline Badge",
+   "u": "https://1000logos.net/news/clouds-that-looked-like-ufos-how-augusta-maine-swapped-its-cursive-logo-for-a-skyline-badge/"
+  }
+ ],
+ "slug": "augusta-maine-city-logo-2026",
+ "words": 405
+}

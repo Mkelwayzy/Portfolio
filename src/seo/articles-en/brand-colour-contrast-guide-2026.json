@@ -1,0 +1,65 @@
+{
+ "title": "Colour and contrast in a brand system: how to pick a palette that works",
+ "desc": "A practical guide to building a brand palette that reads on screen and on paper: contrast ratios, what to test before approval, and why a colour that looks good in a deck fails in an application.",
+ "kw": "brand colour palette, contrast ratio, accessibility, WCAG contrast, brand colour system",
+ "imgAlt": "Cover: colour swatches at different contrast levels",
+ "cat": "Brand identity",
+ "accent": "#c9a227",
+ "lead": "Most palettes are chosen from an image or a mood and applied to screens months later, when the problem appears: the text cannot be read and the button cannot be seen. Contrast is not a matter of taste; it is a measurement.",
+ "sections": [
+  {
+   "h": "Start from ratios, not from pictures",
+   "p": [
+    "The Web Content Accessibility Guidelines set a minimum contrast between text and its background: 4.5 to 1 for normal text and 3 to 1 for large text. These are ratios you calculate, not estimate by eye, and a tool like the WebAIM Contrast Checker gives you the answer in a second.",
+    "The working rule: test the colour against the background it will actually sit on, not against pure white. Most palettes are approved on white and then live on light grey or on photography.",
+    "Other elements need the same treatment: icons, field borders, the focus state on a button, and chart lines. A palette that works in the logo and fails in a table has not worked."
+   ]
+  },
+  {
+   "h": "The primary colour is not a text colour",
+   "p": [
+    "The most common mistake is using the brand's primary colour as the text colour. A primary colour is built to be distinctive, not readable across a long line, and it is usually more saturated than a text colour should be.",
+    "The fix is a three-layer structure: a primary colour for identification, one or two text colours with guaranteed contrast, and neutral backgrounds. A brand that defines these layers early never solves contrast again in each layout.",
+    "Testing dark mode early matters too. A palette that was never checked on a dark background produces washed-out text when a user turns on night mode, which is now the default in many applications."
+   ]
+  },
+  {
+   "h": "Analysis: managing the palette after handover",
+   "p": [
+    "A palette is managed with examples, not with a list of colours. A guide that shows each colour with real text on a real background works; a guide that shows small squares does not, because nobody knows where each square belongs.",
+    "The final test is practical: can someone who was not in the design session pick the right colour for a button inside a table? If they have to ask you, the guide is incomplete and the palette will drift within a month.",
+    "This is not only a technical matter. A brand that cannot be read gets skipped rather than criticised, which is worse than a design nobody loves."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What contrast ratio is required?",
+   "4.5 to 1 for normal text and 3 to 1 for large text, according to the Web Content Accessibility Guidelines."
+  ],
+  [
+   "How do I test contrast?",
+   "With a contrast checker where you enter the text colour and the background colour, such as the WebAIM Contrast Checker."
+  ],
+  [
+   "Should the brand's primary colour be used for text?",
+   "No. The primary colour is for identification; text needs a colour with guaranteed contrast."
+  ],
+  [
+   "What about dark mode?",
+   "Test the palette on a dark background early, because many applications now default to it."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "W3C WAI - Understanding SC 1.4.3: Contrast (Minimum)",
+   "u": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+   "t": "WebAIM - Contrast Checker",
+   "u": "https://webaim.org/resources/contrastchecker/"
+  }
+ ],
+ "slug": "brand-colour-contrast-guide-2026",
+ "words": 398
+}

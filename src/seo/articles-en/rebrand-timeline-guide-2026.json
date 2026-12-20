@@ -1,0 +1,65 @@
+{
+ "title": "How long a rebrand actually takes, and what decides it",
+ "desc": "A practical guide to a realistic identity timeline: what can be done in four weeks, what needs three months, and where the time that never appears in the pitch actually goes.",
+ "kw": "rebrand timeline, identity project timeline, how long does a rebrand take, design project management",
+ "imgAlt": "Cover: a timeline with marked points",
+ "cat": "Brand identity",
+ "accent": "#8f7fbf",
+ "lead": "Every identity project starts with the same question: how long will it take? The honest answer is that it depends on what gets settled before the work begins rather than on how fast the designer draws, and that the real time is spent on decisions, not on artwork.",
+ "sections": [
+  {
+   "h": "What can be done in four weeks",
+   "p": [
+    "Some identity projects do finish in four weeks, but they are narrow ones: a single brand, a single audience, few applications, and one decision-maker who answers the same day.",
+    "They also require the strategy to be settled in advance and the brand to be new, with no history to protect. Redesigning an old brand in four weeks is technically possible, but it usually means nobody tested the old assets before deleting them.",
+    "The risk is not visual quality but application: an identity handed over with no layout system and no guide produces chaos within a month, and that chaos is charged to the project rather than to the schedule."
+   ]
+  },
+  {
+   "h": "What needs three months or more",
+   "p": [
+    "A project that includes audience research, testing of names or symbols, applications across several interfaces, legal checks on registration and internal training needs at least three months. That is arithmetic rather than luxury: each stage needs time to collect responses, not to make files.",
+    "The second factor is the number of decision-makers. A project that passes through six approvals adds roughly a week per approval, and that is the most common reason identities are late, not slow design.",
+    "The third is production. Printing signage, changing packaging and updating an app all depend on suppliers outside the project, and a schedule that leaves them out is incomplete."
+   ]
+  },
+  {
+   "h": "Analysis: how to write the schedule",
+   "p": [
+    "A useful schedule is written in stages and outputs rather than weeks: a stage that ends with a decision on assets, a stage that ends with a layout system, a stage that ends with a guide. Duration is then calculated from the number of stages and the number of people who must approve them.",
+    "If the project needs to go faster, the method is to cut scope and approvals, not to compress the design. A project that halves its applications can finish sooner; a project that only halves its time finishes with missing material.",
+    "The last rule: keep time for implementation. An identity does not start when the logo is approved but when the organisation begins using it, and that is the stage where most projects fail, not the design."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Can a rebrand be done in four weeks?",
+   "Yes, if the scope is narrow, the strategy is settled and there is one decision-maker, though applications are usually incomplete."
+  ],
+  [
+   "What delays a project most?",
+   "The number of approvals and decision-makers, then research and testing, then external production such as printing and packaging."
+  ],
+  [
+   "How do I shorten the timeline?",
+   "By cutting scope and reducing approvals, not by compressing the design time."
+  ],
+  [
+   "When does an identity actually end?",
+   "When the organisation starts using it in its documents and materials, not when the logo is approved."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity - Love + Money had four weeks to brand AI marketing system Different",
+   "u": "https://the-brandidentity.com/project/love-money-had-four-weeks-to-brand-ai-marketing-system-different"
+  },
+  {
+   "t": "Creative Boom - Booms & Shakes: 2026, a year of consolidation and craft",
+   "u": "https://www.creativeboom.com/news/booms-shakes-2026-wrapped-from-industry-consolidation-to-a-new-focus-on-craft/"
+  }
+ ],
+ "slug": "rebrand-timeline-guide-2026",
+ "words": 412
+}
