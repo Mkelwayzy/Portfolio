@@ -3,12 +3,12 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     cost: "Cost price", price: "Selling price", disc: "Discount %", cur: "Currency", fee: "Fees % (payment, platform) - of the price after discount", minm: "Minimum margin I accept %", units: "Units to sell - optional", fixed: "Fixed costs - optional",
-    rh: "Results", sp: "Price after discount", pr: "Profit per unit", mg: "Profit margin (of the price after discount)", mgs: "Margin", mk: "Markup on cost", be: "Break-even price", safe: "Lowest safe price", maxd: "Maximum safe discount (of the selling price)", bed: "Break-even discount (of the selling price)", tot: "Total profit (before fixed costs)", beu: "Break-even units",
+    rh: "Results", sp: "Price after discount", pr: "Profit per unit", mg: "Profit margin (of the price after discount)", mgs: "Margin", mk: "Markup on cost", be: "Break-even price", safe: "Lowest safe price", maxd: "Maximum safe discount (of the selling price)", bed: "Break-even discount (of the selling price)", tot: "Total profit (before fixed costs)", npr: "Net profit after fixed costs", beu: "Break-even units",
     loss: "Loss: after this discount you sell below cost.", low: "Margin is below your minimum. Keep the price at or above the lowest safe price.", ok: "Healthy: the margin is above your minimum.", nodisc: "Enter cost and price to see results.",
     ph: "Offer poster", pn: "The poster shows only public numbers (old price, new price, discount). Cost and profit never appear on it.", shop: "Shop name", prod: "Product name", note: "Extra line (e.g. offer ends Friday)", theme: "Style", th: ["Green", "Dark", "Orange"], dlp: "Download poster (PNG)", save: "You save", was: "Was", now: "Now", off: "OFF", dsub: "Discount and profit margin calculator at mkelwayzy.vercel.app", none: "-", hint: "Everything is calculated in your browser. Nothing is sent anywhere."
   } : {
     cost: "سعر التكلفة", price: "سعر البيع", disc: "نسبة الخصم %", cur: "العملة", fee: "رسوم % (دفع، منصة) - من السعر بعد الخصم", minm: "أقل هامش ربح أقبله %", units: "عدد الوحدات المتوقع بيعها - اختياري", fixed: "تكاليف ثابتة - اختياري",
-    rh: "النتائج", sp: "السعر بعد الخصم", pr: "الربح للوحدة", mg: "هامش الربح (من السعر بعد الخصم)", mgs: "الهامش", mk: "نسبة الربح على التكلفة", be: "سعر التعادل", safe: "أقل سعر آمن", maxd: "أقصى خصم آمن (من سعر البيع)", bed: "خصم التعادل (من سعر البيع)", tot: "إجمالي الربح (قبل التكاليف الثابتة)", beu: "وحدات التعادل",
+    rh: "النتائج", sp: "السعر بعد الخصم", pr: "الربح للوحدة", mg: "هامش الربح (من السعر بعد الخصم)", mgs: "الهامش", mk: "نسبة الربح على التكلفة", be: "سعر التعادل", safe: "أقل سعر آمن", maxd: "أقصى خصم آمن (من سعر البيع)", bed: "خصم التعادل (من سعر البيع)", tot: "إجمالي الربح (قبل التكاليف الثابتة)", npr: "صافي الربح بعد التكاليف الثابتة", beu: "وحدات التعادل",
     loss: "خسارة: بعد هذا الخصم تبيع بأقل من التكلفة.", low: "الهامش أقل من الحد الذي حددته. أبقِ السعر عند أقل سعر آمن أو أعلى.", ok: "ممتاز: الهامش أعلى من الحد الأدنى الذي حددته.", nodisc: "أدخل التكلفة والسعر لتظهر النتائج.",
     ph: "بوستر العرض", pn: "البوستر يعرض أرقاماً عامة فقط (السعر القديم والجديد ونسبة الخصم). التكلفة والربح لا يظهران فيه.", shop: "اسم المتجر", prod: "اسم المنتج", note: "سطر إضافي (مثال: العرض ينتهي الجمعة)", theme: "الشكل", th: ["أخضر", "داكن", "برتقالي"], dlp: "تحميل البوستر (PNG)", save: "توفّر", was: "كان", now: "الآن", off: "خصم", dsub: "حاسبة خصم وهامش ربح على mkelwayzy.vercel.app", none: "-", hint: "كل الحسابات داخل متصفحك. لا يُرسل شيء لأي مكان."
   };
@@ -25,7 +25,7 @@
     if (!(c >= 0) || !(p > 0)) return null;
     d = Math.min(Math.max(d, 0), 100); var sp = p * (1 - d / 100), net = sp * (1 - fee), pr = net - c, mg = sp > 0 ? pr / sp : NaN;
     var be = c / (1 - fee), safe = c / ((1 - fee) * (1 - mm)), bed = (1 - be / p) * 100, maxd = (1 - safe / p) * 100;
-    return { sp: sp, pr: pr, mg: mg * 100, mk: c > 0 ? pr / c * 100 : NaN, be: be, safe: safe, maxd: maxd, bed: bed, tot: u > 0 ? pr * u : NaN, beu: fx > 0 && pr > 0 ? Math.ceil(fx / pr) : NaN, d: d, p: p, mm: mm * 100 };
+    return { sp: sp, pr: pr, mg: mg * 100, mk: c > 0 ? pr / c * 100 : NaN, be: be, safe: safe, maxd: maxd, bed: bed, tot: u > 0 ? pr * u : NaN, npr: u > 0 && fx > 0 ? pr * u - fx : NaN, beu: fx > 0 && pr > 0 ? Math.ceil(fx / pr) : NaN, d: d, p: p, mm: mm * 100 };
   }
   var cards = null, msg = null, cv = null, fonts = false;
   function save() { try { localStorage.setItem("mk-margin-v1-" + (en ? "en" : "ar"), JSON.stringify(S)); } catch (e) { } }
@@ -34,8 +34,8 @@
     var r = calc(); cards.textContent = "";
     if (!r) { msg.textContent = T.nodisc; msg.className = "pc-pn"; drawPoster(); return; }
     var items = [["sp", m(r.sp)], ["pr", m(r.pr)], ["mg", f(r.mg, 1) + "%"], ["mk", f(r.mk, 1) + "%"], ["be", m(r.be)], ["safe", m(r.safe)], ["maxd", f(Math.max(r.maxd, 0), 1) + "%"], ["bed", f(Math.max(r.bed, 0), 1) + "%"]];
-    if (isFinite(r.tot)) items.push(["tot", m(r.tot)]); if (isFinite(r.beu)) items.push(["beu", f(r.beu, 0)]);
-    items.forEach(function (it) { var c = el("div", "mg-c"); c.appendChild(el("small", "", T[it[0]])); var b = el("b", "", it[1]); if ((it[0] === "pr" || it[0] === "mg") && r.pr < 0) b.className = "mg-neg"; c.appendChild(b); cards.appendChild(c); });
+    if (isFinite(r.tot)) items.push(["tot", m(r.tot)]); if (isFinite(r.npr)) items.push(["npr", m(r.npr)]); if (isFinite(r.beu)) items.push(["beu", f(r.beu, 0)]);
+    items.forEach(function (it) { var c = el("div", "mg-c"); c.appendChild(el("small", "", T[it[0]])); var b = el("b", "", it[1]); if ((it[0] === "pr" || it[0] === "mg") && r.pr < 0) b.className = "mg-neg"; if (it[0] === "npr" && r.npr < 0) b.className = "mg-neg"; c.appendChild(b); cards.appendChild(c); });
     var mw = el("div", "tk-meter"), mf = el("i"), mt = el("b");
     mf.style.width = Math.max(0, Math.min(100, r.mg)) + "%"; mt.style.insetInlineStart = Math.max(0, Math.min(99, r.mm)) + "%";
     mw.appendChild(mf); mw.appendChild(mt); mw.title = T.mg + ": " + f(r.mg, 1) + "% / " + f(r.mm, 1) + "%";
