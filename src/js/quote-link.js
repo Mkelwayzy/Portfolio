@@ -13,7 +13,11 @@
     proj: "Project name (optional)", agr: "Put this in the agreement", inv: "Put this in the invoice", toStudio: "The client said yes: put it in the studio",
     pkg: "Package", pkgPh: "Same name groups items, for example Monthly packages", pkgTot: "Package total",
     agrNote: "The agreement takes the client, the project, the line items and the fee before tax. Tax stays on the invoice.",
-    acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote"
+    acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote",
+    vH: "Same quote, another client or currency", vCur: "New client's currency", vRate: function (b, t) { return t ? "Rate: 1 " + b + " = how many " + t + "?" : "Rate: 1 " + b + " = how many?"; },
+    vGo: "Make the variant", vBase: "Write the quote's own currency in the field above first.", vRateBad: "Enter the rate as a number above zero.", vCurBad: "Write the new client's currency, like AED.",
+    vDone: function (f, t, r, b, a) { return "Done: the prices are now in " + t + " at 1 " + f + " = " + r + " " + t + ", so the total moved from " + b + " to " + a + ". The client name and email are cleared for the new one. The link you made before still shows the old quote."; },
+    cvLine: function (cv) { return "Converted from " + cv.b + " at 1 " + cv.b + " = " + cv.r + " " + cv.t + ", rate entered on " + fd(cv.at) + "."; }
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cem: "بريد العميل (اختياري، لزر الإرسال)", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
     items: "البنود", desc: "البند", qty: "الكمية", price: "سعر الوحدة", add: "+ أضف بنداً", rm: "حذف", total: "الإجمالي", make: "أنشئ رابط عرض السعر",
@@ -26,13 +30,21 @@
     proj: "اسم المشروع (اختياري)", agr: "حط ده في الاتفاق", inv: "حط ده في الفاتورة", toStudio: "العميل وافق: حطها في الاستوديو",
     pkg: "الباقة", pkgPh: "نفس الاسم بيجمّع البنود، مثلاً الباقات الشهرية", pkgTot: "إجمالي الباقة",
     agrNote: "الاتفاق بياخد العميل والمشروع والبنود والسعر قبل الضريبة. الضريبة تفضل على الفاتورة.",
-    acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر"
+    acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر",
+    vH: "نفس العرض لعميل تاني أو بعملة تانية", vCur: "عملة العميل الجديد", vRate: function (b, t) { return t ? "سعر الصرف: 1 " + b + " بيساوي كام " + t + "؟" : "سعر الصرف: 1 " + b + " بيساوي كام؟"; },
+    vGo: "اعمل النسخة", vBase: "اكتب عملة العرض نفسه في الخانة اللي فوق الأول.", vRateBad: "اكتب سعر الصرف رقم أكبر من صفر.", vCurBad: "اكتب عملة العميل الجديد، مثلاً AED.",
+    vDone: function (f, t, r, b, a) { return "تم: الأسعار بقت بـ " + t + " بسعر " + ltr("1 " + f + " = " + r + " " + t) + "، فالإجمالي اتحرك من " + b + " لـ " + a + ". اسم العميل وبريده اتفضّوا عشان تكتب بيانات العميل الجديد. الرابط اللي عملته قبل كده لسه بيعرض العرض القديم."; },
+    cvLine: function (cv) { return "محوّل من " + cv.b + " بسعر " + ltr("1 " + cv.b + " = " + cv.r + " " + cv.t) + " (سعر الصرف اللي اتكتب في " + fd(cv.at) + ")."; }
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function enc(o) { var b = new TextEncoder().encode(JSON.stringify(o)), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(h) { try { var s = atob(h.replace(/-/g, "+").replace(/_/g, "/")), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); var o = JSON.parse(new TextDecoder().decode(b)); if (!o || !o.f || !Array.isArray(o.i) || !o.i.length || o.i.length > 30) return null; return o; } catch (e) { return null; } }
   function fd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return String(s || ""); var d = new Date(+m[1], +m[2] - 1, +m[3]); try { return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return String(s); } }
   function money(n, cur) { var x = Math.round(n * 100) / 100; return x.toLocaleString(en ? "en-US" : "ar-EG-u-nu-latn", { maximumFractionDigits: 2 }) + (cur ? " " + cur : ""); }
+  /* an amount or a rate is one left-to-right unit, or the currency jumps in front of the number */
+  function ltr(t) { return en ? String(t) : "\u2066" + t + "\u2069"; }
+  function rateNum(x) { var v = Math.round(Number(x) * 10000) / 10000; return String(v); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function field(label, v, ph, type, cb) { var w = el("label", "ql-f"); w.appendChild(el("span", "", label)); var i = el(type === "ta" ? "textarea" : "input"); if (type !== "ta") i.type = type || "text"; i.value = v || ""; if (ph) i.placeholder = ph; i.maxLength = type === "ta" ? 400 : 80; i.oninput = function () { cb(i.value); }; w.appendChild(i); return w; }
   /* A blocked clipboard used to fail silently: the button looked dead and the old clipboard
      stayed in place, so a paste into the client's chat sent the previous quote. */
@@ -84,6 +96,12 @@
   if (location.hash.indexOf("#q=") === 0) { q = dec(hash); if (!q) { root.appendChild(el("p", "pc-pn", T.bad)); root.appendChild(link()); return; } view(q); return; }
   function link() { var a = el("a", "pc-lnk", T.newq); a.href = location.pathname; return a; }
   function tot(o) { return o.i.reduce(function (a, r) { return a + (Number(r[1]) || 0) * (Number(r[2]) || 0); }, 0); }
+  /* the figure on screen while the form is still being edited, tax included */
+  function formTotal() {
+    var sub = s.i.reduce(function (a, r) { return a + (Number(r[1]) || 0) * (Number(r[2]) || 0); }, 0);
+    var tp = Number(s.t) > 0 ? Math.min(100, Number(s.t)) : 0;
+    return sub * (1 + tp / 100);
+  }
   function taxPct(o) { var t = Number(o.t); return t > 0 ? Math.min(100, t) : 0; }
   function taxAmt(o) { return Math.round(tot(o) * taxPct(o)) / 100; }
   function grand(o) { return tot(o) + taxAmt(o); }
@@ -198,11 +216,18 @@
         if (taxPct(o) > 0) {
           draw(T.sub + ": " + money(tot(o), o.u), rtl ? W - M : M, H - ry, 8.6, false, grey, rtl ? "right" : "left");
           ry += 52 * k;
-          draw(T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u), rtl ? W - M : M, H - ry, 8.6, false, grey, rtl ? "right" : "left");
+          /* a bracket wrapped round the rate comes out mirrored in the Arabic PDF, so Arabic reads it without one */
+          var taxLine = (rtl ? T.taxl + " " + num(taxPct(o)) + "%: " : T.taxl + " (" + num(taxPct(o)) + "%): ") + money(taxAmt(o), o.u);
+          draw(taxLine, rtl ? W - M : M, H - ry, 8.6, false, grey, rtl ? "right" : "left");
           ry += 72 * k;
         }
         draw(T.total + ": " + money(total, o.u), rtl ? W - M : M, H - ry, 14.9, true, ink, rtl ? "right" : "left");
         ry += 70 * k;
+        if (o.cv && o.cv.b && o.cv.t) {
+          var cvTxt = fit(T.cvLine(o.cv).replace(/[\u2066-\u2069]/g, ""), 7.6, false, span);
+          draw(cvTxt, rtl ? W - M : M, H - ry, 7.6, false, grey, rtl ? "right" : "left");
+          ry += 46 * k;
+        }
         if (o.ps) {
           var sl = o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6);
           ry += 20 * k;
@@ -423,6 +448,7 @@
     box.appendChild(tb);
     if (taxPct(o) > 0) { box.appendChild(el("p", "ql-sub", T.sub + ": " + money(tot(o), o.u))); box.appendChild(el("p", "ql-sub", T.taxl + " (" + num(taxPct(o)) + "%): " + money(taxAmt(o), o.u))); }
     var total = money(grand(o), o.u); box.appendChild(el("p", "ql-tot", T.total + ": " + total));
+    if (o.cv && o.cv.b && o.cv.t) box.appendChild(el("p", "ql-sub", T.cvLine(o.cv)));
     if (o.ps) { box.appendChild(el("h3", "ql-h3", T.psh)); o.ps.split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 6).forEach(function (l) { box.appendChild(el("p", "ql-ps", l)); }); }
     var td = new Date(), expd = !!o.x && new Date(o.x) < new Date(td.getFullYear(), td.getMonth(), td.getDate());
     if (o.x) { var ex = fd(o.x); box.appendChild(el("p", "ql-exp" + (expd ? " ql-exp-bad" : ""), T.exp + ": " + ex + (expd ? " - " + T.expired : ""))); }
@@ -474,7 +500,7 @@
     box.appendChild(dnote);
     box.appendChild(el("p", "pc-pn", T.vnote)); root.appendChild(box); root.appendChild(link());
   }
-  var s = { f: "", e: "", c: "", ce: "", p: "", u: "SAR", n: "", x: "", t: "", ps: "", i: [["", 1, "", ""], ["", 1, "", ""]] };
+  var s = { f: "", e: "", c: "", ce: "", p: "", u: "SAR", n: "", x: "", t: "", ps: "", i: [["", 1, "", ""], ["", 1, "", ""]], vc: "", vr: "", cv: null };
   var out = el("div", "ql-out");
   function refreshPk() {
     var dl = document.getElementById("ql-pk"); if (!dl) return;
@@ -482,16 +508,24 @@
     s.i.forEach(function (r) { var g = String(r[3] || "").trim(); if (g && !seen[g]) { seen[g] = 1; var o = el("option"); o.value = g; frag.appendChild(o); } });
     dl.textContent = ""; dl.appendChild(frag);
   }
-  function build() {
+  function build(msg) {
     document.documentElement.classList.remove("ql-open");
     root.textContent = ""; var box = el("div", "pc-c");
+    /* the rate question names the two currencies, so it has to follow the two fields */
+    var vrSpan = null;
+    function refreshVRLabel() { if (vrSpan) vrSpan.textContent = T.vRate(String(s.u || "").trim() || "-", String(s.vc || "").trim().toUpperCase()); }
     box.appendChild(field(T.from, s.f, "", "text", function (v) { s.f = v; }));
     box.appendChild(field(T.email, s.e, "", "email", function (v) { s.e = v; }));
     box.appendChild(field(T.client, s.c, "", "text", function (v) { s.c = v; }));
     /* without this the send button opens a mail window with nobody in the To: field */
     box.appendChild(field(T.cem, s.ce, "", "email", function (v) { s.ce = v; }));
     box.appendChild(field(T.proj, s.p, "", "text", function (v) { s.p = v; }));
-    box.appendChild(field(T.cur, s.u, "", "text", function (v) { s.u = v.slice(0, 6); }));
+    box.appendChild(field(T.cur, s.u, "", "text", function (v) {
+      s.u = v.slice(0, 6);
+      /* a rate line that no longer matches the currency on screen would be a lie on the client's copy */
+      if (s.cv && String(s.cv.t).toUpperCase() !== String(s.u).trim().toUpperCase()) s.cv = null;
+      refreshVRLabel();
+    }));
     box.appendChild(field(T.expf, s.x, "", "date", function (v) { s.x = v; }));
     box.appendChild(el("h2", "", T.items));
     s.i.forEach(function (r, k) {
@@ -515,8 +549,38 @@
     box.appendChild(field(T.taxf, s.t, "0", "number", function (v) { s.t = v; }));
     box.appendChild(field(T.psf, s.ps, "", "ta", function (v) { s.ps = v; }));
     box.appendChild(field(T.note, s.n, "", "ta", function (v) { s.n = v; }));
+    /* A second client usually wants the same scope in another currency. Re-typing the lines and
+       converting each price by hand is where a wrong number gets quoted. */
+    box.appendChild(el("h2", "", T.vH));
+    var vbox = el("div", "ql-var");
+    vbox.appendChild(field(T.vCur, s.vc, "AED", "text", function (v) { s.vc = v.slice(0, 6); refreshVRLabel(); }));
+    var vrLbl = el("label", "ql-f"); vrSpan = el("span", "", ""); refreshVRLabel();
+    var vrIn = el("input"); vrIn.type = "number"; vrIn.min = "0"; vrIn.step = "any"; vrIn.setAttribute("inputmode", "decimal"); vrIn.value = s.vr;
+    vrIn.oninput = function () { s.vr = vrIn.value; };
+    vrLbl.appendChild(vrSpan); vrLbl.appendChild(vrIn); vbox.appendChild(vrLbl);
+    var vErr = el("p", "pc-pn", "");
+    var vGo = el("button", "pc-t", T.vGo); vGo.type = "button";
+    vGo.onclick = function () {
+      vErr.textContent = "";
+      var base = String(s.u || "").trim(), to = String(s.vc || "").trim().toUpperCase().slice(0, 6);
+      var rate = parseFloat(String(s.vr || "").replace(",", "."));
+      if (!base) { vErr.textContent = T.vBase; return; }
+      if (!to) { vErr.textContent = T.vCurBad; return; }
+      if (!(rate > 0) || !isFinite(rate)) { vErr.textContent = T.vRateBad; return; }
+      var before = money(formTotal(), base);
+      s.i.forEach(function (r) {
+        var raw = String(r[2] == null ? "" : r[2]).trim();
+        if (raw === "") return;
+        r[2] = String(Math.round((Number(raw) || 0) * rate * 100) / 100);
+      });
+      s.u = to; s.c = ""; s.ce = "";
+      s.cv = { b: base, t: to, r: rateNum(rate), at: todayISO() };
+      build(T.vDone(base, to, rateNum(rate), before, money(formTotal(), to)));
+    };
+    vbox.appendChild(vGo); vbox.appendChild(vErr); box.appendChild(vbox);
     var mk = el("button", "pc-cta", T.make); mk.type = "button"; mk.style.marginTop = "12px"; mk.onclick = make; box.appendChild(mk);
     root.appendChild(box); out = el("div", "ql-out"); root.appendChild(out);
+    if (msg) { var fl = el("p", "pc-pn", msg); fl.style.fontWeight = "600"; out.appendChild(fl); }
   }
   function make() {
     out.textContent = "";
@@ -528,6 +592,7 @@
     });
     if (!s.f.trim() || !items.length) { out.appendChild(el("p", "pc-pn", T.need)); return; }
     var o = { f: s.f.trim(), c: s.c.trim(), e: s.e.trim(), p: s.p.trim().slice(0, 80), u: s.u.trim(), n: s.n.trim(), x: s.x, t: Number(s.t) > 0 ? Math.min(100, Number(s.t)) : 0, ps: s.ps.trim().slice(0, 300), d: (function () { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); })(), i: items };
+    if (s.cv) o.cv = s.cv;
     var url = location.origin + (root.getAttribute("data-base") || location.pathname) + "#q=" + enc(o);
     var box = el("div", "pc-sum"); box.appendChild(el("h2", "", T.link));
     var pre = el("pre", "pc-pre", url); pre.style.wordBreak = "break-all"; pre.style.whiteSpace = "pre-wrap"; box.appendChild(pre);
