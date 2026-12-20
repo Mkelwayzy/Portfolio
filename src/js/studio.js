@@ -3,6 +3,7 @@
   var en = root.getAttribute("data-ui") === "en";
   var T = en ? {
     clients: "Clients", projectsTitle: "Projects", active: "Active projects", owed: "Owed to you", late: "Late",
+    owedBasis: "Owed counts work the client accepted and work money has arrived for, not quotes still open. Late counts jobs past their delivery date.",
     board: "Needs attention today", boardEmpty: "Nothing needs attention. Add a client and a project to start.",
     noClients: "No clients yet. Add the first one below.",
     noProjects: "No projects yet. Pick a client and add the first project.",
@@ -41,6 +42,7 @@
     confirmDel: "Delete this for good? This cannot be undone."
   } : {
     clients: "العملاء", projectsTitle: "المشاريع", active: "مشاريع جارية", owed: "مستحق لك", late: "متأخر",
+    owedBasis: "المستحق بيحسب الشغل اللي العميل وافق عليه والشغل اللي وصل فيه فلوس، مش عروض السعر اللي لسه مفتوحة. والمتأخر هو الشغل اللي عدّى تاريخ تسليمه.",
     board: "يحتاج انتباهك اليوم", boardEmpty: "لا شيء يحتاج انتباهك الآن. أضف عميلاً ومشروعاً للبدء.",
     noClients: "لا يوجد عملاء بعد. أضف أول عميل بالأسفل.",
     noProjects: "لا توجد مشاريع بعد. اختر عميلاً وأضف أول مشروع.",
@@ -248,7 +250,8 @@
         var d = pd(p.due); if (d && daysFrom(d, t) > 0) lateN++;
       }
     });
-    var parts = Object.keys(byCur).filter(function (k) { return byCur[k] > 0; }).map(function (k) { return num(byCur[k]) + " " + k; });
+    /* an amount is one left-to-right unit, or the headline reads "SAR 19,500" in Arabic */
+    var parts = Object.keys(byCur).filter(function (k) { return byCur[k] > 0; }).map(function (k) { var t2 = num(byCur[k]) + " " + k; return en ? t2 : "\u2066" + t2 + "\u2069"; });
     return { owed: parts.join(" · ") || "0", late: lateN, active: activeN };
   }
 
@@ -393,6 +396,8 @@
     stats.appendChild(stat(t.owed, T.owed));
     stats.appendChild(stat(String(t.late), T.late, t.late ? "warn" : ""));
     root.appendChild(stats);
+    /* the two numbers above are the ones he quotes back to clients: say what they count */
+    if (t.owed !== "0" || t.late) { var ob = el("p", "pc-pn", T.owedBasis); ob.style.margin = "0 0 12px"; root.appendChild(ob); }
 
     // resume: the project he was last working on, one tap back into it
     var lastP = ST.last ? projOf(ST.last) : null;
