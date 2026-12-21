@@ -19,7 +19,8 @@
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x >= 0 ? x : 0; }
   /* an amount is one left-to-right unit inside an Arabic sentence, or the currency jumps in front */
-  function m2(x, cur) { var t = f(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
+  function fm(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function m2(x, cur) { var t = fm(x) + " " + cur; return en ? t : "\u2066" + t + "\u2069"; }
   function f(x) { return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
   function rows() {
     var price = n(S.price), d = Math.min(100, n(S.dep)), fi = Math.min(100, n(S.fin)), k = Math.max(0, Math.min(8, Math.round(n(S.ms)))), rest = 100 - d - fi;
@@ -39,8 +40,8 @@
   function text(r) {
     var L = [T.hi(S.client.trim()), "", T.intro(S.project.trim()), ""];
     r.forEach(function (x) { L.push((en ? "" : "\u200F") + "- " + x.l + ": " + m2(x.a, S.cur) + (en ? ", " : "\u200F، ") + T.due + " " + x.d); });
-    if (S.tax > 0 && S.sub > 0) L.push("", (en ? "" : "\u200F") + T.taxPre + ": " + f(S.sub) + " " + S.cur + " \u00B7 " + T.sumTax + " (" + f(S.tax) + "%): " + f(n(S.price) - S.sub) + " " + S.cur);
-    L.push("", (en ? "" : "\u200F") + (S.tax > 0 && S.sub > 0 ? T.sumIncl : T.tot) + ": " + f(n(S.price)) + " " + S.cur, "", T.out); return L.join("\n");
+    if (S.tax > 0 && S.sub > 0) L.push("", (en ? "" : "\u200F") + T.taxPre + ": " + fm(S.sub) + " " + S.cur + " \u00B7 " + T.sumTax + " (" + f(S.tax) + "%): " + fm(n(S.price) - S.sub) + " " + S.cur);
+    L.push("", (en ? "" : "\u200F") + (S.tax > 0 && S.sub > 0 ? T.sumIncl : T.tot) + ": " + fm(n(S.price)) + " " + S.cur, "", T.out); return L.join("\n");
   }
   function update() {
     res.textContent = ""; var r = rows();
@@ -50,7 +51,7 @@
     var cols = [100, 74, 56, 42, 32, 24, 18, 13, 9, 6].map(function (o) { return "color-mix(in srgb, var(--tk-ink) " + o + "%, var(--tk-surface-3))"; }), bar = el("div", "ps-bar");
     r.forEach(function (x, i) { var tr = el("tr"); tr.appendChild(el("td", "", x.l)); tr.appendChild(el("td", "", x.d)); tr.appendChild(el("td", "", m2(x.a, S.cur))); tr.appendChild(el("td", "", f(x.p) + "%")); tb.appendChild(tr); var b = el("i"); b.style.width = x.p + "%"; b.style.background = cols[i % cols.length]; bar.appendChild(b); });
     res.appendChild(bar); res.appendChild(tb);
-    if (S.tax > 0 && S.sub > 0) res.appendChild(el("p", "pc-pn", T.taxIn + " " + f(S.tax) + "%" + (T.taxWord ? " " + T.taxWord : "") + " (" + f(n(S.price) - S.sub) + " " + S.cur + "). " + T.taxPre + ": " + f(S.sub) + " " + S.cur));
+    if (S.tax > 0 && S.sub > 0) res.appendChild(el("p", "pc-pn", T.taxIn + " " + f(S.tax) + "%" + (T.taxWord ? " " + T.taxWord : "") + " (" + fm(n(S.price) - S.sub) + " " + S.cur + "). " + T.taxPre + ": " + fm(S.sub) + " " + S.cur));
     if (window.BZP && BZP.sendData) {
       var rw = el("div", "ps-btns"); res.appendChild(el("p", "pc-pn", T.rcNote));
       r.forEach(function (x) {

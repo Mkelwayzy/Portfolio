@@ -7,7 +7,7 @@
     sec: "The two sides", from: "Your name or studio", client: "Client name", project: "Project name", date: "Agreement date",
     sec2: "Scope", scope: "What you will deliver", scopePh: "One deliverable per line", scopeHint: "Each line becomes a numbered item in the scope. Keep it to what you are actually delivering.",
     sec3: "Money", price: "Price", cur: "Currency", dep: "Deposit (%)", extra: "Extra revision round price", rev: "Revision rounds included", late: "Late payment fee (% per month)", grace: "Grace days", kill: "Cancellation fee after work starts (%)",
-    depAmt: "Deposit now", finAmt: "On final delivery",
+    depAmt: "Deposit now", depAmtTax: "Deposit now (before tax)", finAmt: "On final delivery",
     sec4: "Dates", due: "Delivery date", feedback: "Days the client has to send feedback",
     print: "Print or save as PDF", copy: "Copy the text", copied: "Copied",
     need: "Add your name, the client, at least one deliverable and a price above zero.",
@@ -21,7 +21,7 @@
       scopeEmpty: "No deliverables listed yet.",
       fee: function (v, c) { return "The fee for this work is " + v + ", as set out in the quote."; },
       tax: function (t) { return "The fee is before tax: the invoice adds " + t + "% tax on top."; },
-      pay: function (d, dv, fv, c) { return "A deposit of " + d + "% of the price (" + dv + ") is due before work starts. The remaining " + (100 - d) + "% (" + fv + ") is due on final delivery, or on the payment schedule agreed in writing."; },
+      pay: function (d, dv, fv, c, dvT) { return "A deposit of " + d + "% of the price" + (dvT ? " before tax" : "") + " (" + dv + ")" + (dvT ? ", which is " + dvT + " with tax," : "") + " is due before work starts. The remaining " + (100 - d) + "% (" + fv + ") is due on final delivery, or on the payment schedule agreed in writing."; },
       payNote: "Work on the next stage starts once the previous payment arrives.",
       revs: function (n, x, c) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Further rounds cost " + x + " each and are agreed in writing before the work continues."; },
       revsNone: "Revision rounds are not included in the fee and are quoted separately.",
@@ -37,7 +37,7 @@
     sec: "الطرفان", from: "اسمك أو اسم الاستوديو", client: "اسم العميل", project: "اسم المشروع", date: "تاريخ الاتفاق",
     sec2: "نطاق العمل", scope: "اللي هتسلّمه", scopePh: "مخرج واحد في كل سطر", scopeHint: "كل سطر يظهر كبند مرقّم في نطاق العمل. اكتب اللي هتسلّمه فعلاً وبس.",
     sec3: "الفلوس", price: "السعر", cur: "العملة", dep: "العربون (%)", extra: "سعر جولة التعديل الإضافية", rev: "جولات التعديل المشمولة", late: "غرامة التأخير (% في الشهر)", grace: "أيام السماح", kill: "غرامة الإلغاء بعد بدء الشغل (%)",
-    depAmt: "العربون الآن", finAmt: "عند التسليم النهائي",
+    depAmt: "العربون الآن", depAmtTax: "العربون الآن (قبل الضريبة)", finAmt: "عند التسليم النهائي",
     sec4: "التواريخ", due: "تاريخ التسليم", feedback: "أيام يرد فيها العميل بالملاحظات",
     print: "اطبع أو احفظ PDF", copy: "انسخ النص", copied: "تم النسخ",
     need: "اكتب اسمك واسم العميل ومخرجاً واحداً على الأقل وسعراً أكبر من صفر.",
@@ -51,7 +51,7 @@
       scopeEmpty: "لا توجد مخرجات مكتوبة بعد.",
       fee: function (v, c) { return "قيمة العمل " + v + "، حسب عرض السعر المرفق."; },
       tax: function (t) { return "المبلغ ده قبل الضريبة، والفاتورة بتضيف " + t + "% ضريبة."; },
-      pay: function (d, dv, fv, c) { return "يُدفع عربون " + d + "% من السعر (" + dv + ") قبل بدء الشغل، ويُدفع الباقي " + (100 - d) + "% (" + fv + ") عند التسليم النهائي، أو حسب جدول الدفعات المتفق عليه كتابةً."; },
+      pay: function (d, dv, fv, c, dvT) { return "يُدفع عربون " + d + "% من السعر" + (dvT ? " قبل الضريبة" : "") + " (" + dv + ")" + (dvT ? "، يعني " + dvT + " بالضريبة،" : "") + " قبل بدء الشغل، ويُدفع الباقي " + (100 - d) + "% (" + fv + ") عند التسليم النهائي، أو حسب جدول الدفعات المتفق عليه كتابةً."; },
       payNote: "لا يبدأ العمل في المرحلة التالية قبل وصول الدفعة السابقة.",
       revs: function (n, x, c) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة بـ " + x + " تُتفق كتابةً قبل استكمال الشغل."; },
       revsNone: "جولات التعديل غير مشمولة في السعر وتُسعَّر منفصلة.",
@@ -89,7 +89,11 @@
     L.push({ h: C.scope, list: scopes() });
     L.push({ h: C.fee(amt(a.price, a.cur), a.cur) });
     if (n(S.tax) > 0) L.push({ h: C.tax(num(Math.round(n(S.tax) * 100) / 100)) });
-    L.push({ h: C.pay(a.dep, amt(a.dAmt, a.cur), amt(a.fAmt, a.cur), a.cur) + " " + C.payNote });
+    var tPct = n(S.tax), dvT = "";
+    /* the payment schedule works its deposit from the total with tax, so the same deposit has to read
+       the same amount in both documents, or the client sees two different 40% figures */
+    if (tPct > 0) dvT = amt(Math.round(a.price * (1 + tPct / 100) * a.dep) / 100, a.cur);
+    L.push({ h: C.pay(a.dep, amt(a.dAmt, a.cur), amt(a.fAmt, a.cur), a.cur, dvT) + " " + C.payNote });
     L.push({ h: rev > 0 ? (extra > 0 ? C.revs(rev, amt(extra, a.cur), a.cur) : C.revsNoPrice(rev)) : C.revsNone });
     L.push({ h: C.due(fd(S.due) || (en ? "the date agreed in writing" : "التاريخ المتفق عليه كتابةً"), Math.max(1, Math.round(n(S.feedback)) || 5)) });
     L.push({ h: C.own });
@@ -172,6 +176,8 @@
 
   function update() {
     var a = amounts(), ok = ready();
+    /* the schedule shows the deposit with tax, so the figure here says which one it is */
+    dLab.textContent = n(S.tax) > 0 ? T.depAmtTax : T.depAmt;
     dVal.textContent = num(a.dAmt) + " " + a.cur;
     fVal.textContent = num(a.fAmt) + " " + a.cur;
     var msg = "";
