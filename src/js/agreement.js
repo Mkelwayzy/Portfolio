@@ -20,6 +20,7 @@
       scope: "The designer will deliver the following:",
       scopeEmpty: "No deliverables listed yet.",
       fee: function (v, c) { return "The fee for this work is " + v + ", as set out in the quote."; },
+      tax: function (t) { return "The fee is before tax: the invoice adds " + t + "% tax on top."; },
       pay: function (d, dv, fv, c) { return "A deposit of " + d + "% of the price (" + dv + ") is due before work starts. The remaining " + (100 - d) + "% (" + fv + ") is due on final delivery, or on the payment schedule agreed in writing."; },
       payNote: "Work on the next stage starts once the previous payment arrives.",
       revs: function (n, x, c) { return "The fee includes " + n + (n === 1 ? " round" : " rounds") + " of revisions. Further rounds cost " + x + " each and are agreed in writing before the work continues."; },
@@ -49,6 +50,7 @@
       scope: "يسلّم المصمم ما يلي:",
       scopeEmpty: "لا توجد مخرجات مكتوبة بعد.",
       fee: function (v, c) { return "قيمة العمل " + v + "، حسب عرض السعر المرفق."; },
+      tax: function (t) { return "المبلغ ده قبل الضريبة، والفاتورة بتضيف " + t + "% ضريبة."; },
       pay: function (d, dv, fv, c) { return "يُدفع عربون " + d + "% من السعر (" + dv + ") قبل بدء الشغل، ويُدفع الباقي " + (100 - d) + "% (" + fv + ") عند التسليم النهائي، أو حسب جدول الدفعات المتفق عليه كتابةً."; },
       payNote: "لا يبدأ العمل في المرحلة التالية قبل وصول الدفعة السابقة.",
       revs: function (n, x, c) { return "السعر يشمل " + (n === 1 ? "جولة تعديل واحدة" : n === 2 ? "جولتي تعديل" : n <= 10 ? n + " جولات تعديل" : n + " جولة تعديل") + "، وأي جولة زيادة بـ " + x + " تُتفق كتابةً قبل استكمال الشغل."; },
@@ -66,7 +68,7 @@
   var XL = en ? { toCancel: "Work out a cancellation" } : { toCancel: "احسب الإلغاء" };
   function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var TODAY = isoOf(new Date());
-  var S = { from: "", client: "", project: "", date: TODAY, scope: "", price: "", cur: "SAR", dep: "40", extra: "", rev: "2", late: "", grace: "7", kill: "50", due: "", feedback: "5" };
+  var S = { from: "", client: "", project: "", date: TODAY, scope: "", price: "", cur: "SAR", tax: "", dep: "40", extra: "", rev: "2", late: "", grace: "7", kill: "50", due: "", feedback: "5" };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
   function n(v) { var x = parseFloat(String(v).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; }
   function num(x, dec) { return (Math.round(x * Math.pow(10, dec || 2)) / Math.pow(10, dec || 2)).toLocaleString("en-US", { maximumFractionDigits: dec == null ? 2 : dec }); }
@@ -86,6 +88,7 @@
     L.push({ h: C.parties(String(S.from).trim(), String(S.client).trim(), String(S.project).trim() || (en ? "the project" : "المشروع"), fd(S.date) || TODAY) });
     L.push({ h: C.scope, list: scopes() });
     L.push({ h: C.fee(amt(a.price, a.cur), a.cur) });
+    if (n(S.tax) > 0) L.push({ h: C.tax(num(Math.round(n(S.tax) * 100) / 100)) });
     L.push({ h: C.pay(a.dep, amt(a.dAmt, a.cur), amt(a.fAmt, a.cur), a.cur) + " " + C.payNote });
     L.push({ h: rev > 0 ? (extra > 0 ? C.revs(rev, amt(extra, a.cur), a.cur) : C.revsNoPrice(rev)) : C.revsNone });
     L.push({ h: C.due(fd(S.due) || (en ? "the date agreed in writing" : "التاريخ المتفق عليه كتابةً"), Math.max(1, Math.round(n(S.feedback)) || 5)) });
@@ -225,6 +228,9 @@
     if (rec.u) S.cur = String(rec.u).slice(0, 8);
     if (Number(rec.price) > 0) S.price = String(Math.round(Number(rec.price) * 100) / 100);
     if (rec.scope) S.scope = String(rec.scope).slice(0, 600);
+    /* a taxed quote hands in its fee before tax, so the agreement has to say so: the payment schedule
+       works from the total with tax, and without this line the two documents look like they disagree */
+    S.tax = Number(rec.tax) > 0 ? Math.min(100, Number(rec.tax)) : "";
     /* the cancellation calculator hands in the fee it was tuned to, and the deposit as a share */
     if (rec.t === "cancel") {
       if (Number(rec.kill) > 0) S.kill = String(Math.round(Number(rec.kill)));
