@@ -1,0 +1,69 @@
+{
+ "title": "The new AWS identity is built from blocks, not from pictures of infrastructure",
+ "desc": "Studio Koto rebuilt Amazon Web Services' identity around saturated square tiles stamped with black shapes, under the line 'there's a builder in everyone', instead of the usual server imagery.",
+ "kw": "AWS rebrand, Koto AWS identity, tech brand identity, cloud branding, AWS visual identity",
+ "imgAlt": "Cover: coloured square tiles with geometric shapes",
+ "cat": "Brand identity",
+ "accent": "#e08a2f",
+ "lead": "For twenty years Amazon Web Services has sold infrastructure nobody sees. The identity studio Koto built for it tries to make that visible without drawing a single server.",
+ "sections": [
+  {
+   "h": "What was built",
+   "p": [
+    "Koto rebuilt the AWS identity around what the system calls building blocks: each block becomes a square tile in a saturated colour, stamped with a black shape, a dot, a semicircle, a four-point spark or a pair of linked blobs. The tiles stack and scatter into patterns.",
+    "The line is 'there's a builder in everyone'. The identity does not picture infrastructure but celebrates curiosity and determination, then embodies building in its own construction.",
+    "The work was led by Arthur Foliard, executive creative director at Koto in New York, and the team returned to the origins of the AWS visual identity to reimagine its existing components rather than replace them."
+   ]
+  },
+  {
+   "h": "Why this direction suits a technology platform",
+   "p": [
+    "Cloud platform identities usually rely on images of hardware, networks and maps, pictures that say what the company does and not who it is for. The tiles say something else: that the product is a tool the customer builds with.",
+    "The system also scales visually. A square can become an icon, a background, a motion graphic or a pattern on a sign, which is what a brand appearing in a thousand different places needs.",
+    "The saturated colour solves a practical problem in the category: almost every cloud logo is blue or grey. Orange and red inside a grey system buy distinction before anyone reads the name."
+   ]
+  },
+  {
+   "h": "Analysis: what gets tested after launch",
+   "p": [
+    "The first question is whether a customer can tell the AWS identity from the Amazon parent brand, or whether the two systems blur into one. Companies with two brands always struggle in that space.",
+    "The second is whether the tiles work at thumbnail size. A system built on blocks looks superb in a presentation and turns into noise in a small icon, and that is the test that separates an identity from a campaign.",
+    "There is a note on timing: the work appeared in early December, but the detailed case studies were published this week, which is why it reads as new now. That is a common pattern in technology identities, where a change is launched quietly and explained a fortnight later when the images are ready."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who built the new AWS identity?",
+   "Studio Koto, led by Arthur Foliard, according to the published case study."
+  ],
+  [
+   "What is the idea?",
+   "Coloured building-block tiles stamped with black shapes that stack and scatter, under the line 'there's a builder in everyone'."
+  ],
+  [
+   "Why tiles instead of server imagery?",
+   "Because the identity pictures the people building with the product rather than the infrastructure, and a tile scales into icons, patterns and backgrounds."
+  ],
+  [
+   "Is this a new identity or a refresh?",
+   "A rebuild that returns to the origins of the AWS identity and reimagines its components, according to the work's description."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Koto - AWS brand identity project",
+   "u": "https://koto.com/projects/aws"
+  },
+  {
+   "t": "Abduzeedo - How Koto Reimagined the AWS Brand Identity",
+   "u": "https://cms.abduzeedo.com/index.php/how-koto-reimagined-aws-brand-identity"
+  },
+  {
+   "t": "Brand the Change - AWS Rebrand by Koto Builds Its Identity From Small Blocks",
+   "u": "https://brandthechange.com/design/aws-rebrand-by-koto-builds-its-identity-from-small-blocks/"
+  }
+ ],
+ "slug": "aws-koto-brand-identity-2026",
+ "words": 386
+}

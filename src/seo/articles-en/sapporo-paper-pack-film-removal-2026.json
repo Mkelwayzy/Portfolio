@@ -1,0 +1,65 @@
+{
+ "title": "Sapporo drops the plastic film on seven paper-pack products and saves 15 tonnes a year",
+ "desc": "The Japanese brewer is removing the outer film from seven carton-packed products and adding a cap that shows whether the pack has been opened, cutting plastic without changing the drink.",
+ "kw": "Sapporo packaging, plastic reduction, paper pack design, sustainable packaging Japan, carton packaging",
+ "imgAlt": "Cover: a carton pack without plastic film",
+ "cat": "Packaging",
+ "accent": "#c9a227",
+ "lead": "The easiest decision in packaging is to add a layer. The hardest is to remove one, because every layer carries something: information, protection or trust. Sapporo decided seven of its cartons no longer need theirs.",
+ "sections": [
+  {
+   "h": "What changed",
+   "p": [
+    "Sapporo Breweries said it will move seven carton-packed products to packaging with no outer film, among them its shochu expressions, a barley shochu and two plum wines.",
+    "That leaves almost all of the company's carton products without an outer film, with an estimated reduction of about 15 tonnes of plastic a year, based on the company's figures and its 2027 sales plan.",
+    "The change is not only about plastic: the company adopted a cap that lets anyone see by eye whether a pack has been opened, and adjusted the label content. That matters, because removing the film meant losing a function it had been performing."
+   ]
+  },
+  {
+   "h": "Why removing a layer is harder than adding one",
+   "p": [
+    "Outer film on a carton does three jobs: it prevents tampering, it carries information, and it protects the surface in transit. Removing it means the designer has to replace each function or decide one was never necessary.",
+    "Sapporo chose engineering replacements: a cap that reveals tampering, and information on the pack itself. That is a transfer of function rather than a deletion, and it is the difference between packaging that is genuinely more sustainable and packaging that looks it.",
+    "The number itself is small for a large industry, 15 tonnes a year. But the company announced it as a step inside a packaging vision tied to its medium-term plan rather than as a symbolic gesture, which makes it measurable."
+   ]
+  },
+  {
+   "h": "Analysis: what is worth copying",
+   "p": [
+    "The most important thing about this announcement is that it asks nothing of the shopper. Sustainable packaging often depends on buyer behaviour: separate this, return that, rinse it. Here the change happens at the plant, and the customer gets a simpler pack with no instructions.",
+    "The practical test is the shelf: will a film-free pack look cheaper than the one beside it? Packaging that looks lower in value costs sales, and that is the real reason many companies keep their layers.",
+    "From a design angle, removing the film means the carton now carries everything: name, type, volume and warnings. That makes the printing matter more, and any layout error more visible, because nothing covers it any more."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What did Sapporo do?",
+   "It removed the outer plastic film from seven carton-packed products, including shochu and plum wine."
+  ],
+  [
+   "How much plastic does that save?",
+   "About 15 tonnes a year, according to the company's estimate based on its 2027 sales plan."
+  ],
+  [
+   "How is the film's function replaced?",
+   "With a cap that shows by eye whether the pack has been opened, plus adjusted label content."
+  ],
+  [
+   "When does it start?",
+   "From December 2026, gradually, and both versions may be on shelves during the transition."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Jiji - 紙パック商品7品で外装フィルムを廃止、プラスチック使用量を年間約15トン削減",
+   "u": "https://www.jiji.com/jc/article?g=prt&k=000003347.000012361"
+  },
+  {
+   "t": "AMP - サッポロビール、紙パック商品7品で外装フィルムを順次廃止",
+   "u": "https://ampmedia.jp/2026/12/21/sapporo-kamipack/"
+  }
+ ],
+ "slug": "sapporo-paper-pack-film-removal-2026",
+ "words": 392
+}
