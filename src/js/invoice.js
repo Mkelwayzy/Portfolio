@@ -22,6 +22,7 @@
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
     gotLbl: "Already received for this project", leftLbl: "Still owed before this invoice", overLbl: "This invoice is more than what is left on the job",
+    paidLine: "Already paid on this project", dueLine: "Balance due on this invoice",
     inclLbl: "The price already includes this tax", inclOn: "Read as tax-included: {net} before tax + {tax} tax ({rate}%) = {total}.", inclOff: "The tax is added on top of the figure.",
     docIncl: "Includes tax", docNet: "Before tax",
     saveInv: "Record this invoice", invSaved: "Recorded. It shows on the client statement.", invSame: "Recorded as {no} on {date}. The number stays the same.", invFail: "The browser refused to save it. Check private browsing.",
@@ -48,6 +49,7 @@
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
     gotLbl: "اتقبض من هذا المشروع", leftLbl: "الباقي قبل هذه الفاتورة", overLbl: "الفاتورة دي أكبر من الباقي على المشروع",
+    paidLine: "المدفوع مقدماً على المشروع", dueLine: "الباقي على هذه الفاتورة",
     inclLbl: "المبلغ شامل الضريبة دي", inclOn: "مقروء كسعر شامل الضريبة: {net} قبل الضريبة + {tax} ضريبة ({rate}%) = {total}.", inclOff: "الضريبة بتتضاف على المبلغ.",
     docIncl: "منها ضريبة", docNet: "قبل الضريبة",
     saveInv: "سجّل الفاتورة", invSaved: "اتسجلت. هتظهر في كشف حساب العميل.", invSame: "مسجلة برقم {no} بتاريخ {date}، والرقم بيفضل زي ما هو.",
@@ -100,6 +102,14 @@
     return { got: got, left: total > 0 ? Math.max(0, Math.round((total - got) * 100) / 100) : null };
   }
   function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
+  /* An invoice keeps the full value of the work and its tax split. What arrived before it is a
+     credit line, not a smaller invoice, so the balance is worked out here from the receipts. */
+  function balance(t) {
+    var ri = receivedInfo();
+    if (!ri) return null;
+    var due = Math.round((t.total - ri.got) * 100) / 100;
+    return { got: ri.got, due: due > 0 ? due : 0 };
+  }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function cur() { return (String(S.cur).trim() || "SAR").slice(0, 8); }
   /* Each line may end with an amount after a dash, a colon, a pipe or a tab.
@@ -189,6 +199,11 @@
     L.push("", (en ? "" : "\u200F") + T.sub + ": " + amt(t.sub, c));
     if (t.rate > 0) L.push((en ? "" : "\u200F") + T.tax + " (" + f(t.rate) + "%): " + amt(t.tax, c));
     L.push((en ? "" : "\u200F") + T.total + ": " + amt(t.total, c));
+    var bl = balance(t);
+    if (bl) {
+      L.push((en ? "" : "\u200F") + T.paidLine + ": " + amt(bl.got, c));
+      L.push((en ? "" : "\u200F") + T.dueLine + ": " + amt(bl.due, c));
+    }
     if (S.note.trim()) L.push("", S.note.trim());
     L.push("", T.msgIntro(S.client.trim()), T.msgBody(S.no.trim(), amt(t.total, c), fd(S.due)));
     return L.join("\n");
@@ -197,7 +212,10 @@
   function docHtml() {
     var t = totals(), c = cur();
     var rows = t.L.map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td class='a'>" + (x.has ? amt(x.a, c) : "") + "</td></tr>"; }).join("");
-    var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)" + (t.incl ? " · " + T.docIncl : "")) + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>";
+    var sums = (t.rate > 0 ? "<tr><td>" + esc(T.docSub) + "</td><td class='a'>" + amt(t.sub, c) + "</td></tr><tr><td>" + esc(T.docTax + " (" + f(t.rate) + "%)" + (t.incl ? " · " + T.docIncl : "")) + "</td><td class='a'>" + amt(t.tax, c) + "</td></tr>" : "") + "<tr class='tot'><td>" + esc(T.docTotal) + "</td><td class='a'>" + amt(t.total, c) + "</td></tr>" +
+      (function () { var bl = balance(t); if (!bl) return "";
+        return "<tr><td>" + esc(T.paidLine) + "</td><td class='a'>" + amt(bl.got, c) + "</td></tr>" +
+          "<tr class='tot'><td>" + esc(T.dueLine) + "</td><td class='a'>" + amt(bl.due, c) + "</td></tr>"; })();
     var meta = [];
     if (S.no.trim()) meta.push(esc(T.noLbl) + " <bdi style='white-space:nowrap'>" + esc(S.no.trim()) + "</bdi>");
     if (S.date) meta.push(esc(T.date) + " " + esc(fd(S.date)));
@@ -271,8 +289,12 @@
     });
     var ri = receivedInfo();
     if (ri) {
-      out.appendChild(el("p", "pc-pn", T.gotLbl + ": " + amt(ri.got, c) + (ri.left != null ? " · " + T.leftLbl + ": " + amt(ri.left, c) : "")));
-      if (ri.left != null && t.total > ri.left + 0.004) out.appendChild(el("p", "pc-pn", T.overLbl + " (" + amt(ri.left, c) + ")"));
+      var bl = balance(t);
+      [[T.paidLine, amt(bl.got, c)], [T.dueLine, amt(bl.due, c)]].forEach(function (x) {
+        var w = el("div", "rv-n"); w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
+      });
+      /* the paid line and the balance line say this in numbers now, so the old warning would only
+         contradict them: an invoice for the whole job is meant to be bigger than what is left */
     }
     out.appendChild(el("h2", "", T.h));
     var pre = el("pre", "rv-m", textOut()); out.appendChild(pre);
