@@ -123,7 +123,9 @@
     if (rec.price) S.price = String(rec.price);
     if (rec.u) S.cur = rec.u;
     S.tax = Number(rec.tax) > 0 ? Math.min(100, Number(rec.tax)) : 0;
-    S.sub = Number(rec.sub) > 0 ? Number(rec.sub) : 0;
+    /* a project in the studio keeps a tax-inclusive price and the rate, so the base has to be
+       worked out here: without it the schedule drops the tax the quote and the invoice both state */
+    S.sub = Number(rec.sub) > 0 ? Number(rec.sub) : (S.tax > 0 && Number(S.price) > 0 ? Math.round(Number(S.price) / (1 + S.tax / 100) * 100) / 100 : 0);
     /* The quote may already promise a split in words. Showing it here is what stops him sending
        the client a quote that says 50/50 and a schedule that says 40/30/30. */
     if (rec.ps) S.qps = String(rec.ps).slice(0, 300);
