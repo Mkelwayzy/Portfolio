@@ -4,11 +4,11 @@
   var T = en ? {
     client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied", fromSaved: "Start from a saved quote",
     days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], linkLbl: "Quote link (optional)", linkLine: "If it is easier, here it is again:", tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there", sent: "Mark as sent", logged: "Logged", logH: "Quotes you have chased", logNone: "Nothing recorded yet. Copy a message and mark it as sent, and the quote appears here.", logNote: "Saved on this device only. No account, nothing is sent.", due: "ready for the next message", del: "Delete",
-    stH: "Where each one stands", stWait: "No reply", stRep: "Replied", stWon: "Won", stLost: "Lost", stHint: "One tap on a row records where it stands. Tap the same one again to clear it.", stCount: function (r, w, l) { return r + " replied · " + w + " won · " + l + " lost"; }
+    stH: "Where each one stands", openQ: "Open the quote", stWait: "No reply", stRep: "Replied", stWon: "Won", stLost: "Lost", stHint: "One tap on a row records where it stands. Tap the same one again to clear it.", stCount: function (r, w, l) { return r + " replied · " + w + " won · " + l + " lost"; }
   } : {
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
     days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], linkLbl: "رابط عرض السعر (اختياري)", linkLine: "لو حبيت تفتحه تاني:", tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: "", sent: "سجّل إنك بعتّها", logged: "تم التسجيل", logH: "عروض تابعت فيها", logNone: "مفيش حاجة متسجلة. انسخ رسالة وسجّل إنك بعتّها، وهتلاقي العرض هنا.", logNote: "محفوظ على الجهاز ده فقط. بلا حساب، ومفيش أي إرسال.", due: "جاهز للرسالة الجاية", del: "حذف",
-    stH: "كل عرض واقف فين", stWait: "من غير رد", stRep: "ردّ", stWon: "اتفقنا", stLost: "رفض", stHint: "دوسة واحدة على الصف بتسجل واقف فين، ودوسة تانية على نفس الاختيار بترجّعه.", stCount: function (r, w, l) { return r + " ردّ · " + w + " اتفقنا · " + l + " رفض"; }
+    stH: "كل عرض واقف فين", openQ: "افتح العرض", stWait: "من غير رد", stRep: "ردّ", stWon: "اتفقنا", stLost: "رفض", stHint: "دوسة واحدة على الصف بتسجل واقف فين، ودوسة تانية على نفس الاختيار بترجّعه.", stCount: function (r, w, l) { return r + " ردّ · " + w + " اتفقنا · " + l + " رفض"; }
   };
   var S = { client: "", me: "", project: "", price: "", cur: "SAR", tone: 0, qd: "", qx: "", link: "" };
   /* The tool used to leave no trace of what was chased. Each message he sends can be logged here,
@@ -110,8 +110,12 @@
   }
   function markSent(stage) {
     var key = (S.client.trim() + "|" + S.project.trim()).toLowerCase();
+    /* the document a reply belongs to travels with the row, so the answer and the quote it answered stay together */
+    var prev = null;
+    LOG.forEach(function (r) { if (!prev && (String(r.c) + "|" + String(r.p)).toLowerCase() === key && r.stage === stage) prev = r; });
+    var link = String(S.link || "").trim().slice(0, 900) || (prev && prev.u) || "";
     LOG = LOG.filter(function (r) { return !((String(r.c) + "|" + String(r.p)).toLowerCase() === key && r.stage === stage); });
-    LOG.unshift({ id: "f" + Date.now(), c: S.client.trim(), p: S.project.trim(), price: S.price, cur: S.cur, qd: S.qd, qx: S.qx, stage: stage, at: Date.now() });
+    LOG.unshift({ id: "f" + Date.now(), c: S.client.trim(), p: S.project.trim(), price: S.price, cur: S.cur, qd: S.qd, qx: S.qx, stage: stage, at: Date.now(), u: link });
     saveLog(); renderLog();
   }
   function renderLog() {
@@ -129,6 +133,13 @@
       var li = el("li"), money = f(r.price) ? (en ? f(r.price) + " " + r.cur : "\u2066" + f(r.price) + " " + r.cur + "\u2069") : "";
       var line = [(r.c || r.p || "-"), (r.c && r.p ? r.p : ""), money, T.days[r.stage] || "", fmtD(isoOf(r.at))].filter(Boolean).join(" · ");
       li.appendChild(el("span", "", line));
+      /* only a link this site could have made is ever drawn, so a tampered row cannot point anywhere else */
+      var ql = String(r.u || "").trim();
+      if (ql && (/^https?:\/\//i.test(ql) || ql.charAt(0) === "/") && ql.indexOf('"') === -1 && ql.indexOf("<") === -1) {
+        var qa = el("a", "pc-lnk rc-open", T.openQ); qa.href = ql; qa.target = "_blank"; qa.rel = "noopener";
+        qa.style.marginInlineStart = "10px";
+        li.appendChild(qa);
+      }
       if (r.stage < 3 && daysSince(r.at) >= 5) li.appendChild(el("span", "mg-neg", " · " + T.due));
       var stb = el("span", "rc-st");
       [[1, T.stRep], [2, T.stWon], [3, T.stLost]].forEach(function (pair, k) {
