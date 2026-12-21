@@ -4,11 +4,11 @@
   var T = en ? {
     client: "Client name", me: "Your name", project: "Project name", price: "Quote price", cur: "Currency", tone: "Tone", tones: ["Formal", "Friendly"], rh: "Your messages", copy: "Copy", copied: "Copied", fromSaved: "Start from a saved quote",
     days: ["After 2 days", "After 5 days", "After 10 days", "Polite close"], linkLbl: "Quote link (optional)", linkLine: "If it is easier, here it is again:", tip: "Tip: send one message per stage and wait for a reply. The tool only copies text, you send it yourself.", sample: "the project", cl: "there", sent: "Mark as sent", logged: "Logged", logH: "Quotes you have chased", logNone: "Nothing recorded yet. Copy a message and mark it as sent, and the quote appears here.", logNote: "Saved on this device only. No account, nothing is sent.", due: "ready for the next message", del: "Delete",
-    stH: "Where each one stands", qH: "Waiting on you", qRep: "replied, waiting on you", qDue: "past the follow-up date", openQ: "Open the quote", stWait: "No reply", stRep: "Replied", stWon: "Won", stLost: "Lost", stHint: "One tap on a row records where it stands. Tap the same one again to clear it.", stCount: function (r, w, l) { return r + " replied · " + w + " won · " + l + " lost"; }
+    stH: "Where each one stands", qH: "Waiting on you", qRep: "replied, waiting on you", qDue: "past the follow-up date", openQ: "Open the quote", stWait: "No reply", stRep: "Replied", stWon: "Won", stLost: "Lost", stHint: "One tap on a row records where it stands. Tap the same one again to clear it.", stOut: function (w, l) { return w + " won · " + l + " lost"; }
   } : {
     client: "اسم العميل", me: "اسمك", project: "اسم المشروع", price: "سعر العرض", cur: "العملة", tone: "النبرة", tones: ["رسمية", "ودية"], rh: "رسائلك", copy: "نسخ", copied: "تم النسخ", fromSaved: "ابدأ من عرض محفوظ",
     days: ["بعد يومين", "بعد 5 أيام", "بعد 10 أيام", "إغلاق لبق"], linkLbl: "رابط عرض السعر (اختياري)", linkLine: "لو حبيت تفتحه تاني:", tip: "نصيحة: أرسل رسالة واحدة لكل مرحلة وانتظر الرد. الأداة تنسخ النص فقط وأنت من يرسل.", sample: "المشروع", cl: "", sent: "سجّل إنك بعتّها", logged: "تم التسجيل", logH: "عروض تابعت فيها", logNone: "مفيش حاجة متسجلة. انسخ رسالة وسجّل إنك بعتّها، وهتلاقي العرض هنا.", logNote: "محفوظ على الجهاز ده فقط. بلا حساب، ومفيش أي إرسال.", due: "جاهز للرسالة الجاية", del: "حذف",
-    stH: "كل عرض واقف فين", qH: "مستنيينك", qRep: "ردّوا ومستنيين ردّك", qDue: "عدّى معاد المتابعة", openQ: "افتح العرض", stWait: "من غير رد", stRep: "ردّ", stWon: "اتفقنا", stLost: "رفض", stHint: "دوسة واحدة على الصف بتسجل واقف فين، ودوسة تانية على نفس الاختيار بترجّعه.", stCount: function (r, w, l) { return r + " ردّ · " + w + " اتفقنا · " + l + " رفض"; }
+    stH: "كل عرض واقف فين", qH: "مستنيينك", qRep: "ردّوا ومستنيين ردّك", qDue: "عدّى معاد المتابعة", openQ: "افتح العرض", stWait: "من غير رد", stRep: "ردّ", stWon: "اتفقنا", stLost: "رفض", stHint: "دوسة واحدة على الصف بتسجل واقف فين، ودوسة تانية على نفس الاختيار بترجّعه.", stOut: function (w, l) { return w + " اتفقنا · " + l + " رفض"; }
   };
   var S = { client: "", me: "", project: "", price: "", cur: "SAR", tone: 0, qd: "", qx: "", link: "" };
   /* The tool used to leave no trace of what was chased. Each message he sends can be logged here,
@@ -142,7 +142,8 @@
     /* the state is kept on the log row only: the quote's own figures are never touched here */
     var nRep = 0, nWon = 0, nLost = 0;
     LOG.forEach(function (r) { if (r.st === 1) nRep++; else if (r.st === 2) nWon++; else if (r.st === 3) nLost++; });
-    if (nRep || nWon || nLost) logBox.appendChild(el("p", "pc-pn", T.stCount(nRep, nWon, nLost)));
+    /* outcomes only: the queue above already says who is waiting, so this line never repeats it */
+    if (nWon || nLost) logBox.appendChild(el("p", "pc-pn", T.stOut(nWon, nLost)));
     LOG.slice(0, 40).forEach(function (r) {
       /* an amount is one left-to-right unit, or the currency jumps in front of the number in Arabic */
       var li = el("li"), money = f(r.price) ? (en ? f(r.price) + " " + r.cur : "\u2066" + f(r.price) + " " + r.cur + "\u2069") : "";
