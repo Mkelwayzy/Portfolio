@@ -338,22 +338,31 @@
     var ps = ST.projects.filter(function (p) { return p.cid === c.id; });
     var me = ""; try { me = localStorage.getItem("mk_me_v1") || ""; } catch (e) {}
     var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
-    var q = 0, r = 0, l = 0, rNoPrice = 0;
+    /* Totals are kept per currency: a client with a riyal job and a pound job owes two sums, and
+       adding them into one figure under the first project's currency invents money */
+    var qBy = {}, rBy = {}, lBy = {}, npBy = {};
+    function bump(o, k, v) { if (!v) return; o[k] = (o[k] || 0) + v; }
     var rows = ps.map(function (p) {
       /* A quote he never got a yes on is not money the client owes, so it carries no balance here.
          What came in is read the same way the board reads it, so a job he marked paid by hand is
          not shown to the client as unpaid. */
       var price = Number(p.price) || 0, got = price > 0 ? paidOf(p) : receivedFor(p);
       var left = price > 0 && accepted(p) ? Math.max(0, price - Math.min(price, got)) : null;
-      if (price > 0 && accepted(p)) { q += price; l += left || 0; } else if (!(price > 0)) { rNoPrice += got; }
-      r += price > 0 ? Math.min(price, got) : got;
       var cur = curOf(p);
+      if (price > 0 && accepted(p)) { bump(qBy, cur, price); bump(lBy, cur, left || 0); } else if (!(price > 0)) { bump(npBy, cur, got); }
+      bump(rBy, cur, price > 0 ? Math.min(price, got) : got);
       return "<tr><td>" + esc(p.title) + (price > 0 ? "" : "<br><small>" + esc(T.stmtNoPrice) + "</small>") + "</td><td>" + esc(T[STATUSLBL[p.status]] || "") + "</td>" +
         "<td class='n'>" + (price > 0 ? "\u2066" + esc(num(price) + " " + cur) + "\u2069" : "—") + "</td>" +
         "<td class='n'>" + (got > 0 ? "\u2066" + esc(num(got) + " " + cur) + "\u2069" : "—") + "</td>" +
         "<td class='n'>" + (left == null ? "—" : "\u2066" + esc(num(left) + " " + cur) + "\u2069") + "</td></tr>";
     }).join("");
     var cur0 = (ST.projects.filter(function (p) { return p.cid === c.id; })[0] || {}).cur || c.cur || "SAR";
+    function money(o) {
+      var keys = Object.keys(o).filter(function (k) { return o[k] > 0; });
+      if (!keys.length) return "\u2066" + esc(num(0) + " " + cur0) + "\u2069";
+      /* one currency per line: two amounts side by side in a totals cell push the table past a phone screen */
+      return keys.map(function (k) { return "\u2066" + esc(num(o[k]) + " " + k) + "\u2069"; }).join("<br>");
+    }
     /* The invoices he actually issued, in the order he issued them. A job he invoiced before the
        tool kept a record cannot be invented here, so the statement says so instead of going quiet. */
     var invs = invForClient(c), invTot = {}, invRows = "", missing = [];
@@ -377,10 +386,10 @@
       "<h1>" + esc(T.stmtT) + "</h1><p class='m'>" + esc(me || "") + (me ? " · " : "") + esc(T.stmtDate) + " " + esc(fd(ds)) + "</p>" +
       "<p><b>" + esc(c.co || c.n) + "</b>" + (c.co && c.n ? "<br>" + esc(c.n) : "") + (c.em ? "<br>" + esc(c.em) : "") + "</p>" +
       (ps.length ? "<table><thead><tr><th>" + esc(T.stmtH) + "</th><th>" + esc(T.status) + "</th><th class='n'>" + esc(T.stmtQ) + "</th><th class='n'>" + esc(T.stmtR) + "</th><th class='n'>" + esc(T.stmtL) + "</th></tr></thead><tbody>" + rows +
-        "<tr class='t'><td colspan='2'>" + esc(T.stmtTot) + "</td><td class='n'>\u2066" + esc(num(q) + " " + cur0) + "\u2069</td><td class='n'>\u2066" + esc(num(r) + " " + cur0) + "\u2069</td><td class='n'>\u2066" + esc(num(l) + " " + cur0) + "\u2069</td></tr></tbody></table>"
+        "<tr class='t'><td colspan='2'>" + esc(T.stmtTot) + "</td><td class='n'>" + money(qBy) + "</td><td class='n'>" + money(rBy) + "</td><td class='n'>" + money(lBy) + "</td></tr></tbody></table>"
         : "<p>" + esc(T.stmtNone) + "</p>") +
       invHtml +
-      "<p class='note'>" + esc(T.stmtNote) + (rNoPrice > 0 ? "<br>" + esc(num(rNoPrice) + " " + cur0) + " " + esc(T.stmtR) + " " + esc(T.stmtNoPrice) : "") + "</p></body></html>";
+      "<p class='note'>" + esc(T.stmtNote) + (Object.keys(npBy).length ? "<br>" + money(npBy) + " " + esc(T.stmtR) + " " + esc(T.stmtNoPrice) : "") + "</p></body></html>";
     var w = window.open("", "_blank");
     if (!w) return;
     w.document.write(html); w.document.close(); w.focus();
