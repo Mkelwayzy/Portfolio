@@ -270,7 +270,9 @@
     ST.projects.forEach(function (p) {
       if (p.status === "closed") return;   /* closed on purpose: no reminders, no nagging */
       var d = pd(p.due);
-      if (p.status !== "paid" && d) {
+      /* nothing is outstanding, so there is nothing to chase: a paid job with an old due date was
+         still asking him to send a "I am behind" reminder to a client who had already paid */
+      if (p.status !== "paid" && d && openOf(p) > 0) {
         var late = daysFrom(d, t);
         if (late > 0) add(p, 2, days(late) + " " + T.attnTail, "late", late);
       }
