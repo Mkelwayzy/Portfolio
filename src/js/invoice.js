@@ -22,7 +22,7 @@
     hoNote: "The client, the total and the currency carry over to the next tool, so you do not retype them. Nothing is uploaded.",
     priv: "Computed in your browser. Nothing is uploaded and no account is needed.",
     gotLbl: "Already received for this project", leftLbl: "Still owed before this invoice", overLbl: "This invoice is more than what is left on the job",
-    paidLine: "Already paid on this project", dueLine: "Balance due on this invoice",
+    paidLine: "Already paid, applied to this invoice", dueLine: "Balance due on this invoice",
     inclLbl: "The price already includes this tax", inclOn: "Read as tax-included: {net} before tax + {tax} tax ({rate}%) = {total}.", inclOff: "The tax is added on top of the figure.",
     docIncl: "Includes tax", docNet: "Before tax",
     saveInv: "Record this invoice", invSaved: "Recorded. It shows on the client statement.", invSame: "Recorded as {no} on {date}. The number stays the same.", invFail: "The browser refused to save it. Check private browsing.",
@@ -49,7 +49,7 @@
     hoNote: "بينقل اسم العميل والإجمالي والعملة للأداة اللي بعدها، فمش هتكتبهم تاني. مفيش رفع لأي بيانات.",
     priv: "الحساب في متصفحك فقط. لا رفع بيانات ولا حساب مطلوب.",
     gotLbl: "اتقبض من هذا المشروع", leftLbl: "الباقي قبل هذه الفاتورة", overLbl: "الفاتورة دي أكبر من الباقي على المشروع",
-    paidLine: "المدفوع مقدماً على المشروع", dueLine: "الباقي على هذه الفاتورة",
+    paidLine: "المدفوع ومحسوب على هذه الفاتورة", dueLine: "الباقي على هذه الفاتورة",
     inclLbl: "المبلغ شامل الضريبة دي", inclOn: "مقروء كسعر شامل الضريبة: {net} قبل الضريبة + {tax} ضريبة ({rate}%) = {total}.", inclOff: "الضريبة بتتضاف على المبلغ.",
     docIncl: "منها ضريبة", docNet: "قبل الضريبة",
     saveInv: "سجّل الفاتورة", invSaved: "اتسجلت. هتظهر في كشف حساب العميل.", invSame: "مسجلة برقم {no} بتاريخ {date}، والرقم بيفضل زي ما هو.",
@@ -102,13 +102,54 @@
     return { got: got, left: total > 0 ? Math.max(0, Math.round((total - got) * 100) / 100) : null };
   }
   function amt(x, cur) { return "\u2066" + f(x) + " " + cur + "\u2069"; }
+  /* The receipts that belong to the job this invoice is for, with the invoice number a receipt
+     was issued from when it carries one. */
+  function jobReceipts() {
+    var who = low(S.client), proj = low(S.project), cur = String(S.cur || "").toUpperCase(), list = [];
+    if (!S.pid && (!who || !proj)) return list;
+    savedReceipts().forEach(function (r) {
+      if (!r) return;
+      var same = S.pid ? r.pid === S.pid : (low(r.client) === who && low(r.project) === proj);
+      if (!same) return;
+      if (cur && r.cur && String(r.cur).toUpperCase() !== cur) return;
+      list.push({ a: n(r.amount), ref: String(r.ref || "").trim() });
+    });
+    return list;
+  }
+  function sameJob(r) {
+    if (S.pid) return r.pid === S.pid;
+    return low(r.client) === low(S.client) && low(r.project) === low(S.project);
+  }
   /* An invoice keeps the full value of the work and its tax split. What arrived before it is a
-     credit line, not a smaller invoice, so the balance is worked out here from the receipts. */
+     credit line, not a smaller invoice. A receipt is credited to ONE invoice: the one it was
+     issued from when it says so, otherwise the earliest unpaid invoice for the job. Crediting
+     every invoice with every receipt would tell the client the pair of them owes less than it
+     does, so an invoice with nothing left to credit shows no credit line at all. */
   function balance(t) {
-    var ri = receivedInfo();
-    if (!ri) return null;
-    var due = Math.round((t.total - ri.got) * 100) / 100;
-    return { got: ri.got, due: due > 0 ? due : 0 };
+    var rs = jobReceipts(), got = 0;
+    rs.forEach(function (r) { got += r.a; });
+    got = Math.round(got * 100) / 100;
+    if (!(got > 0)) return null;
+    var linked = {}, unlinked = 0;
+    rs.forEach(function (r) { if (r.ref) linked[r.ref] = (linked[r.ref] || 0) + r.a; else unlinked += r.a; });
+    var others = savedInvoices().filter(function (r) {
+      if (!r || r.id === S.draft) return false;
+      if (!sameJob(r)) return false;
+      var c = String(r.cur || "").toUpperCase(), mine = String(S.cur || "").toUpperCase();
+      return !c || !mine || c === mine;
+    }).sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    var used = 0;
+    others.forEach(function (o) {
+      var credit = linked[o.no] || 0; delete linked[o.no];
+      var room = Math.max(0, Number(o.total) || 0);
+      var rest = Math.min(Math.max(0, unlinked - used), Math.max(0, room - credit));
+      used += rest;
+    });
+    var myLinked = linked[String(S.no).trim()] || 0;
+    var mine = myLinked + Math.min(Math.max(0, unlinked - used), Math.max(0, t.total - myLinked));
+    mine = Math.round(Math.min(t.total, mine) * 100) / 100;
+    if (!(mine > 0)) return null;
+    return { got: mine, due: Math.round(Math.max(0, t.total - mine) * 100) / 100 };
   }
   function fd(s) { var p = String(s || "").split("-"); if (p.length !== 3) return ""; var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }); }
   function cur() { return (String(S.cur).trim() || "SAR").slice(0, 8); }
@@ -287,9 +328,8 @@
       var w = el("div", "rv-n" + (i === rows.length - 1 ? "" : " over"));
       w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
     });
-    var ri = receivedInfo();
-    if (ri) {
-      var bl = balance(t);
+    var bl = balance(t);
+    if (bl) {
       [[T.paidLine, amt(bl.got, c)], [T.dueLine, amt(bl.due, c)]].forEach(function (x) {
         var w = el("div", "rv-n"); w.appendChild(el("div", "pc-pn", x[0])); w.appendChild(el("div", "", x[1])); out.appendChild(w);
       });
