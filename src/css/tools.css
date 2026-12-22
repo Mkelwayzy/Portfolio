@@ -1481,3 +1481,12 @@ html[data-theme="dark"] .sz-num { background: rgba(255,255,255,.08); color: var(
   /* background dots keep their 30px size, the padding is invisible tap area */
   .co-bg button { min-width: 44px; min-height: 44px; padding: 7px; background-clip: content-box; }
 }
+
+/* samples pack: a row per piece of work, tapped to include it in the pack */
+.sp-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--tk-ink) 12%, transparent); cursor: pointer; }
+.sp-row input { flex: 0 0 auto; margin: 4px 0 0; width: 20px; height: 20px; }
+.sp-th { flex: 0 0 auto; width: 72px; height: 72px; object-fit: cover; border-radius: 8px; background: color-mix(in srgb, var(--tk-ink) 8%, transparent); }
+.sp-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.sp-tx b { font-size: 14px; line-height: 1.4; }
+.sp-tx .pc-pn { margin: 0; font-size: 12px; line-height: 1.5; }
+@media (max-width: 420px) { .sp-th { width: 60px; height: 60px; } }
