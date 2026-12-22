@@ -114,7 +114,12 @@
     var prev = null;
     LOG.forEach(function (r) { if (!prev && (String(r.c) + "|" + String(r.p)).toLowerCase() === key && r.stage === stage) prev = r; });
     var link = String(S.link || "").trim().slice(0, 900) || (prev && prev.u) || "";
-    LOG = LOG.filter(function (r) { return !((String(r.c) + "|" + String(r.p)).toLowerCase() === key && r.stage === stage); });
+    /* a quote that was won or lost is history, not a draft: sending a new quote for the same client
+       and project must not erase the one they said no to, or he loses what he offered and when */
+    LOG = LOG.filter(function (r) {
+      if ((String(r.c) + "|" + String(r.p)).toLowerCase() !== key || r.stage !== stage) return true;
+      return r.st === 2 || r.st === 3;
+    });
     LOG.unshift({ id: "f" + Date.now(), c: S.client.trim(), p: S.project.trim(), price: S.price, cur: S.cur, qd: S.qd, qx: S.qx, stage: stage, at: Date.now(), u: link });
     saveLog(); renderLog();
   }
