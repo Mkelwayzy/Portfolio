@@ -16,7 +16,7 @@
     acc: "Acceptance", accSub: "Sign below and send this quote back to confirm it.", sig: "Signature", dt: "Date", pdf: "Download PDF", pdfNote: "An A4 page drawn at 300 DPI, with the Beige Studio credit in the footer. The text is drawn as an image, so it is not selectable inside the PDF.", pdfFail: "The PDF could not be built. Try again.", pdfSub: "Quote",
     vH: "Same quote, another client or currency", vCur: "New client's currency", vRate: function (b, t) { return t ? "Rate: 1 " + b + " = how many " + t + "?" : "Rate: 1 " + b + " = how many?"; },
     vGo: "Make the variant", vBase: "Write the quote's own currency in the field above first.", vRateBad: "Enter the rate as a number above zero.", vCurBad: "Write the new client's currency, like AED.",
-    vDone: function (f, t, r, b, a) { return "Done: the prices are now in " + t + " at 1 " + f + " = " + r + " " + t + ", so the total moved from " + b + " to " + a + ". The client name and email are cleared for the new one. The link you made before still shows the old quote."; },
+    vDone: function (f, t, r, b, a) { return "Done: the prices are now in " + t + " at 1 " + f + " = " + r + " " + t + ", so the total moved from " + b + " to " + a + ". The client name and email are cleared for the new one. The link you made before still shows the old quote. Write the new client's name, then press \u00AB" + T.make + "\u00BB again for the variant's own link."; },
     cvLine: function (cv) { return "Converted from " + cv.b + " at 1 " + cv.b + " = " + cv.r + " " + cv.t + ", rate entered on " + fd(cv.at) + "."; }
   } : {
     from: "اسمك أو اسم الاستوديو", email: "بريدك الإلكتروني (لرد العميل)", client: "اسم العميل", cem: "بريد العميل (اختياري، لزر الإرسال)", cur: "العملة", note: "ملاحظة أو شروط (اختياري)",
@@ -33,7 +33,7 @@
     acc: "الموافقة", accSub: "وقّع أدناه وأرجع هذا العرض للتأكيد.", sig: "التوقيع", dt: "التاريخ", pdf: "حمّل PDF", pdfNote: "صفحة A4 مرسومة بدقة 300 نقطة لكل بوصة، وعلامة بيج استوديو في التذييل. النص مرسوم كصورة، فلا يمكن تحديده داخل الملف.", pdfFail: "تعذّر إنشاء ملف PDF. جرّب مرة أخرى.", pdfSub: "عرض سعر",
     vH: "نفس العرض لعميل تاني أو بعملة تانية", vCur: "عملة العميل الجديد", vRate: function (b, t) { return t ? "سعر الصرف: 1 " + b + " بيساوي كام " + t + "؟" : "سعر الصرف: 1 " + b + " بيساوي كام؟"; },
     vGo: "اعمل النسخة", vBase: "اكتب عملة العرض نفسه في الخانة اللي فوق الأول.", vRateBad: "اكتب سعر الصرف رقم أكبر من صفر.", vCurBad: "اكتب عملة العميل الجديد، مثلاً AED.",
-    vDone: function (f, t, r, b, a) { return "تم: الأسعار بقت بـ " + t + " بسعر " + ltr("1 " + f + " = " + r + " " + t) + "، فالإجمالي اتحرك من " + b + " لـ " + a + ". اسم العميل وبريده اتفضّوا عشان تكتب بيانات العميل الجديد. الرابط اللي عملته قبل كده لسه بيعرض العرض القديم."; },
+    vDone: function (f, t, r, b, a) { return "تم: الأسعار بقت بـ " + t + " بسعر " + ltr("1 " + f + " = " + r + " " + t) + "، فالإجمالي اتحرك من " + b + " لـ " + a + ". اسم العميل وبريده اتفضّوا عشان تكتب بيانات العميل الجديد. الرابط اللي عملته قبل كده لسه بيعرض العرض القديم. اكتب اسم العميل الجديد، وبعدين اضغط «رابط عرض السعر» تاني عشان تطلع رابط النسخة نفسها."; },
     cvLine: function (cv) { return "محوّل من " + cv.b + " بسعر " + ltr("1 " + cv.b + " = " + cv.r + " " + cv.t) + " (سعر الصرف اللي اتكتب في " + fd(cv.at) + ")."; }
   };
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
