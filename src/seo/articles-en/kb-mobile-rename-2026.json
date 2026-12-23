@@ -1,0 +1,65 @@
+{
+ "title": "KB Kookmin drops 'Liiv' and renames its mobile service KB Mobile",
+ "desc": "The Korean bank will rename its MVNO service from KB Liiv M to KB Mobile in January, after seven years, as part of unifying its brands under KB.",
+ "kw": "KB Mobile rename, KB Liiv M, Korean bank branding, brand consolidation, MVNO brand",
+ "imgAlt": "Cover: an app icon with a short name",
+ "cat": "Brand identity",
+ "accent": "#c9a227",
+ "lead": "A sub-brand that looked like a good idea in 2016 becomes a burden in 2026. A large Korean bank decided to end the Liiv experiment and name its mobile service after itself.",
+ "sections": [
+  {
+   "h": "What will happen",
+   "p": [
+    "Korean press reported that KB Kookmin Bank will change the name of its mobile virtual network service from KB Liiv M to KB Mobile from January.",
+    "The service launched in October 2019, about seven years and three months ago, and reached roughly 420,000 customers by the end of the third quarter this year.",
+    "Liiv was a digital banking brand launched in 2016, and its services were folded into the main app over time: the lifestyle finance platform closed in 2022, the property platform became KB Real Estate, and the asset service was absorbed into KB Pay."
+   ]
+  },
+  {
+   "h": "Why a successful sub-brand disappears",
+   "p": [
+    "A sub-brand helps when the parent is unknown or when a company fears its conservative image will transfer to something new. Liiv did that: it gave the bank a digital face when that was hard.",
+    "But once the main app becomes the platform the bank wants customers to live in, sub-brands become islands. The bank wants one KB, in line with the strategy set out by chairman Lee Jae-keun.",
+    "This is a structural decision rather than a design one: every sub-brand keeps a customer outside the parent app, and every consolidation brings them back in. The bank chose consolidation."
+   ]
+  },
+  {
+   "h": "Analysis: the cost of deleting a brand",
+   "p": [
+    "Deleting a seven-year-old brand loses visual recognition but buys clarity, a reasonable trade when the parent is stronger than the child.",
+    "The test is what happens to customers: will they understand the service has not changed, or will they think they have been sold to another company? That is why these changes need explaining on the bill and in the app, not only in a press release.",
+    "There is a sector note: Korean banks now compete on SIM services as a way to win customers, and a unified name helps in that competition because a customer looks for a name they know when comparing price. The sub-brand worked against that at the comparison stage."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is KB's mobile service called now?",
+   "KB Mobile, replacing KB Liiv M, from January 2027."
+  ],
+  [
+   "When did the service launch?",
+   "In October 2019, about seven years and three months ago."
+  ],
+  [
+   "How many customers does it have?",
+   "Roughly 420,000 by the end of the third quarter of 2026, according to the report."
+  ],
+  [
+   "Why the rename?",
+   "As part of unifying brands under KB, in line with the one-KB platform strategy."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "뉴스웨이 - 국민銀 알뜰폰 'KB모바일'로 새출발...7년만에 '리브' 뗀다",
+   "u": "https://www.newsway.co.kr/news/view?ud=2026122210042209328"
+  },
+  {
+   "t": "파이낸셜뉴스 - 금융·생활서비스로 차별화…은행권 알뜰폰 경쟁 '2라운드'",
+   "u": "https://www.fnnews.com/news/202612221822094121"
+  }
+ ],
+ "slug": "kb-mobile-rename-2026",
+ "words": 356
+}

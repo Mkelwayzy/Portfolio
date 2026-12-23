@@ -1,0 +1,71 @@
+{
+ "title": "How to build a brand for a heritage site: a guide before you draw the artefact",
+ "desc": "A guide to designing a mark for an archaeological site, museum or heritage city: how to choose the elements, why heritage marks fail in application, and how to test them on a souvenir and a sign.",
+ "kw": "heritage site branding, museum identity, city logo design, heritage tourism brand, place branding",
+ "imgAlt": "Cover: an artefact inside a square frame",
+ "cat": "Brand identity",
+ "accent": "#8f7f4f",
+ "lead": "Heritage sites produce many marks and few that work. The reason is not weak design but that these marks are requested for two audiences that never meet: an official body that needs documentation and a visitor who wants a souvenir.",
+ "sections": [
+  {
+   "h": "Choose one element from the site, not a list",
+   "p": [
+    "The first error is turning the site into a list: a mountain, a river, a building, a bird, a sun, a sword, a date. The result looks like a passport rather than a place.",
+    "The alternative is to choose one recognisable element from the site and build the system around it. An element that works is one a child can draw from memory after the visit.",
+    "If the site has several parts, two elements from two different parts can be joined, as in the Bangudae petroglyph mark that combined the whale and the circles. More than two begins to weaken the mark."
+   ]
+  },
+  {
+   "h": "Design for the souvenir before the sign",
+   "p": [
+    "A heritage mark is tested first where it is printed smallest: a souvenir, a magnet, a card, a mug. If it fails there it will not be bought, and a mark that is not bought is not funded.",
+    "The working rule: design the mark so it works in one colour on one background, because most souvenirs cannot carry more. A mark needing four colours fails in half its applications.",
+    "Text is a problem too: heritage sites receive visitors in several languages, and a mark containing text in one language needs a text-free version, which should be designed from the start rather than added later."
+   ]
+  },
+  {
+   "h": "Analysis: who owns the decision",
+   "p": [
+    "Heritage marks are decided by committees, and committees add rather than remove. The process therefore needs one person with the right to delete, and a clear definition of what the mark is not for.",
+    "It also helps to decide who may use it: one site, or many organisations? A mark licensed to regional producers needs a strict guide, because every bad use lowers its value for everyone."
+   ]
+  },
+  {
+   "h": "What is measured after a year",
+   "p": [
+    "The first measure is recognition: does a visitor know this mark belongs to the site, or assume it belongs to a government body? The second is application: how many places use it, and how well.",
+    "The third is commercial effect: are souvenirs being bought, and has the price of what the shop sells risen? A heritage site is not measured by its mark but by what the mark does in the shop and at the ticket desk."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the first decision in a heritage mark?",
+   "Choosing one recognisable element from the site that can be drawn from memory, not a list of elements."
+  ],
+  [
+   "How do I test the mark?",
+   "On a small souvenir in one colour before the signage, because that is where it is printed smallest and bought or not."
+  ],
+  [
+   "What is the text problem?",
+   "Sites receive visitors in several languages, so a text-free version is needed from the start."
+  ],
+  [
+   "How do I get through committees?",
+   "With one person who has the right to delete, and a clear definition of what the mark is not for."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "연합뉴스 - 울산시, '반구천의 암각화' 브랜드 디자인 개발 마무리",
+   "u": "https://www.yna.co.kr/view/AKR20261222043300057"
+  },
+  {
+   "t": "FBC News - Nadi City logo unveiled",
+   "u": "https://www.fbcnews.com.fj/news/nadi-city-logo-unveiled/"
+  }
+ ],
+ "slug": "heritage-site-branding-guide-2026",
+ "words": 417
+}
