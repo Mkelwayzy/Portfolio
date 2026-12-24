@@ -1,0 +1,71 @@
+{
+ "title": "Why the logo took a back seat to the identity system: a practical guide",
+ "desc": "A guide to building an identity that works as a system rather than a logo: what to design first, how to measure it in interfaces, and why a mark alone no longer carries a brand.",
+ "kw": "identity system, logo design, design system, brand identity, digital branding",
+ "imgAlt": "Cover: a grid of components instead of one logo",
+ "cat": "Brand identity",
+ "accent": "#5f7f7f",
+ "lead": "A decade of advertising made the logo look like the most important thing a brand owns. In practice a brand is now seen in a hundred places where the logo does not work: an interface, a notification, an email, a thumbnail.",
+ "sections": [
+  {
+   "h": "What a system means",
+   "p": [
+    "A visual system is the set of decisions that lets anyone produce correct material without a designer: how a headline is set, how a photograph is cropped, which colour is allowed, what the spacing is, and how components combine.",
+    "The logo is a small part of that system. A brand with a good logo and no system looks different in every channel, and a customer reads that as unprofessional rather than varied.",
+    "Modern tools force the point: interfaces, apps and automated messages cannot rely on a logo file. They need organised components that can be generated and repeated."
+   ]
+  },
+  {
+   "h": "What to design first",
+   "p": [
+    "Start with the components that repeat most: heading, body text, button, card, icon. These decide how a brand looks in daily use, not the logo.",
+    "Then test the system without a designer: give someone on the team a template and an idea and ask for a page. If they need to ask you something, the system is incomplete.",
+    "The logo comes after that, because it has to work inside the system rather than above it. A logo that needs its own space in every layout makes the system harder, not easier."
+   ]
+  },
+  {
+   "h": "Analysis: how a system is measured",
+   "p": [
+    "The first measure is consistency: do materials produced in different departments look like one brand? The second is speed: how long does new material take, and does it need a designer?",
+    "The third is errors: every mistake that repeats points to a missing rule. A good system is measured by the errors it prevents, not by the number of pages in its guide."
+   ]
+  },
+  {
+   "h": "What this does to a brand",
+   "p": [
+    "A brand that works as a system is recognised from any part of it, not only from its logo. That matters in crowded markets, where a customer sees a small piece of a brand at a time.",
+    "The last benefit is economic: a system lowers production cost and removes dependence on one person, which is what lets an identity outlive the design team that made it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the difference between a logo and a system?",
+   "A logo is one mark; a system is a set of rules that lets anyone produce correct material without a designer."
+  ],
+  [
+   "What is designed first?",
+   "The repeating components: heading, text, button, card, icon, and then the logo inside the system."
+  ],
+  [
+   "How do I test the system?",
+   "Give someone on the team a template and an idea and ask for a page; if they need your help, it is incomplete."
+  ],
+  [
+   "How is success measured?",
+   "By consistency, production speed and the absence of repeated errors, not by the number of pages in the guide."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Creative Bloq - 2026 was the year the logo took a back seat in brand design",
+   "u": "https://www.creativebloq.com/news/2026-was-the-year-the-logo-took-a-back-seat-in-brand-design"
+  },
+  {
+   "t": "Quickbutik - Quickbutik Rebrand Story",
+   "u": "https://quickbutik.com/en/quickbutik-rebrand-story"
+  }
+ ],
+ "slug": "identity-system-over-logo-guide-2026",
+ "words": 379
+}
