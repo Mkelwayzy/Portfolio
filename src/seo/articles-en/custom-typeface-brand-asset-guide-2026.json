@@ -1,0 +1,73 @@
+{
+ "title": "When a custom typeface is worth its cost: a practical guide for brands",
+ "desc": "A custom typeface is the asset that makes long text read as a brand. What it costs, when it is necessary, and how to judge whether it worked.",
+ "kw": "custom typeface, typography, brand identity, Arabic typeface, type design cost",
+ "imgAlt": "Cover: letterform specimens in two weights",
+ "cat": "Typography",
+ "accent": "#6a4a8a",
+ "lead": "Most brands buy a typeface for the price of a lunch and spend many times that on a logo seen for seconds. The typeface is what a customer sees on every page, every app screen and every invoice.",
+ "sections": [
+  {
+   "h": "What you are actually buying",
+   "p": [
+    "When you commission a custom typeface you are not buying letter shapes but decisions: how the numeral four looks, how an Arabic letter joins mid-word, how much space sits between lines.",
+    "A custom typeface pays off when a brand is text-heavy: website, app, reports, dashboards. A brand that appears on one sign does not need a typeface, it needs a logo and a palette.",
+    "The first practical measure is how many words a customer reads in a year. If the number runs into the thousands, the cost spreads across every reading. If it runs into the hundreds, a licensed typeface is enough."
+   ]
+  },
+  {
+   "h": "What typefaces cost",
+   "p": [
+    "A full Arabic and Latin family takes months, because Arabic imposes different problems: letters change shape by position, elongation has to work, diacritics have to sit correctly. All of it has to work without errors.",
+    "The cost does not end at delivery. A typeface needs maintenance, since operating system and browser updates can change how it renders, and every added weight or symbol is extra work.",
+    "That is why large companies partner with an established type designer, as GS E&C did with Sandoll on XI Sans Gyeol over about a year, rather than buying an existing typeface and modifying it."
+   ]
+  },
+  {
+   "h": "How to judge success",
+   "p": [
+    "The first measure is use: does the team apply the typeface everywhere, or does it fall back to the default the first time it is under deadline pressure? A typeface nobody uses is a wasted budget.",
+    "The second is reading. Do readers complain that the text is hard? A beautiful typeface that cannot be read fails, especially at small sizes on a phone.",
+    "The third is licensing: does the brand own the typeface outright or hold a limited licence? That question belongs in the contract, not after it."
+   ]
+  },
+  {
+   "h": "Analysis: when a typeface is overkill",
+   "p": [
+    "A custom typeface is overkill when the problem is the writing rather than the letters. Long unstructured text is not saved by a typeface, and a weak identity does not become a brand because its letters are beautiful.",
+    "Sometimes the cheaper answer is an open licence typeface carefully adjusted in spacing and weights. That is real design work, though it grants no legal distinctiveness.",
+    "The rule that holds in most cases: start with a licensed typeface, write with it for a year, then decide whether it needs customising. The decision after use is more accurate than the one before it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Does every project need a custom typeface?",
+   "No. Text-heavy brands benefit far more than brands that appear on a single sign."
+  ],
+  [
+   "How long does it take?",
+   "Months to a year for a full Arabic and Latin family in several weights, depending on scope."
+  ],
+  [
+   "How is success measured?",
+   "By actual use, readability on phones, and clarity of the licence."
+  ],
+  [
+   "What is the cheaper alternative?",
+   "An open licence typeface adjusted carefully in spacing and weights, accepting less distinctiveness."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Newsis - GS E&C develops XI Sans Gyeol with Sandoll over a year",
+   "u": "https://www.newsis.com/view/NISX20261224_0003922859"
+  },
+  {
+   "t": "Newspim - GS E&C XI dedicated typeface, five weights and 3,848 characters",
+   "u": "https://www.newspim.com/news/view/20261224000536"
+  }
+ ],
+ "slug": "custom-typeface-brand-asset-guide-2026",
+ "words": 446
+}

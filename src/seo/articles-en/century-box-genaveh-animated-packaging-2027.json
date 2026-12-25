@@ -1,0 +1,65 @@
+{
+ "title": "A chocolate box with no battery: a heart that beats when the box slides",
+ "desc": "A Belgian carton maker built a Valentine's box where a pink heart appears to beat as it slides out of its sleeve, with no electronics and no battery, only precise die-cutting.",
+ "kw": "animated packaging, chocolate box, Valentine's Day packaging, die-cutting, structural packaging",
+ "imgAlt": "Cover: a box sliding out of its sleeve",
+ "cat": "Packaging",
+ "accent": "#b03a5b",
+ "lead": "Movement in packaging usually needs a battery, a light and a cost. A small chocolate box showed that a simple slide is enough to make a heart beat.",
+ "sections": [
+  {
+   "h": "What was made",
+   "p": [
+    "Century Box Mainetti, a Belgian carton converter, developed a box for the Luxembourg chocolatier Chocolaterie Artisanale Genaveh for the Valentine's Day 2027 season, working with the agency Agence DD.",
+    "The idea is that sliding the box out of its sleeve makes a pink heart appear to beat, with the motion produced entirely by precise die-cutting of cardboard, without electronics or batteries.",
+    "The pack relies on interlocking cut layers: two boards with calculated openings hide and reveal parts of the heart as the box moves, so the sense of a pulse comes from sequence rather than a motor."
+   ]
+  },
+  {
+   "h": "Why this matters in packaging",
+   "p": [
+    "Animated packaging without electronics solves three problems at once: cost, recyclability and production. The box stays cardboard at the end of its life and needs no special sorting.",
+    "It is also a differentiator in a crowded category. Valentine's chocolate is bought in minutes, and a box that does something when opened gets photographed and shared, which is the only free advertising a small shop has.",
+    "Precision is the whole work. A small error in the cut makes the motion stall or look random, which is why early prototypes are tested by hand before production."
+   ]
+  },
+  {
+   "h": "Analysis: the limits of a visual trick",
+   "p": [
+    "A visual trick works once. Someone buying the second box already knows what will happen, so the pack becomes pretty rather than surprising. That is acceptable in a season bought once a year.",
+    "The risk is the effect overriding function. A box that makes the chocolate harder to reach or protects it less annoys the person who bought it, and packaging is protection first and surprise second.",
+    "The commercial question is cost per box against the advertising it replaces. If the difference is small the motion wins; if it needs a separate production line it may not be worth it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the idea?",
+   "A box that appears to show a beating pink heart as it slides out of its sleeve, with no electronics or batteries."
+  ],
+  [
+   "Who made it?",
+   "Century Box Mainetti in Belgium with the agency Agence DD, for the Genaveh chocolatier in Luxembourg."
+  ],
+  [
+   "For which occasion?",
+   "Valentine's Day 2027, according to trade coverage in December 2026."
+  ],
+  [
+   "How does the motion work?",
+   "Through die-cutting that makes two cardboard layers hide and reveal parts of the heart in sequence."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Paper.AI - Century Box engineers battery-free animated chocolate packaging",
+   "u": "https://thepaper.ai/en/news/market-news/century-box-animated-cardboard-packaging-genaveh"
+  },
+  {
+   "t": "Packaging Connections - Valentine's Day 2027 chocolate box heart beat",
+   "u": "https://www.packagingconnections.com/news/valentines-day-2027-mainetti-belgium-makes-chocolate-boxs-heart-beat-down-fraction-millimetre"
+  }
+ ],
+ "slug": "century-box-genaveh-animated-packaging-2027",
+ "words": 334
+}
