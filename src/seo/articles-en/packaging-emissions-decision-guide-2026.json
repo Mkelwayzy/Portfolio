@@ -1,0 +1,73 @@
+{
+ "title": "Packaging as an emissions decision: what to measure before designing",
+ "desc": "From dropping plastic wrap to lightening glass, a practical guide to what gets measured before a packaging decision, and where the real cost sits.",
+ "kw": "sustainable packaging, emissions, pack weight, recyclability, packaging design",
+ "imgAlt": "Cover: a cardboard pack against a plastic wrap",
+ "cat": "Packaging",
+ "accent": "#4a6b4f",
+ "lead": "Most packaging decisions are justified by how the pack looks on a shelf. The decision that lasts for years is about weight and material, because it sets both cost and impact.",
+ "sections": [
+  {
+   "h": "What actually gets measured",
+   "p": [
+    "Four numbers govern packaging impact: material weight, recycled content, the distance it travels, and whether components can be separated at disposal.",
+    "Weight is usually the largest factor, because every extra gram repeats across every unit and every truck. Lightening glass or removing a plastic wrap moves the number directly.",
+    "Separability matters more than recycled content. A pack of mixed materials is rejected at sorting even when its materials are valid, so it ends up incinerated or landfilled."
+   ]
+  },
+  {
+   "h": "Recent examples",
+   "p": [
+    "Luxembourg's Bofferding replaced plastic shrink wrap on its six-packs with cardboard and said the change avoids about 2.5 tonnes of plastic a year, small globally and verifiable locally.",
+    "Scotland's Bruichladdich announced a new bottle design aimed at cutting packaging emissions by as much as 65 percent, according to a trade report, following the same route of less weight and less material.",
+    "In both cases the product did not change, only the pack, which is the kind of decision a brand can take without rewriting its whole identity."
+   ]
+  },
+  {
+   "h": "Where the real cost sits",
+   "p": [
+    "A lighter pack can cost more to manufacture because its structure needs reinforcement, and cost less to ship. The correct calculation adds both rather than reading the pack price alone.",
+    "The second cost is perception. A lighter pack can feel cheaper in the hand, and that loss shows up in sales rather than in a cost sheet.",
+    "The answer is to compensate in design: shape, print and a tactile detail that carry a sense of value without extra grams."
+   ]
+  },
+  {
+   "h": "Analysis: when the change is not worth it",
+   "p": [
+    "A change is not worth it when it raises cost and lowers perceived quality at once, or when it needs a separate production line for a small volume of sales.",
+    "It is also not worth it when the real impact sits elsewhere. In some categories transport and storage outweigh the pack, and improving those does more than redesigning it.",
+    "The practical rule is to start from the largest number in the calculation rather than the most photogenic element. Pictures sell, but the number is what lasts."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the most important number in packaging impact?",
+   "Usually weight, because it repeats across every unit and every shipment."
+  ],
+  [
+   "Why does separability matter?",
+   "Because a pack of mixed materials is rejected at sorting even when its materials are recyclable."
+  ],
+  [
+   "What are recent examples?",
+   "Bofferding replaced plastic wrap with cardboard, and Bruichladdich announced a lighter bottle."
+  ],
+  [
+   "When is a change not worth it?",
+   "When it raises cost and lowers perceived quality, or when the larger impact is in transport rather than the pack."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Chronicle.lu - Bofferding moves to recyclable packaging",
+   "u": "https://www.chronicle.lu/category/shopping-1/65354-bofferding-launches-new-brand-identity-move-to-recyclable-packaging"
+  },
+  {
+   "t": "CasKompare - Bruichladdich new design to reduce emissions",
+   "u": "https://uk.caskcompare.com/whisky-news/distilleries/bruichladdich/bruichladdich-launches-new-design-in-an-effort-to-reduce-emissions-64affa38efd5f8082ab90c4e"
+  }
+ ],
+ "slug": "packaging-emissions-decision-guide-2026",
+ "words": 379
+}

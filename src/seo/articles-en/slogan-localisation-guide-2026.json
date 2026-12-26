@@ -1,0 +1,73 @@
+{
+ "title": "When to translate a slogan and when to rewrite it",
+ "desc": "A guide to slogans that cross markets: why literal translation fails, and how a local line keeps the idea rather than the words, with Vodafone's Turkish version as a case.",
+ "kw": "brand slogan, slogan localisation, transcreation, global positioning, verbal identity",
+ "imgAlt": "Cover: two sentences in two languages",
+ "cat": "Brand strategy",
+ "accent": "#c0392b",
+ "lead": "A global slogan is not a sentence to translate but an idea to rewrite. A company that translates its words gets a sentence that is linguistically correct and commercially wrong.",
+ "sections": [
+  {
+   "h": "What literal translation does",
+   "p": [
+    "A slogan rests on rhythm, sound and implication, and none of the three travels with words. A literal translation keeps the logical meaning and loses the rhythm that makes a line memorable.",
+    "Worse, some slogans depend on an expression that does not exist in the other language, and end up as a long sentence needing explanation, which is not a slogan.",
+    "Vodafone announced the global line everyone.connected and used a local phrasing in Turkey, dünya.seninle, meaning the world with you, which is the same idea in a natural Turkish sentence rather than a translation of it."
+   ]
+  },
+  {
+   "h": "Rules for writing locally",
+   "p": [
+    "First, write the idea in one sentence without metaphors, then ask a local writer to say the same thing in the best phrasing their language allows.",
+    "Second, keep the length. A local line much longer than the original fails in applications, especially in short advertising and images.",
+    "Third, keep the voice. The local sentence must carry the brand's tone, whether dry, formal or warm, because tone is what makes a line sound like it came from the same company."
+   ]
+  },
+  {
+   "h": "What to test before launch",
+   "p": [
+    "The recall test: say the line once, then ask the listener to repeat it. If they cannot, it is too long or has no rhythm.",
+    "The reverse meaning test: ask someone who does not know the brand what they understood. A line read as a promise the company cannot keep is a bigger problem than a dull one.",
+    "The application test: put the line on a sign, in a five-second advertisement and in an email signature. A line that works in all three survives, and one that works in only one needs revision."
+   ]
+  },
+  {
+   "h": "Analysis: the cost of local lines",
+   "p": [
+    "Writing a local version costs more than translating and needs one owner approving versions, or each market ends up with its own slogan and the brand splits.",
+    "In return, a local line works inside the culture it was written in, raises recall and reduces the explaining an advertisement has to do, gains measured over years.",
+    "The biggest risk is many versions with no rule: five markets, five slogans, and nobody sure what the brand actually says. One rule with local versions beats complete freedom."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Why does literal translation fail?",
+   "Because it keeps the meaning and loses the rhythm and local expression that make a line memorable."
+  ],
+  [
+   "How is a local line written?",
+   "Write the idea without metaphors first, then phrase it locally while keeping length and tone."
+  ],
+  [
+   "How is it tested?",
+   "Recall after one hearing, reverse understanding, and application on a sign and a short advertisement."
+  ],
+  [
+   "What is the biggest risk?",
+   "Many versions with no rule, which leaves the brand saying different things in different markets."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Vodafone Türkiye - Vodafone yeni marka stratejisiyle 'Dünya Seninle' diyor",
+   "u": "https://medyamerkezi.vodafone.com.tr/basin-bultenleri/vodafone-yeni-marka-stratejisiyle-dunya-seninle-diyor"
+  },
+  {
+   "t": "İHA - Vodafone renews global positioning, slogan and visual identity",
+   "u": "https://www.iha.com.tr/istanbul-haberleri/vodafone-global-marka-konumlandirmasini-sloganini-ve-gorsel-kimligini-yeniliyor-1000018596"
+  }
+ ],
+ "slug": "slogan-localisation-guide-2026",
+ "words": 401
+}
