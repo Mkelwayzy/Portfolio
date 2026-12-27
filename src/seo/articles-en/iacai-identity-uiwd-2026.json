@@ -1,0 +1,65 @@
+{
+ "title": "An architecture archive's identity built on an old technical sheet",
+ "desc": "Sao Paulo studio U.I.WD. built the identity of the Arthur Casas institute from a paper technical sheet, turning a working document into a visual language.",
+ "kw": "IACAI identity, U.I.WD., archive branding, Brazil, technical sheet, institutional identity",
+ "imgAlt": "Cover: a technical sheet with a grid",
+ "cat": "Brand identity",
+ "accent": "#4a6b4f",
+ "lead": "An archive that wants to look serious does not need a grand logo. It needs a system that says what it holds is organised, and a Brazilian studio chose to say that with a technical sheet.",
+ "sections": [
+  {
+   "h": "What was designed",
+   "p": [
+    "Sao Paulo studio U.I.WD. built the visual identity for IACAI, the Instituto Arthur Casas de Arquitetura e Inovação, an open research archive for Brazilian architecture founded by the architect Arthur Casas.",
+    "The central design choice is that the identity is built on the paper technical sheet: the table, the fields and the rules, the tools an architect uses daily.",
+    "The institute's site holds a database of construction solutions for architects, engineers and students, so the identity was built on the form of the document its users know rather than on the form of the institution."
+   ]
+  },
+  {
+   "h": "Why a technical sheet",
+   "p": [
+    "A technical document carries a strict structure of boxes, numbering and fixed spacing, and that structure converts into a visual system without inventing new symbols.",
+    "The choice serves the archive's function. Its audience needs to trust that information is documented and classified, and an identity that resembles the file itself says so before any text is read.",
+    "It is also cheap to apply. Any new page can be built from the same table without a designer each time, which is a condition for an identity to survive in a small research team."
+   ]
+  },
+  {
+   "h": "Analysis: what the choice loses",
+   "p": [
+    "An identity built on a document tends toward coldness: low on emotion, right for an academic institution and wrong for a fundraising campaign, and an archive needs both.",
+    "The second risk is sameness. A technical sheet is a generic form in construction, and an identity that adds no distinctive element may read as a document from any office rather than a particular institute.",
+    "The test is recognition. Does a user know this is from the institute before reading the logo? If yes, the system worked, and if every page still needs the logo, the structure alone is not enough."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the institute?",
+   "IACAI, the Arthur Casas institute for architecture and innovation, an open research archive for Brazilian architecture."
+  ],
+  [
+   "Who designed the identity?",
+   "The Sao Paulo studio U.I.WD."
+  ],
+  [
+   "What is it based on?",
+   "The paper technical sheet: tables, fields and rules."
+  ],
+  [
+   "Why?",
+   "Because it is the structure the archive's users know, and it serves the idea of documentation and classification."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity - Why U.I.WD. based an archive's identity on an analogue technical sheet",
+   "u": "https://the-brandidentity.com/project/why-uiwd-based-an-archives-identity-on-an-analogue-technical-sheet"
+  },
+  {
+   "t": "Abduzeedo - Graphic Design: U.I.WD. Adapts the Analogue Technical Sheet",
+   "u": "https://cms.abduzeedo.com/index.php/node/90721"
+  }
+ ],
+ "slug": "iacai-identity-uiwd-2026",
+ "words": 334
+}

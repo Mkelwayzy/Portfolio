@@ -1,0 +1,73 @@
+{
+ "title": "How to run a public logo competition without losing money",
+ "desc": "A practical guide for institutions choosing a logo by competition: a written brief, judging criteria, transferred rights and a budget for what comes after the mark.",
+ "kw": "logo competition, institutional identity, design brief, rights transfer, design judging",
+ "imgAlt": "Cover: design entries on a judging table",
+ "cat": "Brand strategy",
+ "accent": "#8a6a2f",
+ "lead": "A public logo competition looks like the cheapest way to buy a design. It is, until the second invoice arrives: a mark with no system, rights that were never transferred, and a jury that chose by taste.",
+ "sections": [
+  {
+   "h": "The brief before the announcement",
+   "p": [
+    "A competition that opens with an announcement and no clear brief produces hundreds of unusable entries, because every designer assumes a different audience and use.",
+    "A good brief states the audience, the applications, the sizes, the colour if it is fixed, and what is explicitly unacceptable. That does not limit creativity, it aims it.",
+    "Add written judging criteria: how much weight goes to the idea, to applicability and to originality. A jury that does not know its criteria picks the prettiest rather than the most suitable."
+   ]
+  },
+  {
+   "h": "Rights and ownership",
+   "p": [
+    "The most repeated error is announcing a competition with no explicit clause transferring rights. The designer keeps the right to show the work, may sell it elsewhere, and the institution discovers this a year later.",
+    "A good clause transfers rights fully on winning, sets the prize clearly, and states what happens to other entries and whether the institution may use or delete them.",
+    "It also matters to state that the winning design is original and not traced, because copied logos create a dispute with another designer rather than with the public."
+   ]
+  },
+  {
+   "h": "After the logo",
+   "p": [
+    "A logo is half the work. What makes it function is a usage guide: sizes, clear space, colours, black and white versions, and what must not be done.",
+    "That is why splitting the prize helps: an award for the mark, and a separate contract to build the system. The winner of the shape is not necessarily the person who builds the guide, and forcing it produces a weak one.",
+    "A testing stage helps too. Apply the mark to five real things before adopting it: a sign, a card, a website, a pack, a stamp. A mark that fails one of them needs changing before it is printed a thousand times."
+   ]
+  },
+  {
+   "h": "Analysis: when a competition is the wrong tool",
+   "p": [
+    "A competition is wrong when the institution needs a system rather than a mark: a large body, a competing commercial brand, or an identity applied across hundreds of touchpoints.",
+    "It is also wrong when the message is complex, because a logo designed in an open competition depends on the designer reading the brief alone, and complex meanings are settled in conversation rather than in reading.",
+    "The case where it works is a public institution that wants community participation, a clear mark and a limited budget. There the competition is the right tool rather than a compromise."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should be written first?",
+   "A brief stating audience, applications, sizes and exclusions, with published judging criteria."
+  ],
+  [
+   "What is the key legal clause?",
+   "Full transfer of rights on winning, with confirmation that the design is original and not traced."
+  ],
+  [
+   "Why separate the system from the mark?",
+   "Because the winner of the shape is not necessarily the person who can build the identity guide."
+  ],
+  [
+   "When is a competition unsuitable?",
+   "When the institution needs a full system or has a complex message that needs conversation rather than reading."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Tawari.info - Trequa chooses its logo from 300 designs",
+   "u": "https://tawari.info/article/21876"
+  },
+  {
+   "t": "Alakhbar - The handicrafts agency chooses its logo and honours its designer",
+   "u": "https://www.alakhbar.info/6b2fce8f1d94e10001351583/"
+  }
+ ],
+ "slug": "public-logo-competition-guide-2026",
+ "words": 439
+}

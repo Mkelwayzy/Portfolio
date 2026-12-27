@@ -1,0 +1,73 @@
+{
+ "title": "Building an identity from a document your audience already knows",
+ "desc": "A guide to designing from an existing document such as a technical sheet, invoice or form: why it works, how to pick the right one, and when it turns into a copy with no character.",
+ "kw": "identity from document, visual system, institutional branding, information design, technical sheet",
+ "imgAlt": "Cover: a paper form with a grid and fields",
+ "cat": "Brand strategy",
+ "accent": "#4a6b4f",
+ "lead": "The fastest route to an identity an audience understands is to build it from something they already know, which is why studios reach for an existing document: a technical sheet, an invoice, a form.",
+ "sections": [
+  {
+   "h": "Why a document works as a starting point",
+   "p": [
+    "A document carries a ready structure: fields, numbering, spacing and hierarchy, and that structure converts into a visual system without inventing symbols.",
+    "It also carries meaning. A form says the institution is organised and works by rules, and an identity that resembles the form says so before any text is read.",
+    "The choice is also cheap to apply. Any new page can be built from the same table without a designer each time, a condition for an identity to survive in a small team."
+   ]
+  },
+  {
+   "h": "How to pick the right document",
+   "p": [
+    "The right document is the one your audience sees in daily work, not the one the team likes: a technical sheet for an architect, an invoice for an accountant, a request form for a clerk.",
+    "Older documents are often better. Letterpress, older typefaces and ruled lines carry visual memory that a modern screen layout does not.",
+    "The first test is distinctiveness. Is this document different from others in the sector? If it matches a generic template, the identity will read as a document from any office."
+   ]
+  },
+  {
+   "h": "What it loses and gains",
+   "p": [
+    "It gains clarity, trust and speed of application, and loses emotion. A system built on a document tends toward coldness, right for an academic institution and wrong for a fundraising campaign.",
+    "That is why the identity needs a second layer: one warm or unexpected element, an image or an unlikely colour, that stops the rigour from becoming dullness.",
+    "It also gains scale. A system that works on one page works on a hundred, provided it is hierarchical from the start rather than decorated at the end."
+   ]
+  },
+  {
+   "h": "Analysis: the sign of success",
+   "p": [
+    "Success is that an audience knows where a page comes from before reading the logo. Failure is that every page needs a large logo to be recognised.",
+    "The second measure is internal use. Does the team actually use the system, or return to a plain file under deadline pressure? A system nobody uses does not exist.",
+    "The third is longevity. An identity built on a document lasts as long as the document does. If the institution replaces its form in two years, the identity has lost its foundation."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Why build an identity from a document?",
+   "Because it carries a ready structure and a meaning of order, and the audience already knows it."
+  ],
+  [
+   "How do I choose the document?",
+   "Pick the one your audience sees daily, ideally one with older print that carries visual memory."
+  ],
+  [
+   "What are the risks?",
+   "Coldness, similarity to sector templates, and losing the foundation if the form changes later."
+  ],
+  [
+   "How do I add warmth?",
+   "With one unexpected element, such as a colour, an image or a tactile detail, without breaking the structure."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Brand Identity - Why U.I.WD. based an archive's identity on an analogue technical sheet",
+   "u": "https://the-brandidentity.com/project/why-uiwd-based-an-archives-identity-on-an-analogue-technical-sheet"
+  },
+  {
+   "t": "Abduzeedo - U.I.WD. Adapts the Analogue Technical Sheet",
+   "u": "https://cms.abduzeedo.com/index.php/node/90721"
+  }
+ ],
+ "slug": "designing-from-existing-document-guide-2026",
+ "words": 402
+}
