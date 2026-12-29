@@ -1,0 +1,69 @@
+{
+ "title": "A fertility clinic identity designed to be read by machines too",
+ "desc": "Spain's Eugin group rebuilt its identity with Darwin & Verne to unify its clinics without erasing local character, and to let AI tools generate material without breaking the brand.",
+ "kw": "Eugin rebrand, Darwin and Verne, AI-ready identity, fertility clinics, Spain",
+ "imgAlt": "Cover: a grid of consistent shapes",
+ "cat": "Brand identity",
+ "accent": "#8f5f9f",
+ "lead": "An identity designed only for people is now incomplete. A brand also produces material with automated tools, and if its rules are not legible to a machine, the machine produces something brand-like that is not the brand.",
+ "sections": [
+  {
+   "h": "What was designed",
+   "p": [
+    "The agency Darwin & Verne developed a new visual identity for Eugin, a Spanish group of fertility and assisted reproduction clinics, according to advertising trade coverage.",
+    "The project faced a double challenge: giving the group's clinics a coherent image, and preparing the brand so AI tools can adapt graphic material without compromising the identity.",
+    "That second condition means the identity needs machine-readable rules: proportions, spacing, fixed colours and limits on what is allowed, rather than relying on a designer's judgement."
+   ]
+  },
+  {
+   "h": "Why this matters in healthcare",
+   "p": [
+    "Healthcare needs consistency more than most sectors, because a patient compares branches and looks for reassurance, and visual differences between two clinics read as differences in quality.",
+    "At the same time each clinic has its local audience and language, and an identity that erases the local loses a commercial closeness. The balance is what the project attempts.",
+    "Adding rules for machines protects a company from hundreds of assets produced quickly without review, a real risk in a medical institution where a visual error reads as a medical one."
+   ]
+  },
+  {
+   "h": "Analysis: does identity become rules rather than form",
+   "p": [
+    "An AI-ready identity means turning the brand guide into a rule system: ratios, colours, spacing rules and negative examples. That is documentation work more than drawing.",
+    "The risk is that the brand becomes too generic, because strict rules produce a predictable look every time, and distinctiveness needs one element the rules do not invent.",
+    "The practical test is whether a non-designer employee can produce an acceptable asset in minutes. If yes, the identity works in the world where it is actually used."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What was designed for Eugin?",
+   "A new visual identity for the fertility clinic group, by Darwin & Verne."
+  ],
+  [
+   "What was the double challenge?",
+   "Unifying the clinics without erasing local identity, and preparing for AI tools to generate material."
+  ],
+  [
+   "Why does this matter in medicine?",
+   "Because consistency reads as proof of quality, and variation between branches reads as a difference in standard."
+  ],
+  [
+   "What is the risk of an AI-ready identity?",
+   "Becoming generic and predictable, so it needs a distinctive element the rules cannot produce."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Anuncios - Darwin & Verne crea para Eugin una identidad visual preparada para la inteligencia artificial",
+   "u": "https://www.anuncios.com/cuentas/noticia/1196850014501/darwin-verne-crea-para-eugin-una-identidad-visual-preparada-para-la-inteligencia-artificial.1.html"
+  },
+  {
+   "t": "TotalMedios - Darwin & Verne rediseña la identidad de Eugin para el entorno digital y la IA",
+   "u": "https://www.totalmedios.com/nota/66267/darwin-verne-redisena-la-identidad-de-eugin-para-el-entorno-digital-y-la-ia"
+  },
+  {
+   "t": "PR Noticias - Darwin & Verne rediseña la identidad de Eugin",
+   "u": "https://prnoticias.com/2026/12/29/darwin-verne-redisena-la-identidad-de-eugin/"
+  }
+ ],
+ "slug": "eugin-identity-ai-ready-2026",
+ "words": 303
+}

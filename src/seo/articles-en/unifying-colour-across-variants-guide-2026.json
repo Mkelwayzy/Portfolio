@@ -1,0 +1,73 @@
+{
+ "title": "One colour, several versions: separating products without splitting the brand",
+ "desc": "A guide to deciding colour unification across product variants: what the brand gains, how a customer finds their version, and where the distinction moves.",
+ "kw": "colour unification, product variants, packaging design, brand identity, shelf recognition",
+ "imgAlt": "Cover: packs in one colour with small marks",
+ "cat": "Packaging",
+ "accent": "#c0392b",
+ "lead": "A colour per variant makes a shelf easy and fast to read, but it leaves the brand scattered. Unification gives the colour back to the brand and creates a new problem: how does a customer find their version?",
+ "sections": [
+  {
+   "h": "What unification decides",
+   "p": [
+    "Unifying colour means the brand owns one colour in a customer's memory and the distinction between variants moves to another element: a band, the type, a position or a shape.",
+    "The gain is presence at a distance. One colour is visible at the end of an aisle, while several colours disappear into the shelf's background.",
+    "The loss is speed up close. A customer used to a colour per version needs time to learn the new element."
+   ]
+  },
+  {
+   "h": "How to move the distinction safely",
+   "p": [
+    "The best distinguishing element works in three conditions: a small image on a phone, a pack on a shelf and a single-panel advertisement.",
+    "Type alone is weak when small, and a single colour makes a band or shape the more stable answer, provided it reads from a metre away.",
+    "Most importantly, the distinction must be the same across channels. A customer looking for a version in a delivery app should find the same signal they see in a store."
+   ]
+  },
+  {
+   "h": "A case",
+   "p": [
+    "Coca-Cola in Argentina announced unifying the red across its sugared and zero versions, with a gradual rollout including returnable bottles and completion from January 2027, according to coverage.",
+    "The company said the aim is easier recognition of each version at the point of sale, and that recipes are unchanged, so the change is in the signal system rather than the product.",
+    "A gradual rollout is practical. The old pack stays in the market alongside the new one, and the brand needs a period in which customers learn the two are the same."
+   ]
+  },
+  {
+   "h": "Analysis: what gets measured after the switch",
+   "p": [
+    "The first measure is time to choose. How many seconds does a customer need to find their version? That is measured by observation in a store rather than by opinion in a meeting.",
+    "The second is mis-selection. How often does a customer buy the wrong version? A rising number means the new distinction is weak.",
+    "The third is recognition at a distance. Does a customer see the brand before reaching the shelf? That is the gain the change paid for."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What does unifying colour mean?",
+   "The brand owns one colour in memory, and the distinction between versions moves to another element."
+  ],
+  [
+   "How is the distinction carried?",
+   "By a band, a shape or type, provided it reads from a metre away and in a small image."
+  ],
+  [
+   "What is a recent case?",
+   "Coca-Cola in Argentina unified the red across both versions, completing from January 2027."
+  ],
+  [
+   "What measures success?",
+   "Time to choose, mis-selection rate, and recognition of the brand at a distance."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Revista Mercado - Coca-Cola unifies the red across Sabor Original and Zero",
+   "u": "https://mercado.com.ar/marketing/coca-cola-unifica-el-rojo-en-sabor-original-y-zero-sin-cambiar-sabores"
+  },
+  {
+   "t": "iProfesional - Why Coca-Cola unified the image of its main products in Argentina",
+   "u": "https://www.iprofesional.com/management/472865-por-que-coca-cola-decidio-unificar-la-imagen-de-sus-principales-productos-en-argentina"
+  }
+ ],
+ "slug": "unifying-colour-across-variants-guide-2026",
+ "words": 383
+}
