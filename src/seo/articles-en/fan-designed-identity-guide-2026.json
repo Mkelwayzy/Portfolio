@@ -1,0 +1,73 @@
+{
+ "title": "An identity the audience chooses: when an open competition works",
+ "desc": "A guide to opening a logo or identity to the public: what the brand gains, how it protects itself from chaos and rights problems, and why a panel must combine voting with review.",
+ "kw": "crowdsourced design, logo competition, sports identity, audience participation, design rights",
+ "imgAlt": "Cover: several designs on a screen",
+ "cat": "Brand strategy",
+ "accent": "#2f7f8f",
+ "lead": "Opening a logo to the public looks like giving up control. It is, but it can be a measured surrender that gives a brand something advertising cannot buy: a sense of ownership.",
+ "sections": [
+  {
+   "h": "What the brand gains",
+   "p": [
+    "An audience takes part in a decision it sees and uses every day, so it feels the brand belongs to it rather than to you alone, which helps in sport, esports and local communities.",
+    "It also gains many options at a lower cost than an agency, plus free content from designers showing their work on their own channels.",
+    "And it gains an early acceptance test. A shape the audience chose is acceptable to the people who will use it, which reduces resistance later."
+   ]
+  },
+  {
+   "h": "What it loses",
+   "p": [
+    "It loses professional application. A winning design usually arrives as a picture rather than a system with weights, sizes and files, and a brand needs the system.",
+    "It loses consistency with a strategy that may be clear to you and never reached the entrants, because a written brief alone does not carry a brand's intent in full.",
+    "And it loses time. Sorting hundreds of entries, clearing rights and running a vote is real administrative work that can exceed the money saved."
+   ]
+  },
+  {
+   "h": "How to run it properly",
+   "p": [
+    "Start with a clear brief: audience, applications, sizes and exclusions, then set judging criteria in writing before entries open.",
+    "Combine audience voting with design review. The vote secures acceptance, and the review ensures the winner works on a shirt and on a small screen.",
+    "Settle rights in writing on winning and budget for building the system after selection, because the winner of the shape is not necessarily the person who can build the identity."
+   ]
+  },
+  {
+   "h": "A case",
+   "p": [
+    "The Chinese esports team Lynn Vision announced it becomes Team Kylin from 2027, with a new logo that is the winning entry from submitted designs, according to specialist coverage.",
+    "Choosing the logo from the audience suits a team with a young audience that makes its own content, because participation there is not only marketing but part of the team's culture.",
+    "The measure afterwards is the screen. Is the team recognised from its logo during a stream? A mark that works only at large sizes fails that test."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What does a brand gain from an open competition?",
+   "Audience participation and a sense of ownership, many options at lower cost, and an early acceptance test."
+  ],
+  [
+   "What does it lose?",
+   "Professional application, consistency with strategy, and administrative time."
+  ],
+  [
+   "How is it run properly?",
+   "A clear brief, written judging criteria, voting with design review, rights transfer and a budget to build the system."
+  ],
+  [
+   "What is the example?",
+   "Team Kylin chose its logo from submitted designs before starting in 2027."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "bo3.gg - Lynn Vision rebrand as Team Kylin with a fan-picked design",
+   "u": "https://bo3.gg/news/lynn-vision-rebrand-as-team-kylin-and-reveal-their-new-logo"
+  },
+  {
+   "t": "Esportnow - Lynn Vision CS2 rebranding to Team Kylin",
+   "u": "https://esportnow.gg/cs2/news/lynn-vision-cs2-rebranding-to-team-kylin"
+  }
+ ],
+ "slug": "fan-designed-identity-guide-2026",
+ "words": 371
+}

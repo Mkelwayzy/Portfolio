@@ -1,0 +1,73 @@
+{
+ "title": "Place branding: building a city brand that ten bodies will use",
+ "desc": "A guide to city and destination identity: who owns the decision, how consistency is enforced, and why a logo fails without an application guide, with Minsk's brandbook as a case.",
+ "kw": "place branding, city identity, brandbook, tourism promotion, mascot",
+ "imgAlt": "Cover: city landmarks in one grid",
+ "cat": "Brand strategy",
+ "accent": "#3f5f9f",
+ "lead": "A city is not a company. It has no single team deciding the look, but ten bodies each promoting in their own way, which is why city identities fail not because the logo is bad but because nobody enforces it.",
+ "sections": [
+  {
+   "h": "Who owns the decision",
+   "p": [
+    "A place identity needs a clear owner: a tourism office, a municipality or a development agency. Without an owner each party produces its own version and the city becomes several brands.",
+    "An owner is not enough. It needs the power to reject material that breaks the rules, because an identity that cannot reject anything is a suggestion rather than a system.",
+    "In the public sector the decision is influenced by parties that do not pay: hotels, transport operators and event organisers, which is why the identity is built in consultation before launch rather than announced after."
+   ]
+  },
+  {
+   "h": "The guide is the real product",
+   "p": [
+    "The real output of a city identity project is not the logo but the guide: rules, templates, ready files and examples of what is not allowed.",
+    "The guide has to be practical for printers and agencies who do not know the project, meaning open files and short rules. A long theoretical guide goes unused.",
+    "The mascot is part of the guide, because it needs usage rules too: when it appears, with whom and with what expression. A mascot used everywhere loses its meaning."
+   ]
+  },
+  {
+   "h": "A launch example",
+   "p": [
+    "Minsk presented an official tourism brandbook and a mascot for the capital at a press conference, according to BelTA and other coverage, with the city's tourism official saying the main visual element was the focus of the work.",
+    "Launching at an official press conference helps enforcement. Local bodies see the guide announced by a higher authority, which makes using it expected rather than optional.",
+    "The harder next step is training the people who produce material. A guide that is not explained to its users stays a file on a drive."
+   ]
+  },
+  {
+   "h": "Analysis: why place identities turn neutral",
+   "p": [
+    "Agreement among many bodies produces a shape that offends nobody, and a shape that offends nobody distinguishes nothing, the most dangerous outcome in city projects.",
+    "The answer is to narrow the decision. A small team chooses the look, and other bodies are given rules for applying it rather than a vote on the direction.",
+    "The test is the tourist. Can they describe the city after a visit in words that resemble the identity? If not, the identity is an administrative document rather than a brand."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who should own a city's identity?",
+   "One clear body with the power to reject material that breaks the rules, not a committee without an owner."
+  ],
+  [
+   "What is the real output of the project?",
+   "A practical application guide: rules, templates, ready files and rejected examples."
+  ],
+  [
+   "Why does an official launch matter?",
+   "Because it makes using the guide expected rather than optional for local bodies."
+  ],
+  [
+   "Why do place identities turn neutral?",
+   "Because agreement among many bodies produces a shape that offends nobody and distinguishes nothing."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "BelTA - Minsk presents an official tourism brandbook and mascot",
+   "u": "https://belta.by/regions/view/v-minske-prezentovali-ofitsialnyj-turisticheskij-brendbuk-i-talisman-stolitsy-817696-2026/"
+  },
+  {
+   "t": "REFORM.news - Minsk unveils brand book and tourism mascot",
+   "u": "https://reform.news/en/minsk-unveils-brand-book-and-tourism-mascot/"
+  }
+ ],
+ "slug": "place-branding-guide-2026",
+ "words": 413
+}
