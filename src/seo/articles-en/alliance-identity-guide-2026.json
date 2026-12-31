@@ -1,0 +1,73 @@
+{
+ "title": "An alliance identity: designing a brand for independent members",
+ "desc": "A guide to branding an alliance, network or federation whose members own their own brands: why a single element works, and how success is measured by voluntary use.",
+ "kw": "alliance identity, network branding, independent members, shared identity, institutional design",
+ "imgAlt": "Cover: connected circles around a centre",
+ "cat": "Brand strategy",
+ "accent": "#5f6f9f",
+ "lead": "An alliance of independent companies has no right to impose a logo on its members. That is why its identity is built on a light signal that can be added, not a form that replaces members' marks.",
+ "sections": [
+  {
+   "h": "Why an alliance identity differs from a company's",
+   "p": [
+    "A company imposes a form on its units, while an alliance proposes one. That difference decides every design choice: a full logo is rejected in practice, and an addable signal is accepted.",
+    "Members sell under their own brands and the alliance sells something else: trust, collective negotiation and shared standards. The identity has to express that rather than a product.",
+    "That is why simple elements work in alliances: a letter, a symbol or a single colour that can sit in a signature line or on a card without conflict."
+   ]
+  },
+  {
+   "h": "What makes the signal work",
+   "p": [
+    "Simplicity first. A signal needing explanation will not be used by a busy member, while a letter or simple symbol gets used because it is easy.",
+    "Flexibility second. The signal must work on different backgrounds and at different sizes, because members print on their own material.",
+    "Cultural neutrality third. An alliance across ten countries cannot carry a local symbol, and neutrality here is an advantage rather than a flaw."
+   ]
+  },
+  {
+   "h": "How success is measured",
+   "p": [
+    "The first measure is voluntary use. Do members use the signal because it helps them? Use enforced by rules hides failure.",
+    "The second is external recognition. Does a partner or regulator know the company is a member? That is what opens negotiation.",
+    "The third is commercial effect. Did membership help secure better terms? The identity is measured by that, not by the beauty of the shape."
+   ]
+  },
+  {
+   "h": "Analysis: how alliance identities fail",
+   "p": [
+    "They fail when designed like a company identity: a large logo, a strict guide and rules that do not suit a small member with a limited budget.",
+    "They fail when left without a guide. A signal a member does not know how to use is used wrongly or not at all.",
+    "The test after two years is how many members actually carry the signal. A low number means the problem is the design or the absence of incentives, not the members."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Why does a full logo fail in an alliance?",
+   "Because members own their brands and cannot be required to replace them."
+  ],
+  [
+   "What works instead?",
+   "A simple signal such as a letter, symbol or single colour that can be added to signatures and cards."
+  ],
+  [
+   "How is success measured?",
+   "By voluntary use, external recognition, and the commercial effect of membership."
+  ],
+  [
+   "What are common design errors?",
+   "Designing it like a company identity, or leaving it without a usage guide."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Mucho - Eurapco project",
+   "u": "https://wearemucho.com/work/eurapco"
+  },
+  {
+   "t": "Foro3D - Mucho renews Eurapco's brand identity around the letter E",
+   "u": "https://foro3d.com/en/2026/diciembre/mucho-renews-eurapcos-brand-identity-around-the-letter-e.html"
+  }
+ ],
+ "slug": "alliance-identity-guide-2026",
+ "words": 364
+}

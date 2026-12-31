@@ -1,0 +1,74 @@
+{
+ "title": "When the audience attacks your new logo: a guide to responding",
+ "desc": "A practical guide to public criticism after an identity launch: when to apologise, when to adjust, when to turn the criticism into a campaign, and when to stay quiet.",
+ "kw": "logo criticism, rebrand backlash, crisis response, brand communication, identity change",
+ "imgAlt": "Cover: comments on a screen",
+ "cat": "Brand strategy",
+ "accent": "#2f7f8f",
+ "lead": "Every new identity produces comments, most of them negative, because people dislike change. The question is not how to prevent criticism but what to do with it in the first week.",
+ "sections": [
+  {
+   "h": "Separate three kinds of criticism",
+   "p": [
+    "The first is taste: I do not like it. That is not answered and not designed around, because the person complaining is not necessarily the person buying.",
+    "The second is functional: I cannot read it, I did not know it was you. That is an engineering criticism, measurable and urgent, because it costs you business.",
+    "The third is ethical or historical: this shape reminds us of something bad. That is the most dangerous, because it is not solved by design but by context and explanation, and sometimes by change."
+   ]
+  },
+  {
+   "h": "Four possible responses",
+   "p": [
+    "First, silence. Right when criticism is about taste and limited, and silence keeps the topic from living longer.",
+    "Second, a quiet adjustment. Right when criticism is functional and clear, such as a size or contrast fix, with no announcement celebrating the change.",
+    "Third, public acknowledgement and explanation. Right when criticism is broad and has an understandable cause, which needs an honest voice rather than a corporate statement.",
+    "Fourth, turning criticism into material. Right when it is large, clear and not destructive, which is what the Brazilian bank Caixa did when it built a year-end campaign on what was said about its new identity."
+   ]
+  },
+  {
+   "h": "What not to do",
+   "p": [
+    "Do not answer individuals by name, and do not describe the audience as unable to understand. That moves the argument from the shape to the relationship, and a relationship is harder to repair.",
+    "Do not celebrate the update in the same week as the argument, because opposing messages read as denial. Choose one and let it work.",
+    "And do not change the design twice in two months, because each change teaches an audience that pressure works, turning every future campaign into a crisis."
+   ]
+  },
+  {
+   "h": "Analysis: what gets measured after two weeks",
+   "p": [
+    "The first measure is the volume of argument. Did it fall or continue? An argument lasting two weeks is usually functional rather than a matter of taste.",
+    "The second is the numbers. Did sales or usage actually fall? Much online argument never appears in figures, and adjusting on comments alone is risky.",
+    "The third is memory. Will an audience remember the argument in a year? If not, the cost was attention rather than loss."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What are the kinds of criticism?",
+   "Taste, which is not answered; functional, which is fixed at once; and ethical, which needs explanation or change."
+  ],
+  [
+   "What are the possible responses?",
+   "Silence, a quiet adjustment, public acknowledgement, or turning the criticism into a campaign."
+  ],
+  [
+   "What should be avoided?",
+   "Answering individuals, celebrating amid the argument, and repeated changes under pressure."
+  ],
+  [
+   "How is success measured?",
+   "By the argument fading, by the numbers rather than the comments, and by what an audience remembers a year later."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Propmark - Caixa turns comments about its new brand into a campaign",
+   "u": "https://propmark.com.br/agencias/propeg-transforma-comentarios-sobre-nova-marca-da-caixa-em-campanha-de-fim-de-ano/"
+  },
+  {
+   "t": "Creative Bloq - This brand responded brilliantly after people roasted its new logo design",
+   "u": "https://www.creativebloq.com/news/this-brand-made-an-ingenious-comeback-after-people-roasted-its-new-logo-design"
+  }
+ ],
+ "slug": "criticism-of-rebrand-guide-2026",
+ "words": 399
+}

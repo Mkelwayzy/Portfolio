@@ -1,0 +1,73 @@
+{
+ "title": "How to write a request for proposals for a brand identity",
+ "desc": "A guide to writing a brief for a visual identity: what the scope must say, how to judge duration, and where a good brief loses good bids, with an Indian cooperative as a case.",
+ "kw": "request for proposals, brand identity, agency selection, scope of work, institution",
+ "imgAlt": "Cover: an RFP document on a desk",
+ "cat": "Brand strategy",
+ "accent": "#4a6b4f",
+ "lead": "A request for proposals is the first test of the brand. An institution that cannot describe its problem in two pages will not get a solution from an agency, only a new look for an old problem.",
+ "sections": [
+  {
+   "h": "What the scope must say",
+   "p": [
+    "A good scope states exactly what is being asked for: positioning, visual identity, packaging, or all of them. Mixing them makes bids incomparable.",
+    "It also names the channels: store, quick commerce, website, print. The channel sets the technical requirements of the form before anything is drawn.",
+    "And it names what is out of scope: photography, production, printing. Stating them prevents hidden cost in the bids."
+   ]
+  },
+  {
+   "h": "How to judge duration",
+   "p": [
+    "Three months is enough for a visual identity with positioning already settled, and not enough to build positioning from nothing with market research.",
+    "An institution asking for both in three months usually receives an attractive look without a strategy, which is what makes identities fail a year later.",
+    "The answer is to split the mandate: a positioning phase, then an identity phase. Splitting raises administrative cost slightly and lowers the risk of rework considerably."
+   ]
+  },
+  {
+   "h": "What makes bids comparable",
+   "p": [
+    "Published evaluation criteria: sector experience, previous work, understanding of the problem and price. Publishing the weights makes comparison possible and reduces objections.",
+    "Written questions and shared answers. An institution answering each agency separately receives bids from different worlds.",
+    "And asking for a thinking sample rather than a design sample. Free logo samples produce rushed work, while a thinking sample reveals method."
+   ]
+  },
+  {
+   "h": "Analysis: where institutions fail",
+   "p": [
+    "They fail when they buy a form without the power to enforce it. An identity the institution cannot require its units to use stays a file in an office.",
+    "They also fail when they do not name who approves delivery. A committee without an owner produces endless revisions and exhausts the agency.",
+    "The test after delivery is the guide. Is there a written, applied usage guide? An institution that does not ask for it in the contract does not receive it."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What comes first in the brief?",
+   "A clear scope: positioning, identity or packaging, which channels, and what is out of scope."
+  ],
+  [
+   "How is duration judged?",
+   "Three months suits an identity after positioning is ready, and not positioning built from nothing."
+  ],
+  [
+   "How are bids compared?",
+   "With published criteria and weights, shared questions, and a thinking sample rather than a design sample."
+  ],
+  [
+   "Where do institutions fail?",
+   "Without enforcement power, without an approval owner, and without requiring a usage guide in the contract."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "BestMediaInfo - NAFED invites agency pitches for its brand identity",
+   "u": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/nafed-looks-to-overhaul-its-brand-identity-invites-agency-pitches-12967779"
+  },
+  {
+   "t": "Government Tender Hub - RFP for selection of an agency for brand",
+   "u": "https://govttenderhub.com/tender/1304984-request-for-proposal-rfp-for-selection-of-an-agency-for-brand"
+  }
+ ],
+ "slug": "brand-rfp-guide-2026",
+ "words": 335
+}

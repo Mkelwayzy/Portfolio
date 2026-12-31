@@ -1,0 +1,65 @@
+{
+ "title": "Google updates its wordmark for the first time in over a decade",
+ "desc": "The company redrew its wordmark by hand in Google Sans Flex with brighter letter colours, an update meant to accompany the spread of AI across its products.",
+ "kw": "Google wordmark, logo refresh, Google Sans Flex, brand identity, AI",
+ "imgAlt": "Cover: the Google word in coloured letters",
+ "cat": "Brand identity",
+ "accent": "#3f5f9f",
+ "lead": "The hardest update in branding is a wordmark: a change billions of people see daily and nobody notices, which has to look new without looking strange.",
+ "sections": [
+  {
+   "h": "What was announced",
+   "p": [
+    "Google announced an update to its visual identity including the wordmark, intended to accompany the spread of AI across its products, according to technology coverage.",
+    "The wordmark was redrawn by hand in a typeface called Google Sans Flex, with brighter colours in the letters, the first update of its kind in more than a decade.",
+    "Coverage described the changes as subtle, an expected description for a brand an audience sees every day and that cannot carry a large change."
+   ]
+  },
+  {
+   "h": "Why a decade-old wordmark gets updated",
+   "p": [
+    "The wordmark is what a user sees on every search screen, and updating it is tied to a change in the product: as the company expands into AI it needs a form that looks current without losing recognition.",
+    "Subtle changes help enormous brands because an audience does not compare shapes but feels them. A form that looks updated works, while one that looks different creates an argument.",
+    "Using a variable typeface is a technical decision too. One file serves different weights on screens and in print, which reduces assets and increases consistency."
+   ]
+  },
+  {
+   "h": "Analysis: measuring an invisible update",
+   "p": [
+    "The first test is noticeability. Did anyone notice? If nobody did, the risk is that the update failed to deliver the feeling of currency it was made for.",
+    "The second is consistency. Did the new form appear across all products at once? A logo appearing in two versions reads as carelessness.",
+    "The third is function. Does the new letterform work at small sizes and in dark mode? A beautiful wordmark that fails in an app icon is an unfinished update."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What did Google update?",
+   "Its wordmark, with a new hand-drawn form in Google Sans Flex and brighter colours."
+  ],
+  [
+   "Why now?",
+   "To accompany the spread of AI across its products, according to coverage."
+  ],
+  [
+   "Why subtle changes?",
+   "Because the brand is seen daily, and a large change would create an argument rather than a sense of currency."
+  ],
+  [
+   "What measures success?",
+   "That the update is noticed, consistent across products, and works at small sizes."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Insider - Google presents a new logo with subtle changes",
+   "u": "https://www.theinsider.com.br/tech/google-apresenta-novo-logo-com-mudancas-sutis-apos-mais-de-uma-decada"
+  },
+  {
+   "t": "Lao Dong - Google changes the logo on its home page on the last day of 2026",
+   "u": "https://es.laodong.vn/cong-nghe/google-thay-doi-logo-tren-trang-chu-trong-ngay-cuoi-cung-cua-nam-2026-1825469.ldo"
+  }
+ ],
+ "slug": "google-wordmark-refresh-2026",
+ "words": 291
+}

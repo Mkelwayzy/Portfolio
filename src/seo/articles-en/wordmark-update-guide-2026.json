@@ -1,0 +1,73 @@
+{
+ "title": "Updating a wordmark: a guide to a change people see and do not notice",
+ "desc": "A guide to updating the written mark of a brand an audience sees daily: what to change, how to measure an invisible update, and why the new form fails in the app icon.",
+ "kw": "wordmark update, logo refresh, variable typeface, brand identity, small sizes",
+ "imgAlt": "Cover: a word in changing letterforms",
+ "cat": "Brand strategy",
+ "accent": "#3f5f9f",
+ "lead": "A wordmark is the hardest asset in a brand. A large change is noticed at once, a small one never, and success lives in the narrow space between.",
+ "sections": [
+  {
+   "h": "What actually changes",
+   "p": [
+    "Four elements control the shape: the drawing of the letters, their width and height proportions, the spacing between them, and colour, each shifting the feel by a different amount.",
+    "Hand drawing helps when a brand is old and its mark was originally modified type, because visually adjusted letters carry details no off-the-shelf typeface produces.",
+    "A variable typeface helps operationally. One file with multiple weights reduces assets and keeps screens and print consistent."
+   ]
+  },
+  {
+   "h": "How to measure an invisible change",
+   "p": [
+    "Not by direct observation but by use. Did the new form appear across every product at once? Consistency is what an audience feels as currency.",
+    "It is also measured by function: letterforms at small sizes, in dark mode, in the app icon, and printed on poor paper. A form failing in one of those is unfinished.",
+    "A third, indirect measure is complaint. In enormous brands, widespread complaint means the change was too large."
+   ]
+  },
+  {
+   "h": "When a change is too large",
+   "p": [
+    "A large change helps when a brand looks dated or is tied to a category it no longer works in, and when you are ready to explain the reason.",
+    "It is risky when the brand works well, because an audience did not ask for an update and the company pays a cost in attention with no gain.",
+    "The practical rule: change what makes it look current, keep what makes it recognisable. If you cannot tell the two apart, do not update yet."
+   ]
+  },
+  {
+   "h": "Analysis: what technical updates forget",
+   "p": [
+    "What gets forgotten is the fixed copies: images, old files and partners using the mark under an agreement. A new form needs an internal update campaign, not an external advertisement.",
+    "Licensing is forgotten too. Typefaces used in a mark need clear rights, and a large brand cannot rely on a typeface with a limited licence.",
+    "The final test is time. A new form should look ordinary a year later, and if it still looks strange the problem is the choice rather than the audience."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What changes in a wordmark?",
+   "The drawing of the letters, the proportions, the spacing and the colour."
+  ],
+  [
+   "How is an invisible update measured?",
+   "By consistency across products, function at small sizes, and the absence of widespread complaint."
+  ],
+  [
+   "When is a change too large?",
+   "When the brand works well and the audience did not ask for an update."
+  ],
+  [
+   "What gets forgotten?",
+   "Updating the mark in partner material and old files, and the rights to the typeface."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Insider - Google presents a new logo with subtle changes",
+   "u": "https://www.theinsider.com.br/tech/google-apresenta-novo-logo-com-mudancas-sutis-apos-mais-de-uma-decada"
+  },
+  {
+   "t": "Lao Dong - Google changes the logo on its home page",
+   "u": "https://es.laodong.vn/cong-nghe/google-thay-doi-logo-tren-trang-chu-trong-ngay-cuoi-cung-cua-nam-2026-1825469.ldo"
+  }
+ ],
+ "slug": "wordmark-update-guide-2026",
+ "words": 359
+}
