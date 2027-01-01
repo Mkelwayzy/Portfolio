@@ -1,0 +1,73 @@
+{
+ "title": "Competition identities: building a system for several tournaments without sameness",
+ "desc": "A guide to a unified identity across tournaments under one body: what the form shares, what must differ, and how distinction is tested on screen, with Brazil's CBF as a case.",
+ "kw": "tournament identity, identity system, football branding, sports marks, competition design",
+ "imgAlt": "Cover: several trophies and marks",
+ "cat": "Brand strategy",
+ "accent": "#4a6b4f",
+ "lead": "A body organising ten competitions needs a system rather than ten marks. The difficulty is that a system unifying a lot makes competitions look alike, and an audience needs to tell them apart in a second.",
+ "sections": [
+  {
+   "h": "What is shared and what differs",
+   "p": [
+    "A good system defines one clear shared element: a colour, a containing shape, a typeface or a composition rule. That is what says the competition belongs to the body.",
+    "It also defines a variable element: the competition symbol, the trophy shape or a number. That is what separates one tournament from another.",
+    "The common error is a large shared element and a small variable one, which turns competitions into versions of one form rather than separate marks."
+   ]
+  },
+  {
+   "h": "Why a body needs a system",
+   "p": [
+    "Separate marks hide belonging. An audience knows the tournament and not who runs it, so the value of organising goes to the tournament alone.",
+    "A system helps sponsorship. A sponsor buys presence in a whole system, which is cheaper than sponsoring each competition separately.",
+    "And it helps production. One set of templates serves every competition, lowering the cost of material and increasing consistency."
+   ]
+  },
+  {
+   "h": "How distinction is tested",
+   "p": [
+    "The first test is the screen. Can a viewer tell one competition from another in a single shot? If they need to read the name, the system is weak.",
+    "The second is the product. Does the form work on a shirt, a trophy and a ticket? Marks that work only in advertising fail on merchandise.",
+    "The third is the archive. Does the form stay understandable in ten years? Marks tied to a season's fashion date faster than others."
+   ]
+  },
+  {
+   "h": "Analysis: changing the central symbol",
+   "p": [
+    "Replacing a known symbol such as a trophy is bold and needs a clear reason and the right timing, or an audience reads it as a loss rather than an update.",
+    "The right timing is the start of a season or a new phase, because an audience accepts change when everything around it is changing.",
+    "The bigger risk is that the old symbol stays in memory longer than the new one, leaving a competition known by a form no longer in use, which creates confusion in search and ticketing."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is the principle of a tournament identity system?",
+   "One clear shared element that unifies, one variable element that distinguishes, and the error is a large shared element."
+  ],
+  [
+   "Why does it help the organising body?",
+   "It returns belonging to the body, helps sponsorship and lowers production cost."
+  ],
+  [
+   "How is distinction tested?",
+   "On screen, on the product, and whether the form stays clear in ten years."
+  ],
+  [
+   "What is the risk of changing the central symbol?",
+   "That it reads as a loss, and that the old symbol stays in memory longer than the new one."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "ge.globo - CBF launches the new Copa do Brasil brand and identity",
+   "u": "https://ge.globo.com/ce/futebol/copa-do-brasil/noticia/2026/12/31/cbf-prepara-novas-marcas-para-competicoes-e-comeca-pela-copa-do-brasil.ghtml"
+  },
+  {
+   "t": "Jogada10 - See what the new Copa do Brasil 2027 logo will look like",
+   "u": "https://jogada10.com.br/veja-como-sera-a-nova-logo-da-copa-do-brasil-2027/"
+  }
+ ],
+ "slug": "competition-identity-system-guide-2027",
+ "words": 364
+}
