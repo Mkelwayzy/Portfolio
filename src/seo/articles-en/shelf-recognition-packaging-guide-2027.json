@@ -1,0 +1,81 @@
+{
+ "title": "Packaging recognised in a second: changing a pack without losing the shelf",
+ "desc": "A guide to updating packaging while keeping recognition: what a shopper reads first on the shelf, how to keep the product visible inside the new design, and what to test at small sizes. With Yakult India as the case.",
+ "kw": "packaging, shelf recognition, pack redesign, packaging design, retail",
+ "imgAlt": "Cover: a pack on a crowded shelf",
+ "cat": "Packaging",
+ "accent": "#c0392b",
+ "lead": "Shoppers do not read packaging on a shelf, they recognise it. That is why pack updates fail when they are judged on taste rather than recognition speed. This guide orders what has to survive a new pack, and how to test it before printing.",
+ "sections": [
+  {
+   "h": "What a shopper reads first",
+   "p": [
+    "On a shelf the eye takes three signals in order: colour, overall shape, then the product name. An update that changes all three makes the product unfamiliar even to someone who buys it weekly.",
+    "So the first rule is to change one and keep the others. Changing the form while holding the colour is easier than changing the colour while holding the form, because colour is the faster signal.",
+    "The exception is a product that wants to look entirely new, which is a commercial decision rather than a design one, and it needs advertising money to carry the new recognition."
+   ]
+  },
+  {
+   "h": "Keep the product inside the design",
+   "p": [
+    "Yakult Danone India offered an example this week: a new pack with a transparent section showing the bottle's shape, a line about its Japanese origin, and the same product. The known bottle became part of the design instead of being hidden.",
+    "That solution suits products with a distinctive form: a bottle, a tin, a cup. Showing it inside the pack keeps recognition while the outer surface changes.",
+    "The second solution is to keep the layout: same place for the name, the image and the information order. Shoppers recognise a layout even when every detail inside it has changed."
+   ]
+  },
+  {
+   "h": "Test small sizes first",
+   "p": [
+    "A pack is seen at three sizes: full size on the shelf, as an image in a delivery app, and in a thumbnail ad. A design that works at the first can fail at the third.",
+    "Long lines go first. A line such as JAPAN BRAND SINCE 1935 works on a large pack and becomes an unreadable stroke in a small image.",
+    "The practical test is to photograph the pack on a phone and shrink the image to 120 pixels. If the name and the colour still read, the design works. If the name disappears, the problem is the design, not the camera."
+   ]
+  },
+  {
+   "h": "What to hand over with a pack",
+   "p": [
+    "A pack is not one file. It needs print artwork with defined colours, versions for each pack size, image rules, and a version that works on dark and light grounds.",
+    "Most importantly, printed proofs. Screen colour differs from press, and orange and red deviate most. A pack printed without a proof risks a product that looks dull on the shelf.",
+    "Hand over public relations assets too: product images on white and transparent backgrounds, because most trade coverage uses whatever it is sent."
+   ]
+  },
+  {
+   "h": "Analysis: how the update is measured",
+   "p": [
+    "The first measure is recognition speed in a simple test: show a shelf to shoppers and time how long it takes to find the product. If the time rises after the update, the design cost the company money.",
+    "The second is sales effect in stores that switched compared with stores that had not yet switched. That is the only test that separates a working update from an expensive one.",
+    "The third is shelf life: how many months the new pack lasts before the next change. Frequent updates confuse shoppers, and companies tend to learn that late."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What must survive a new pack?",
+   "At least two of the three signals: colour, shape and product name."
+  ],
+  [
+   "How do I keep recognition?",
+   "Show the product itself inside the design, or keep the layout and element positions."
+  ],
+  [
+   "How should it be tested?",
+   "As a 120-pixel image and as a printed proof before the full run."
+  ],
+  [
+   "How is success measured?",
+   "By the time it takes to find the product, and by sales against stores still on the old pack."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Afaqs - Yakult refreshes packaging for its probiotic drink range",
+   "u": "https://www.afaqs.com/news/mktg/yakult-refreshes-packaging-for-its-probiotic-drink-range-12968768"
+  },
+  {
+   "t": "Indian Retailer - Yakult Danone India updates packaging across probiotic drink portfolio",
+   "u": "https://www.indianretailer.com/news/yakult-danone-india-updates-packaging-across-probiotic-drink-portfolio"
+  }
+ ],
+ "slug": "shelf-recognition-packaging-guide-2027",
+ "words": 551
+}

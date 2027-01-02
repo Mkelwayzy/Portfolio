@@ -1,0 +1,73 @@
+{
+ "title": "Gujarat's state buses get a new identity designed by NID Ahmedabad",
+ "desc": "GSRTC has a new visual identity from the National Institute of Design: the Modhera Sun Temple, stepwell patterns and a bus at the centre. How a transit identity is built to be read from a distance.",
+ "kw": "transit identity, GSRTC, National Institute of Design, identity design, buses",
+ "imgAlt": "Cover: a circular mark with a sun temple and a bus",
+ "cat": "Government identity",
+ "accent": "#e07b39",
+ "lead": "Gujarat State Road Transport Corporation has a new visual identity designed by the National Institute of Design in Ahmedabad: a circular mark combining the Modhera Sun Temple, stepwell geometry and a bus at the centre. It is an identity for an institution millions of people depend on daily, which imposes different rules.",
+ "sections": [
+  {
+   "h": "What was designed",
+   "p": [
+    "Gujarat Samachar reported that GSRTC unveiled a new visual identity designed by the National Institute of Design, Ahmedabad, blending the state's architectural heritage with its transport network.",
+    "It described the logo as carrying the Modhera Sun Temple and stepwells in orange and blue, with the identity extending to buses, stations, uniforms and apps.",
+    "DeshGujarat added that the mark is circular, with the Sun Temple in the upper section, stepwell-inspired geometric patterns in the lower section and a bus at the centre, and that the colours draw on Kutch embroidery."
+   ]
+  },
+  {
+   "h": "Why the bus sits at the centre",
+   "p": [
+    "The most important decision in this mark is not the temple or the stepwell but the small bus at the centre. A logo that puts the bus in the middle says the institution is a transport service, not a heritage attraction.",
+    "The arrangement is deliberate: the two architectural elements give the place, and the bus gives the function. Marks built on heritage alone read as tourism logos, a common error in transit identities.",
+    "NID Ahmedabad is a state design school, and a transport corporation choosing a national design institute over a commercial agency carries a procurement meaning too: the mark is a public asset made inside the public system."
+   ]
+  },
+  {
+   "h": "The rollout beyond the logo",
+   "p": [
+    "The more significant part of the announcement is the rollout: buses, stations, uniforms, apps. A transit identity is not judged on the mark but on the system covering everything a passenger sees.",
+    "That makes the real deliverable a usage guide: how the mark behaves on a bus body in a different colour, how it reads at an old station that does not match the new identity, and how it appears at small size in an app.",
+    "The rollout also exposes the implementation budget. An identity that reaches uniforms needs fabric specifications and printed colour standards, not just a digital file."
+   ]
+  },
+  {
+   "h": "Analysis: an identity read from a distance",
+   "p": [
+    "A public transport mark is seen in three conditions: from far away while looking for a bus, in motion as the bus passes, and in a crowd while finding the stop. None of those allows fine detail.",
+    "That is why good transit identities work on one clear mass and one distinctive colour. A circular mark is a safe choice because it reads without corners, but it needs strong internal distinction or it becomes a busy disc.",
+    "The question to measure a year later is whether a passenger who does not read the language can find the right bus using the mark and the colour alone. If yes, the identity works. If they still need the sign text, the mark is decoration."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who designed the identity?",
+   "The National Institute of Design in Ahmedabad, according to Gujarat Samachar and DeshGujarat."
+  ],
+  [
+   "What does the mark contain?",
+   "The Modhera Sun Temple above, stepwell-inspired geometry below, a bus at the centre, in orange and blue drawn from Kutch embroidery."
+  ],
+  [
+   "Where does the identity extend?",
+   "To buses, stations, uniforms and apps."
+  ],
+  [
+   "What is judged in a transit identity?",
+   "Reading the mark from a distance and in motion, and whether a passenger who cannot read the language can find their bus by mark and colour."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Gujarat Samachar - GSRTC unveils new logo designed by NID Ahmedabad",
+   "u": "https://english.gujaratsamachar.com/news/gujarat/gsrtc-unveils-new-logo-designed-by-nid-ahmedabad-featuring-modhera-sun-temple-and-stepwell-58789937499"
+  },
+  {
+   "t": "DeshGujarat - GSRTC unveils new NID-designed logo",
+   "u": "https://deshgujarat.com/2027/01/01/gsrtc-unveils-new-nid-designed-logo-inspired-by-modhera-sun-temple-and-gujarats-stepwells/"
+  }
+ ],
+ "slug": "gsrtc-nid-identity-2027",
+ "words": 493
+}

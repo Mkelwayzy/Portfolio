@@ -1,0 +1,81 @@
+{
+ "title": "Public institution identity: a guide from the decision to the site board",
+ "desc": "A guide to rebranding a government institution: who owns the decision, how the mark is built for documents and site boards, and why public identities fade after the announcement. With the BDA golden jubilee logo as the case.",
+ "kw": "government identity, institutional logo, public sector rebrand, identity design, civic branding",
+ "imgAlt": "Cover: a public institution mark on a document",
+ "cat": "Government identity",
+ "accent": "#8a6a2f",
+ "lead": "Rebranding a public institution is an administrative project rather than a design one: a political decision, procurement, maintenance, and an audience that has no choice about dealing with the institution. This guide orders the path from decision to site board.",
+ "sections": [
+  {
+   "h": "Who owns the decision",
+   "p": [
+    "In a public institution the decision maker is not a marketing director. The decision passes through the institution's leadership and a ministry or oversight body, and sometimes through an occasion such as a jubilee or a strategy launch.",
+    "This week's example: the Bangalore Development Authority announced its logo at a golden jubilee event, unveiled by the chief minister in the presence of the authority's chairman and commissioner. The logo was part of an administrative occasion, not a brand campaign.",
+    "So the project starts with a map of decision makers: who approves the form, who approves the budget, and who defends it after the announcement. Projects that do not know these people fail halfway."
+   ]
+  },
+  {
+   "h": "A mark that works in a document",
+   "p": [
+    "A public institution lives in documents: orders, licences, correspondence, site boards and public notices. A mark that only works in advertising is an incomplete mark.",
+    "The first test is black and white: a stamp on an official page, a letterhead, an old fax. If the mark disappears in those conditions, it was never tested where it actually lives.",
+    "The second is small size: a 25 millimetre round stamp and an icon on a government website. Architectural detail vanishes at both sizes, which has to be settled in the drawing rather than in the application."
+   ]
+  },
+  {
+   "h": "The promise the mark carries",
+   "p": [
+    "Institutions attach promises to marks: speed, transparency, sustainability. The Bangalore Development Authority tied its logo to faster project execution, more transparent governance and environmentally sustainable growth, according to The Hindu.",
+    "The link is useful because it gives the mark meaning, and risky because it turns every delayed project into a reminder of the promise. A logo does not deliver policy, but it becomes a visual measure of it.",
+    "The working rule is to tie the mark to one measurable value rather than three. One promise can be tracked; three become advertising lines."
+   ]
+  },
+  {
+   "h": "Application and maintenance",
+   "p": [
+    "The biggest difference between a commercial and a public identity is maintenance. A company replaces its signage; a public institution runs on existing boards for years and needs a staged replacement plan.",
+    "That plan sets which boards are replaced first, who prints, who approves use of the mark, and how unofficial copies that spread through departmental documents are stopped.",
+    "The most important part is a short, workable manual: two pages an administrative officer will actually read beat sixty pages nobody opens."
+   ]
+  },
+  {
+   "h": "Analysis: how success is measured",
+   "p": [
+    "The first measure is consistency a year on: do documents and boards use the same mark in the same way? That separates a project from a campaign.",
+    "The second is distinction within the city. Institutions in one city often share the same symbols, and a mark that resembles its neighbour does not work.",
+    "The third is longevity. A public identity lasts twenty years or more, so the question is not whether it looks current today but whether it will read in 2040."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Who approves a public institution's identity?",
+   "Its leadership and the relevant ministry or oversight body, sometimes with an official occasion setting the timing."
+  ],
+  [
+   "How is the mark tested?",
+   "In black and white on documents, and small as a stamp or an icon."
+  ],
+  [
+   "Should a mark carry promises?",
+   "Yes, but one measurable promise rather than three."
+  ],
+  [
+   "What is the biggest difference from a commercial identity?",
+   "Maintenance and staged application across existing boards and documents."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Hindu - To mark golden jubilee, Bangalore Development Authority gets new logo",
+   "u": "https://www.thehindu.com/news/cities/bangalore/to-mark-golden-jubilee-bangalore-development-authority-gets-new-logo/article71881056.ece"
+  },
+  {
+   "t": "Deccan Herald - BDA unveils new logo to mark 50 years",
+   "u": "https://www.deccanherald.com/india/karnataka/bengaluru/bda-unveils-new-logo-to-marks-50-years-promises-faster-project-execution-4274770"
+  }
+ ],
+ "slug": "public-institution-rebrand-guide-2027",
+ "words": 526
+}

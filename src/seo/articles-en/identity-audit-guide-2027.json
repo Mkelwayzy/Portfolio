@@ -1,0 +1,81 @@
+{
+ "title": "Auditing an identity before changing it: a guide to what is measured",
+ "desc": "A guide to auditing an existing identity before a refresh: what to collect, how consistency and distinction are measured, and why an audit that rests on the designer's taste fails.",
+ "kw": "identity audit, brand review, identity refresh, brand strategy, design",
+ "imgAlt": "Cover: a checklist for an existing identity",
+ "cat": "Brand strategy",
+ "accent": "#5f6f9f",
+ "lead": "Before changing an identity you need to know what you have. An audit is not a taste review but evidence gathering: where the brand actually appears, in what form, and where it disappears. This guide orders what to collect and how to read it.",
+ "sections": [
+  {
+   "h": "Collect what exists, not what is written",
+   "p": [
+    "The evidence is not the official identity manual but what is actually in use. Collect images from the street: boards, facades, vehicles, documents, staff photos, unofficial accounts.",
+    "Then sort them into groups: correct use, modified use and different versions of the mark. The number of different versions circulating measures the problem better than any report.",
+    "The most important part is what is missing: departments that do not use the mark at all, products with no branding, and channels run with no rules."
+   ]
+  },
+  {
+   "h": "Measure consistency with three numbers",
+   "p": [
+    "The first number is how many versions of the mark are in use. One is excellent, three is acceptable, ten means the manual is either unknown or unusable.",
+    "The second is the share of applications using the correct colour. Measure it from samples of boards and materials rather than from memory, because colour drift shows first in cheap printing.",
+    "The third is the share of material produced in-house with no rules. That number tells you whether the manual works for people who are not designers, which is the real test of any identity system."
+   ]
+  },
+  {
+   "h": "Measure distinction, not beauty",
+   "p": [
+    "Distinction is measured by one simple question: can someone outside the category tell your brand from a competitor's in one second? If not, the problem is not the form but the visual position.",
+    "A practical method: gather six marks from the same market, mix them and show them to ten people. The number who identify yours gives a figure you can compare after a refresh.",
+    "This beats any survey of liking, because liking does not buy, and distinction is what makes a brand get chosen on a shelf or in a list."
+   ]
+  },
+  {
+   "h": "Write a finding that can be executed",
+   "p": [
+    "An audit that ends with the brand needs updating is useless. The finding has to say what is kept, what is repaired, what is removed, and what needs an administrative decision rather than design work.",
+    "For example, if the colour is right and the typeface fails in Arabic, the problem is typographic rather than a full identity change. If versions multiply because the manual is unknown, the problem is management.",
+    "Every item needs an owner: who will do it, with what budget, in what order. An audit without an implementation plan becomes a report in a drawer."
+   ]
+  },
+  {
+   "h": "Analysis: when a refresh is the wrong answer",
+   "p": [
+    "An audit sometimes concludes: do not change it. An identity that works, even imperfectly, can be better than a new one that needs years to rebuild recognition from nothing.",
+    "The signal is usage. If people use the mark themselves and adjust it slightly, the brand is alive. If they avoid it, the problem is the form or the trust behind it.",
+    "The last question before deciding is whether the change solves a problem documented in the audit, or answers an internal feeling of boredom. The second is the most expensive reason to rebrand."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is collected first in an audit?",
+   "Actual use in the street and in documents, not the official manual."
+  ],
+  [
+   "Which numbers are measured?",
+   "Versions of the mark in use, share of correct colour, and share of material made with no rules."
+  ],
+  [
+   "How is distinction measured?",
+   "By mixing marks from the same market and counting how many people identify yours."
+  ],
+  [
+   "When is a refresh unnecessary?",
+   "When the identity is used and distinctive, and the problem is application rather than form."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "The Hindu - To mark golden jubilee, Bangalore Development Authority gets new logo",
+   "u": "https://www.thehindu.com/news/cities/bangalore/to-mark-golden-jubilee-bangalore-development-authority-gets-new-logo/article71881056.ece"
+  },
+  {
+   "t": "Deccan Herald - BDA unveils new logo to mark 50 years",
+   "u": "https://www.deccanherald.com/india/karnataka/bengaluru/bda-unveils-new-logo-to-marks-50-years-promises-faster-project-execution-4274770"
+  }
+ ],
+ "slug": "identity-audit-guide-2027",
+ "words": 533
+}

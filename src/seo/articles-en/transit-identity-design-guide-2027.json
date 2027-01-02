@@ -1,0 +1,81 @@
+{
+ "title": "Public transport identity: a guide to a system read in motion",
+ "desc": "A guide to designing a transit identity: what is tested on a bus body and at a station, how the mark works for people who do not read the language, and why a system that stops at the logo fails. With Gujarat's new bus identity as the case.",
+ "kw": "transit identity, identity design, wayfinding, systems design, buses",
+ "imgAlt": "Cover: a mark on the side of a bus",
+ "cat": "Government identity",
+ "accent": "#e07b39",
+ "lead": "A public transport identity is not a logo on a bus. It is a system read by a hurried passenger who may not read the language. This guide orders what is actually tested in the street, and how to build a system that does not stop at the mark.",
+ "sections": [
+  {
+   "h": "Start from the passenger, not the logo",
+   "p": [
+    "A passenger at a transit stop is looking for three pieces of information: which line, where to stand, and when it arrives. An identity that does not answer those clearly makes the logo decoration on a crowded site.",
+    "So the project starts with the route map and the stop list, and the mark comes after. The reverse is common: a handsome logo followed by signage nobody understands.",
+    "This is what marks out an identity such as Gujarat's new bus system announced this week. The mark is a circle combining the Sun Temple, stepwell geometry and a bus, but the real value in the report is that the identity extends to stations, uniforms and apps."
+   ]
+  },
+  {
+   "h": "Colour before form",
+   "p": [
+    "In transit, colour is what separates a line or a service. A passenger seeing a bus approach from a distance needs to know whether it is their route before reading the destination board.",
+    "That is why good identities are built on a functional colour system: one colour for the institution, colours for lines or service types, and contrast rules against the colours of the city itself.",
+    "The common error is using colour for beauty rather than distinction, which leaves three routes in near-identical tones and a passenger unable to tell them apart in sunlight."
+   ]
+  },
+  {
+   "h": "The mark on a moving body",
+   "p": [
+    "A logo on a bus is seen at difficult angles: from the front at a distance, from the side in motion, on the door in a crowd. A design that works in a flat file can disappear here.",
+    "The working rule is one large form, little detail and minimal text. A bus is not a page, and a passenger will not stop to read it.",
+    "A circular mark helps because it reads without corners, but it needs strong internal contrast or it becomes a disc nobody can parse."
+   ]
+  },
+  {
+   "h": "Signage matters more than the mark",
+   "p": [
+    "Signage is where most identities fail. A sign needs a clear name, a large number, a direction, and contrast that works at night.",
+    "The real test is reading from twenty metres in poor light. Thin type and ornament fail that test even when they look good in a presentation.",
+    "Signage is also what maintenance hits first. An old panel or one covered by an advert breaks the whole system, which is why a transit identity needs a maintenance plan and not just a design manual."
+   ]
+  },
+  {
+   "h": "Analysis: how the system is measured",
+   "p": [
+    "The first measure is time to platform: can a first-time passenger find their stop without asking? That is the only measure that matters inside a station.",
+    "The second is consistency: do the bus, the station and the app look like one system or three projects? Consistency is not aesthetics, it reduces the need to explain.",
+    "The third is how it survives five years. An identity that needs a specialist team for every application decays quickly, while one built on simple rules lasts."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is designed first in a transit identity?",
+   "The route, stop and signage system, then the mark."
+  ],
+  [
+   "Why does colour matter more than shape?",
+   "Because passengers identify a route or service by colour before they read the sign."
+  ],
+  [
+   "How is the mark tested?",
+   "On a bus body and in motion, not in a flat file."
+  ],
+  [
+   "What causes most failures?",
+   "Unreadable signage and poor maintenance, not a weak logo."
+  ]
+ ],
+ "sources": [
+  {
+   "t": "Gujarat Samachar - GSRTC unveils new logo designed by NID Ahmedabad",
+   "u": "https://english.gujaratsamachar.com/news/gujarat/gsrtc-unveils-new-logo-designed-by-nid-ahmedabad-featuring-modhera-sun-temple-and-stepwell-58789937499"
+  },
+  {
+   "t": "DeshGujarat - GSRTC unveils new NID-designed logo",
+   "u": "https://deshgujarat.com/2027/01/01/gsrtc-unveils-new-nid-designed-logo-inspired-by-modhera-sun-temple-and-gujarats-stepwells/"
+  }
+ ],
+ "slug": "transit-identity-design-guide-2027",
+ "words": 540
+}
