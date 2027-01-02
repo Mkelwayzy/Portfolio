@@ -13,7 +13,8 @@
  ],
  "related": [
   "payment-schedule-tool-deposit-milestones-due-dates-client",
-  "pricing-calculator-tool-project-brief-quote-request"
+  "pricing-calculator-tool-project-brief-quote-request",
+  "handoff-pack-tool-client-delivery-folder-2026"
  ],
  "leadAr": "حين تستلم دفعات من عملاء كثيرين بعملات مختلفة يصعب أن تعرف دخلك الحقيقي هذا الشهر. دفعة بالدولار من عميل، وأخرى بالريال من آخر، وثالثة بالجنيه لم تصل بعد. أداة كشف الدخل على الموقع تجمع هذا كله في صفحة واحدة بالعملة اللي تختارها، وتعرض لك من عليه فلوس لك. هذه المقالة تشرح المشكلة وطريقة الاستخدام كما تعمل الأداة في صفحتها وكودها، دون أن أضيف شيئاً لم تفعله.",
  "sections": [

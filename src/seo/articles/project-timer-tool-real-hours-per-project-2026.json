@@ -13,7 +13,8 @@
  ],
  "related": [
   "revision-counter-tool-extra-rounds-boundary-2026",
-  "income-tracker-tool-monthly-income-egp-who-owes-you"
+  "income-tracker-tool-monthly-income-egp-who-owes-you",
+  "quote-followup-tool-follow-up-without-nagging-2026"
  ],
  "leadAr": "كل مصمم يسأل نفسه في نهاية مشروع: كم أخذ مني هذا فعلاً؟ والجواب غالباً تقدير، لأن الساعات لا تُسجّل. مؤقت المشروع أداة مجانية على الموقع تحوّل التقدير إلى رقم: تضغط ابدأ عند العمل وإيقاف عند الانتهاء، فتعرض الأداة الوقت المسجل لكل مشروع والقيمة التقديرية بسعر ساعتك، ثم تصدّر تقريراً. هذا الشرح مبني على صفحة الأداة وكودها كما هما على الموقع، ولا يضيف إليهما شيئاً.",
  "sections": [
